@@ -16,8 +16,8 @@ jobs:
         ports: ["5432:5432"]
         options: --health-cmd "pg_isready -U commons -h 127.0.0.1" --health-interval 5s --health-timeout 5s --health-retries 20
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
           cache: pip
@@ -44,7 +44,9 @@ jobs:
         run: |
           python ops/configure.py
           docker compose up --build -d
-          curl --retry 15 --retry-connrefused --retry-delay 2 -fsS http://127.0.0.1:8000/ -o /dev/null
+          # Docker can accept and reset connections before Gunicorn is ready.
+          curl --fail --silent --show-error --retry 20 --retry-all-errors --retry-delay 2 \
+            --max-time 5 --retry-max-time 60 http://127.0.0.1:8000/ -o /dev/null
           python -m playwright install --with-deps chromium
           npm install --no-save --ignore-scripts axe-core@4.14.1
           python -m tests.browser

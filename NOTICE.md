@@ -1,6 +1,6 @@
 # Attribution and reuse
 
-Original software in this branch is available under [Apache 2.0](LICENSE). Original descriptive text, catalogue metadata and new illustration assets are dedicated to the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) to the extent rights can be waived. The masthead landscape is an AI-generated illustration converted to WebP. It is an imagined scene.
+Original software in this branch is available under [Apache 2.0](LICENSE). Original descriptive text, catalogue metadata and new illustration assets are dedicated to the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) to the extent rights can be waived. The decorative archive banner, library tile and valley landscape are AI-generated illustrations converted to WebP. They depict imagined scenes.
 
 ## Catalogue
 
@@ -9,10 +9,27 @@ Original software in this branch is available under [Apache 2.0](LICENSE). Origi
 - [Research citations](data/research.json) are selected from [Crossref](https://api.crossref.org/journals/1994-2672/works), ISSN 1994-2672. These are bibliographic facts. Authors and publishers retain the rights to the articles. Follow the DOI and check each publication for its own terms.
 - A reference to a source grants no rights to copy or distribute its contents. The site does not claim ownership of community knowledge, designs, music, or tradition.
 
+## Reading room
+
+The [book catalogue](data/books.json) links to editions from multiple institutions. Free access at a host site does not grant permission to republish a work. Check the rights on each edition. The digital bindings are new designs, with decorative details selected from historic plates across the collection. They are independent of the publishers’ original covers.
+
+The [three reader texts](data/text) and [24 illustrations](assets/plates) derive from editions in the public domain in the United States. Check your local law before reuse. The site reflows paragraphs and tables, reorganizes sections, normalizes typography and omits original pagination and distribution wrappers. Consult the source editions for scholarly citation. Historical language and interpretations reflect their authors’ perspectives, including colonial biases.
+
+- [An Account of the Kingdom of Nepal](https://www.gutenberg.org/ebooks/30364), Francis Buchanan Hamilton, 1819. Transcribed by Les Bowler. Includes `temple.jpg`, `p41a.jpg`, `p41b.jpg`, `p201.jpg`, `p213.jpg`, `p226.jpg`, `p263.jpg`, `viewwest.jpg` and `view1.jpg` through `view5.jpg`.
+- [A Journey to Katmandu](https://www.gutenberg.org/ebooks/16226), Laurence Oliphant, 1852. Transcribed by Les Bowler. Includes `maps.jpg`.
+- [Reis in Nepâl](https://www.gutenberg.org/ebooks/16102), Dutch adaptation of Gustave Le Bon, 1887. Produced by Jeroen Hellingman and the Distributed Proofreaders Team. Includes ten plates named `p1887-*.jpg`.
+
+## Museum collections and chronology
+
+The [artifact records](data/artifacts.json) include accession numbers and links for 40 objects from [The Cleveland Museum of Art](https://www.clevelandart.org/open-access) and 24 from [The Metropolitan Museum of Art](https://www.metmuseum.org/hubs/open-access). The 65 open-access images are CC0. They were resized and converted to WebP with metadata removed. Retain the museum and collection credits stored with each image. Dates are as catalogued. Numeric sort years may approximate the midpoint of a range.
+
+The [timeline](data/history.json) includes the sources used for each account. Some events use later photographs of the place or participants. For example, the portrait of Edmund Hillary and Tenzing Norgay dates to around 1971, years after their 1953 ascent.
+
 ## Images and sound
 
 The following manifests contain individual Wikimedia Commons source links, titles, attribution, license links and modification notes. Preserve these notices and indicate further changes when redistributing. Adaptations of CC BY-SA works remain under the original work’s specific ShareAlike license. A license does not establish community endorsement, performer consent for other uses, or clearance of personality rights.
 
+- [Nine additional historical images](data/history-images.json) from Wikimedia Commons include public domain, CC BY-SA 3.0 and CC BY-SA 4.0 works. Their individual notices include changes and attribution.
 - [21 documentary photographs](data/photos.json) resized where needed, converted to WebP and stripped of metadata.
 - [14 additional images](data/media.json) and [two spoken place names](data/pronunciations.json) from the Nepal Cultural Commons snapshot. Its [full source and change history](https://github.com/devshashwat/nepal-cultural-commons/blob/27a03043ab755e48ff20169f6dde1a716baef277/docs/MEDIA.md) applies here. Local paths in these two manifests start at the data directory. The Janki Mandir photo also credits [Abhishek Dutta](https://abhishekdutta.org).
 - [Five music recordings](data/audio.json) with MP3 conversion and edits described in the manifest. The Sunuwar track’s recording location and performers are unknown.

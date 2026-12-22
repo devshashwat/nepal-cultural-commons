@@ -3,14 +3,14 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Nepal Archive · Anthropology of Nepal</title>
+    <title>Nepal Archive · Books, artifacts and history of Nepal</title>
     <meta
       name="description"
-      content="Explore Nepal’s communities, music, languages, festivals, arts and places. Listen to recordings, browse an interactive map and follow sources into anthropology research."
+      content="Read books, explore museum artifacts and trace Nepal’s history. Listen to recordings, browse an interactive map and follow sources into anthropology research."
     />
     <meta name="theme-color" content="#faf8f1" />
     <link rel="icon" href="assets/mark.svg" />
-    <link rel="preload" href="assets/valley.webp" as="image" />
+    <link rel="preload" href="assets/archive.webp" as="image" />
     <link
       rel="preload"
       href="assets/fonts/newsreader.woff2"
@@ -20,6 +20,7 @@
     />
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="atlas.css" />
+    <link rel="stylesheet" href="collection.css" />
     <script type="module" src="app.js"></script>
   </head>
   <body>
@@ -31,12 +32,28 @@
         >
         <nav id="nav" aria-label="Main">
           <a href="#explore">Explore</a>
-          <a href="#atlas">Cultural Map</a>
-          <a href="#sounds">Sound Library</a>
-          <a href="#research">Research</a>
-          <a href="#about">About</a>
+          <a href="#books">Books</a>
+          <a href="#artifacts">Artifacts</a>
+          <a href="#history">History</a>
+          <a href="#atlas">Map</a>
+          <div class="dropdown">
+            <button id="subnav" aria-expanded="false" aria-controls="links">
+              More <span data-icon="chevron-down"></span>
+            </button>
+            <div id="links" hidden>
+              <a href="#all"><span data-icon="layers"></span>All entries</a>
+              <a href="#culture"><span data-icon="users"></span>Living culture</a>
+              <a href="#sounds"><span data-icon="headphones"></span>Sound library</a>
+              <a href="#research"><span data-icon="library"></span>Research papers</a>
+              <a href="#sources"><span data-icon="archive"></span>Source directory</a>
+              <a href="#about"><span data-icon="info"></span>About the archive</a>
+            </div>
+          </div>
         </nav>
         <div class="tools">
+          <button id="find" aria-label="Search entire archive" title="Search entire archive">
+            <span data-icon="search"></span>
+          </button>
           <a href="#saved" id="saved" aria-label="Saved entries"
             ><span data-icon="bookmark"></span><span>Saved</span><b id="savedCount"></b
           ></a>
@@ -62,10 +79,11 @@
       <section id="hero">
         <div class="wrap landscape">
           <div class="intro">
-            <h1>Anthropology<br />of <em>Nepal</em></h1>
+            <div class="eyebrow"><span></span>Open digital archive</div>
+            <h1>Nepal’s history<br />&amp; <em>heritage</em></h1>
             <p>
-              An open archive of Nepal’s communities, languages,<br class="wide" />
-              music, and living traditions.
+              Explore Nepal through rare books, museum artifacts,<br class="wide" />
+              and the stories of its people.
             </p>
             <form role="search" id="search">
               <span data-icon="search"></span>
@@ -73,13 +91,14 @@
                 type="search"
                 id="query"
                 aria-label="Search the archive in English or Nepali"
-                placeholder="Search communities, music, festivals…"
+                placeholder="Search books, artifacts, history…"
                 autocomplete="off"
               />
-              <kbd>/</kbd>
+              <button class="go" aria-label="Show search results">
+                <span data-icon="arrow-right"></span>
+              </button>
             </form>
           </div>
-          <div id="preview"></div>
         </div>
       </section>
       <div class="wrap" id="content">
@@ -95,10 +114,12 @@
         <a class="brand" href="#explore"
           ><img width="32" height="32" src="assets/mark.svg" alt="" />Nepal Archive</a
         ><a href="#about">About &amp; credits</a><a href="#sources">Source directory</a
-        ><a href="https://github.com/devshashwat/nepal-cultural-commons/tree/gh-pages">GitHub ↗</a>
+        ><a href="https://github.com/devshashwat/nepal-cultural-commons/tree/gh-pages">GitHub</a>
       </div>
     </footer>
     <dialog id="entry" aria-labelledby="entrytitle"></dialog>
+    <dialog id="viewer" aria-label="Enlarged image"></dialog>
+    <dialog id="reader" aria-label="Book reader"></dialog>
     <dialog id="filters" aria-labelledby="filtertitle"></dialog>
     <div id="toast" role="status"></div>
     <audio id="player" preload="none"></audio>

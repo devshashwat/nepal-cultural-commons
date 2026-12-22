@@ -1,6 +1,9 @@
 // Topic order also determines the order of the browse controls.
 export const topics = {
   all: ['All entries', 'layers', 'Archive'],
+  book: ['Books', 'book-open', 'Book'],
+  artifact: ['Artifacts', 'landmark', 'Artifact'],
+  history: ['History', 'history', 'History'],
   community: ['Communities', 'users', 'Community'],
   music: ['Music & dance', 'music', 'Music & dance'],
   festival: ['Festivals', 'flags', 'Festival'],
@@ -43,6 +46,10 @@ export async function getArchive() {
     tracks,
     papers,
     sources,
+    books,
+    artifacts,
+    events,
+    historyImages,
   ] = await Promise.all(
     [
       'records',
@@ -56,6 +63,10 @@ export async function getArchive() {
       'audio',
       'research',
       'sources',
+      'books',
+      'artifacts',
+      'history',
+      'history-images',
     ].map(load),
   )
   const clips = [...tracks, ...voices.map(mediaFromLegacy)]
@@ -69,9 +80,9 @@ export async function getArchive() {
       changes: 'Video still at 00:06, JPEG conversion',
     })
   }
-  const base = legacy.filter(
-    (r) => !['Q34379', 'Q11404', 'Q212892', 'Q1051772', 'Q2407339'].includes(r.id),
-  )
+  const base = legacy
+    .filter((r) => !events.some((e) => e.id === r.id))
+    .filter((r) => !['Q34379', 'Q11404', 'Q212892', 'Q1051772', 'Q2407339'].includes(r.id))
   const records = base.map((r) => ({
     id: r.id,
     category:
@@ -138,6 +149,41 @@ export async function getArchive() {
       description: p.authors.join(', ') + ' · ' + p.journal + ' · ' + p.year,
       sources: [{ label: 'Read the paper · ' + p.doi, url: 'https://doi.org/' + p.doi }],
       tags: [],
+    })
+  }
+  const artMedia = artifacts.flatMap((r) => r.images)
+  images.push(...artMedia, ...historyImages)
+  const historyArt = {
+    'history-courts': 'bhaktapur',
+    'history-krishna': 'patan-night',
+    'history-nyatapola': 'taumadhi',
+    'history-kumari': 'basantapur',
+    'history-valley': 'bhaktapur',
+    'history-janaki': 'janakpur',
+    'history-unesco': 'boudhanath',
+    'history-restoration': 'patan-night',
+  }
+  const texts = new Set(['book-oliphant', 'book-hamilton', 'book-lebon'])
+  for (const [i, b] of books.entries()) {
+    records.push({
+      ...b,
+      category: 'book',
+      reader: texts.has(b.id) ? b.id.slice(5) : null,
+      edition: i,
+      images: [],
+    })
+  }
+  for (const a of artifacts) records.push({ ...a, category: 'artifact' })
+  for (const e of events) {
+    const image =
+      historyImages.find((m) => m.event === e.id) ||
+      images.find((m) => m.id && m.id === historyArt[e.id])
+    const previous = legacy.find((r) => r.id === e.id)
+    records.push({
+      ...e,
+      category: 'history',
+      ne: e.ne || previous?.name_ne,
+      images: image ? [image] : [],
     })
   }
   const gallery = {
@@ -208,7 +254,7 @@ export async function getArchive() {
   ]
   for (const r of records) {
     const keys = r.category === 'language' && r.title !== 'Nepal Bhasa' ? null : gallery[r.title]
-    r.images = keys
+    r.images ??= keys
       ? keys.map((k) => images.find((i) => i.file.includes('/' + k + '.')))
       : images.filter((i) => i.entity === r.id)
     r.audio = audioMap[r.title] && clips.find((c) => c.file.includes('/' + audioMap[r.title] + '.'))
@@ -223,6 +269,16 @@ export async function getArchive() {
         r.region,
         r.province,
         r.doi,
+        r.date,
+        r.year,
+        r.accession,
+        r.medium,
+        r.museum,
+        r.type,
+        r.genre,
+        r.publisher,
+        r.language,
+        r.authors?.join(' '),
         r.id,
         r.audio?.title,
         r.category === 'community' ? 'ethnicity ethnic people' : '',
@@ -242,6 +298,11 @@ export async function getArchive() {
               : r.doi
                 ? 55
                 : 50
+  }
+  for (const r of records) {
+    if (r.category === 'book') r.rank = r.reader ? 1 : 20
+    if (r.category === 'artifact') r.rank = 2
+    if (r.category === 'history') r.rank = r.images.length ? 3 : 24
   }
   records.sort((a, b) => a.rank - b.rank)
   return { records, clips, images, sources }

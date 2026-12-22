@@ -1,0 +1,1275 @@
+[
+  {
+    "id": "book-brown",
+    "title": "Picturesque Nepal",
+    "authors": [
+      "Percy Brown"
+    ],
+    "year": 1912,
+    "publisher": "Adam and Charles Black",
+    "description": "Brown takes readers over the Chandragiri pass and into the three cities of the Kathmandu Valley. His illustrations invite close comparison of palace squares, carved façades and temple roofs. His judgments about artistic merit reflect the hierarchies of colonial art education.",
+    "readUrl": "https://archive.org/details/picturesquenepal00brow",
+    "tags": [
+      "Travel writing",
+      "architecture",
+      "Newar",
+      "Kathmandu Valley",
+      "Patan",
+      "Bhaktapur"
+    ],
+    "sources": [
+      {
+        "label": "Internet Archive · Digitized edition",
+        "url": "https://archive.org/details/picturesquenepal00brow"
+      }
+    ],
+    "language": "English",
+    "access": "Free scan",
+    "genre": "Travel writing"
+  },
+  {
+    "id": "book-mesocosm",
+    "title": "Mesocosm: Hinduism and the Organization of a Traditional Newar City in Nepal",
+    "authors": [
+      "Robert I. Levy",
+      "Kedar Raj Rajopadhyaya (collaborator)"
+    ],
+    "year": 1990,
+    "publisher": "University of California Press",
+    "description": "What holds a city together? Levy and Rajopadhyaya follow neighbourhood boundaries, the distribution of ritual jobs and the annual festival calendar in Bhaktapur. Try reading the chapter on urban space alongside the account of Biska Jatra to see how a procession can make a boundary visible.",
+    "readUrl": "https://publishing.cdlib.org/ucpressebooks/public/book/mesocosm-hinduism-and-the-organization-of-a-traditional-newar-city-in-nepal.html",
+    "tags": [
+      "Ethnography",
+      "Bhaktapur",
+      "Newar",
+      "religious festivals",
+      "urban anthropology"
+    ],
+    "sources": [
+      {
+        "label": "University of California Press · Full text",
+        "url": "https://publishing.cdlib.org/ucpressebooks/public/book/mesocosm-hinduism-and-the-organization-of-a-traditional-newar-city-in-nepal.html"
+      }
+    ],
+    "language": "English",
+    "access": "Free online",
+    "genre": "Ethnography"
+  },
+  {
+    "id": "book-ancient",
+    "title": "The History of Ancient and Medieval Nepal, Book 1",
+    "authors": [
+      "D. B. Shrestha",
+      "C. B. Singh"
+    ],
+    "year": 1972,
+    "publisher": "Published by the authors, Kathmandu",
+    "description": "The authors draw on earlier studies of inscriptions and excavations to tell a history of Nepal alongside contemporary events elsewhere. Their choices of comparison also make this a useful source on how historians in Kathmandu presented Nepal’s past in the early 1970s.",
+    "readUrl": "https://archivenepal.s3.amazonaws.com/digitalhimalaya/collections/rarebooks/downloads/History_Ancient_Medieval_Nepal.pdf",
+    "tags": [
+      "History",
+      "Licchavi",
+      "Malla",
+      "archaeology",
+      "inscriptions"
+    ],
+    "sources": [
+      {
+        "label": "Digital Himalaya · Rare Books & Manuscripts",
+        "url": "https://digitalhimalaya.com/collections/rarebooks/"
+      }
+    ],
+    "language": "English",
+    "access": "Free PDF",
+    "genre": "History"
+  },
+  {
+    "id": "book-himalayan-voices",
+    "title": "Himalayan Voices: An Introduction to Modern Nepali Literature",
+    "authors": [
+      "Michael James Hutt"
+    ],
+    "year": 1991,
+    "publisher": "University of California Press",
+    "description": "English translations of Nepali poetry and short stories appear alongside writers’ biographies and notes on literary movements. Follow the changing voices of the poets from Lekhnath Paudyal to Parijat and Banira Giri, or turn to the second half for fiction.",
+    "readUrl": "https://publishing.cdlib.org/ucpressebooks/public/book/himalayan-voices-an-introduction-to-modern-nepali-literature.html",
+    "tags": [
+      "Literature",
+      "poetry",
+      "Nepali",
+      "short stories",
+      "Parijat",
+      "Bhupi Sherchan",
+      "Lakshmiprasad Devkota"
+    ],
+    "sources": [
+      {
+        "label": "University of California Press · Full text",
+        "url": "https://publishing.cdlib.org/ucpressebooks/public/book/himalayan-voices-an-introduction-to-modern-nepali-literature.html"
+      }
+    ],
+    "language": "English",
+    "access": "Free online",
+    "genre": "Literature"
+  },
+  {
+    "id": "book-hamilton",
+    "title": "An Account of the Kingdom of Nepal",
+    "authors": [
+      "Francis Buchanan Hamilton"
+    ],
+    "year": 1819,
+    "publisher": "Archibald Constable and Company",
+    "description": "Hamilton gathered descriptions of routes, settlements, languages and political authority across territories under Gorkha rule. His role in a British mission shaped what he could ask and whom he could consult. The colonial social classifications in the opening chapter require particular care.",
+    "readUrl": "https://www.gutenberg.org/cache/epub/30364/pg30364-images.html",
+    "tags": [
+      "History",
+      "Gorkha",
+      "colonial accounts",
+      "geography",
+      "language",
+      "Kathmandu"
+    ],
+    "sources": [
+      {
+        "label": "Project Gutenberg · Editions and downloads",
+        "url": "https://www.gutenberg.org/ebooks/30364"
+      },
+      {
+        "label": "Internet Archive · 1819 edition",
+        "url": "https://archive.org/details/india.history.resource.18135"
+      }
+    ],
+    "language": "English",
+    "access": "Free online",
+    "genre": "History",
+    "gutenbergId": 30364
+  },
+  {
+    "id": "book-claiming",
+    "title": "Claiming the High Ground: Sherpas, Subsistence, and Environmental Change in the Highest Himalaya",
+    "authors": [
+      "Stanley F. Stevens"
+    ],
+    "year": 1993,
+    "publisher": "University of California Press",
+    "description": "Stevens traces how Khumbu residents balanced crops, yak herding, fuelwood needs and trade. Later chapters examine changes in resource management as tourism expanded. The appendices include a chronology of Khumbu history and a guide to the Sherpa calendar.",
+    "readUrl": "https://publishing.cdlib.org/ucpressebooks/public/book/claiming-the-high-ground-sherpas-subsistence-and-environmental-change-in-the-highest-himalaya.html",
+    "tags": [
+      "Ethnography",
+      "Sherpa",
+      "Khumbu",
+      "forests",
+      "agriculture",
+      "tourism"
+    ],
+    "sources": [
+      {
+        "label": "University of California Press · Full text",
+        "url": "https://publishing.cdlib.org/ucpressebooks/public/book/claiming-the-high-ground-sherpas-subsistence-and-environmental-change-in-the-highest-himalaya.html"
+      }
+    ],
+    "language": "English",
+    "access": "Free online",
+    "genre": "Ethnography"
+  },
+  {
+    "id": "book-transition",
+    "title": "Reading Nepali Transition (2006–2015)",
+    "authors": [
+      "Pranab Kharel (editor)"
+    ],
+    "year": 2022,
+    "publisher": "Martin Chautari",
+    "description": "Essays follow debates over representation from the 2006 People’s Movement to the 2015 constitution. Read the chapters on Madhesi and Tharu political claims together, then follow those debates into the two Constituent Assemblies. The publisher links each essay in the contents.",
+    "readUrl": "https://martinchautari.org.np/mc-publications/reading-nepali-transition-2006-2015",
+    "tags": [
+      "History",
+      "Madhesh",
+      "Tharu",
+      "Dalit",
+      "federalism",
+      "citizenship",
+      "democracy",
+      "constitution"
+    ],
+    "sources": [
+      {
+        "label": "Martin Chautari · Book catalogue",
+        "url": "https://martinchautari.org.np/mc-publications/reading-nepali-transition-2006-2015"
+      }
+    ],
+    "language": "English",
+    "access": "Free by chapter",
+    "genre": "History"
+  },
+  {
+    "id": "book-thami",
+    "title": "Nepali-Thami-English Dictionary",
+    "authors": [
+      "Mark Turin",
+      "Bir Bahadur Thami"
+    ],
+    "year": 2004,
+    "publisher": "Martin Chautari",
+    "description": "A multilingual dictionary developed through collaboration with speakers of Thangmi, also called Thami. The main word list connects Nepali entries with Thami and English. The publisher’s page also links short introductions about the making of the dictionary.",
+    "readUrl": "https://martinchautari.org.np/storage/files/nepali-thami-english-disctionary-main-content.pdf",
+    "tags": [
+      "Language",
+      "Thangmi",
+      "Dolakha",
+      "Sindhupalchok",
+      "dictionary",
+      "Thami"
+    ],
+    "sources": [
+      {
+        "label": "Martin Chautari · Book catalogue",
+        "url": "https://martinchautari.org.np/mc-publications/nepali-thami-english-dictionary"
+      }
+    ],
+    "language": "Nepali, Thami and English",
+    "access": "Free PDF",
+    "genre": "Language"
+  },
+  {
+    "id": "book-janajati",
+    "title": "छापामा जनजाति",
+    "authors": [
+      "प्रत्यूष वन्त",
+      "Kumar Yatru",
+      "भास्कर गौतम"
+    ],
+    "year": 2001,
+    "publisher": "Martin Chautari and Centre for Social Research and Development",
+    "description": "This Nepali collection examines Janajati representation in the press, from participation in newsrooms to the subjects newspapers choose to cover. Selected chapters and political declarations on language and collective rights are available from the publisher’s contents list.",
+    "readUrl": "https://martinchautari.org.np/mc-publications/chhapama-janajati",
+    "tags": [
+      "Society",
+      "Janajati",
+      "Indigenous",
+      "journalism",
+      "press",
+      "language rights",
+      "Chhapama Janajati"
+    ],
+    "sources": [
+      {
+        "label": "Martin Chautari · Book catalogue",
+        "url": "https://martinchautari.org.np/mc-publications/chhapama-janajati"
+      }
+    ],
+    "language": "Nepali",
+    "access": "Free chapters",
+    "genre": "Society"
+  },
+  {
+    "id": "book-oliphant",
+    "title": "A Journey to Katmandu, with the Camp of Jung Bahadoor",
+    "authors": [
+      "Laurence Oliphant"
+    ],
+    "year": 1852,
+    "publisher": "John Murray",
+    "description": "Travelling in Jung Bahadur’s entourage, Oliphant describes the journey to Kathmandu and encounters at court. The privileges of a British guest shape the narrative. Compare the spelling of names, descriptions of travel and attention to ceremony with the later accounts by Oldfield and Landon.",
+    "readUrl": "https://www.gutenberg.org/cache/epub/16226/pg16226-images.html",
+    "tags": [
+      "Travel writing",
+      "Kathmandu",
+      "Jung Bahadur Rana",
+      "court",
+      "colonial accounts"
+    ],
+    "sources": [
+      {
+        "label": "Project Gutenberg · Editions and downloads",
+        "url": "https://www.gutenberg.org/ebooks/16226"
+      }
+    ],
+    "language": "English",
+    "access": "Free online",
+    "genre": "Travel writing",
+    "gutenbergId": 16226
+  },
+  {
+    "id": "book-dalit",
+    "title": "छापामा दलित",
+    "authors": [
+      "सीके लाल",
+      "खगेन्द्र संग्रौला",
+      "प्रमोद भट्ट",
+      "प्रत्यूष वन्त"
+    ],
+    "year": 2001,
+    "publisher": "Ekta Books",
+    "description": "The editors bring together Nepali writing on caste discrimination, the place of Dalit journalists in newsrooms and the politics of access to public spaces. The publisher links selected texts, including pieces on media participation and entry into temples.",
+    "readUrl": "https://martinchautari.org.np/mc-publications/chhapama-dalit",
+    "tags": [
+      "Society",
+      "Dalit",
+      "caste",
+      "journalism",
+      "press",
+      "exclusion",
+      "Chhapama Dalit"
+    ],
+    "sources": [
+      {
+        "label": "Martin Chautari · Book catalogue",
+        "url": "https://martinchautari.org.np/mc-publications/chhapama-dalit"
+      }
+    ],
+    "language": "Nepali",
+    "access": "Free chapters",
+    "genre": "Society"
+  },
+  {
+    "id": "book-history",
+    "title": "History of Nepal, Translated from the Parbatiya",
+    "authors": [
+      "Munshi Shew Shunker Singh (translator)",
+      "Pandit Shri Gunanand (translator)",
+      "Daniel Wright (editor)"
+    ],
+    "year": 1877,
+    "publisher": "Cambridge University Press",
+    "description": "The translators bring a Nepali chronicle into English. A separate introduction by Daniel Wright, a British Residency surgeon, describes the country and its inhabitants. Reading the sections separately helps distinguish the chronicle’s origin stories from the editor’s colonial perspective.",
+    "readUrl": "https://archive.org/details/india.history.resource.116922",
+    "tags": [
+      "History",
+      "chronicles",
+      "Gorkha",
+      "Kathmandu Valley",
+      "dynasties",
+      "colonial accounts"
+    ],
+    "sources": [
+      {
+        "label": "Internet Archive · Digitized edition",
+        "url": "https://archive.org/details/india.history.resource.116922"
+      }
+    ],
+    "language": "English",
+    "access": "Free scan",
+    "genre": "History"
+  },
+  {
+    "id": "book-sociology",
+    "title": "The State of Sociology and Anthropology: Teaching and Research in Nepal",
+    "authors": [
+      "Madhusudan Subedi",
+      "Devendra Uprety"
+    ],
+    "year": 2014,
+    "publisher": "Martin Chautari",
+    "description": "Where and how did anthropology become a university subject in Nepal? Drawing on a field survey and published work, Subedi and Uprety examine how courses expanded, what students studied and where researchers found gaps in teaching and institutional support.",
+    "readUrl": "https://martinchautari.org.np/storage/files/thestateofsociologyandanthropology.pdf",
+    "tags": [
+      "Society",
+      "anthropology",
+      "higher education",
+      "universities",
+      "research methods"
+    ],
+    "sources": [
+      {
+        "label": "Martin Chautari · Book catalogue",
+        "url": "https://martinchautari.org.np/mc-publications/the-state-of-sociology-and-anthropology"
+      }
+    ],
+    "language": "English",
+    "access": "Free PDF",
+    "genre": "Society"
+  },
+  {
+    "id": "book-uk",
+    "title": "Nepal Studies in the UK: Conversations with Practitioners",
+    "authors": [
+      "Pratyoush Onta (editor)"
+    ],
+    "year": 2004,
+    "publisher": "Martin Chautari",
+    "description": "Nineteen scholars describe how they came to research Nepal, found institutional support and worked with people in the field. Each interview is available separately. Compare Andrew Russell’s reflections with his study of Yakha communities in eastern Nepal.",
+    "readUrl": "https://martinchautari.org.np/mc-publications/nepal-studies-in-the-UK-conversations-with-Practitioners",
+    "tags": [
+      "Society",
+      "anthropology",
+      "fieldwork",
+      "research methods",
+      "interviews"
+    ],
+    "sources": [
+      {
+        "label": "Martin Chautari · Book catalogue",
+        "url": "https://martinchautari.org.np/mc-publications/nepal-studies-in-the-UK-conversations-with-Practitioners"
+      }
+    ],
+    "language": "English",
+    "access": "Free by chapter",
+    "genre": "Society"
+  },
+  {
+    "id": "book-lebon",
+    "title": "Reis in Nepal",
+    "authors": [
+      "Gustave Le Bon"
+    ],
+    "year": 1887,
+    "publisher": "De Aarde en haar Volken",
+    "description": "A Dutch adaptation of Le Bon’s account of his 1885 journey. Illustrations show a Kathmandu square, Swayambhunath and a bronze gate at the royal palace in Patan. The European visitor’s racial theories and colonial assumptions shape his descriptions of people.",
+    "readUrl": "https://www.gutenberg.org/cache/epub/16102/pg16102-images.html",
+    "tags": [
+      "Travel writing",
+      "Dutch",
+      "Swayambhunath",
+      "Patan",
+      "Kathmandu",
+      "colonial accounts"
+    ],
+    "sources": [
+      {
+        "label": "Project Gutenberg · Editions and downloads",
+        "url": "https://www.gutenberg.org/ebooks/16102"
+      }
+    ],
+    "language": "Dutch",
+    "access": "Free online",
+    "genre": "Travel writing",
+    "gutenbergId": 16102
+  },
+  {
+    "id": "book-landor",
+    "title": "Tibet & Nepal: Painted & Described",
+    "authors": [
+      "Arnold Henry Savage Landor"
+    ],
+    "year": 1905,
+    "publisher": "A. & C. Black",
+    "description": "The reading link opens in Nepal at chapter seven. For the borderlands of the far west, continue to chapter eleven on Tinkar, spelled “Tinker” in the book. Landor’s use of group names, dress and physical appearance reflects colonial stereotypes.",
+    "readUrl": "https://www.gutenberg.org/cache/epub/72818/pg72818-images.html#ch7",
+    "tags": [
+      "Travel writing",
+      "western Nepal",
+      "Tinkar",
+      "Byansi",
+      "borderlands",
+      "colonial accounts"
+    ],
+    "sources": [
+      {
+        "label": "Project Gutenberg · Editions and downloads",
+        "url": "https://www.gutenberg.org/ebooks/72818"
+      }
+    ],
+    "language": "English",
+    "access": "Free online",
+    "genre": "Travel writing",
+    "gutenbergId": 72818
+  },
+  {
+    "id": "book-landon-1",
+    "title": "Nepal, Volume I",
+    "authors": [
+      "Perceval Landon"
+    ],
+    "year": 1928,
+    "publisher": "Constable and Company",
+    "description": "Landon moves from the early dynasties and Malla rulers to nineteenth-century court politics. Chapters on the Kot massacre and Jung Bahadur’s trip to England reveal his interest in diplomacy and elite lives. His access to the Rana court shaped this British account.",
+    "readUrl": "https://archive.org/details/in.ernet.dli.2015.81087",
+    "tags": [
+      "History",
+      "Rana",
+      "Malla",
+      "Kot massacre",
+      "Jung Bahadur",
+      "colonial accounts"
+    ],
+    "sources": [
+      {
+        "label": "Internet Archive · Digitized edition",
+        "url": "https://archive.org/details/in.ernet.dli.2015.81087"
+      }
+    ],
+    "language": "English",
+    "access": "Free scan",
+    "genre": "History"
+  },
+  {
+    "id": "book-landon-2",
+    "title": "Nepal, Volume II",
+    "authors": [
+      "Perceval Landon"
+    ],
+    "year": 1928,
+    "publisher": "Constable and Company",
+    "description": "The second volume opens with towns and travel routes outside the capital, then returns to the politics of the Rana prime ministers. Notice whose knowledge is missing when a British writer calls places “unknown” despite generations of local settlement.",
+    "readUrl": "https://archive.org/details/in.ernet.dli.2015.81837",
+    "tags": [
+      "History",
+      "Rana",
+      "Chandra Shamsher",
+      "towns",
+      "geography",
+      "colonial accounts"
+    ],
+    "sources": [
+      {
+        "label": "Internet Archive · Digitized edition",
+        "url": "https://archive.org/details/in.ernet.dli.2015.81837"
+      }
+    ],
+    "language": "English",
+    "access": "Free scan",
+    "genre": "History"
+  },
+  {
+    "id": "book-oldfield-1",
+    "title": "Sketches from Nipal, Volume I",
+    "authors": [
+      "Henry Ambrose Oldfield"
+    ],
+    "year": 1880,
+    "publisher": "W. H. Allen and Co.",
+    "description": "Published after his death, these sketches draw on Oldfield’s years as a surgeon at the British Residency in Kathmandu. Descriptions of the valley, court life and hunting offer a record of elite leisure through the eyes of a colonial official.",
+    "readUrl": "https://archive.org/details/in.ernet.dli.2015.72745",
+    "tags": [
+      "Travel writing",
+      "Kathmandu Valley",
+      "Jung Bahadur Rana",
+      "court",
+      "colonial accounts"
+    ],
+    "sources": [
+      {
+        "label": "Internet Archive · Digitized edition",
+        "url": "https://archive.org/details/in.ernet.dli.2015.72745"
+      }
+    ],
+    "language": "English",
+    "access": "Free scan",
+    "genre": "Travel writing"
+  },
+  {
+    "id": "book-oldfield-2",
+    "title": "Sketches from Nipal, Volume II",
+    "authors": [
+      "Henry Ambrose Oldfield"
+    ],
+    "year": 1880,
+    "publisher": "W. H. Allen and Co.",
+    "description": "Oldfield illustrates his account of Buddhism in Nepal with drawings of religious monuments. The drawings record architectural details as he saw them in the nineteenth century. His account of doctrine reflects the categories a British colonial observer brought to the valley.",
+    "readUrl": "https://archive.org/details/in.ernet.dli.2015.82657",
+    "tags": [
+      "History",
+      "Buddhism",
+      "architecture",
+      "Kathmandu Valley",
+      "monuments",
+      "colonial accounts"
+    ],
+    "sources": [
+      {
+        "label": "Internet Archive · Digitized edition",
+        "url": "https://archive.org/details/in.ernet.dli.2015.82657"
+      }
+    ],
+    "language": "English",
+    "access": "Free scan",
+    "genre": "History"
+  },
+  {
+    "id": "book-newars",
+    "title": "The Newars of Nepal",
+    "authors": [
+      "Gopal Singh Nepali"
+    ],
+    "year": 1959,
+    "publisher": "University of Bombay",
+    "description": "Gopal Singh Nepali’s doctoral dissertation records a mid-twentieth-century study of Newar social life. The 877-page scan is an early academic source to compare with later work on Bhaktapur and community accounts of guthi associations. The full PDF is about 542 MB.",
+    "readUrl": "https://archivenepal.s3.amazonaws.com/digitalhimalaya/collections/rarebooks/downloads/Nepali_Newars_of_Kathmandu_1959.pdf",
+    "tags": [
+      "Ethnography",
+      "Newar",
+      "Kathmandu Valley",
+      "sociology",
+      "dissertation"
+    ],
+    "sources": [
+      {
+        "label": "Digital Himalaya · Rare Books & Manuscripts",
+        "url": "https://digitalhimalaya.com/collections/rarebooks/"
+      }
+    ],
+    "language": "English",
+    "access": "Free PDF",
+    "genre": "Ethnography"
+  },
+  {
+    "id": "book-yakha",
+    "title": "The Yakha: Culture, Environment and Development in East Nepal",
+    "authors": [
+      "Andrew Russell"
+    ],
+    "year": 1992,
+    "publisher": "University of Oxford",
+    "description": "Russell’s doctoral research connects everyday life in eastern Nepal with debates about the environment and development. The spelling “Yakha” is useful when searching older catalogues. Compare it with “Yakkha” in more recent community and language sources.",
+    "readUrl": "https://archivenepal.s3.amazonaws.com/digitalhimalaya/collections/rarebooks/downloads/Russell_Yakha.pdf",
+    "tags": [
+      "Ethnography",
+      "Yakkha",
+      "eastern hills",
+      "environment",
+      "dissertation",
+      "development"
+    ],
+    "sources": [
+      {
+        "label": "Digital Himalaya · Rare Books & Manuscripts",
+        "url": "https://digitalhimalaya.com/collections/rarebooks/"
+      }
+    ],
+    "language": "English",
+    "access": "Free PDF",
+    "genre": "Ethnography"
+  },
+  {
+    "id": "book-baral",
+    "title": "Life and Writings of Prithvinarayan Shah",
+    "authors": [
+      "Leelanatheshwar Sharma Baral"
+    ],
+    "year": 1964,
+    "publisher": "University of London",
+    "description": "Baral brings the biography of the eighteenth-century Gorkha ruler into conversation with writings attributed to him. Read the sections on political thought alongside later histories of territorial expansion to trace the difference between a ruler’s ambitions and subsequent national narratives.",
+    "readUrl": "https://archivenepal.s3.amazonaws.com/digitalhimalaya/collections/rarebooks/downloads/Baral_1964_thesis.pdf",
+    "tags": [
+      "History",
+      "Prithvi Narayan Shah",
+      "Gorkha",
+      "monarchy",
+      "dissertation"
+    ],
+    "sources": [
+      {
+        "label": "Digital Himalaya · Rare Books & Manuscripts",
+        "url": "https://digitalhimalaya.com/collections/rarebooks/"
+      }
+    ],
+    "language": "English",
+    "access": "Free PDF",
+    "genre": "History"
+  },
+  {
+    "id": "book-jumla",
+    "title": "Consultations with Himalayan Gods",
+    "authors": [
+      "J. Gabriel Campbell"
+    ],
+    "year": 1978,
+    "publisher": "Columbia University",
+    "description": "A book-length study of oracular religion in Jumla. Campbell uses consultations with deities to examine how people could appeal to different sources of authority and moral judgment. Read the accounts of particular consultations before generalizing to the wider Karnali region.",
+    "readUrl": "https://archivenepal.s3.amazonaws.com/digitalhimalaya/collections/rarebooks/downloads/Consultations_Himalayan_Gods.pdf",
+    "tags": [
+      "Ethnography",
+      "Jumla",
+      "Karnali",
+      "ritual",
+      "oracles",
+      "dissertation"
+    ],
+    "sources": [
+      {
+        "label": "Digital Himalaya · Rare Books & Manuscripts",
+        "url": "https://digitalhimalaya.com/collections/rarebooks/"
+      }
+    ],
+    "language": "English",
+    "access": "Free PDF",
+    "genre": "Ethnography"
+  },
+  {
+    "id": "book-tharu",
+    "title": "The Tharu Women of Sukhrwar",
+    "authors": [
+      "Drone Rajaure"
+    ],
+    "year": 1981,
+    "publisher": "Centre for Economic Development and Administration, Tribhuvan University",
+    "description": "This village study is part of a comparative project on women’s work and social position. Read the Sukhrwar volume beside the Sirsia study to see how family responsibilities and productive labour were recorded in two different communities in the plains.",
+    "readUrl": "https://archivenepal.s3.amazonaws.com/digitalhimalaya/collections/rarebooks/downloads/SWIN_02_03.pdf",
+    "tags": [
+      "Ethnography",
+      "Tharu",
+      "Sukhrwar",
+      "gender",
+      "The Status of Women in Nepal"
+    ],
+    "sources": [
+      {
+        "label": "Digital Himalaya · Rare Books & Manuscripts",
+        "url": "https://digitalhimalaya.com/collections/rarebooks/"
+      }
+    ],
+    "language": "English",
+    "access": "Free PDF",
+    "genre": "Ethnography"
+  },
+  {
+    "id": "book-newar-women",
+    "title": "The Newar Women of Bulu",
+    "authors": [
+      "Bina Pradhan"
+    ],
+    "year": 1981,
+    "publisher": "Centre for Economic Development and Administration, Tribhuvan University",
+    "description": "Pradhan studies Newar women’s lives in Bulu for Tribhuvan University’s research series on women. The local scale of the study makes it a useful companion to broader accounts of Newar kinship, social institutions and work in the Kathmandu Valley.",
+    "readUrl": "https://archivenepal.s3.amazonaws.com/digitalhimalaya/collections/rarebooks/downloads/SWIN_02_06.pdf",
+    "tags": [
+      "Ethnography",
+      "Newar",
+      "Bulu",
+      "gender",
+      "The Status of Women in Nepal"
+    ],
+    "sources": [
+      {
+        "label": "Digital Himalaya · Rare Books & Manuscripts",
+        "url": "https://digitalhimalaya.com/collections/rarebooks/"
+      }
+    ],
+    "language": "English",
+    "access": "Free PDF",
+    "genre": "Ethnography"
+  },
+  {
+    "id": "book-maithili",
+    "title": "The Maithili Women of Sirsia",
+    "authors": [
+      "Meena Acharya"
+    ],
+    "year": 1981,
+    "publisher": "Centre for Economic Development and Administration, Tribhuvan University",
+    "description": "A study of women’s lives in the Maithili-speaking village of Sirsia. As the opening field study in the series, it offers a place to begin comparing how researchers documented household work and social position in different parts of Nepal.",
+    "readUrl": "https://archivenepal.s3.amazonaws.com/digitalhimalaya/collections/rarebooks/downloads/SWIN_02_01.pdf",
+    "tags": [
+      "Ethnography",
+      "Maithil",
+      "Maithili",
+      "Sirsia",
+      "gender",
+      "The Status of Women in Nepal"
+    ],
+    "sources": [
+      {
+        "label": "Digital Himalaya · Rare Books & Manuscripts",
+        "url": "https://digitalhimalaya.com/collections/rarebooks/"
+      }
+    ],
+    "language": "English",
+    "access": "Free PDF",
+    "genre": "Ethnography"
+  },
+  {
+    "id": "book-baragaon",
+    "title": "The Women of Baragaon",
+    "authors": [
+      "Sidney Schuler"
+    ],
+    "year": 1981,
+    "publisher": "Centre for Economic Development and Administration, Tribhuvan University",
+    "description": "Schuler’s volume brings a Himalayan community into a research project that also included villages in the hills and plains. Its account of Baragaon can be read beside the eight-village synthesis to see which local differences survive statistical comparison.",
+    "readUrl": "https://archivenepal.s3.amazonaws.com/digitalhimalaya/collections/rarebooks/downloads/SWIN_02_05.pdf",
+    "tags": [
+      "Ethnography",
+      "Baragaon",
+      "Mustang",
+      "gender",
+      "The Status of Women in Nepal"
+    ],
+    "sources": [
+      {
+        "label": "Digital Himalaya · Rare Books & Manuscripts",
+        "url": "https://digitalhimalaya.com/collections/rarebooks/"
+      }
+    ],
+    "language": "English",
+    "access": "Free PDF",
+    "genre": "Ethnography"
+  },
+  {
+    "id": "book-bakundol",
+    "title": "The Parbatiya Women of Bakundol",
+    "authors": [
+      "Lynn Bennett"
+    ],
+    "year": 1981,
+    "publisher": "Centre for Economic Development and Administration, Tribhuvan University",
+    "description": "A local account of social roles in Bakundol under the project’s historical category of “Parbatiya.” Compare Bennett’s field observations with her study of women’s legal status to explore the distance between legal provisions and everyday expectations.",
+    "readUrl": "https://archivenepal.s3.amazonaws.com/digitalhimalaya/collections/rarebooks/downloads/SWIN_02_07.pdf",
+    "tags": [
+      "Ethnography",
+      "Bakundol",
+      "Parbatiya",
+      "gender",
+      "The Status of Women in Nepal"
+    ],
+    "sources": [
+      {
+        "label": "Digital Himalaya · Rare Books & Manuscripts",
+        "url": "https://digitalhimalaya.com/collections/rarebooks/"
+      }
+    ],
+    "language": "English",
+    "access": "Free PDF",
+    "genre": "Ethnography"
+  },
+  {
+    "id": "book-rural",
+    "title": "The Rural Women of Nepal: An Aggregate Analysis and Summary of 8 Village Studies",
+    "authors": [
+      "Meena Acharya",
+      "Lynn Bennett"
+    ],
+    "year": 1981,
+    "publisher": "Centre for Economic Development and Administration, Tribhuvan University",
+    "description": "A comparative synthesis of eight village studies. Read the cross-village tables alongside one field volume, such as Bulu or Baragaon. Which activities become comparable when counted as work, and what kinds of responsibility are harder to measure?",
+    "readUrl": "https://archivenepal.s3.amazonaws.com/digitalhimalaya/collections/rarebooks/downloads/SWIN_02_09.pdf",
+    "tags": [
+      "Society",
+      "rural",
+      "gender",
+      "household labour",
+      "The Status of Women in Nepal"
+    ],
+    "sources": [
+      {
+        "label": "Digital Himalaya · Rare Books & Manuscripts",
+        "url": "https://digitalhimalaya.com/collections/rarebooks/"
+      }
+    ],
+    "language": "English",
+    "access": "Free PDF",
+    "genre": "Society"
+  },
+  {
+    "id": "book-statistics",
+    "title": "Statistical Profile of Nepalese Women: A Critical Review",
+    "authors": [
+      "Meena Acharya"
+    ],
+    "year": 1979,
+    "publisher": "Centre for Economic Development and Administration, Tribhuvan University",
+    "description": "Acharya examines what official statistics could tell researchers about women in Nepal during the 1970s. This background study offers a starting point for asking how definitions of work and economic participation influence the national picture.",
+    "readUrl": "https://archivenepal.s3.amazonaws.com/digitalhimalaya/collections/rarebooks/downloads/SWIN_01_01.pdf",
+    "tags": [
+      "Society",
+      "gender",
+      "census",
+      "employment",
+      "The Status of Women in Nepal"
+    ],
+    "sources": [
+      {
+        "label": "Digital Himalaya · Rare Books & Manuscripts",
+        "url": "https://digitalhimalaya.com/collections/rarebooks/"
+      }
+    ],
+    "language": "English",
+    "access": "Free PDF",
+    "genre": "Society"
+  },
+  {
+    "id": "book-statistics-ne",
+    "title": "नेपाली महिलाहरूको सांख्यिक चित्रण",
+    "authors": [
+      "मीना आचार्य"
+    ],
+    "year": 1983,
+    "publisher": "UNICEF Nepal",
+    "description": "The Nepali edition of Meena Acharya’s critical review of statistics on women, published in July 1983. Its tables and headings provide a way to compare how employment, education and population measures were explained in Nepali and English.",
+    "readUrl": "https://archivenepal.s3.amazonaws.com/digitalhimalaya/collections/rarebooks/downloads/SWIN_01_01_Nep.pdf",
+    "tags": [
+      "Society",
+      "Meena Acharya",
+      "Statistical Profile of Nepalese Women",
+      "census",
+      "gender",
+      "The Status of Women in Nepal"
+    ],
+    "sources": [
+      {
+        "label": "Digital Himalaya · Rare Books & Manuscripts",
+        "url": "https://digitalhimalaya.com/collections/rarebooks/"
+      }
+    ],
+    "language": "Nepali",
+    "access": "Free PDF",
+    "genre": "Society"
+  },
+  {
+    "id": "book-legal-ne",
+    "title": "नेपाली स्वास्नीमानिसहरूको कानूनी स्थितिमा परम्परा र परिवर्तन",
+    "authors": [
+      "लिन बेनेट",
+      "शिलु सिंह (सहयोगी)"
+    ],
+    "year": 1984,
+    "publisher": "UNICEF Nepal",
+    "description": "The Nepali translation of a study of continuity and change in women’s legal position. Its value today lies in the historical account of law and custom. Readers looking for present rights should consult current legislation.",
+    "readUrl": "https://archivenepal.s3.amazonaws.com/digitalhimalaya/collections/rarebooks/downloads/SWIN_01_02_Nep.pdf",
+    "tags": [
+      "Society",
+      "Lynn Bennett",
+      "Shilu Singh",
+      "law",
+      "women",
+      "property",
+      "The Status of Women in Nepal"
+    ],
+    "sources": [
+      {
+        "label": "Digital Himalaya · Rare Books & Manuscripts",
+        "url": "https://digitalhimalaya.com/collections/rarebooks/"
+      }
+    ],
+    "language": "Nepali",
+    "access": "Free PDF",
+    "genre": "Society"
+  },
+  {
+    "id": "book-institutions",
+    "title": "Institutions Concerning Women in Nepal",
+    "authors": [
+      "Bina Pradhan"
+    ],
+    "year": 1979,
+    "publisher": "Centre for Economic Development and Administration, Tribhuvan University",
+    "description": "Which institutions concerned themselves with women’s lives in the late 1970s? Pradhan’s background volume provides a historical point of comparison with the project’s village-level studies, including her later account of Newar women in Bulu.",
+    "readUrl": "https://archivenepal.s3.amazonaws.com/digitalhimalaya/collections/rarebooks/downloads/SWIN_01_03.pdf",
+    "tags": [
+      "Society",
+      "women",
+      "institutions",
+      "gender",
+      "The Status of Women in Nepal"
+    ],
+    "sources": [
+      {
+        "label": "Digital Himalaya · Rare Books & Manuscripts",
+        "url": "https://digitalhimalaya.com/collections/rarebooks/"
+      }
+    ],
+    "language": "English",
+    "access": "Free PDF",
+    "genre": "Society"
+  },
+  {
+    "id": "book-bibliography",
+    "title": "Annotated Bibliography on Women in Nepal",
+    "authors": [
+      "Indira Shrestha"
+    ],
+    "year": 1979,
+    "publisher": "Centre for Economic Development and Administration, Tribhuvan University",
+    "description": "An annotated guide to writing on women available to researchers in 1979. Use its short notes to locate earlier scholarship or to investigate which groups and kinds of work were visible to researchers at the time.",
+    "readUrl": "https://archivenepal.s3.amazonaws.com/digitalhimalaya/collections/rarebooks/downloads/SWIN_01_04.pdf",
+    "tags": [
+      "Reference",
+      "gender",
+      "research methods",
+      "bibliography",
+      "The Status of Women in Nepal"
+    ],
+    "sources": [
+      {
+        "label": "Digital Himalaya · Rare Books & Manuscripts",
+        "url": "https://digitalhimalaya.com/collections/rarebooks/"
+      }
+    ],
+    "language": "English",
+    "access": "Free PDF",
+    "genre": "Reference"
+  },
+  {
+    "id": "book-gafas",
+    "title": "Las Gafas de Bulu",
+    "authors": [
+      "Bulu Sharma"
+    ],
+    "year": 2003,
+    "publisher": "Mukta Shrestha and Carlos Alba (Spanish edition)",
+    "description": "Bulu Sharma recalls her move to Kathmandu after marriage at fourteen and her search for an education. The year refers to the original Nepali autobiography, Chhuteka Paila. This Spanish translation by Mukta Shrestha includes an introduction by Carlos Alba.",
+    "readUrl": "https://archivenepal.s3.amazonaws.com/digitalhimalaya/collections/rarebooks/downloads/Bulu_LasGafas.pdf",
+    "tags": [
+      "Literature",
+      "Chhuteka Paila",
+      "autobiography",
+      "Kathmandu",
+      "gender",
+      "education"
+    ],
+    "sources": [
+      {
+        "label": "Digital Himalaya · Rare Books & Manuscripts",
+        "url": "https://digitalhimalaya.com/collections/rarebooks/"
+      }
+    ],
+    "language": "Spanish",
+    "access": "Free PDF",
+    "genre": "Literature"
+  },
+  {
+    "id": "book-kirat",
+    "title": "Documentation of Indigenous Knowledge, Skill and Practices of Kirata Nationalities with Special Focus on Biological Resources",
+    "authors": [
+      "Kamal Maden",
+      "Ramjee Kongren",
+      "Tanka Maya Limbu"
+    ],
+    "year": 2009,
+    "publisher": "Digital Himalaya (archive)",
+    "description": "The researchers worked in Sankhuwasabha, Taplejung and Bhojpur to document local knowledge and discuss who benefits when it circulates. The report raises questions of consent and control over knowledge. Public access to the report does not confer permission to use community practices.",
+    "readUrl": "https://archivenepal.s3.amazonaws.com/digitalhimalaya/collections/rarebooks/downloads/Maden_Indigenous_Knowledge.pdf",
+    "tags": [
+      "Ethnography",
+      "Kirat",
+      "Yakkha",
+      "Limbu",
+      "Rai",
+      "customary knowledge",
+      "eastern hills"
+    ],
+    "sources": [
+      {
+        "label": "Digital Himalaya · Rare Books & Manuscripts",
+        "url": "https://digitalhimalaya.com/collections/rarebooks/"
+      }
+    ],
+    "language": "English",
+    "access": "Free PDF",
+    "genre": "Ethnography"
+  },
+  {
+    "id": "book-education",
+    "title": "Education in Nepal",
+    "authors": [
+      "Nepal National Education Planning Commission"
+    ],
+    "year": 1956,
+    "publisher": "Bureau of Publications, College of Education, Kathmandu",
+    "description": "The National Education Planning Commission set out a vision for schooling during the 1950s. Read its proposals about language and access against later debates over multilingual education. A planning document records institutional ambitions, which may differ from what happened in classrooms.",
+    "readUrl": "https://archivenepal.s3.amazonaws.com/digitalhimalaya/collections/rarebooks/downloads/Education_in_Nepal.pdf",
+    "tags": [
+      "Society",
+      "schools",
+      "education",
+      "language",
+      "1950s"
+    ],
+    "sources": [
+      {
+        "label": "Digital Himalaya · Rare Books & Manuscripts",
+        "url": "https://digitalhimalaya.com/collections/rarebooks/"
+      }
+    ],
+    "language": "English",
+    "access": "Free PDF",
+    "genre": "Society"
+  },
+  {
+    "id": "book-himalaya",
+    "title": "Nepal Himalaya",
+    "authors": [
+      "H. W. Tilman"
+    ],
+    "year": 1952,
+    "publisher": "Cambridge University Press",
+    "description": "Tilman’s account of Himalayan exploration in Nepal offers a record of travel before the growth of commercial trekking. Watch for the division of work between expedition members, guides and porters, and consider whose observations the British expedition leader chose to preserve.",
+    "readUrl": "https://archivenepal.s3.amazonaws.com/digitalhimalaya/collections/rarebooks/downloads/Tilman_Nepal_Himalaya.pdf",
+    "tags": [
+      "Travel writing",
+      "mountaineering",
+      "expeditions",
+      "Himalayan travel",
+      "1950s"
+    ],
+    "sources": [
+      {
+        "label": "Digital Himalaya · Rare Books & Manuscripts",
+        "url": "https://digitalhimalaya.com/collections/rarebooks/"
+      }
+    ],
+    "language": "English",
+    "access": "Free PDF",
+    "genre": "Travel writing"
+  },
+  {
+    "id": "book-sherpa",
+    "title": "The Sherpa and the Snowman",
+    "authors": [
+      "Charles Stonor"
+    ],
+    "year": 1955,
+    "publisher": "Hollis & Carter",
+    "description": "A British expedition narrative about the search for the yeti in the Everest region. It is useful for tracing how stories and local testimony entered popular mountaineering literature. Compare Stonor’s priorities with Stevens’s later study of agriculture, forests and tourism in Khumbu.",
+    "readUrl": "https://archivenepal.s3.amazonaws.com/digitalhimalaya/collections/rarebooks/downloads/Sherpa_and_Snowman.pdf",
+    "tags": [
+      "Travel writing",
+      "Sherpa",
+      "Everest",
+      "Yeti",
+      "expeditions",
+      "folklore"
+    ],
+    "sources": [
+      {
+        "label": "Digital Himalaya · Rare Books & Manuscripts",
+        "url": "https://digitalhimalaya.com/collections/rarebooks/"
+      }
+    ],
+    "language": "English",
+    "access": "Free PDF",
+    "genre": "Travel writing"
+  },
+  {
+    "id": "book-democracy",
+    "title": "Nepal in Transition: A Study on the State of Democracy",
+    "authors": [
+      "Krishna Hachhethu",
+      "Sanjay Kumar",
+      "Jiwan Subedi"
+    ],
+    "year": 2008,
+    "publisher": "DSA Nepal Chapter and International IDEA",
+    "description": "A study of public attitudes toward democracy at a turning point in Nepal’s constitutional history. Pair this contemporary account with the later collection Reading Nepali Transition to compare expectations in 2008 with retrospective interpretations of the period.",
+    "readUrl": "https://archivenepal.s3.amazonaws.com/digitalhimalaya/collections/rarebooks/downloads/IDEA_Nepal_in_Transition.pdf",
+    "tags": [
+      "Society",
+      "democracy",
+      "elections",
+      "republic",
+      "constitution",
+      "participation"
+    ],
+    "sources": [
+      {
+        "label": "Digital Himalaya · Rare Books & Manuscripts",
+        "url": "https://digitalhimalaya.com/collections/rarebooks/"
+      }
+    ],
+    "language": "English",
+    "access": "Free PDF",
+    "genre": "Society"
+  },
+  {
+    "id": "book-mission",
+    "title": "Focused Mission: Not So Limited Duration",
+    "authors": [
+      "Teresa Whitfield"
+    ],
+    "year": 2010,
+    "publisher": "Center on International Cooperation, New York University",
+    "description": "Whitfield asks what the experience of the United Nations Mission in Nepal can teach people designing international peace missions. The report offers an institutional perspective on the years after the peace agreement and the challenges of setting a timetable for withdrawal.",
+    "readUrl": "https://archivenepal.s3.amazonaws.com/digitalhimalaya/collections/rarebooks/downloads/UNMIN_CIC_workshopreport.pdf",
+    "tags": [
+      "History",
+      "UNMIN",
+      "armed conflict",
+      "peace process",
+      "United Nations"
+    ],
+    "sources": [
+      {
+        "label": "Digital Himalaya · Rare Books & Manuscripts",
+        "url": "https://digitalhimalaya.com/collections/rarebooks/"
+      }
+    ],
+    "language": "English",
+    "access": "Free PDF",
+    "genre": "History"
+  },
+  {
+    "id": "book-glossary",
+    "title": "A Glossary of Constitutional Terms: English / Nepali",
+    "authors": [
+      "Jill Cottrell",
+      "Surya Dhungel"
+    ],
+    "year": 2007,
+    "publisher": "International IDEA",
+    "description": "A bilingual reference for readers moving between English and Nepali accounts of constitution making. Its publication in 2007 makes it especially useful alongside material from the interim constitutional period. Terminology may have changed since the adoption of the 2015 constitution.",
+    "readUrl": "https://archivenepal.s3.amazonaws.com/digitalhimalaya/collections/rarebooks/downloads/IDEA_Glossary_Constitutional_Terms.pdf",
+    "tags": [
+      "Reference",
+      "Nepali",
+      "constitution",
+      "translation",
+      "citizenship",
+      "law"
+    ],
+    "sources": [
+      {
+        "label": "Digital Himalaya · Rare Books & Manuscripts",
+        "url": "https://digitalhimalaya.com/collections/rarebooks/"
+      }
+    ],
+    "language": "English and Nepali",
+    "access": "Free PDF",
+    "genre": "Reference"
+  },
+  {
+    "id": "book-nfdin",
+    "title": "National Foundation for Development of Indigenous Nationalities: An Introduction",
+    "authors": [
+      "National Foundation for Development of Indigenous Nationalities"
+    ],
+    "year": 2003,
+    "publisher": "NFDIN, Kathmandu",
+    "description": "An early account of the foundation by the institution itself. Use it to trace how official bodies described Indigenous nationalities and their mandate at the start of the century. Compare the terminology with names used by community organizations.",
+    "readUrl": "https://archivenepal.s3.amazonaws.com/digitalhimalaya/collections/rarebooks/downloads/NFDIN_Introduction.pdf",
+    "tags": [
+      "Reference",
+      "NFDIN",
+      "Indigenous",
+      "Janajati",
+      "identity",
+      "government"
+    ],
+    "sources": [
+      {
+        "label": "Digital Himalaya · Rare Books & Manuscripts",
+        "url": "https://digitalhimalaya.com/collections/rarebooks/"
+      }
+    ],
+    "language": "English",
+    "access": "Free PDF",
+    "genre": "Reference"
+  },
+  {
+    "id": "book-households",
+    "title": "Nepal Rural Household Survey: 8 Villages",
+    "authors": [
+      "Asian Regional Team for Employment Promotion"
+    ],
+    "year": 1976,
+    "publisher": "ARTEP, Bangkok",
+    "description": "A 1970s survey of household life across eight villages. Its choice of household as the unit of analysis makes it a useful comparison with research that separately records women’s working time and responsibilities. The two projects should not be assumed to cover the same villages.",
+    "readUrl": "https://archivenepal.s3.amazonaws.com/digitalhimalaya/collections/rarebooks/downloads/Nepal_Rural_Household_Survey.pdf",
+    "tags": [
+      "Society",
+      "rural economy",
+      "villages",
+      "household labour",
+      "survey"
+    ],
+    "sources": [
+      {
+        "label": "Digital Himalaya · Rare Books & Manuscripts",
+        "url": "https://digitalhimalaya.com/collections/rarebooks/"
+      }
+    ],
+    "language": "English",
+    "access": "Free PDF",
+    "genre": "Society"
+  }
+]

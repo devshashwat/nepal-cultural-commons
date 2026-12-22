@@ -1,9 +1,12 @@
+import { checkBook, externalLink } from '../safety.js'
 // Render ordinary HTML so crawlers can read book metadata without running the app.
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs'
 import assert from 'node:assert/strict'
 const base = process.env.ARCHIVE_URL || 'https://devshashwat.github.io/nepal-cultural-commons/'
-assert.ok(base.startsWith('https://') && base.endsWith('/'))
+const site = externalLink(base)
+assert.ok(site.href === base && !site.search && !site.hash && base.endsWith('/'))
 const books = JSON.parse(readFileSync('data/books.json', 'utf8'))
+for (const b of books) checkBook(b)
 const template = readFileSync('index.html', 'utf8')
 const escape = (value) =>
   String(value)
@@ -45,7 +48,7 @@ function page(path, title, description, art, alt, book) {
   const meta = [
     '<!-- preview -->',
     `<title>${escape(title)}</title>`,
-    `<link rel="canonical" href="${canonical}" />`,
+    `<link rel="canonical" href="${escape(canonical)}" />`,
     `<meta name="description" content="${escape(description)}" />`,
     ...Object.entries(fields).map(
       ([key, value]) =>

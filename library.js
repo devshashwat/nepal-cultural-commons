@@ -1,6 +1,7 @@
-import { openTool } from './dialogs.js'
-import { readBook } from './viewer.js'
-import { showScan } from './scan.js'
+import { checkBook } from './safety.js'
+import { openTool } from './dialogs.js?v=secure1'
+import { readBook } from './viewer.js?v=secure1'
+import { showScan } from './scan.js?v=secure1'
 
 const base = new URL('./', import.meta.url)
 // Preserve old hash links and give the shelf and each edition crawlable URLs.
@@ -14,6 +15,7 @@ export function currentRoute() {
   return '#explore'
 }
 export function routeURL(hash) {
+  if (typeof hash !== 'string' || !hash.startsWith('#')) throw new TypeError('Invalid route')
   if (hash === '#books') return new URL('books/', base).href
   if (/^#entry\/book-[a-zA-Z0-9-]+$/.test(hash))
     return new URL('books/' + hash.slice(12) + '/', base).href
@@ -21,9 +23,10 @@ export function routeURL(hash) {
 }
 export function shareURL(r) {
   if (r?.category === 'book') return new URL('books/' + r.id.slice(5) + '/', base).href
-  return r ? location.href : base.href
+  return r ? routeURL('#entry/' + r.id) : base.href
 }
 export function readVolume(r, icon) {
+  checkBook(r)
   if (r.text) return readBook(r)
   const reader = document.querySelector('#reader')
   reader.classList.add('facsimile')
@@ -46,7 +49,7 @@ export function readVolume(r, icon) {
   if (r.frame) {
     const frame = document.createElement('iframe')
     // UC Press supplies static HTML with native chapter links. Keep third-party scripts off.
-    frame.setAttribute('sandbox', 'allow-popups allow-popups-to-escape-sandbox')
+    frame.setAttribute('sandbox', '')
     const loading = document.createElement('div')
     loading.className = 'scanStatus'
     loading.setAttribute('role', 'status')

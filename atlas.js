@@ -1,5 +1,5 @@
-import { openTool } from './dialogs.js'
-import { load, normalize } from './catalog.js'
+import { openTool } from './dialogs.js?v=secure1'
+import { load, normalize } from './catalog.js?v=secure1'
 
 const province = (name) => name.replace(/ Province$/, '').replace('Sudur Paschim', 'Sudurpashchim')
 const element = (tag, text, cls) => {

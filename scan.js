@@ -1,3 +1,4 @@
+import { checkScan, chunkSize as chunk } from './safety.js'
 // Fetch only the ranges needed for the open page. Some collection servers allow
 // Range requests but do not expose Accept-Ranges to cross-origin JavaScript.
 const resources = new URL('./assets/pdfjs/', import.meta.url).href
@@ -6,8 +7,69 @@ const lib = async () => {
   engine.GlobalWorkerOptions.workerSrc = resources + 'pdf.worker.js'
   return engine
 }
-const chunk = 256 * 1024
-async function request(url, signal, begin, end) {
+class ChangedEdition extends Error {}
+let manifest
+
+async function getManifest() {
+  // Share a single in-flight request across books. A failed download can be retried.
+  manifest ??= fetch(new URL('./data/scan-checks.json?v=secure1', import.meta.url), {
+    credentials: 'omit',
+    redirect: 'error',
+    signal: AbortSignal.timeout(30000),
+  })
+    .then((response) => {
+      if (!response.ok) throw Error('Cannot load edition checksums')
+      return response.json()
+    })
+    .catch((error) => {
+      manifest = undefined
+      throw error
+    })
+  return manifest
+}
+
+// A remote server might ignore Range or omit Content-Length. Check the stream
+// length as it arrives and verify each requested block before giving it to PDF.js.
+async function verifiedBytes(response, expected, first, hashes, signal) {
+  const declared = response.headers.get('content-length')
+  if (declared && Number(declared) !== expected) throw new ChangedEdition()
+  const stream = response.body.getReader()
+  const data = new Uint8Array(expected)
+  let length = 0
+  try {
+    while (true) {
+      const { done, value } = await stream.read()
+      if (done) break
+      if (value.length > expected - length) throw new ChangedEdition()
+      data.set(value, length)
+      length += value.length
+    }
+  } finally {
+    if (length !== expected) await stream.cancel().catch(() => {})
+  }
+  if (length !== expected) throw Error('Incomplete download')
+  for (let i = 0; i < length; i += chunk) {
+    signal.throwIfAborted()
+    const hash = await crypto.subtle.digest('SHA-256', data.subarray(i, i + chunk))
+    const encoded = btoa(String.fromCharCode(...new Uint8Array(hash)))
+    if (encoded !== hashes[(first + i) / chunk]) throw new ChangedEdition()
+  }
+  return data
+}
+
+async function request(scan, signal, begin, end) {
+  const url = new URL(scan.url, import.meta.url)
+  if (scan.url.startsWith('library/')) url.searchParams.set('bytes', String(scan.size))
+  const hashes = (await getManifest())[scan.url]
+  if (!Array.isArray(hashes) || hashes.length !== Math.ceil(scan.size / chunk))
+    throw new ChangedEdition()
+  if (
+    !Number.isSafeInteger(begin) ||
+    begin < 0 ||
+    begin % chunk !== 0 ||
+    (end !== undefined && (!Number.isSafeInteger(end) || end <= begin || end > scan.size))
+  )
+    throw Error('Invalid scan range')
   let last
   for (let attempt = 0; attempt < 2; attempt++) {
     signal.throwIfAborted()
@@ -18,19 +80,22 @@ async function request(url, signal, begin, end) {
     try {
       const response = await fetch(url, {
         credentials: 'omit',
+        redirect: 'error',
         referrerPolicy: 'no-referrer',
         signal: controller.signal,
         headers: end ? { Range: `bytes=${begin}-${end - 1}` } : {},
       })
-      if (!response.ok) throw Error('File status ' + response.status)
-      const data = new Uint8Array(await response.arrayBuffer())
-      if (response.status === 206 && data.length !== end - begin) throw Error('Short response')
-      if (begin === 0 && !new TextDecoder().decode(data.slice(0, 1024)).includes('%PDF-'))
-        throw Error('Not a PDF')
-      return { data, whole: response.status === 200 }
+      const whole = response.status === 200
+      if (!whole && (response.status !== 206 || !end)) throw Error('File status ' + response.status)
+      const expected = whole ? scan.size : end - begin
+      if (whole && scan.size > 64 * 1024 ** 2) throw Error('Large scans require range requests')
+      const data = await verifiedBytes(response, expected, whole ? 0 : begin, hashes, signal)
+      return { data, whole }
     } catch (err) {
+      if (err instanceof ChangedEdition) throw err
       last = err
     } finally {
+      controller.abort()
       clearTimeout(timer)
       signal.removeEventListener('abort', stop)
     }
@@ -39,16 +104,16 @@ async function request(url, signal, begin, end) {
 }
 
 export async function openPdf(scan, signal, fail) {
-  const url = new URL(scan.url, document.baseURI).href
+  checkScan(scan)
   const [pdf, { data, whole }] = await Promise.all([
     lib(),
-    request(url, signal, 0, scan.size > 2 * 1024 * 1024 ? chunk : undefined),
+    request(scan, signal, 0, scan.size > 2 * 1024 * 1024 ? chunk : undefined),
   ])
   signal.throwIfAborted()
   class Ranges extends pdf.PDFDataRangeTransport {
     async requestDataRange(begin, end) {
       try {
-        const reply = await request(url, signal, begin, end)
+        const reply = await request(scan, signal, begin, end)
         if (signal.aborted) return
         this.onDataRange(begin, reply.whole ? reply.data.slice(begin, end) : reply.data)
       } catch (error) {
@@ -71,6 +136,7 @@ export async function openPdf(scan, signal, fail) {
     wasmUrl: resources + 'wasm/',
     iccUrl: resources + 'iccs/',
     isEvalSupported: false,
+    canvasMaxAreaInBytes: 64 * 1024 ** 2,
     enableXfa: false,
     stopAtErrors: false,
     verbosity: 0,
@@ -82,7 +148,9 @@ export async function openPdf(scan, signal, fail) {
     },
     { once: true },
   )
-  return task.promise
+  const doc = await task.promise
+  if (doc.numPages !== scan.pages) throw new ChangedEdition()
+  return doc
 }
 
 const clamp = (v, min, max) => Math.max(min, Math.min(v, max))
@@ -156,18 +224,22 @@ export async function showScan(reader, r, icons) {
     renderTask?.cancel()
     controller.abort()
   }
-  const fail = () => {
+  const fail = (error) => {
     if (signal.aborted) return
     lock()
     dispose()
     frame.replaceChildren()
     status.hidden = false
-    status.textContent = 'This scan could not load. '
+    const mismatch = error instanceof ChangedEdition
+    if (mismatch) source.href = r.sources[0].url
+    status.textContent = mismatch
+      ? 'This file does not match the archived edition. Reading stopped. '
+      : 'This scan could not load. '
     const again = document.createElement('button')
     again.textContent = 'Retry'
     again.onclick = () => showScan(reader, r, icons)
     const direct = source.cloneNode(true)
-    direct.textContent = 'Open source edition'
+    direct.textContent = mismatch ? 'View source record' : 'Open source edition'
     status.append(again, direct)
   }
   let lastWidth = frame.clientWidth
@@ -245,7 +317,7 @@ export async function showScan(reader, r, icons) {
         frame.append(transcript)
       }
     } catch (err) {
-      if (id === requestId && !signal.aborted) fail()
+      if (id === requestId && !signal.aborted) fail(err)
     }
   }
   const changeZoom = (x) => {
@@ -287,10 +359,9 @@ export async function showScan(reader, r, icons) {
   try {
     doc = await openPdf(scan, signal, fail)
     if (signal.aborted) return
-    scan.pages = doc.numPages
     observer.observe(frame)
     await draw(pageNumber)
   } catch (err) {
-    fail()
+    fail(err)
   }
 }

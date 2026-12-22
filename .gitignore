@@ -1,0 +1,17 @@
+# The entire Pages branch is public. Keep credentials and working copies out.
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.sqlite*
+*.log
+*.bak
+*.tgz
+*.zip
+.private/
+node_modules/
+.venv/
+__pycache__/
+.DS_Store

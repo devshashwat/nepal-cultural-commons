@@ -316,6 +316,48 @@ kbd {
   background: #fffbef;
   border-radius: 2px;
 }
+.wave .bar-4 {
+  height: 4px;
+}
+.wave .bar-5 {
+  height: 5px;
+}
+.wave .bar-6 {
+  height: 6px;
+}
+.wave .bar-8 {
+  height: 8px;
+}
+.wave .bar-9 {
+  height: 9px;
+}
+.wave .bar-11 {
+  height: 11px;
+}
+.wave .bar-12 {
+  height: 12px;
+}
+.wave .bar-13 {
+  height: 13px;
+}
+.wave .bar-14 {
+  height: 14px;
+}
+.wave .bar-16 {
+  height: 16px;
+}
+.wave .bar-17 {
+  height: 17px;
+}
+.wave .bar-19 {
+  height: 19px;
+}
+.wave .bar-22 {
+  height: 22px;
+}
+.wave .bar-23 {
+  height: 23px;
+}
 .playing .wave i {
   animation: wave 0.7s infinite alternate;
 }

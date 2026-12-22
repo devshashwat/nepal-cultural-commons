@@ -1,7 +1,7 @@
-import { openTool, handleToolNavigation } from './dialogs.js'
-import { inspectImage } from './viewer.js'
-import { readVolume, shareURL, shareDialog, currentRoute, routeURL } from './library.js'
-import { getArchive, normalize, topics } from './catalog.js?v=reading-room'
+import { openTool, handleToolNavigation } from './dialogs.js?v=secure1'
+import { inspectImage } from './viewer.js?v=secure1'
+import { readVolume, shareURL, shareDialog, currentRoute, routeURL } from './library.js?v=secure1'
+import { getArchive, normalize, topics } from './catalog.js?v=secure1'
 
 const $ = (s) => document.querySelector(s)
 const $$ = (s) => Array.from(document.querySelectorAll(s))
@@ -19,10 +19,10 @@ const escape = (v) =>
 const icon = (name, size = 19) =>
   `<svg aria-hidden="true" class="icon" width="${size}" height="${size}"><use href="assets/icons.svg#${name}"/></svg>`
 const link = (label, url) =>
-  `<a href="${escape(url)}" target="_blank" rel="noopener">${escape(label)} ${icon('arrow-up-right', 15)}</a>`
+  `<a href="${escape(url)}" target="_blank" rel="noopener noreferrer">${escape(label)} ${icon('arrow-up-right', 15)}</a>`
 const minutes = (s) => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0')
 const waveform = [4, 9, 13, 6, 16, 23, 11, 5, 12, 19, 9, 6, 12, 22, 17, 8, 14, 6, 4]
-  .map((h) => `<i style="height:${h}px"></i>`)
+  .map((h) => `<i class="bar-${h}"></i>`)
   .join('')
 let archive,
   page,
@@ -36,11 +36,19 @@ let current = 'all',
   limit = 12
 const defaults = () => ({ sort: 'featured', format: 'any', region: '', extra: '' })
 let options = defaults()
-let saved = new Set()
-try {
-  saved = new Set(JSON.parse(localStorage.getItem('nepal.archive.saved') || '[]'))
-} catch {}
-const record = (id) => archive.records.find((x) => x.id === id)
+const saved = new Set()
+const recordsById = new Map()
+const record = (id) => recordsById.get(id)
+function loadSaved() {
+  try {
+    const ids = JSON.parse(localStorage.getItem('nepal.archive.saved'))
+    if (Array.isArray(ids)) {
+      for (const id of ids) if (recordsById.has(id)) saved.add(id)
+    }
+  } catch {
+    // Bookmarks still work for this session when storage is unavailable.
+  }
+}
 const stateIsDefault = () => Object.keys(options).every((k) => options[k] === defaults()[k])
 const toast = (msg) => {
   clearTimeout(notice)
@@ -60,6 +68,7 @@ function syncSaved() {
   })
 }
 function toggleSave(id) {
+  if (!record(id)) return
   if (saved.has(id)) saved.delete(id)
   else saved.add(id)
   try {
@@ -135,7 +144,7 @@ function sound(c) {
   const i = archive.clips.indexOf(c),
     dur = c.duration || c.duration_seconds
   return `<section class="recording"><div class="player"><button class="listen" data-play="${i}" aria-label="Play ${escape(c.title)}"><span class="circle">${icon('play', 16)}</span></button><div><h3>${escape(c.title)}</h3>
- <div class="progress" data-track="${i}"><input type="range" aria-label="Seek in ${escape(c.title)}" min="0" max="${dur}" step=".01" value="0"><time>0:00 / ${minutes(dur)}</time></div></div></div>
+ <div class="progress" data-track="${i}"><input type="range" aria-label="Seek in ${escape(c.title)}" min="0" max="${escape(dur)}" step=".01" value="0"><time>0:00 / ${minutes(dur)}</time></div></div></div>
  ${c.duration ? `<p>${escape(c.description)}</p>` : ''}${credit(c)}</section>`
 }
 function heading(title, text) {
@@ -162,7 +171,12 @@ function sounds() {
 function readLabel(r) {
   try {
     const progress = JSON.parse(localStorage.getItem('nepal.read.' + r.id))
-    if (progress?.section || progress?.fraction || progress?.page > 1) return 'Continue reading'
+    if (
+      (Number.isInteger(progress?.section) && progress.section > 0) ||
+      (Number.isFinite(progress?.fraction) && progress.fraction > 0 && progress.fraction <= 1) ||
+      (Number.isInteger(progress?.page) && progress.page > 1 && progress.page <= r.scan?.pages)
+    )
+      return 'Continue reading'
   } catch {}
   return 'Read here'
 }
@@ -195,7 +209,7 @@ function entryDetails(r) {
             : r.access,
       ],
     ]
-    actions = `<div class="readlinks">${r.reader ? `<button class="primary" id="read">${icon('book-open')} <span>${readLabel(r)}</span></button>` : ''}<a class="${r.reader ? '' : 'primary'}" href="${escape(r.readUrl)}" target="_blank" rel="noopener">${r.reader ? 'Open source edition' : r.access === 'Free chapters' ? 'Read selected chapters' : r.access === 'Free PDF' ? 'Open PDF' : r.access === 'Free scan' ? 'View digital scan' : 'Read online'} ${icon('arrow-up-right', 16)}</a></div>`
+    actions = `<div class="readlinks">${r.reader ? `<button class="primary" id="read">${icon('book-open')} <span>${readLabel(r)}</span></button>` : ''}<a class="${r.reader ? '' : 'primary'}" href="${escape(r.readUrl)}" target="_blank" rel="noopener noreferrer">${r.reader ? 'Open source edition' : r.access === 'Free chapters' ? 'Read selected chapters' : r.access === 'Free PDF' ? 'Open PDF' : r.access === 'Free scan' ? 'View digital scan' : 'Read online'} ${icon('arrow-up-right', 16)}</a></div>`
   } else if (r.category === 'artifact') {
     fields = [
       ['Date', r.date],
@@ -240,8 +254,8 @@ function card(r) {
  <h3>${escape(r.title)}</h3>
  ${r.ne ? `<div class="ne" lang="ne">${escape(r.ne)}</div>` : ''}
  <p>${escape(r.category === 'book' ? r.authors.join(', ') + ' · ' + r.year : r.category === 'artifact' ? r.date + ' · ' + r.medium : r.category === 'history' ? r.date : r.description)}</p>
- ${r.category === 'book' ? `<small class="bookMeta">${escape(r.language)}${r.scan ? ' · ' + r.scan.pages + ' pp.' : ''}</small>` : ''}</div>
- </a>${r.reader ? `<button class="readNow" data-read="${r.id}" aria-label="Read ${escape(r.title)}">${icon('book-open', 16)} <span class="here">${readLabel(r)}</span></button>` : r.category === 'book' ? `<a class="readNow" href="${escape(r.readUrl)}" target="_blank" rel="noopener">Publisher site ${icon('arrow-up-right', 16)}</a>` : ''}${bookmark(r)}</article>`
+ ${r.category === 'book' ? `<small class="bookMeta">${escape(r.language)}${r.scan ? ' · ' + escape(r.scan.pages) + ' pp.' : ''}</small>` : ''}</div>
+ </a>${r.reader ? `<button class="readNow" data-read="${r.id}" aria-label="Read ${escape(r.title)}">${icon('book-open', 16)} <span class="here">${readLabel(r)}</span></button>` : r.category === 'book' ? `<a class="readNow" href="${escape(r.readUrl)}" target="_blank" rel="noopener noreferrer">Publisher site ${icon('arrow-up-right', 16)}</a>` : ''}${bookmark(r)}</article>`
 }
 const libraryNames = {
   books: ['book', 'Books', 'Search titles or authors…'],
@@ -386,6 +400,7 @@ function controls(back) {
     : Object.entries(topics)
         .filter(([id]) => page !== 'culture' || id === 'all' || isCulture({ category: id }))
         .map(([id, [label, symbol]]) => [id, label, symbol])
+  if (!chips.some(([id]) => id === current)) current = 'all'
   const host = explore ? $('#hits') : main
   host.innerHTML = `<div class="titlebar"><div><${explore ? 'h2' : 'h1'} id="resultTitle">${title}</${explore ? 'h2' : 'h1'}> <span id="count" aria-live="polite"></span></div>
  <div class="actions"><button id="filter" aria-label="Filters" aria-haspopup="dialog">${icon('filters', 18)} <span>Filters</span></button>
@@ -466,13 +481,14 @@ function showResults() {
   if (!$('#results')) return
   const raw = ($('#local') || query).value.trim()
   const q = normalize(raw)
+  const words = q.split(' ')
   const { format, region, sort, extra } = options
   const key = facets[page]
   const selected = (r) => (key === 'period' ? period(r.year) : key ? r[key] : r.category)
   const rows = db().filter(
     (r) =>
       (current === 'all' || selected(r) === current) &&
-      (!q || q.split(' ').every((word) => r.search.includes(word))) &&
+      (!q || words.every((word) => r.search.includes(word))) &&
       (!region || r.region === region || r.province === region) &&
       (!extra || r.language === extra || r.museum === extra) &&
       (!$('#onsite')?.checked || r.reader) &&
@@ -655,13 +671,9 @@ function citation(r) {
     return `${fullStop(r.title)} ${fullStop(r.date)} ${fullStop(r.medium)} ${r.museum}, ${r.accession}. ${r.sources[0].url}`
   if (r.category === 'book' || r.doi)
     return `${r.authors.join(', ')} (${r.year}). ${fullStop(r.title)} ${fullStop(r.publisher || r.journal)} ${r.readUrl || r.sources[0].url}`
-  return `“${fullStop(r.title)}” Nepal Archive. Accessed ${new Date().toISOString().slice(0, 10)}. ${location.href}`
+  return `“${fullStop(r.title)}” Nepal Archive. Accessed ${new Date().toISOString().slice(0, 10)}. ${shareURL(r)}`
 }
 function showEntry(r) {
-  if (!r) {
-    location.hash = 'explore'
-    return
-  }
   if (!entry.open) focusFrom = document.activeElement
   const [first, ...others] = r.images
   const connections = related(r)
@@ -762,12 +774,32 @@ function about() {
  <h2>Reading the collection</h2>
  <p>Start with <a href="#books">books</a>, <a href="#artifacts">museum collections</a>, the <a href="#history">timeline</a>, a <a href="#entry/Q1277626">community</a>, listen to the <a href="#sounds">sound library</a> or follow a place on the <a href="#atlas">map</a>. Try a word in English or Nepali, such as <a href="#entry/Q6726202">मादल</a>. Entries link to sources and to related records.</p>
  <p>The collection includes ${archive.records.filter((r) => r.category === 'community').length} community profiles, ${archive.records.filter((r) => r.category === 'language').length} language and script guides, and ${archive.records.filter((r) => r.doi).length} scholarly citations. Many topics and perspectives are still missing. These editorial introductions await community and specialist review. A location refers to the example discussed. It does not define the boundaries of a community or the reach of a language.</p>
+ <h2>Reading privacy</h2>
+ <p>This site has no accounts or analytics. Your browser stores saved titles and reading positions on this device. Other people using this browser profile can see them. GitHub Pages serves the site. When you open an externally hosted edition, its host receives your IP address and the request for that edition. Sharing links take you to a separate service.</p>
+ <p><button id="forgetReading">Clear saved entries and reading progress</button></p>
  <h2>Sources and reuse</h2>
  <p>Browse the <a href="#sources">source directory</a> or <button id="download">download the catalogue as JSON ${icon('download', 16)}</button>. Selected Wikidata records, geographic data, source descriptions and earlier media come from ${link('Nepal Cultural Commons', github + '/tree/27a03043ab755e48ff20169f6dde1a716baef277')}. Bibliographic metadata comes from ${link('Crossref', 'https://api.crossref.org/journals/1994-2672/works')}.</p>
- <p>Original code uses ${link('Apache 2.0', 'LICENSE')}. Original catalogue text and structured metadata use ${link('CC0', 'https://creativecommons.org/publicdomain/zero/1.0/')}. The homepage shows ${link('Boudhanath Panorama 2016', 'https://commons.wikimedia.org/wiki/File:Boudhanath_Panorama_2016.jpg')} by Bijay Chaurasia Photography, ${link('CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/')}. The collection tiles show <a href="#entry/object-cma-133068">seven leaves of the Gandavyuha Sutra</a>, <a href="#entry/object-met-78187">Bhairava</a>, an engraving from <a href="#entry/book-lebon">Reis in Nepâl</a> and a <a href="#entry/Q1277626">Tharu portrait</a>. The <a href="#entry/Q7423131">sarangi photograph</a> is by Bishwo Ghimire. Images are resized for previews and may be cropped on screen. The library uses reduced images of actual covers, publisher images, bindings or clearly identified pages from the editions. Four historical works are available as reflowed text with adapted section divisions, typography and tables. A number of scans load directly from external archives, which receive the requests required to display those pages. A source link is available for each edition. The catalogue includes historical accounts whose language and interpretations reflect the prejudices of their period. Mother Tongue Pipal Pustak booklets are listed by Digital Himalaya’s English catalogue titles and retain the languages of the originals. The images in individual artifact records are from the Cleveland Museum of Art and The Metropolitan Museum of Art. Dates on objects follow the museum catalogues. The map and timeline use approximate dates or locations where indicated. Photographs and recordings retain the licenses listed below. Reuse of linked articles and websites is governed by their publishers. Ask before reusing material in ways that could misrepresent people or disregard cultural protocols.</p>
+ <p>Original code uses ${link('Apache 2.0', 'LICENSE')}. Original catalogue text and structured metadata use ${link('CC0', 'https://creativecommons.org/publicdomain/zero/1.0/')}. The homepage shows ${link('Boudhanath Panorama 2016', 'https://commons.wikimedia.org/wiki/File:Boudhanath_Panorama_2016.jpg')} by Bijay Chaurasia Photography, ${link('CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/')}. The collection tiles show <a href="#entry/object-cma-133068">seven leaves of the Gandavyuha Sutra</a>, <a href="#entry/object-met-78187">Bhairava</a>, an engraving from <a href="#entry/book-lebon">Reis in Nepâl</a> and a <a href="#entry/Q1277626">Tharu portrait</a>. The <a href="#entry/Q7423131">sarangi photograph</a> is by Bishwo Ghimire. Images are resized for previews and may be cropped on screen. The library uses reduced images of actual covers, publisher images, bindings or clearly identified pages from the editions. Four historical works are available as reflowed text with adapted section divisions, typography and tables. Every edition links to its source. The catalogue includes historical accounts whose language and interpretations reflect the prejudices of their period. Mother Tongue Pipal Pustak booklets are listed by Digital Himalaya’s English catalogue titles and retain the languages of the originals. The images in individual artifact records are from the Cleveland Museum of Art and The Metropolitan Museum of Art. Dates on objects follow the museum catalogues. The map and timeline use approximate dates or locations where indicated. Photographs and recordings retain the licenses listed below. Reuse of linked articles and websites is governed by their publishers. Ask before reusing material in ways that could misrepresent people or disregard cultural protocols.</p>
  <h2>Contribute or correct an entry</h2><p>Propose a source, another interpretation or a correction on ${link('GitHub', github + '/issues/new')}. To request removal, identify the public entry and ask for it to be withheld. Keep sensitive information, private correspondence and restricted knowledge out of public issues.</p>
  <details><summary>Photograph and recording credits</summary>${[...archive.images, ...archive.clips].map((m) => `<p>${escape(m.description)}</p>${credit(m)}`).join('')}</details>
  <p>${link('Full attribution and licenses', github + '/blob/gh-pages/NOTICE.md')}</p></div>`
+  $('#forgetReading').onclick = () => {
+    if (
+      !window.confirm(
+        'Remove Nepal Archive bookmarks and reading progress from this browser? You cannot undo this.',
+      )
+    )
+      return
+    try {
+      for (const r of archive.records) if (r.reader) localStorage.removeItem('nepal.read.' + r.id)
+      localStorage.removeItem('nepal.archive.saved')
+      saved.clear()
+      syncSaved()
+      toast('Bookmarks and reading progress cleared')
+    } catch {
+      toast('Browser storage is unavailable')
+    }
+  }
   $('#download').onclick = () => {
     const a = document.createElement('a')
     const data = archive.records.map(({ rank, search, images, audio, ...rest }) => ({
@@ -807,7 +839,38 @@ function saveBrowse() {
     shelf: $('.shelf')?.scrollLeft || 0,
     y: window.scrollY,
   }
-  history.replaceState({ ...history.state, browse }, '')
+  try {
+    history.replaceState({ ...history.state, browse }, '')
+  } catch (error) {
+    // Browsers can throttle history writes while someone is typing quickly.
+    if (error.name !== 'SecurityError') throw error
+  }
+}
+function restoreBrowse() {
+  const state = history.state?.browse
+  if (state?.page !== page) return null
+  const text = (value) => (typeof value === 'string' ? value : '')
+  const position = (value) => (Number.isFinite(value) ? Math.max(0, value) : 0)
+  const { sort, format, region, extra } = state.options || {}
+  return {
+    current: text(state.current),
+    view: ['list', 'tiles'].includes(state.view) ? state.view : null,
+    limit:
+      Number.isSafeInteger(state.limit) && state.limit > 0
+        ? Math.min(state.limit, archive.records.length)
+        : 12,
+    options: {
+      sort: Object.hasOwn(sorts, text(sort)) ? sort : 'featured',
+      format: Object.hasOwn(formats, text(format)) ? format : 'any',
+      region: text(region),
+      extra: text(extra),
+    },
+    search: text(state.search),
+    onsite: state.onsite === true,
+    topics: position(state.topics),
+    shelf: position(state.shelf),
+    y: position(state.y),
+  }
 }
 function pageTitle() {
   const title =
@@ -832,17 +895,21 @@ async function route() {
   }
   toggleLinks(false)
   menu(false)
-  const [target, id] = currentRoute().slice(1).split('/')
-  if (
-    location.hash &&
-    (target === 'books' || (target === 'entry' && record(id)?.category === 'book'))
-  ) {
+  const path = currentRoute().slice(1)
+  const entryPath = path === 'entry' || path.startsWith('entry/')
+  const item = entryPath ? record(path.slice(6)) : undefined
+  const target = entryPath && !item ? 'explore' : path
+  if (location.hash && (target === 'books' || item?.category === 'book')) {
     history.replaceState(history.state, '', routeURL(location.hash))
+  } else if (entryPath && !item) {
+    history.replaceState(null, '', routeURL('#explore'))
   }
-  if (target === 'entry' && page) {
+  const depth = history.state?.depth
+  modalDepth =
+    item && Number.isSafeInteger(depth) && depth > 0 && depth < history.length ? depth : 0
+  if (item && page) {
     stop()
-    modalDepth = history.state?.depth || 0
-    showEntry(record(id))
+    showEntry(item)
     return
   }
   if (entry.open) {
@@ -850,7 +917,6 @@ async function route() {
     entry.close()
     focusFrom?.focus?.({ preventScroll: true })
     document.title = pageTitle()
-    modalDepth = 0
     if (page === (target || 'explore')) {
       syncTime()
       return
@@ -858,13 +924,12 @@ async function route() {
   }
   atlasCleanup?.()
   atlasCleanup = null
-  page =
-    target === 'entry'
-      ? basePage(record(id))
-      : [...Object.keys(libraryNames), 'atlas', 'sounds', 'about', 'sources'].includes(target)
-        ? target
-        : 'explore'
-  const back = history.state?.browse?.page === page ? history.state.browse : null
+  page = item
+    ? basePage(item)
+    : [...Object.keys(libraryNames), 'atlas', 'sounds', 'about', 'sources'].includes(target)
+      ? target
+      : 'explore'
+  const back = restoreBrowse()
   current = back?.current || 'all'
   options = back?.options || defaults()
   view = back?.view || (page === 'research' ? 'list' : 'tiles')
@@ -887,7 +952,7 @@ async function route() {
     if (query.value) homeSearch()
   } else if (page === 'atlas') {
     main.innerHTML = '<p class="loading">Loading the map…</p>'
-    const { renderAtlas } = await import('./atlas.js')
+    const { renderAtlas } = await import('./atlas.js?v=secure1')
     if (page === 'atlas') atlasCleanup = renderAtlas(main, archive.records)
     else return
   } else if (page === 'sounds') sounds()
@@ -898,10 +963,7 @@ async function route() {
     if ($('#categories')) $('#categories').scrollLeft = back.topics
     window.scrollTo(0, back.y)
   }
-  if (target === 'entry') {
-    modalDepth = history.state?.depth || 0
-    showEntry(record(id))
-  }
+  if (item) showEntry(item)
 }
 
 function closeEntry() {
@@ -995,7 +1057,7 @@ document.addEventListener('click', (e) => {
     view = d.view
     showResults()
   }
-  if (d.read) {
+  if (d.read && record(d.read)?.reader) {
     saveBrowse()
     history.pushState({ depth: 1 }, '', routeURL('#entry/' + d.read))
     route()
@@ -1039,6 +1101,7 @@ document.addEventListener('keydown', (e) => {
     menu(false)
   }
   if (
+    page &&
     e.key === '/' &&
     !e.metaKey &&
     !e.ctrlKey &&
@@ -1082,15 +1145,17 @@ window.addEventListener('pagehide', saveBrowse)
 getArchive()
   .then((data) => {
     archive = data
-    if (query.value && (!location.hash || location.hash === '#explore'))
+    if (query.value && currentRoute() === '#explore')
       history.replaceState({ browse: { page: 'explore', search: query.value, y: 0 } }, '')
     document.body.classList.remove('openingRoute')
-    saved = new Set([...saved].filter((id) => record(id)))
+    for (const item of data.records) recordsById.set(item.id, item)
+    loadSaved()
     syncSaved()
     window.onpopstate = route
     return route()
   })
   .catch((error) => {
+    document.body.classList.remove('openingRoute')
     console.error(error)
     main.innerHTML =
       '<div class="empty"><h2>Unable to open the collection</h2><a href="">Reload this page</a></div>'

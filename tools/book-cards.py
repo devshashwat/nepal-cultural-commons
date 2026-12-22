@@ -103,7 +103,11 @@ def local_resource(route):
         route.fulfill(content_type="text/html", body=HTML)
         return
     path = (ROOT / unquote(urlsplit(url).path).lstrip("/")).resolve()
-    if url.startswith(ORIGIN) and path.is_relative_to(ROOT) and path.is_file():
+    if url.startswith(ORIGIN) and (
+        path == ROOT / "style.css" or path == ROOT / "assets/mark.svg"
+        or path.is_relative_to(ROOT / "assets/fonts")
+        or path.is_relative_to(ROOT / "assets/covers")
+    ) and path.is_file():
         route.fulfill(path=path)
     else:
         route.abort()

@@ -30,6 +30,10 @@ The collection is selective. Profiles and spellings still need community and spe
 
 The homepage features Bijay Chaurasia Photography’s 2016 panorama of Boudhanath. See [image credits and licenses](NOTICE.md#homepage-and-previews) for the banner, collection tiles and social previews. No AI-generated imagery is used.
 
+## Security and privacy
+
+See the [reporting instructions and release checks](SECURITY.md). To remove saved entries and reading positions on a shared device, open **About the archive → Reading privacy**. Use HTTPS or localhost for in-browser PDF verification.
+
 ## Run and publish
 
 This branch contains the static site for GitHub Pages. The [main branch](https://github.com/devshashwat/nepal-cultural-commons/tree/main) hosts the separate Nepal Cultural Commons application and its original data.
@@ -42,7 +46,7 @@ After updating a book record or cover, regenerate its preview with the slug from
 
 After changing book records or the page template, run `node tools/share-pages.mjs` to refresh the homepage, library and title pages. Include the generated pages with your changes. For a fork, set `ARCHIVE_URL` to the public HTTPS base URL with a trailing slash. Run `node tools/share-pages.mjs --check` to verify the generated pages and image paths.
 
-Run `node check.mjs` with Node 22 or newer to validate data and local files. Test at phone and desktop widths. Open both a local and a remote PDF, change pages and reload, find a passage in a reading edition, check a shared title link, enlarge an artifact, search for मादल, save an entry, play audio and open a map marker.
+Run `node tools/check-security.mjs` with Node 22 or newer to validate the catalogue, local files, preview pages, reader policy and dependency checksums. Test at phone and desktop widths. Open both a local and a remote PDF, change pages and reload, find a passage in a reading edition, check a shared title link, enlarge an artifact, search for मादल, save an entry, play audio and open a map marker.
 
 ## Contribute
 

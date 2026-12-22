@@ -1,3 +1,4 @@
+import { checkPlate } from './safety.js'
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync, statSync } from 'node:fs'
 import { getArchive, normalize } from './catalog.js'
@@ -58,6 +59,7 @@ for (const r of records) {
             r.title,
           )
           if (block.plate) {
+            checkPlate(block.plate)
             assert.ok(block.alt && existsSync('assets/plates/' + block.plate), block.plate)
             plates.add(block.plate)
           }

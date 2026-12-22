@@ -1,3 +1,5 @@
+import { validateCatalogue } from './safety.js'
+
 // Topic order also determines the order of the browse controls.
 export const topics = {
   all: ['All entries', 'layers', 'Archive'],
@@ -13,7 +15,8 @@ export const topics = {
   research: ['Research', 'book-open', 'Research'],
 }
 export const load = async (name) => {
-  const res = await fetch('data/' + name + '.json' + (name === 'books' ? '?v=reading-room' : ''))
+  if (!/^(?:text\/)?[a-z0-9-]+$/.test(name)) throw new Error('Invalid collection name')
+  const res = await fetch('data/' + name + '.json' + (name === 'books' ? '?v=secure1' : ''))
   if (!res.ok) throw new Error('Failed to load ' + name)
   return res.json()
 }
@@ -122,14 +125,22 @@ export async function getArchive() {
   function merge(list, category) {
     for (const g of list) {
       const cat = category || g.category
-      let existing = records.find((r) => r.category === cat && r.title === g.title)
-      if (!existing) {
-        existing = { id: cat + '-' + slug(g.title), category: cat, sources: [], tags: [] }
-        records.push(existing)
-      }
+      const index = records.findIndex((r) => r.category === cat && r.title === g.title)
+      const existing = records[index] || { id: cat + '-' + slug(g.title), sources: [], tags: [] }
       const tags = [...new Set([...g.tags, ...existing.tags])]
-      const links = [...g.sources, ...existing.sources]
-      Object.assign(existing, g, { tags, sources: links, guide: true })
+      const sources = [...g.sources, ...existing.sources]
+      // Preserve the original identity and category when layering on editorial material.
+      const merged = {
+        ...existing,
+        ...g,
+        id: existing.id,
+        category: cat,
+        tags,
+        sources,
+        guide: true,
+      }
+      if (index < 0) records.push(merged)
+      else records[index] = merged
     }
   }
   merge(communities, 'community')
@@ -261,12 +272,30 @@ export async function getArchive() {
     'Tihar',
     'Khaijadi bhajan',
   ]
+  // These identifiers become route fragments, CSS selectors and HTML attribute values.
+  const seen = new Set()
   for (const r of records) {
-    const keys = r.category === 'language' && r.title !== 'Nepal Bhasa' ? null : gallery[r.title]
+    if (typeof r.id !== 'string' || !/^[a-zA-Z0-9-]+$/.test(r.id) || seen.has(r.id))
+      throw new Error('Missing, invalid or duplicate record identifier')
+    seen.add(r.id)
+    if (
+      typeof r.category !== 'string' ||
+      !Object.hasOwn(topics, r.category) ||
+      r.category === 'all'
+    )
+      throw new Error('Unknown record category in ' + r.id)
+    if (r.scan && (!Number.isSafeInteger(r.scan.pages) || r.scan.pages < 1))
+      throw new Error('Invalid page count in ' + r.id)
+    const keys =
+      (r.category !== 'language' || r.title === 'Nepal Bhasa') && Object.hasOwn(gallery, r.title)
+        ? gallery[r.title]
+        : null
     r.images ??= keys
       ? keys.map((k) => images.find((i) => i.file.includes('/' + k + '.')))
       : images.filter((i) => i.entity === r.id)
-    r.audio = audioMap[r.title] && clips.find((c) => c.file.includes('/' + audioMap[r.title] + '.'))
+    r.audio = Object.hasOwn(audioMap, r.title)
+      ? clips.find((c) => c.file.includes('/' + audioMap[r.title] + '.'))
+      : undefined
     r.search = normalize(
       [
         r.title,
@@ -317,5 +346,11 @@ export async function getArchive() {
     if (r.category === 'history') r.rank = r.images.length ? 3 : 24
   }
   records.sort((a, b) => a.rank - b.rank)
-  return { records, clips, images, sources, regmi }
+  for (const clip of clips) {
+    const duration = clip.duration ?? clip.duration_seconds
+    if (!Number.isFinite(duration) || duration <= 0) throw new Error('Invalid recording duration')
+  }
+  const catalogue = { records, clips, images, sources, regmi }
+  validateCatalogue(catalogue)
+  return catalogue
 }

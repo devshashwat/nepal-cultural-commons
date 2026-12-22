@@ -1,5 +1,6 @@
-import { openTool } from './dialogs.js'
-import { load } from './catalog.js'
+import { checkPlate } from './safety.js'
+import { openTool } from './dialogs.js?v=secure1'
+import { load } from './catalog.js?v=secure1'
 
 const viewer = document.querySelector('#viewer')
 const reader = document.querySelector('#reader')
@@ -149,6 +150,8 @@ export async function readBook(r) {
   let data
   try {
     data = await load('text/' + r.reader)
+    for (const section of data)
+      for (const block of section.blocks) if (block.plate) checkPlate(block.plate)
   } catch {
     article.textContent =
       'Could not load this edition. Close the reader to open the source edition.'
@@ -164,10 +167,23 @@ export async function readBook(r) {
     searchMode = false
   try {
     const stored = JSON.parse(localStorage.getItem(key) || '{}')
-    section = data[stored.section] ? stored.section : 0
-    fraction = stored.fraction || 0
-    size = stored.size || 20
-    anchor = stored.anchor
+    if (
+      Number.isSafeInteger(stored?.section) &&
+      stored.section >= 0 &&
+      stored.section < data.length
+    ) {
+      section = stored.section
+      if (Number.isFinite(stored.fraction)) fraction = clamp(stored.fraction, 0, 1)
+      const position = stored.anchor
+      if (
+        Number.isSafeInteger(position?.index) &&
+        position.index >= 0 &&
+        position.index < data[section].blocks.length + 2 &&
+        Number.isFinite(position.part)
+      )
+        anchor = position
+    }
+    if (Number.isFinite(stored?.size)) size = stored.size
   } catch {}
   const store = () => {
     try {
@@ -346,5 +362,12 @@ export async function readBook(r) {
   const watcher = new ResizeObserver(restore)
   watcher.observe(article)
   watcher.observe(paper)
-  reader.addEventListener('close', () => watcher.disconnect(), { once: true })
+  reader.addEventListener(
+    'close',
+    () => {
+      watcher.disconnect()
+      reader.onkeydown = null
+    },
+    { once: true },
+  )
 }

@@ -3,25 +3,26 @@
 const layers = []
 
 export function openTool(dialog) {
-  const layer = { dialog, hash: location.hash }
+  const layer = { dialog, address: location.href }
   layers.push(layer)
   history.pushState({ ...history.state, tool: layers.length }, '')
   dialog.showModal()
   dialog.onclose = () => {
-    if (layers.at(-1) === layer && !dialog.open && location.hash === layer.hash) history.back()
+    if (layers.at(-1) === layer && !dialog.open && location.href === layer.address) history.back()
   }
 }
 
 export function handleToolNavigation() {
   const layer = layers.at(-1)
-  const level = history.state?.tool || 0
-  if (layer && layer.hash === location.hash && level < layers.length) {
+  const stored = history.state?.tool
+  const level = Number.isSafeInteger(stored) && stored > 0 && stored <= layers.length ? stored : 0
+  if (layer && layer.address === location.href && level < layers.length) {
     while (layers.length > level) layers.pop().dialog.close()
     return true
   }
   // A deep link or reload may arrive without its original dialog.
   while (layers.length) layers.pop().dialog.close()
-  if (level) {
+  if (stored !== undefined) {
     const { tool, ...base } = history.state
     history.replaceState(base, '')
   }

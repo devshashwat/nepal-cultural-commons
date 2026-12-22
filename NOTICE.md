@@ -40,6 +40,8 @@ The seven World Bank publications below use [CC BY 3.0 IGO](https://creativecomm
 | [What Did the Maoists Ever Do for Us? Education and Marriage of Women Exposed to Civil Conflict in Nepal](https://hdl.handle.net/10986/3504) | Christine Valente | 2011 |
 | [The Evolution of Local Participatory Democracy in Nepal](https://hdl.handle.net/10986/43939) | Thaneshwar Bhusal, Michael G. Breen, Vijayendra Rao | 2025 |
 
+In the [local copy of Christine Valente’s paper](library/education-marriage.pdf), Nepal Archive replaced a temporary file path in the alternative text for Figure 3 with a description of the map. The printed pages and visible text are unchanged.
+
 ### Illustrated reading editions
 
 The [four reader texts](data/text) and [102 accompanying images](assets/plates) derive from editions in the public domain in the United States. Check your local law before reuse. The site reflows paragraphs and tables, reorganizes sections, normalizes typography and omits original pagination and distribution wrappers. Consult the source editions for scholarly citation. Historical language and interpretations reflect their authors’ perspectives, including colonial biases.

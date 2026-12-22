@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync } from 'node:fs'
-import { getArchive } from './catalog.js'
+import { getArchive, normalize } from './catalog.js'
 
 globalThis.fetch = async (path) => ({
   ok: true,
@@ -9,6 +9,25 @@ globalThis.fetch = async (path) => ({
 const { records, images, clips } = await getArchive()
 assert.equal(new Set(records.map((r) => r.id)).size, records.length)
 const plates = new Set()
+const originals = new Set(images.map((m) => m.file))
+const names = new Set()
+for (const file of originals) {
+  if (!file.endsWith('.webp')) continue
+  const name = file.split('/').at(-1)
+  assert.ok(!names.has(name), name)
+  names.add(name)
+  assert.ok(existsSync('assets/thumbs/' + name), file)
+}
+assert.equal(normalize('Narsĩngā १७७७'), 'narsinga 1777')
+assert.notEqual(normalize('मादल'), normalize('मदल'))
+for (const file of [
+  'data/media/stupa.webp',
+  'data/media/sarangi.webp',
+  'assets/objects/cma-133068.webp',
+  'assets/objects/met-78187.webp',
+  'assets/photos/tharu.webp',
+])
+  assert.ok(originals.has(file), file)
 for (const r of records) {
   if (r.category === 'book') {
     assert.match(r.readUrl, /^https?:\/\//)
@@ -63,6 +82,8 @@ console.log(
   'unique records,',
   images.length,
   'images,',
+  names.size,
+  'thumbnails,',
   plates.size,
   'book illustrations and',
   clips.length,

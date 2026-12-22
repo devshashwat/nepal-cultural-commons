@@ -1,6 +1,6 @@
 # Attribution and reuse
 
-Original software in this branch is available under [Apache 2.0](LICENSE). Original descriptive text, catalogue metadata and new illustration assets are dedicated to the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) to the extent rights can be waived. The decorative archive banner, library tile and valley landscape are AI-generated illustrations converted to WebP. They depict imagined scenes.
+Original software in this branch is available under [Apache 2.0](LICENSE). Original descriptive text and catalogue metadata are dedicated to the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) to the extent rights can be waived.
 
 ## Catalogue
 
@@ -24,6 +24,21 @@ The [three reader texts](data/text) and [24 illustrations](assets/plates) derive
 The [artifact records](data/artifacts.json) include accession numbers and links for 40 objects from [The Cleveland Museum of Art](https://www.clevelandart.org/open-access) and 24 from [The Metropolitan Museum of Art](https://www.metmuseum.org/hubs/open-access). The 65 open-access images are CC0. They were resized and converted to WebP with metadata removed. Retain the museum and collection credits stored with each image. Dates are as catalogued. Numeric sort years may approximate the midpoint of a range.
 
 The [timeline](data/history.json) includes the sources used for each account. Some events use later photographs of the place or participants. For example, the portrait of Edmund Hillary and Tenzing Norgay dates to around 1971, years after their 1953 ascent.
+
+## Homepage and previews
+
+All photographs and historical illustrations on the current site come from credited collection material. The layout uses responsive crops and shading behind text. The interface symbols and digital bindings are graphic design elements.
+
+| Placement | Image | Credit and terms |
+| --- | --- | --- |
+| Homepage panorama | [Boudhanath Panorama 2016](https://commons.wikimedia.org/wiki/File:Boudhanath_Panorama_2016.jpg) | Bijay Chaurasia Photography, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| Books | [Seven leaves of the Gandavyuha Sutra](https://www.clevelandart.org/art/1955.49) | The Cleveland Museum of Art, Purchase from the J. H. Wade Fund, 1955.49, CC0 |
+| Artifacts | [Bhairava](https://www.metmuseum.org/art/collection/search/78187) | The Metropolitan Museum of Art, Zimmerman Family Collection, Gift of the Zimmerman Family, 2012, CC0 |
+| History | [Reis in Nepâl](https://www.gutenberg.org/ebooks/16102), page 37 | 1887 engraving, tinted by the layout, public domain in the United States |
+| Living culture | [Tharu Mahila.jpg](https://commons.wikimedia.org/wiki/File:Tharu_Mahila.jpg) | Punya at ne.wikipedia, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| Sound library | [Nepali sarangi](https://commons.wikimedia.org/wiki/File:Nepali_sarangi.jpg) | Bishwo Ghimire, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+
+The smaller WebP files in [assets/thumbs](assets/thumbs) are resized copies of the identically named photographs in the museum and image manifests. Each preview inherits the source image’s credit and license. See [the resize script](tools/thumbnails.mjs).
 
 ## Images and sound
 

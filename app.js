@@ -1,3 +1,4 @@
+import { openTool, handleToolNavigation } from './dialogs.js'
 import { readBook, inspectImage } from './viewer.js'
 import { getArchive, normalize, topics } from './catalog.js'
 
@@ -50,6 +51,7 @@ function bookmark(r) {
 }
 function syncSaved() {
   $('#savedCount').textContent = saved.size || ''
+  $('.savedDot').hidden = !saved.size
   $$('[data-save]').forEach((b) => {
     const on = saved.has(b.dataset.save)
     b.setAttribute('aria-pressed', on)
@@ -156,6 +158,13 @@ function sounds() {
   syncPlayer()
   syncTime()
 }
+function readLabel(r) {
+  try {
+    const progress = JSON.parse(localStorage.getItem('nepal.read.' + r.id))
+    if (progress?.section || progress?.fraction) return 'Continue reading'
+  } catch {}
+  return 'Read here'
+}
 function bookCover(r) {
   const palette = ['#7e3428', '#234e4b', '#47344d', '#173e51', '#864619', '#3f5938', '#55332d']
   const plates = [
@@ -187,7 +196,7 @@ function entryDetails(r) {
       ['Language', r.language],
       ['Access', r.access],
     ]
-    actions = `<div class="readlinks">${r.reader ? `<button class="primary" id="read">${icon('book-open')} Read here</button>` : ''}<a class="${r.reader ? '' : 'primary'}" href="${escape(r.readUrl)}" target="_blank" rel="noopener">${r.reader ? 'Open source edition' : r.access === 'Free chapters' ? 'Read selected chapters' : r.access === 'Free PDF' ? 'Open PDF' : r.access === 'Free scan' ? 'View digital scan' : 'Read online'} ${icon('arrow-up-right', 16)}</a></div>`
+    actions = `<div class="readlinks">${r.reader ? `<button class="primary" id="read">${icon('book-open')} <span>${readLabel(r)}</span></button>` : ''}<a class="${r.reader ? '' : 'primary'}" href="${escape(r.readUrl)}" target="_blank" rel="noopener">${r.reader ? 'Open source edition' : r.access === 'Free chapters' ? 'Read selected chapters' : r.access === 'Free PDF' ? 'Open PDF' : r.access === 'Free scan' ? 'View digital scan' : 'Read online'} ${icon('arrow-up-right', 16)}</a></div>`
   } else if (r.category === 'artifact') {
     fields = [
       ['Date', r.date],
@@ -212,14 +221,14 @@ function entryDetails(r) {
 function banner(r, first) {
   if (r.category === 'book') return `<div class="bookstage">${bookCover(r)}</div>`
   if (!first) return ''
-  return `<button class="leadimage" data-enlarge="0" aria-label="Zoom in on image">${artwork(r)}<span>${icon('focus', 18)} Enlarge</span></button>`
+  return `<button class="leadimage" data-enlarge="0" aria-label="Zoom in on image">${artwork(r, true)}<span>${icon('focus', 18)} Enlarge</span></button>`
 }
 
-function artwork(r) {
+function artwork(r, large = false) {
   if (r.category === 'book') return bookCover(r)
   const m = r.images[0]
   return m
-    ? `<img class="photo" loading="lazy" src="${escape(m.file)}" alt="${escape(m.description)}">`
+    ? `<img class="photo" loading="lazy" decoding="async" src="${escape(!large && m.file.endsWith('.webp') ? 'assets/thumbs/' + m.file.split('/').pop() : m.file)}" alt="${escape(m.description)}">`
     : `<span class="typeArt">${icon(topics[r.category][1], 44)}</span>`
 }
 function card(r) {
@@ -231,15 +240,15 @@ function card(r) {
  <h3>${escape(r.title)}</h3>
  ${r.ne ? `<div class="ne" lang="ne">${escape(r.ne)}</div>` : ''}
  <p>${escape(r.category === 'book' ? r.authors.join(', ') + ' · ' + r.year : r.category === 'artifact' ? r.date + ' · ' + r.medium : r.category === 'history' ? r.date : r.description)}</p>
- ${r.reader ? '<strong class="here">Read here</strong>' : ''}</div>
+ ${r.reader ? `<strong class="here">${readLabel(r)}</strong>` : ''}</div>
  </a>${bookmark(r)}</article>`
 }
 const libraryNames = {
-  books: ['book', 'Books', 'Search titles, authors, publishers…'],
-  artifacts: ['artifact', 'Artifacts', 'Search objects, materials, accession numbers…'],
+  books: ['book', 'Books', 'Search titles or authors…'],
+  artifacts: ['artifact', 'Artifacts', 'Search objects or materials…'],
   history: ['history', 'History of Nepal', 'Search the timeline…'],
-  research: ['research', 'Research library', 'Search papers, authors, years…'],
-  culture: ['culture', 'Living culture', 'Search communities, places, music…'],
+  research: ['research', 'Research library', 'Search papers or authors…'],
+  culture: ['culture', 'Living culture', 'Search living culture…'],
   saved: ['saved', 'Saved entries', 'Search your reading list…'],
   all: ['all', 'All entries', 'Search the entire archive…'],
 }
@@ -259,10 +268,10 @@ function db() {
 }
 function homepage() {
   const collections = [
-    ['books', 'Books', 'library.webp', 'book-open'],
-    ['artifacts', 'Artifacts', 'objects/met-78187.webp', 'landmark'],
+    ['books', 'Books', 'thumbs/cma-133068.webp', 'book-open'],
+    ['artifacts', 'Artifacts', 'thumbs/met-78187.webp', 'landmark'],
     ['history', 'History', 'plates/p1887-037.jpg', 'history'],
-    ['culture', 'Living culture', 'photos/tharu.webp', 'users'],
+    ['culture', 'Living culture', 'thumbs/tharu.webp', 'users'],
   ]
   const count = (p) =>
     archive.records.filter((r) =>
@@ -295,7 +304,7 @@ function homepage() {
  <div class="portals">${tiles}</div>
  <div class="shelfTitle features"><h2>Archive highlights</h2><div class="arrows"><button aria-label="Previous highlights" id="prev">${icon('arrow-left')}</button><button aria-label="Next highlights" id="next">${icon('arrow-right')}</button></div></div>
  <div class="tiles shelf">${spotlight.map(card).join('')}</div>
- <div class="feature"><div><span class="eyebrow"><span></span>Sound library</span><h2>Listen to Nepal</h2><p>Hear Balaram Gandarbha play the sarangi, then follow a flute procession through Lalitpur.</p><div id="preview"></div><a href="#sounds">Explore all recordings ${icon('arrow-right')}</a></div></div>
+ <div class="feature"><div><span class="eyebrow"><span></span>Sound library</span><h2>Listen to Nepal</h2><p>Hear Balaram Gandarbha play the sarangi, then follow a flute procession through Lalitpur.</p><div id="preview"></div><a href="#sounds">Explore all recordings ${icon('arrow-right')}</a></div><a class="instrument" href="#entry/Q7423131"><img src="data/media/sarangi.webp" loading="lazy" alt="A Nepali sarangi photographed by Bishwo Ghimire"><span>About the sarangi ${icon('arrow-up-right', 16)}</span></a></div>
  <div class="pathways">${[
    ['atlas', 'map', 'Cultural map', 'Find heritage sites and places by province.'],
    ['research', 'library', 'Research papers', 'Browse 70 studies of society and culture.'],
@@ -338,7 +347,7 @@ const period = (y) =>
             ? '1951–1989'
             : '1990 onward'
 const facets = { books: 'genre', artifacts: 'type', history: 'period' }
-function controls() {
+function controls(back) {
   const explore = page === 'explore'
   const [, title, placeholder] = libraryNames[page] || ['', 'Search results']
   const field = facets[page]
@@ -378,10 +387,27 @@ function controls() {
  }
  ${page === 'research' ? '' : `<div id="categories" aria-label="Topics">${chips.map(([id, title, symbol]) => `<button data-category="${escape(id)}">${symbol ? icon(symbol, 18) : ''}${escape(title)}</button>`).join('')}</div>`}
  <div id="applied"></div><div id="results"></div><div id="more"></div>`
-  if (!explore) $('#local').oninput = resetLimit
+  if (!explore) {
+    $('#local').value = back?.search || ''
+    $('#local').oninput = resetLimit
+    $('#local').onkeydown = (e) => {
+      if (e.key === 'Enter') e.target.blur()
+    }
+  }
+  if ($('#onsite')) $('#onsite').checked = !!back?.onsite
   if ($('#onsite')) $('#onsite').onchange = resetLimit
   $('#filter').onclick = openFilters
   showResults()
+}
+function revealTopic() {
+  const row = $('#categories'),
+    active = $('#categories [aria-pressed=true]')
+  if (row && active && row.scrollWidth > row.clientWidth) {
+    row.scrollLeft +=
+      active.getBoundingClientRect().left -
+      row.getBoundingClientRect().left -
+      (row.clientWidth - active.clientWidth) / 2
+  }
 }
 function resetLimit() {
   limit = 12
@@ -395,30 +421,37 @@ function clearFilters() {
     homeSearch()
     return
   }
+  if ($('#categories')) $('#categories').scrollLeft = 0
   if ($('#local')) $('#local').value = ''
   if ($('#onsite')) $('#onsite').checked = false
   resetLimit()
 }
 function homeSearch() {
-  if (page !== 'explore') return
+  if (page !== 'explore' || !$('#welcome')) return
   const show = !!query.value.trim()
+  if (show && !player.paused) stop()
+  $('#hero').classList.toggle('searching', show)
   $('#welcome').hidden = show
   $('#hits').hidden = !show
   if (!show) {
     options = defaults()
     current = 'all'
     $('#hits').replaceChildren()
+    saveBrowse()
     return
   }
-  if (!$('#results')) controls()
-  else resetLimit()
+  if (!$('#results')) {
+    window.scrollTo(0, 0)
+    controls()
+  } else resetLimit()
 }
 function timelineEvent(r) {
   return `<article class="moment"><div class="date">${escape(r.date)}</div><a href="#entry/${r.id}" class="open">${r.images.length ? artwork(r) : ''}<div><h3>${escape(r.title)}</h3><p>${escape(r.description)}</p><small>Read story ${icon('arrow-right', 15)}</small></div></a>${bookmark(r)}</article>`
 }
 function showResults() {
   if (!$('#results')) return
-  const q = normalize(($('#local') || query).value)
+  const raw = ($('#local') || query).value.trim()
+  const q = normalize(raw)
   const { format, region, sort, extra } = options
   const key = facets[page]
   const selected = (r) => (key === 'period' ? period(r.year) : key ? r[key] : r.category)
@@ -455,10 +488,19 @@ function showResults() {
   )
   $$('[data-view]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.view === view))
   $('#filter').classList.toggle('set', !stateIsDefault())
-  $('#applied').innerHTML =
-    stateIsDefault() && !q
-      ? ''
-      : `<div class="activeFilters"><span>${escape([q ? '“' + q + '”' : '', region, extra, format === 'any' ? '' : formats[format], sort === 'featured' ? '' : sorts[sort]].filter(Boolean).join(' · '))}</span> <button data-reset>Clear all ${icon('x', 15)}</button></div>`
+  const chip = $('#categories button[aria-pressed=true]')
+  const applied = [
+    raw ? '“' + raw + '”' : '',
+    current !== 'all' ? chip?.textContent : '',
+    $('#onsite')?.checked ? 'Read here' : '',
+    region,
+    extra,
+    format === 'any' ? '' : formats[format],
+    sort === 'featured' ? '' : sorts[sort],
+  ].filter(Boolean)
+  $('#applied').innerHTML = !applied.length
+    ? ''
+    : `<div class="activeFilters"><span>${escape(applied.join(' · '))}</span> <button data-reset>Clear all ${icon('x', 15)}</button></div>`
   const empty = page === 'saved' && !saved.size
   const timeline = page === 'history'
   $('#results').className = rows.length ? (timeline ? 'timeline' : view) : 'empty'
@@ -475,6 +517,7 @@ function showResults() {
       ? `<button id="load">Load more ${icon('chevron-down', 17)}</button><small>Showing ${limit} of ${rows.length}</small>`
       : ''
   syncSaved()
+  saveBrowse()
 }
 
 const formats = {
@@ -497,7 +540,7 @@ function openFilters() {
     return `<label>${label}<select name="${name}">${Object.entries(choices)
       .map(
         ([v, text]) =>
-          `<option value="${escape(v)}" ${options[name] === v ? 'selected' : ''}>${escape(text)}</option>`,
+          `<option value="${escape(v)}" ${(name === 'category' ? current : options[name]) === v ? 'selected' : ''}>${escape(text)}</option>`,
       )
       .join('')}</select></label>`
   }
@@ -510,24 +553,45 @@ function openFilters() {
   ].sort()
   const selectField = page === 'books' ? 'language' : page === 'artifacts' ? 'museum' : null
   const extras = selectField ? [...new Set(db().map((r) => r[selectField]))].sort() : []
+  const possible = db()
+  const relevant = Object.fromEntries(
+    Object.entries(formats).filter(
+      ([key]) =>
+        key === 'any' ||
+        possible.some(
+          (r) => ({ paper: r.doi, guide: r.guide, photo: r.images.length, audio: r.audio })[key],
+        ),
+    ),
+  )
+  const categories = Object.fromEntries(
+    $$('[data-category]').map((b) => [b.dataset.category, b.textContent]),
+  )
   filters.innerHTML = `${closeButton}<form><h2 id="filtertitle">Filters</h2>
+ ${Object.keys(categories).length ? select('category', { books: 'Genre', history: 'Period', artifacts: 'Object type' }[page] || 'Topic', categories) : ''}
  ${select('sort', 'Sort by', page === 'history' ? { featured: 'Chronological', year: 'Most recent first' } : sorts)}
 ${selectField ? select('extra', page === 'books' ? 'Language' : 'Museum', { '': 'All', ...Object.fromEntries(extras.map((x) => [x, x])) }) : ''}
- ${['culture', 'saved', 'all', 'explore'].includes(page) ? select('format', 'Entry format', formats) : ''}
+ ${['culture', 'saved', 'all', 'explore'].includes(page) ? select('format', 'Entry format', relevant) : ''}
  ${regions.length ? select('region', 'Location mentioned', { '': 'All locations', ...Object.fromEntries(regions.map((x) => [x, x])) }) : ''}
  <div><button type="button" id="defaults">Reset filters</button><button class="primary">Apply filters</button></div></form>`
   filters.querySelector('form').onsubmit = (e) => {
     e.preventDefault()
-    options = { ...defaults(), ...Object.fromEntries(new FormData(e.target)) }
+    const { category, ...values } = Object.fromEntries(new FormData(e.target))
+    current = category || 'all'
+    options = { ...defaults(), ...values }
     filters.close()
     resetLimit()
+    revealTopic()
   }
   $('#defaults').onclick = () => {
     options = defaults()
+    current = 'all'
+    if ($('#onsite')) $('#onsite').checked = false
     filters.close()
     resetLimit()
+    revealTopic()
   }
-  filters.showModal()
+  saveBrowse()
+  openTool(filters)
 }
 function related(r) {
   const candidates = archive.records.filter((a) => a.id !== r.id)
@@ -583,7 +647,10 @@ function showEntry(r) {
     ?.map((c) => `<li>${link(c.predicate, c.url)} · ${escape(c.value)}</li>`)
     .join('')
   entry.className = 'details-' + r.category
-  entry.innerHTML = `<div class="dialogtools">${bookmark(r)}${closeButton}</div>
+  entry.innerHTML = `<div class="dialogtools">
+ ${modalDepth > 1 ? `<button class="previousRecord" aria-label="Back to previous entry">${icon('arrow-left')} Back</button>` : '<span class="recordBrand">Nepal Archive</span>'}
+ <button id="sendRecord" aria-label="${navigator.share ? 'Share entry' : 'Copy entry link'}">${icon(navigator.share ? 'share-2' : 'link-2')}</button>
+ ${bookmark(r)}${closeButton}</div>
  ${banner(r, first)}
  ${first && r.category === 'history' ? `<figcaption class="caption">${escape(first.description)}</figcaption>` : ''}
  <div class="story">
@@ -602,7 +669,38 @@ function showEntry(r) {
  ${r.images.map(credit).join('')}
  ${details ? `<details><summary>Additional Wikidata fields</summary><ul>${details}</ul></details>` : ''}
  <div class="storyfoot"><button id="copy">${icon('link-2', 17)} Copy link</button><button id="cite">${icon('book-open', 17)} Copy citation</button>${link('Suggest a correction', github + '/issues/new?title=' + encodeURIComponent('Correction · ' + r.title))}</div></div>`
-  if (r.reader) $('#read').onclick = () => readBook(r)
+  if (r.reader)
+    $('#read').onclick = () => {
+      $('#reader').addEventListener(
+        'close',
+        () => {
+          const button = $('#read span')
+          if (button && location.hash === '#entry/' + r.id) button.textContent = readLabel(r)
+          $$('[data-key="' + r.id + '"] .here').forEach((el) => (el.textContent = readLabel(r)))
+        },
+        { once: true },
+      )
+      readBook(r)
+    }
+  if ($('.previousRecord')) $('.previousRecord').onclick = () => history.back()
+  $('#sendRecord').onclick = async (e) => {
+    const button = e.currentTarget
+    try {
+      if (navigator.share)
+        await navigator.share({ url: location.href, title: r.title + ' · Nepal Archive' })
+      else {
+        await navigator.clipboard.writeText(location.href)
+        button.innerHTML = icon('check')
+        button.setAttribute('aria-label', 'Link copied')
+        setTimeout(() => {
+          button.innerHTML = icon('link-2')
+          button.setAttribute('aria-label', 'Copy entry link')
+        }, 1800)
+      }
+    } catch (error) {
+      if (error.name !== 'AbortError') window.prompt('Copy this address', location.href)
+    }
+  }
   for (const button of entry.querySelectorAll('[data-enlarge]'))
     button.onclick = () => inspectImage(r.images[+button.dataset.enlarge])
   if (!entry.open) entry.showModal()
@@ -641,7 +739,7 @@ function about() {
  <p>The collection includes ${archive.records.filter((r) => r.category === 'community').length} community profiles, ${archive.records.filter((r) => r.category === 'language').length} language and script guides, and ${archive.records.filter((r) => r.doi).length} scholarly citations. Many topics and perspectives are still missing. These editorial introductions await community and specialist review. A location refers to the example discussed. It does not define the boundaries of a community or the reach of a language.</p>
  <h2>Sources and reuse</h2>
  <p>Browse the <a href="#sources">source directory</a> or <button id="download">download the catalogue as JSON ${icon('download', 16)}</button>. Selected Wikidata records, geographic data, source descriptions and earlier media come from ${link('Nepal Cultural Commons', github + '/tree/27a03043ab755e48ff20169f6dde1a716baef277')}. Bibliographic metadata comes from ${link('Crossref', 'https://api.crossref.org/journals/1994-2672/works')}.</p>
- <p>Original code uses ${link('Apache 2.0', 'LICENSE')}. Original catalogue text and structured metadata use ${link('CC0', 'https://creativecommons.org/publicdomain/zero/1.0/')}. The home banner, book tile and decorative mountain landscape are AI-generated illustrations. The digital bindings are new designs using historic plates. They do not reproduce publishers’ covers. Three historical works are available in reflowed reader editions. Section divisions, typography and tables have been adapted. Other books open at their host institutions. The images in individual artifact records are from the Cleveland Museum of Art and The Metropolitan Museum of Art. Dates on objects follow the museum catalogues. The map and timeline use approximate dates or locations where indicated. Photographs and recordings retain the licenses listed below. Reuse of linked articles and websites is governed by their publishers. Ask before reusing material in ways that could misrepresent people or disregard cultural protocols.</p>
+ <p>Original code uses ${link('Apache 2.0', 'LICENSE')}. Original catalogue text and structured metadata use ${link('CC0', 'https://creativecommons.org/publicdomain/zero/1.0/')}. The homepage shows ${link('Boudhanath Panorama 2016', 'https://commons.wikimedia.org/wiki/File:Boudhanath_Panorama_2016.jpg')} by Bijay Chaurasia Photography, ${link('CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/')}. The collection tiles show <a href="#entry/object-cma-133068">seven leaves of the Gandavyuha Sutra</a>, <a href="#entry/object-met-78187">Bhairava</a>, an engraving from <a href="#entry/book-lebon">Reis in Nepâl</a> and a <a href="#entry/Q1277626">Tharu portrait</a>. The <a href="#entry/Q7423131">sarangi photograph</a> is by Bishwo Ghimire. Images are resized for previews and may be cropped on screen. The digital bindings are new designs using historic plates. They do not reproduce publishers’ covers. Three historical works are available in reflowed reader editions. Section divisions, typography and tables have been adapted. Other books open at their host institutions. The images in individual artifact records are from the Cleveland Museum of Art and The Metropolitan Museum of Art. Dates on objects follow the museum catalogues. The map and timeline use approximate dates or locations where indicated. Photographs and recordings retain the licenses listed below. Reuse of linked articles and websites is governed by their publishers. Ask before reusing material in ways that could misrepresent people or disregard cultural protocols.</p>
  <h2>Contribute or correct an entry</h2><p>Propose a source, another interpretation or a correction on ${link('GitHub', github + '/issues/new')}. To request removal, identify the public entry and ask for it to be withheld. Keep sensitive information, private correspondence and restricted knowledge out of public issues.</p>
  <details><summary>Photograph and recording credits</summary>${[...archive.images, ...archive.clips].map((m) => `<p>${escape(m.description)}</p>${credit(m)}`).join('')}</details>
  <p>${link('Full attribution and licenses', github + '/blob/gh-pages/NOTICE.md')}</p></div>`
@@ -668,9 +766,47 @@ function sources() {
     ) +
     `<div class="directory">${archive.sources.map((s) => `<article><h3>${link(s.name, s.url)}</h3><p>${escape(s.coverage)}</p><small>${escape(s.license)}</small></article>`).join('')}</div>`
 }
+
+function saveBrowse() {
+  if (!page || entry.open || history.state?.tool || (location.hash.slice(1) || 'explore') !== page)
+    return
+  const browse = {
+    page,
+    current,
+    view,
+    limit,
+    options,
+    search: ($('#local') || query).value,
+    onsite: !!$('#onsite')?.checked,
+    topics: $('#categories')?.scrollLeft || 0,
+    shelf: $('.shelf')?.scrollLeft || 0,
+    y: window.scrollY,
+  }
+  history.replaceState({ ...history.state, browse }, '')
+}
+function pageTitle() {
+  const title =
+    libraryNames[page]?.[1] ||
+    { atlas: 'Cultural map', sounds: 'Sound library', about: 'About', sources: 'Source directory' }[
+      page
+    ]
+  return title
+    ? title + ' · Nepal Archive'
+    : 'Nepal Archive · Books, artifacts and history of Nepal'
+}
+function basePage(r) {
+  if (!r) return 'explore'
+  if (isCulture(r)) return 'culture'
+  if (r.doi) return 'research'
+  return { book: 'books', artifact: 'artifacts', history: 'history' }[r.category] || 'all'
+}
 async function route() {
-  $('#viewer').close()
-  $('#reader').close()
+  if (handleToolNavigation()) {
+    saveBrowse()
+    return
+  }
+  toggleLinks(false)
+  menu(false)
   const [target, id] = location.hash.slice(1).split('/')
   if (target === 'entry' && page) {
     stop()
@@ -682,7 +818,7 @@ async function route() {
     stop()
     entry.close()
     focusFrom?.focus?.({ preventScroll: true })
-    document.title = 'Nepal Archive · Books, artifacts and history of Nepal'
+    document.title = pageTitle()
     modalDepth = 0
     if (page === (target || 'explore')) {
       syncTime()
@@ -691,52 +827,52 @@ async function route() {
   }
   atlasCleanup?.()
   atlasCleanup = null
-  page = [
-    'research',
-    'atlas',
-    'sounds',
-    'about',
-    'saved',
-    'sources',
-    'books',
-    'history',
-    'artifacts',
-    'culture',
-    'all',
-  ].includes(target)
-    ? target
-    : 'explore'
-  current = 'all'
-  options = defaults()
-  view = page === 'research' ? 'list' : 'tiles'
-  limit = 12
-  query.value = ''
-  document.title = 'Nepal Archive · Books, artifacts and history of Nepal'
+  page =
+    target === 'entry'
+      ? basePage(record(id))
+      : [...Object.keys(libraryNames), 'atlas', 'sounds', 'about', 'sources'].includes(target)
+        ? target
+        : 'explore'
+  const back = history.state?.browse?.page === page ? history.state.browse : null
+  current = back?.current || 'all'
+  options = back?.options || defaults()
+  view = back?.view || (page === 'research' ? 'list' : 'tiles')
+  limit = back?.limit || 12
+  query.value = page === 'explore' ? back?.search || '' : ''
+  document.title = pageTitle()
+  $('#hero').classList.remove('searching')
   $('#hero').hidden = page !== 'explore'
   main.className = 'wrap ' + page
-  if (page !== 'explore')
-    document.title =
-      (libraryNames[page]?.[1] || page[0].toUpperCase() + page.slice(1)) + ' · Nepal Archive'
-  $$('header a').forEach((a) => {
+  $$('header a,.dock a').forEach((a) => {
     if (a.hash === '#' + page) a.setAttribute('aria-current', 'page')
     else a.removeAttribute('aria-current')
   })
   stop()
   window.scrollTo(0, 0)
-  if (page === 'explore') homepage()
-  else if (page === 'atlas') {
+  if (page === 'explore') {
+    homepage()
+    if (!$('#panorama').hasAttribute('src')) $('#panorama').src = 'data/media/stupa.webp'
+    if (back?.shelf) $('.shelf').scrollLeft = back.shelf
+    if (query.value) homeSearch()
+  } else if (page === 'atlas') {
     main.innerHTML = '<p class="loading">Loading the map…</p>'
     const { renderAtlas } = await import('./atlas.js')
     if (page === 'atlas') atlasCleanup = renderAtlas(main, archive.records)
+    else return
   } else if (page === 'sounds') sounds()
   else if (page === 'about') about()
   else if (page === 'sources') sources()
-  else controls()
+  else controls(back)
+  if (back) {
+    if ($('#categories')) $('#categories').scrollLeft = back.topics
+    window.scrollTo(0, back.y)
+  }
   if (target === 'entry') {
     modalDepth = history.state?.depth || 0
     showEntry(record(id))
   }
 }
+
 function closeEntry() {
   if (modalDepth) history.go(-modalDepth)
   else {
@@ -760,19 +896,33 @@ document.addEventListener('click', (e) => {
     return
   }
   toggleLinks(false)
+  if (button?.id !== 'menu' && $('#nav').classList.contains('expanded')) menu(false)
+  if (e.target.closest('a.skip')) {
+    e.preventDefault()
+    $('#main').focus()
+    return
+  }
+  const destination = e.target.closest('a')?.getAttribute('href')
+  if (destination?.startsWith('#') || button?.id === 'find') saveBrowse()
   if (button?.id === 'find') {
+    if (!page) {
+      query.focus()
+      return
+    }
     if (page !== 'explore') {
       history.pushState(null, '', '#explore')
       route()
     }
+    window.scrollTo(0, 0)
     query.focus()
     return
   }
   if (button?.id === 'menu') {
-    menu(!$('#nav').classList.contains('expanded'))
+    const open = !$('#nav').classList.contains('expanded')
+    menu(open)
+    if (open && !e.detail) $('#nav a').focus()
     return
   }
-  if ($('#nav').classList.contains('expanded')) menu(false)
   const a = e.target.closest('a')
   if (
     a &&
@@ -786,16 +936,23 @@ document.addEventListener('click', (e) => {
     route()
     return
   }
+  if (a && (e.metaKey || e.ctrlKey || e.shiftKey)) return
   if (a && a.hash === '#explore' && page === 'explore' && !entry.open) {
     e.preventDefault()
     clearFilters()
     window.scrollTo(0, 0)
+  }
+  if (a && a.getAttribute('href') === '#' + page && !entry.open && !e.metaKey && !e.ctrlKey) {
+    e.preventDefault()
+    window.scrollTo(0, 0)
+    return
   }
   if (!button) return
   const d = button.dataset
   if (d.category) {
     current = d.category
     resetLimit()
+    revealTopic()
   }
   if (d.view) {
     view = d.view
@@ -803,7 +960,10 @@ document.addEventListener('click', (e) => {
   }
   if (d.save) toggleSave(d.save)
   if (d.play !== undefined) play(+d.play)
-  if ('reset' in d) clearFilters()
+  if ('reset' in d) {
+    clearFilters()
+    window.scrollTo(0, 0)
+  }
   if ('close' in d) entry.open ? closeEntry() : filters.close()
   if (button.id === 'load') {
     const prev = limit
@@ -828,6 +988,7 @@ for (const dialog of [entry, filters])
       dialog === entry ? closeEntry() : dialog.close()
   })
 document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && $('#nav').classList.contains('expanded')) $('#menu').focus()
   if (e.key === 'Escape') {
     toggleLinks(false)
     menu(false)
@@ -844,6 +1005,7 @@ document.addEventListener('keydown', (e) => {
     if ($('#local')) $('#local').focus()
     else {
       if (page !== 'explore') {
+        saveBrowse()
         history.pushState(null, '', '#explore')
         route()
       }
@@ -859,15 +1021,26 @@ $('#search').onsubmit = (e) => {
   }
   homeSearch()
   query.blur()
-  main.scrollIntoView({ behavior: 'smooth' })
+  window.scrollTo(0, 0)
 }
 query.oninput = homeSearch
 $$('[data-icon]').forEach(
   (el) => (el.outerHTML = icon(el.dataset.icon, el.dataset.icon === 'search' ? 22 : 20)),
 )
+const mobileIcons = ['layers', 'book-open', 'landmark', 'history', 'map']
+$$('#nav > a').forEach((a, i) =>
+  a.insertAdjacentHTML(
+    'afterbegin',
+    icon(mobileIcons[i]).replace('class="icon"', 'class="icon navIcon"'),
+  ),
+)
+window.addEventListener('pagehide', saveBrowse)
 getArchive()
   .then((data) => {
     archive = data
+    if (query.value && (!location.hash || location.hash === '#explore'))
+      history.replaceState({ browse: { page: 'explore', search: query.value, y: 0 } }, '')
+    document.body.classList.remove('openingRoute')
     saved = new Set([...saved].filter((id) => record(id)))
     syncSaved()
     window.onpopstate = route

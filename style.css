@@ -224,51 +224,9 @@ nav [aria-current]::after {
 #menu {
   display: none;
 }
-#hero {
-  position: relative;
-  background: #f8edd8 url(assets/valley.webp) center 24% / cover no-repeat;
-  isolation: isolate;
-  box-shadow: inset 0 -1px 0 #61441620;
-}
-#hero:before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    90deg,
-    rgba(255, 251, 240, 0.51) 0%,
-    rgba(255, 249, 236, 0.53) 29%,
-    rgba(255, 249, 236, 0.35) 37%,
-    transparent 56%
-  );
-  z-index: -1;
-}
-.landscape {
-  position: relative;
-  height: clamp(408px, 32vw, 520px);
-  display: flex;
-  align-items: center;
-}
-.intro {
-  width: min(45%, 540px);
-  padding-top: 8px;
-}
-.intro h1 {
-  font-weight: 510;
-  font-size: clamp(70px, 6.35vw, 102px);
-  line-height: 1.02;
-  letter-spacing: -0.055em;
-}
 em {
   font-weight: 500;
   color: var(--red);
-}
-.intro p {
-  font-size: clamp(17px, 1.32vw, 21px);
-  line-height: 1.5;
-  margin: 12px 0 26px;
-  letter-spacing: -0.012em;
-  color: #393630;
 }
 #search,
 .smallsearch {
@@ -284,9 +242,6 @@ em {
     0 4px 13px #4f35151a,
     0 1px 2px #432b1012;
   color: #625f58;
-}
-#search {
-  width: min(100%, 505px);
 }
 #search:focus-within,
 .smallsearch:focus-within {
@@ -314,11 +269,6 @@ kbd {
   text-align: center;
   border-radius: 5px;
   background: #faf9f4;
-}
-#preview {
-  position: absolute;
-  right: 0;
-  bottom: 25px;
 }
 .sampler {
   gap: 12px;
@@ -980,27 +930,9 @@ time {
   box-shadow: 0 3px 15px #0002;
 }
 
-@media (min-width: 1700px) {
-  #hero {
-    background-size: cover;
-    background-position: center 19%;
-  }
-  .landscape {
-    height: min(31vw, 680px);
-  }
-  #hero::before {
-    background: linear-gradient(90deg, #fff6e6b0 30%, #fff6e680 44%, transparent 56%);
-  }
-}
 @media (max-width: 1180px) {
   .wrap {
     width: 91%;
-  }
-  .intro {
-    width: 47%;
-  }
-  #hero {
-    background-position: 43% center;
   }
   #categories {
     gap: 8px;
@@ -1055,25 +987,11 @@ time {
   nav {
     font-size: 14px;
   }
-  .intro {
-    width: 50%;
-  }
-  .intro h1 {
-    font-size: 64px;
-  }
-  #hero:before {
-    background: linear-gradient(90deg, #fff6e6e6 16%, #fff6e6ae 39%, transparent 64%);
-  }
   .tiles {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .directory {
     grid-template-columns: repeat(2, 1fr);
-  }
-  #search {
-    height: 52px;
-    font-size: 15px;
-    gap: 10px;
   }
 }
 @media (max-width: 920px) {
@@ -1107,26 +1025,8 @@ time {
   nav [aria-current]::after {
     display: none;
   }
-  #hero {
-    background-position: 61% center;
-  }
-  .intro h1 {
-    font-size: clamp(49px, 7vw, 64px);
-  }
-  .intro p {
-    font-size: 16px;
-  }
-  .landscape {
-    height: 355px;
-  }
-  .intro {
-    width: 54%;
-  }
   kbd {
     display: none;
-  }
-  #hero:before {
-    background: linear-gradient(90deg, #fff6e6ef 20%, #fff6e6c4 42%, transparent 71%);
   }
   .titlebar > div:first-child {
     gap: 10px;
@@ -1156,9 +1056,6 @@ time {
   }
   .tools a {
     gap: 5px;
-  }
-  .intro {
-    width: 60%;
   }
   .tiles {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1209,45 +1106,6 @@ time {
   }
 }
 @media (max-width: 650px) {
-  #hero {
-    background-color: #fff1d9;
-    background-size: auto 285px;
-    background-position: 95% bottom;
-  }
-  #hero:before {
-    background: linear-gradient(180deg, #fff1da 0%, #fff1da 38%, #fff1da78 52%, transparent 69%);
-  }
-  .landscape {
-    align-items: flex-start;
-    height: 508px;
-  }
-  .intro {
-    width: 100%;
-    padding-top: 33px;
-  }
-  .intro h1 {
-    font-size: clamp(45px, 12.7vw, 65px);
-    line-height: 0.98;
-  }
-  .intro p {
-    margin: 10px 0 17px;
-    line-height: 1.45;
-    max-width: 385px;
-  }
-  #search {
-    height: 49px;
-    max-width: 100%;
-    padding: 0 13px;
-    font-size: 16px;
-    gap: 9px;
-  }
-  #search input::placeholder {
-    font-size: 14px;
-  }
-  #preview {
-    bottom: 15px;
-    right: 0;
-  }
   .sampler {
     padding: 5px 12px 5px 5px;
   }
@@ -1399,7 +1257,7 @@ time {
   #menu {
     margin-left: 13px;
   }
-  #saved span {
+  #savedLink span {
     display: none;
   }
   .tiles {
@@ -1431,9 +1289,6 @@ time {
     bottom: 14px;
     left: 14px;
   }
-  .intro p {
-    font-size: 15.5px;
-  }
   .storyfoot {
     gap: 8px;
   }
@@ -1442,12 +1297,6 @@ time {
   .titlebar h2,
   .titlebar h1 {
     font-size: 23px;
-  }
-  .intro h1 {
-    font-size: 43px;
-  }
-  #search input::placeholder {
-    font-size: 12.5px;
   }
   .actions {
     gap: 4px;

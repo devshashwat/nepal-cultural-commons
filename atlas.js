@@ -1,3 +1,4 @@
+import { openTool } from './dialogs.js'
 import { load, normalize } from './catalog.js'
 
 const province = (name) => name.replace(/ Province$/, '').replace('Sudur Paschim', 'Sudurpashchim')
@@ -8,28 +9,41 @@ const element = (tag, text, cls) => {
   return el
 }
 
+const icon = (name, size = 19) =>
+  `<svg class="icon" width="${size}" height="${size}" aria-hidden="true"><use href="assets/icons.svg#${name}"/></svg>`
+
 export function renderAtlas(container, records) {
   const root = element('section', '', 'atlas')
   root.innerHTML = `
     <div class="atlas-head">
-      <div><h1>Cultural Map</h1>
-      <p>Explore places, heritage sites and institutions across Nepal.</p></div>
+      <div><h1>Cultural map</h1>
+      <p>Explore heritage sites, cities and institutions in Nepal.</p></div>
       <div class="atlas-tools">
-        <select aria-label="Filter by province"><option value="">All provinces</option></select>
-        <input type="search" placeholder="Find a place…" aria-label="Find a place">
+        <label class="atlas-search">${icon('search', 18)}<input type="search" enterkeyhint="search" placeholder="Find a place" aria-label="Find a place in English or Nepali"></label>
+        <label class="atlas-province"><select aria-label="Filter by province"><option value="">All provinces</option></select>${icon('chevron-down', 16)}</label>
       </div>
     </div>
     <div class="atlas-grid">
       <div class="atlas-surface">
         <div class="atlas-canvas" aria-label="Interactive map of Nepal" role="region"></div>
-        <button class="atlas-reset" type="button">Reset view</button>
+        <div class="atlas-actions">
+          <button class="atlas-reset" type="button" title="Reset view" aria-label="Reset view">${icon('map', 17)} Reset view</button>
+          <button class="atlas-expand" type="button" title="Expand map" aria-label="Expand map" aria-haspopup="dialog">${icon('focus', 21)}</button>
+        </div>
+        <div class="atlas-popup leaflet-popup" hidden>
+          <a aria-live="polite"></a>
+          <button aria-label="Close place" type="button">${icon('x')}</button>
+        </div>
       </div>
       <div class="atlas-panel">
-        <div class="atlas-count" role="status">Opening map…</div>
+        <div class="atlas-tally"><span class="atlas-count" role="status">Opening map…</span>
+          <input class="atlas-clear" type="button" value="Clear filters" hidden>
+        </div>
         <ul aria-label="Mapped records"></ul>
       </div>
     </div>
-    <p class="atlas-note">Locations are approximate. Numbered circles group nearby records. Administrative boundaries are for orientation and do not mark the limits of cultural communities.</p>
+    <dialog class="atlas-expanded" aria-label="Expanded map of Nepal"></dialog>
+    <p class="atlas-note">Select a numbered circle to zoom in. Locations are approximate. Administrative boundaries do not mark the limits of cultural communities.</p>
     <details><summary>Map sources and licenses</summary>
       <p>Boundaries from the Survey Department of Nepal and the UN Resident Coordinator’s Office in Nepal via
       <a href="https://data.humdata.org/dataset/cod-ab-npl">OCHA HDX, Nepal COD-AB v01</a>,
@@ -43,10 +57,17 @@ export function renderAtlas(container, records) {
   const find = (selector) => root.querySelector(selector)
   const canvas = find('.atlas-canvas')
   const list = find('ul')
+  const surface = find('.atlas-surface')
+  const expanded = find('.atlas-expanded')
+  const expand = find('.atlas-expand')
+  const clear = find('.atlas-clear')
+  const popup = find('.atlas-popup')
+  const popupLink = find('.atlas-popup a')
   const status = find('.atlas-count')
-  const field = find('input')
+  const field = find('.atlas-search input')
   const select = find('select')
   const points = records.filter((r) => Number.isFinite(r.lat) && Number.isFinite(r.lon))
+  points.sort((a, b) => a.title.localeCompare(b.title, 'en'))
   let map, observer, disposed
   const leaflet = import('./assets/map/leaflet.js').then(
     () => import('./assets/map/leaflet.markercluster.js'),
@@ -110,76 +131,124 @@ export function renderAtlas(container, records) {
       const clusters = L.markerClusterGroup({
         showCoverageOnHover: false,
         animate: false,
-        maxClusterRadius: 40,
+        maxClusterRadius: 54,
         iconCreateFunction(group) {
           const count = group.getChildCount()
           const number = element('span', String(count))
           number.setAttribute('aria-label', 'Zoom to ' + count + ' records')
-          return L.divIcon({ className: 'atlas-cluster', html: number, iconSize: [34, 34] })
+          return L.divIcon({ className: 'atlas-cluster', html: number, iconSize: [40, 40] })
         },
       })
       const names = L.layerGroup().addTo(map)
       clusters.on('clustermouseover', (event) => {
         event.layer.getElement()?.setAttribute('title', 'Zoom to nearby records')
       })
+      let active
+      function dismiss() {
+        if (!active) return
+        active.row.classList.remove('atlas-selected')
+        active.marker.getElement()?.classList.remove('atlas-chosen')
+        active = undefined
+        popup.hidden = true
+      }
+
+      function reveal(entry, keyboard = false) {
+        if (disposed) return
+        dismiss()
+        active = entry
+        const { marker, row, title, place } = entry
+        row.classList.add('atlas-selected')
+        if (
+          row.offsetTop < list.scrollTop ||
+          row.offsetTop + row.offsetHeight > list.scrollTop + list.clientHeight
+        )
+          list.scrollTop = row.offsetTop
+        marker.getElement()?.classList.add('atlas-chosen')
+        popupLink.href = row.querySelector('a').getAttribute('href')
+        const text = element('span', 'Open entry')
+        text.insertAdjacentHTML('beforeend', icon('arrow-right', 15))
+        popupLink.replaceChildren(element('strong', title), text)
+        popupLink.setAttribute('aria-label', 'Open entry for ' + title + ' in ' + place)
+        popup.hidden = false
+        // Reserve room for the controls and the place card, even on short screens.
+        map.panInside(marker.getLatLng(), {
+          paddingTopLeft: [24, 80],
+          paddingBottomRight: [24, popup.offsetHeight + 36],
+          animate: false,
+        })
+        if (keyboard) popupLink.focus({ preventScroll: true })
+      }
       const entries = points.map((record) => {
         const { title, ne, id, images } = record
         const place = province(record.province || '')
-        const link = element('a', 'Open entry')
-        link.href = '#entry/' + encodeURIComponent(id)
-        const popup = element('div', '', 'atlas-popup')
-        popup.append(element('strong', title), element('span', place), link)
         const marker = L.marker([record.lat, record.lon], {
           title,
           alt: title,
-          icon: L.divIcon({ className: 'atlas-pin', iconSize: [24, 24], popupAnchor: [0, -12] }),
-        }).bindPopup(popup, { maxWidth: 190 })
+          icon: L.divIcon({ className: 'atlas-pin', iconSize: [36, 36] }),
+        })
         const row = element('li')
+        const open = element('a')
+        open.href = '#entry/' + encodeURIComponent(id)
+        open.setAttribute('aria-label', 'Open ' + title)
+        if (images?.[0]) {
+          const image = element('img')
+          const file = images[0].file
+          image.src = file.endsWith('.webp') ? 'assets/thumbs/' + file.split('/').pop() : file
+          image.alt = ''
+          image.loading = 'lazy'
+          open.append(image)
+        }
+        const label = element('span')
+        const location = element('small', place)
+        if (ne) {
+          const local = element('span', ne)
+          local.lang = 'ne'
+          location.append(' · ', local)
+        }
+        label.append(element('strong', title), location)
+        open.append(label)
         const button = element('button')
         button.type = 'button'
         button.title = 'Show on map'
         button.setAttribute('aria-label', 'Show ' + title + ' on map')
-        if (images?.[0]) {
-          const image = element('img')
-          image.src = images[0].file
-          image.alt = ''
-          button.append(image)
-        }
-        const label = element('span')
-        label.append(
-          element('strong', title),
-          element('small', [place, ne].filter(Boolean).join(' · ')),
-        )
-        button.append(label)
-        const open = element('a')
-        open.innerHTML =
-          '<svg width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><use href="assets/icons.svg#arrow-up-right"/></svg>'
-        open.href = link.href
-        open.setAttribute('aria-label', 'Open ' + title)
-        row.append(button, open)
-        button.onclick = () => {
-          if (matchMedia('(max-width: 800px)').matches) canvas.scrollIntoView({ block: 'center' })
-          map.closePopup()
-          clusters.unspiderfy()
-          map.setView([record.lat, record.lon], map.getMaxZoom(), { animate: false })
-          const group = clusters.getVisibleParent(marker)
-          if (group && group !== marker) group.spiderfy()
-          marker.openPopup()
-        }
-        marker.on('popupopen', () => {
-          row.classList.add('atlas-selected')
-          if (
-            row.offsetTop < list.scrollTop ||
-            row.offsetTop + row.offsetHeight > list.scrollTop + list.clientHeight
-          )
-            list.scrollTop = row.offsetTop - 10
-        })
-        marker.on('popupclose', () => row.classList.remove('atlas-selected'))
-        return {
+        button.innerHTML = icon('map-pin', 20)
+        row.append(open, button)
+        const entry = {
           marker,
           row,
+          title,
           place,
           terms: normalize([title, ne, place, ...(record.tags || [])].join(' ')),
+        }
+        button.onclick = (event) => {
+          dismiss()
+          surface.scrollIntoView({ block: 'nearest' })
+          clusters.unspiderfy()
+          map.setView(marker.getLatLng(), 9, { animate: false })
+          if (!marker.getElement()) map.setZoom(11, { animate: false })
+          const group = clusters.getVisibleParent(marker)
+          if (group && group !== marker) group.spiderfy()
+          reveal(entry, event.detail === 0)
+        }
+        marker.on('click', () => reveal(entry))
+        marker.on('keydown', ({ originalEvent }) => {
+          if (originalEvent.key === 'Enter' || originalEvent.key === ' ') {
+            originalEvent.preventDefault()
+            reveal(entry, true)
+          }
+        })
+        return entry
+      })
+      map.on('click zoomstart dragstart', dismiss)
+      clusters.on('clusterclick', dismiss)
+      find('.atlas-popup button').onclick = () => {
+        active?.marker.getElement()?.focus({ preventScroll: true })
+        dismiss()
+      }
+      surface.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && active) {
+          event.preventDefault()
+          find('.atlas-popup button').click()
         }
       })
 
@@ -201,6 +270,9 @@ export function renderAtlas(container, records) {
             : area.shape.getBounds().getCenter()
           if (!map.getBounds().contains(center)) continue
           const pos = map.latLngToContainerPoint(center)
+          const size = map.getSize()
+          const edge = area.name.length * 3.5 + 6
+          if (pos.y < 68 || pos.y > size.y - 10 || pos.x < edge || pos.x > size.x - edge) continue
           if (occupied.some((p) => Math.abs(pos.x - p.x) < 78 && Math.abs(pos.y - p.y) < 28))
             continue
           occupied.push(pos)
@@ -218,10 +290,19 @@ export function renderAtlas(container, records) {
           )
         }
       }
+      let bounds
+      const fit = () =>
+        map.fitBounds(bounds, {
+          paddingTopLeft: [27, 68],
+          paddingBottomRight: [27, 24],
+          maxZoom: 11,
+          animate: false,
+        })
       function update() {
-        map.closePopup()
+        dismiss()
         const query = normalize(field.value)
         const selected = provinces.find((a) => a.name === select.value)
+        clear.hidden = !query && !selected
         const matches = entries.filter(
           (e) => (!selected || e.place === selected.name) && e.terms.includes(query),
         )
@@ -237,30 +318,80 @@ export function renderAtlas(container, records) {
           matches.length + ' mapped ' + (matches.length === 1 ? 'record' : 'records')
         if (!matches.length)
           list.append(element('li', 'Try another place or province.', 'atlas-empty'))
-        const bounds =
+        bounds =
           query && matches.length
             ? L.latLngBounds(matches.map((e) => e.marker.getLatLng()))
             : (selected || country).shape.getBounds()
         clusters.clearLayers()
-        map.fitBounds(bounds, { padding: [26, 26], maxZoom: 11, animate: false })
+        fit()
         clusters.addTo(map)
         clusters.addLayers(matches.map((e) => e.marker))
         drawNames()
       }
       select.onchange = field.oninput = update
-      find('.atlas-reset').onclick = () => {
+      field.onkeydown = (event) => {
+        if (event.key === 'Enter') {
+          field.blur()
+          if (list.children.length === 1) list.querySelector('button')?.click()
+        }
+      }
+      clear.onclick = () => {
         field.value = select.value = ''
         update()
       }
+      find('.atlas-reset').onclick = () => {
+        dismiss()
+        clusters.unspiderfy()
+        fit()
+      }
+      expanded.addEventListener('close', () => {
+        if (disposed || expanded.open) return
+        find('.atlas-grid').prepend(surface)
+        expand.innerHTML = icon('focus', 21)
+        expand.title = 'Expand map'
+        expand.setAttribute('aria-label', expand.title)
+        expand.focus({ preventScroll: true })
+      })
+      expand.onclick = () => {
+        if (expanded.open) {
+          expanded.close()
+          return
+        }
+        expanded.append(surface)
+        expand.innerHTML = icon('x', 21)
+        expand.title = 'Close expanded map'
+        expand.setAttribute('aria-label', expand.title)
+        openTool(expanded)
+        expand.focus({ preventScroll: true })
+      }
+      popupLink.onclick = (event) => {
+        if (!expanded.open || event.metaKey || event.ctrlKey || event.shiftKey) return
+        // Let the expanded map leave the history stack before opening the entry.
+        event.preventDefault()
+        event.stopPropagation()
+        window.addEventListener(
+          'popstate',
+          () => {
+            if (!disposed && location.hash === '#atlas') popupLink.click()
+          },
+          { once: true },
+        )
+        expanded.close()
+      }
       update()
       map.on('moveend', drawNames)
-      let width = canvas.clientWidth
+      let width = canvas.clientWidth,
+        height = canvas.clientHeight
       observer = new ResizeObserver(() => {
         if (disposed) return
-        map.invalidateSize()
-        if (Math.abs(canvas.clientWidth - width) > 100) {
+        map.invalidateSize({ animate: false })
+        const changed =
+          Math.abs(canvas.clientWidth - width) > 24 || Math.abs(canvas.clientHeight - height) > 50
+        if (changed) {
           width = canvas.clientWidth
-          update()
+          height = canvas.clientHeight
+          if (active) reveal(active)
+          else fit()
         }
       })
       observer.observe(canvas)
@@ -268,6 +399,9 @@ export function renderAtlas(container, records) {
     .catch((error) => {
       if (disposed) return
       console.error(error)
+      surface.hidden = true
+      find('.atlas-tools').hidden = true
+      find('.atlas-grid').classList.add('atlas-fallback')
       status.textContent = 'Map unavailable. Browse places below.'
       list.replaceChildren(
         ...points.map((record) => {
@@ -281,6 +415,7 @@ export function renderAtlas(container, records) {
     })
   return () => {
     disposed = true
+    if (expanded.open) expanded.close()
     observer?.disconnect()
     map?.remove()
   }

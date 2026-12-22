@@ -17,9 +17,17 @@ export const load = async (name) => {
   if (!res.ok) throw new Error('Failed to load ' + name)
   return res.json()
 }
-export const normalize = (text) => text.normalize('NFC').toLowerCase().trim().replace(/\s+/g, ' ')
+const basic = (text) => text.normalize('NFC').toLowerCase().trim().replace(/\s+/g, ' ')
+// Fold Latin accents for lookup, keeping Devanagari vowel signs intact.
+export const normalize = (text) =>
+  basic(text)
+    .normalize('NFD')
+    .replace(/(\p{Script=Latin})\p{Mark}+/gu, '$1')
+    .normalize('NFC')
+    .replace(/[०-९]/g, (digit) => String(digit.charCodeAt(0) - 0x966))
+    .replace(/[’‘]/g, "'")
 const slug = (text) =>
-  normalize(text)
+  basic(text)
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/-$/, '')
 function mediaFromLegacy(m) {

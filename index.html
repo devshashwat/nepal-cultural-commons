@@ -10,7 +10,7 @@
     />
     <meta name="theme-color" content="#faf8f1" />
     <link rel="icon" href="assets/mark.svg" />
-    <link rel="preload" href="assets/archive.webp" as="image" />
+
     <link
       rel="preload"
       href="assets/fonts/newsreader.woff2"
@@ -21,6 +21,7 @@
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="atlas.css" />
     <link rel="stylesheet" href="collection.css" />
+    <link rel="stylesheet" href="viewer.css" />
     <script type="module" src="app.js"></script>
   </head>
   <body>
@@ -54,7 +55,7 @@
           <button id="find" aria-label="Search entire archive" title="Search entire archive">
             <span data-icon="search"></span>
           </button>
-          <a href="#saved" id="saved" aria-label="Saved entries"
+          <a href="#saved" id="savedLink" aria-label="Saved entries"
             ><span data-icon="bookmark"></span><span>Saved</span><b id="savedCount"></b
           ></a>
           <a
@@ -75,15 +76,34 @@
         </div>
       </div>
     </header>
+    <div class="dock" role="navigation" aria-label="Quick access">
+      <a href="#explore"><span data-icon="layers"></span>Explore</a>
+      <a href="#books"><span data-icon="book-open"></span>Books</a>
+      <a href="#artifacts"><span data-icon="landmark"></span>Artifacts</a>
+      <a href="#history"><span data-icon="history"></span>History</a>
+      <a href="#saved"><span data-icon="bookmark"></span>Saved<b class="savedDot" hidden></b></a>
+    </div>
+    <script>
+      if (location.hash && location.hash !== '#explore') document.body.classList.add('openingRoute')
+    </script>
     <main id="main" tabindex="-1">
       <section id="hero">
+        <img
+          id="panorama"
+          alt="Prayer flags radiate from Boudhanath Stupa in Kathmandu at sunset."
+          fetchpriority="high"
+        />
+        <script>
+          if (!location.hash || location.hash === '#explore')
+            document.querySelector('#panorama').src = 'data/media/stupa.webp'
+        </script>
         <div class="wrap landscape">
           <div class="intro">
             <div class="eyebrow"><span></span>Open digital archive</div>
             <h1>Nepal’s history<br />&amp; <em>heritage</em></h1>
             <p>
-              Explore Nepal through rare books, museum artifacts,<br class="wide" />
-              and the stories of its people.
+              Explore rare books, museum artifacts and stories<br class="wide" />
+              from communities across Nepal.
             </p>
             <form role="search" id="search">
               <span data-icon="search"></span>
@@ -91,7 +111,8 @@
                 type="search"
                 id="query"
                 aria-label="Search the archive in English or Nepali"
-                placeholder="Search books, artifacts, history…"
+                placeholder="Search the archive…"
+                enterkeyhint="search"
                 autocomplete="off"
               />
               <button class="go" aria-label="Show search results">
@@ -99,6 +120,10 @@
               </button>
             </form>
           </div>
+          <a class="scene" href="#entry/Q889902"
+            ><span data-icon="map-pin"></span>Boudhanath<span class="city">, Kathmandu</span
+            ><span data-icon="arrow-up-right"></span
+          ></a>
         </div>
       </section>
       <div class="wrap" id="content">

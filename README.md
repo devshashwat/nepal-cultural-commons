@@ -2,7 +2,9 @@
 
 [Nepal Archive](https://devshashwat.github.io/nepal-cultural-commons/) is an open, searchable collection of Nepal’s anthropology and history. This branch contains the complete static site for GitHub Pages. The [main branch](https://github.com/devshashwat/nepal-cultural-commons/tree/main) hosts the separate Nepal Cultural Commons application and its original data.
 
-Browse 363 records, search in English or Nepali, save entries, copy citations, and download the catalogue from [About](https://devshashwat.github.io/nepal-cultural-commons/#about). Bookmarks and reading progress stay in local browser storage.
+Browse 363 records, search in English or Nepali, save entries, copy citations, and download the catalogue from [About](https://devshashwat.github.io/nepal-cultural-commons/#about). Bookmarks and reading progress stay in local browser storage. The mobile layout has quick links to the main collections, a two-column gallery and full-screen reading and magnification. Pinch and drag to inspect an image, or use the zoom buttons. Browser Back dismisses the topmost view. When returning from Saved, the collection restores the previous search, filters, layout, number of loaded results and scroll position.
+
+The home photograph is Bijay Chaurasia Photography’s 2016 panorama of Boudhanath. [Image credits and licenses](NOTICE.md#homepage-and-previews) cover the banner, collection tiles and previews.
 
 | Collection | What to explore |
 | --- | --- |
@@ -26,7 +28,8 @@ Run `node check.mjs` with Node 22 or newer to validate the data and local files.
 
 1. Use this branch for site contributions. Add original, carefully sourced writing to [books](data/books.json), [artifacts](data/artifacts.json), [history](data/history.json), [communities](data/communities.json), [languages](data/languages.json), [music](data/music.json) or [other guides](data/guides.json). Provide a stable source, local terminology, context and search tags. Preserve the names people use for themselves and acknowledge variation.
 2. [catalog.js](catalog.js) joins profiles to Wikidata by topic and title, assigns images and sound, and prepares the search index. Keep existing identifiers stable. [app.js](app.js) handles navigation and playback. [viewer.js](viewer.js) handles image zoom and the book reader. [atlas.js](atlas.js) handles mapping.
-3. Keep museum and event dates in the original precision in `date`. Use the approximate numeric `year` for ordering. For media, record the original title, creator, license, links, changes and relevant cultural permissions. Include only cleared material. Run the checks and submit a pull request targeting `gh-pages`.
+3. Keep museum and event dates in the original precision in `date`. Use the approximate numeric `year` for ordering. For media, record the original title, creator, license, links, changes and relevant cultural permissions. Include only cleared, documented photography or archival material. Omit AI-generated imagery.
+4. Run `node tools/thumbnails.mjs` with ImageMagick to resize previews after adding WebP photographs. Run the checks and submit a pull request targeting `gh-pages`.
 
 For a factual correction or withdrawal, [open an issue](https://github.com/devshashwat/nepal-cultural-commons/issues/new) identifying only the public entry, without sensitive details. Ask for material to be withheld when rights or consent are uncertain. Check new releases against outstanding requests.
 

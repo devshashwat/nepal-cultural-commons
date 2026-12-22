@@ -1,52 +1,18 @@
-name: Test and build
-on: [push, pull_request]
+name: Check Nepal Archive
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main, gh-pages]
 permissions:
   contents: read
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
-    services:
-      postgres:
-        image: postgis/postgis:17-3.5
-        env:
-          POSTGRES_PASSWORD: ephemeral-test-only
-          POSTGRES_DB: commons
-          POSTGRES_USER: commons
-        ports: ["5432:5432"]
-        options: --health-cmd "pg_isready -U commons -h 127.0.0.1" --health-interval 5s --health-timeout 5s --health-retries 20
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version: "3.12"
-          cache: pip
-      - run: pip install -r requirements-dev.txt
-      - run: |
-          ruff format --check .
-          ruff check .
-          mypy catalog ingestion tests
-          node --check public/site.js
-          node --check public/atlas.js
-          node --check pages/filters.js
-          python pages/build.py
-          python pages/check_site.py
-          python manage.py makemigrations --check --dry-run
-          python -m ingestion.wikidata audit
-          python manage.py collectstatic --noinput
-          python manage.py test
-      - name: Spatial database integration
-        env:
-          POSTGRES_HOST: 127.0.0.1
-          POSTGRES_PASSWORD: ephemeral-test-only
-        run: python manage.py test
-      - name: Container build and browser checks
-        run: |
-          python ops/configure.py
-          docker compose up --build -d
-          # Docker can accept and reset connections before Gunicorn is ready.
-          curl --fail --silent --show-error --retry 20 --retry-all-errors --retry-delay 2 \
-            --max-time 5 --retry-max-time 60 http://127.0.0.1:8000/ -o /dev/null
-          python -m playwright install --with-deps chromium
-          npm install --no-save --ignore-scripts axe-core@4.14.1
-          python -m tests.browser
+          persist-credentials: false
+      - name: Verify catalogue, PDFs, social previews and security policy
+        run: node tools/check-security.mjs

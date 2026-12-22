@@ -1,84 +1,77 @@
-# Nepal Cultural Commons
-## नेपाल सांस्कृतिक ज्ञानकोश
+# Nepal Archive
 
-**[Open the website](https://nepal-cultural-commons.shashwatdevmishra.chatgpt.site/)** · [नेपाली](https://nepal-cultural-commons.shashwatdevmishra.chatgpt.site/ne/) · [Browse all records](https://nepal-cultural-commons.shashwatdevmishra.chatgpt.site/search/) · [Cultural atlas](https://nepal-cultural-commons.shashwatdevmishra.chatgpt.site/atlas/) · [Downloads](https://nepal-cultural-commons.shashwatdevmishra.chatgpt.site/datasets/)
+[Nepal Archive](https://devshashwat.github.io/nepal-cultural-commons/) is an independent, open-source collection about the peoples, languages, history and cultural life of Nepal. Search 475 records in English or Nepali, save entries, copy citations or [download the catalogue](https://devshashwat.github.io/nepal-cultural-commons/#about).
 
-The public website is a read-only snapshot. The full Django application in this repository adds contributor accounts, moderated proposals, protected uploads, editorial review and a queryable API. The [static edition guide](pages/README.md) shows how to rebuild the public site or an offline copy.
+## [Read books on Nepal](https://devshashwat.github.io/nepal-cultural-commons/books/)
 
-Explore Nepal’s cultural heritage in English and Nepali. Start with a name in either script, open a cited record, follow a relationship, or find a place on an offline map. Contributors can propose a change, add another interpretation and ask for a record to be withheld.
+The library lists **157 titles from 1811 to 2026**. Choose **Read on this site** to see the 152 that open in the archive. Filter by genre, language or host, or look up an author. Choose **Filters → Hosted by → Nepal Archive** for the 39 titles served entirely by the archive. The other five records lead to a publisher’s PDF, individual chapters or selected extracts.
 
-This independent pilot collects selected public metadata. It has no institutional mandate. The source checks establish what a particular source says. Independent scholarly and community review is still needed. Nepali interface copy and editorial captions are drafts.
+- Compare two editions of *Bear Encounter* in [Khaling](https://devshashwat.github.io/nepal-cultural-commons/books/pipal-bear-encounter-khaling/) and [Thulung](https://devshashwat.github.io/nepal-cultural-commons/books/pipal-bear-encounter-thulung/). The shelf includes 48 Mother Tongue Pipal Pustak booklets and seven issues of the *Journal of Newar Studies*.
+- Explore [Kirat Limbu culture](https://devshashwat.github.io/nepal-cultural-commons/books/kirat-limbu/), [the music and dances of central Nepal](https://devshashwat.github.io/nepal-cultural-commons/books/subi-shah/) or [inscriptions from the Kathmandu Valley](https://devshashwat.github.io/nepal-cultural-commons/books/indraji/).
+- In any of the **145 PDFs**, enter a page number in Arabic or Devanagari digits, zoom in or return to fit the page width. The number counts scanned pages, including covers. Check the printed page number when citing a passage.
+- Four illustrated historical texts offer passage search and adjustable type. Three more books open in the University of California Press web reader.
 
-**नेपालका भाषा, सङ्गीत, परम्परा र सांस्कृतिक सम्पदाको साझा ज्ञानकोश।** यो सीमित प्रारम्भिक सङ्ग्रह हो। स्थानीय समुदाय र सम्बन्धित विज्ञबाट समीक्षा हुन बाँकी छ।
+The archive hosts 35 PDFs. The other 110 load from Digital Himalaya or Zenodo when opened. Those servers and the publisher’s web reader receive requests directly from your browser. If a scan fails to load, try **Retry** or **Open source edition**. Bookmarks and reading positions for PDFs and reflowed texts stay in your browser.
 
-## Explore the first collection
+The shelf shows reduced images of actual covers, publisher images, library bindings, title pages and one opening illustration. Each record identifies the image type. [Source and reuse notes](NOTICE.md#reading-room) distinguish public-domain works, licensed editions and material available for reading at its source.
 
-- [101 Wikidata records](data/records.json), including 95 Nepali names and 53 Nepali descriptions. The [import report](data/ingest-report.json) counts 285 statements and 141 directed links. Each item has a pinned source revision.
-- [14 images](docs/MEDIA.md) and [two pronunciation recordings](docs/AUDIO.md) from Wikimedia Commons, with separate licenses. No music was copied from streaming platforms.
-- [28 approximate locations and four explicit place associations](docs/ATLAS.md). The timeline includes 17 records with event or inception years.
-- [29 source and policy entries](DATA_SOURCES.md). These include sources available for reference only. UNESCO’s national inventory targets are separate from this collection.
+To share the collection, choose **Share library** and copy the link or open X or LinkedIn. For a single book, use **Copy link** on its record. The site generates a separate address for each title.
 
-## Run with Docker Compose
+## Explore the archive
 
-Use Docker Engine with Compose v2 and Python 3.12 or newer. From the root of a fresh checkout or extracted release, run the following commands. A Git bundle can be cloned with `git clone nepal-cultural-commons.bundle nepal-cultural-commons`.
+| Collection | What to explore |
+| --- | --- |
+| [Artifacts](https://devshashwat.github.io/nepal-cultural-commons/#artifacts) | 64 museum records from Cleveland and The Met. Inspect 65 photographs at full screen, search materials and accession numbers, and follow links to museum records. |
+| [History](https://devshashwat.github.io/nepal-cultural-commons/#history) | 46 sourced accounts spanning the sixth century BCE to 2018. Select a period or step through events in order. |
+| [Living culture](https://devshashwat.github.io/nepal-cultural-commons/#culture) | 26 community profiles, 25 language and script guides, music and dance, festivals, food, crafts and places. Listen to [five music recordings](https://devshashwat.github.io/nepal-cultural-commons/#sounds) and two spoken place names or browse [the map](https://devshashwat.github.io/nepal-cultural-commons/#atlas). |
+| [Research](https://devshashwat.github.io/nepal-cultural-commons/#research) | 70 scholarly citations with DOI links and a separate guide to 21 volumes of the *Regmi Research Series* from 1969 to 1989. |
 
-```sh
-python3 ops/configure.py
-docker compose up --build -d
-docker compose ps -a
-```
+The collection is selective. Profiles and spellings still need community and specialist review. Entries present examples from particular places and sources. Avoid inferring an individual’s ethnicity from a place, language, instrument or image.
 
-The configuration command creates a private `.env` and refuses to overwrite one. Wait for `setup` to exit with status 0. Visit [the local application](http://127.0.0.1:8000/) or [the dataset index](http://127.0.0.1:8000/api/datasets/). Set `WEB_PORT` in `.env` to use another port. Start and stop with `docker compose up -d` and `docker compose stop`. Keep both named volumes. The installation includes PostgreSQL 17, PostGIS, a restricted application role and local file storage. No external map keys, cloud accounts or AI services are required.
+The homepage features Bijay Chaurasia Photography’s 2016 panorama of Boudhanath. See [image credits and licenses](NOTICE.md#homepage-and-previews) for the banner, collection tiles and social previews. No AI-generated imagery is used.
 
-For public hosting, read [deployment and restoration](docs/OPERATIONS.md) and [security](SECURITY.md) first. The local profile binds to loopback and expects a TLS reverse proxy for external use.
+## Security and privacy
 
-## Run without containers
+See the [reporting instructions and release checks](SECURITY.md). To remove saved entries and reading positions on a shared device, open **About the archive → Reading privacy**. Use HTTPS or localhost for in-browser PDF verification.
 
-Python 3.12 on Linux is the reference environment. These commands start the standalone SQLite edition. Full-text ranking, trigrams and spatial indexes require PostgreSQL.
+## Run and publish
 
-```sh
-python3 -m venv .venv
-. .venv/bin/activate
-python -m pip install -r requirements.txt
-python manage.py migrate
-python manage.py seed
-python manage.py collectstatic --noinput
-gunicorn --no-control-socket --bind 127.0.0.1:8000 --threads 4 catalog.wsgi:application
-```
+The `main` branch contains the archive source. GitHub Pages publishes the same revision from `gh-pages`. Submit changes to `main` and keep the two branches on the same commit at release time.
 
-For local editing, use `DEBUG=1 python manage.py runserver 127.0.0.1:8000` instead of Gunicorn. Django reads exported environment variables. Compose reads `.env` itself. The standalone edition generates a private local key when none is supplied.
+From the branch root, run `python3 -m http.server 3000` and open [localhost](http://localhost:3000/). JavaScript modules and JSON require a web server. The checked-in site runs without an API key, package installation or backend. External editions require internet access.
 
-## Try a complete workflow
+For GitHub Pages, choose **Settings → Pages → Deploy from a branch → gh-pages → / (root)**. Keep `.nojekyll`. The library and individual titles have static entry pages under `books/` for link previews. Existing hash links such as `#entry/Q6726202` still work.
 
-1. Search for **मादल**, then open Madal and follow its connections. Try the atlas, filter by a province and compare the result with the list.
-2. Open **Media → Audio**, listen to a pronunciation and check its source and license. Visit **Research → Datasets & API** for CSV, JSON, JSON-LD and GeoJSON.
-3. Register a pseudonym at `/register/` and propose a sourced statement on a record. Register a separate reviewer in another browser session. With an authorized operator, grant that account the reviewer role using `docker compose exec web python manage.py commons_access USERNAME reviewer` or `python manage.py commons_access USERNAME reviewer` locally.
-4. Open `/review/` as the reviewer. Review the evidence, discuss the submission and decide. Approved changes appear in the record history. A contributor cannot approve their own work. Use a disposable development database for trials and never submit fictitious records to a public instance.
+After updating a book record or cover, regenerate its preview with the slug from the book URL, for example `python3 tools/book-cards.py brown`. Omit the slug to rebuild all title previews. The script uses Python 3.10 or newer, Playwright and Chromium.
 
-Anyone can request a correction, restriction or removal at `/contribute/` without signing in. See [community protocols](DATA_ETHICS.md), [editorial roles](docs/EDITORIAL.md) and [governance](GOVERNANCE.md).
+After changing book records or the page template, run `node tools/share-pages.mjs` to refresh the homepage, library and title pages. Include the generated pages with your changes. For a fork, set `ARCHIVE_URL` to the public HTTPS base URL with a trailing slash. Run `node tools/share-pages.mjs --check` to verify the generated pages and image paths.
 
-## Develop and verify
+Run `node tools/check-security.mjs` with Node 22 or newer to validate the catalogue, local files, preview pages, reader policy and dependency checksums. Test at phone and desktop widths. Open both a local and a remote PDF, change pages and reload, find a passage in a reading edition, check a shared title link, enlarge an artifact, search for मादल, save an entry, play audio and open a map marker.
+
+### Release a reviewed change
+
+After checks pass on `main`, a maintainer can publish that exact revision from a clone of this repository. The following commands stop if the publishing branch has separate changes. Review any divergence before continuing.
 
 ```sh
-python -m pip install -r requirements-dev.txt
-ruff format --check .
-ruff check .
-mypy catalog ingestion tests
-python manage.py makemigrations --check --dry-run
-python -m ingestion.wikidata audit
-python manage.py test
+git fetch origin main gh-pages &&
+git merge-base --is-ancestor origin/gh-pages origin/main &&
+git push origin refs/remotes/origin/main:refs/heads/gh-pages
 ```
 
-Use a separate test installation for browser checks. Install Node.js with npm, then run these commands with the seeded app already running. The browser suite tests navigation, accessibility, playback, filters and both languages. `CHROMIUM` can select an installed executable.
+For a direct release from a reviewed local commit, `git push --atomic origin HEAD:main HEAD:gh-pages` updates both branches together if both updates are allowed. Check the [Pages deployment](https://github.com/devshashwat/nepal-cultural-commons/actions) after publishing.
 
-```sh
-npm install --no-save --ignore-scripts axe-core@4.14.1
-python -m playwright install chromium
-NCC_URL=http://127.0.0.1:8000 python -m tests.browser
-```
+## Earlier Django application
 
-See [CI](.github/workflows/ci.yml), [test evidence](docs/VERIFICATION.md), [architecture](ARCHITECTURE.md), [API and clients](docs/API.md), [import guide](ingestion/README.md), [contribution guide](CONTRIBUTING.md), [code of conduct](CODE_OF_CONDUCT.md), [implementation log](IMPLEMENTATION_PLAN.md) and [roadmap](ROADMAP.md).
+The complete [Nepal Cultural Commons project](https://github.com/devshashwat/nepal-cultural-commons/tree/27a03043ab755e48ff20169f6dde1a716baef277) remains available in Git history, including its bilingual interface, original data, tests and deployment instructions. GitHub Pages serves the static archive only. To explore the earlier application in a separate directory, run `git worktree add --detach ../nepal-commons-django 27a03043ab755e48ff20169f6dde1a716baef277` from a full clone.
 
-## Rights
+## Contribute
 
-Original software uses [Apache 2.0](LICENSE). Structured Wikidata facts and original open metadata use CC0. Media, maps, typography and libraries carry their own terms. Retain [rights and attribution](DATA_LICENSES.md) with redistributed copies and consult the [source registry](data/sources.json) before proposing an import.
+1. Add carefully sourced writing to [books](data/books.json), [artifacts](data/artifacts.json), [history](data/history.json), [communities](data/communities.json), [languages](data/languages.json), [music](data/music.json) or [other guides](data/guides.json). Include a stable source, local terminology, context and search tags. Preserve the names people use for themselves and acknowledge variation.
+2. Keep identifiers stable. [catalog.js](catalog.js) builds the search index, [app.js](app.js) handles navigation and playback, and [atlas.js](atlas.js) handles mapping. [library.js](library.js) routes editions to the [PDF reader](scan.js), [text and image viewer](viewer.js) or publisher.
+3. For books, verify the edition, cover source, access terms and permission to redistribute before adding a file. Check that scan sizes in bytes and page counts match the edition. Record the image type and source in `cover`. Use photographs and archival material with documented origins. Omit AI-generated imagery.
+4. Preserve the original precision of museum and event dates in `date`. Use the approximate numeric `year` for ordering. Record the creator, license, source, changes and relevant cultural permissions for media. Run `node tools/thumbnails.mjs` with ImageMagick to resize previews after adding WebP photographs.
+5. Run the checks and submit a pull request targeting `main`.
+
+For a factual correction or withdrawal, [open an issue](https://github.com/devshashwat/nepal-cultural-commons/issues/new) identifying only the public entry, without sensitive details. Ask for material to be withheld when rights or consent are uncertain. Check new releases against outstanding requests.
+
+[Apache 2.0 software license](LICENSE) · [Catalogue, media and third-party notices](NOTICE.md)

@@ -1,3 +1,0 @@
-{% load commons %}<a class="media-card" data-kind="{{ photo.kind }}" data-terms="{{ photo.terms }}" href="/media/{{ photo.pk }}/">
-{% if photo.kind == 'image' %}<img loading="lazy" src="{{ photo.file }}" alt="">{% else %}<div class="media-type">{% icon 'music' %} {{ photo.kind }}</div>{% endif %}
-<h3>{% title photo %}</h3><small>{{ photo.creator }} · {{ photo.license }}</small></a>

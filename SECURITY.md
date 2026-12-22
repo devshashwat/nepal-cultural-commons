@@ -1,26 +1,25 @@
-# Security and privacy
+# Nepal Archive security and privacy
 
-## Report privately
+This branch serves the public, read-only archive through GitHub Pages. The earlier Django application has its own [deployment guidance](https://github.com/devshashwat/nepal-cultural-commons/blob/27a03043ab755e48ff20169f6dde1a716baef277/SECURITY.md). This site has no login, upload service or server-side database.
 
-Use the repository's **Security → Report a vulnerability** if the host has enabled private reporting. Otherwise contact the installation's named operator through a verified private channel. If no such channel is available, request one without publishing any sensitive detail. Do not attach credentials, private cultural information or unredacted user data. Include the version, impact, affected route and a minimal reproduction on synthetic test data. No staffed response time is promised.
+## Reporting a security or privacy concern
 
-Cultural concerns have their own confidential process. Choose **Contribute → Request restriction** on the installation holding the record. See [ethics and withdrawal](DATA_ETHICS.md).
+Use **Security → Report a vulnerability** on GitHub if that option is available. Otherwise request a private contact channel from the repository owner without posting details. Keep security reports, personal information, screenshots of private data and unpublished cultural material out of public issues and pull requests. An ordinary factual correction can reference the public entry and its source.
 
-## Threats and boundaries
+## What a visit shares
 
-| Risk | Control | Remaining operator responsibility |
-| --- | --- | --- |
-| Unauthorized publication | Pseudonymous Django sessions, CSRF tokens, password validators, role checks, atomic decisions and a database no-self-review constraint | Verify appointments and contributor mandates offline, expire privileges and secure reviewer devices |
-| Disclosure through derived features | Explicit public queries for records, evidence, both ends of a link, media and revisions. Snapshots require CC0 and exclude TK labels. Responses recheck authorization before ETag reuse. Model input is limited to eligible published descriptions | Treat the database, exports and previously released files as different trust boundaries. Secure backups and remove superseded downstream copies |
-| Upload abuse | JPEG and PNG only, 5 MiB and 16 million pixel limits, single-file requests, fresh JPEG encoding, private original, no arbitrary remote fetch | Terminate TLS upstream, set a hard request-body cap there, cap disk usage, patch decoders, consider isolated scanning before widening intake |
-| Script, query or link injection | Escaped templates, JSON script encoding, ORM parameters, HTTPS proposal references, local script policy, anti-framing, MIME protections and CSV formula precautions | Verify references before opening them. Review approved files for consent, locations and private material |
-| Brute force and overload | Per-process minute buckets based on the peer address. Login and registration share 12 POSTs, other forms 40, API reads 120, evidence queries 10, other reads 400 | Apply client-aware gateway limits. A proxy can merge clients and extra workers multiply quotas. Restrict access to the origin. No trusted forwarded client-IP header is read |
-| Database compromise | Compose web account has no role administration, schema creation or superuser powers. Only the setup job uses database-owner credentials | Runtime can read private rows and change tables' contents. Isolate the database network, restrict operators, rotate credentials, monitor and back up |
+- GitHub Pages serves the site over HTTPS. The site uses no advertising or analytics scripts. Search, bookmarks and reading progress are handled in the browser. Other people using the same browser profile can see saved data. Like other project sites on the same GitHub Pages hostname, the archive shares a browser origin with that owner's other projects.
+- **About the archive → Reading privacy** clears this archive’s bookmarks and reading positions on the current device after confirmation. It leaves other sites’ storage and the browser’s history alone.
+- **Books → Filters → Hosted by → Nepal Archive** lists editions you can read without requesting files from another library. The entry still has optional links to external sources.
+- Opening an external edition sends a request to its host. Hosts receive the visitor’s network address and which resource was requested. Digital Himalaya and Zenodo requests omit browser credentials and the referring page. The UC Press archive uses a sandboxed frame with scripts and popups disabled. Visiting a source or following a social sharing link takes the visitor to a separate service with its own policies.
+- The site uses a document content security policy, HTTPS-only catalogue links and a no-referrer policy. GitHub Pages controls HTTP headers. HTML meta tags cannot enforce header-only features such as `frame-ancestors` or `X-Content-Type-Options`.
 
-## Deployment checklist
+## Before publishing
 
-- Start from [operations](docs/OPERATIONS.md). Set exact hosts and origins, TLS, secure cookies, private keys, least privilege and upstream limits. The standalone HTTP configuration is for local use.
-- Do not expose the repository, `.private`, media directory, dump, `.env`, development server or Docker socket through a file server. Never log request bodies, sensitive query strings, session cookies or model prompts. Review proxy and platform logging separately.
-- Use a password manager and unique passphrases. There is no built-in MFA, email verification or public recovery. Protect elevated access with an MFA-capable gateway before running a public editorial program.
-- Publish a privacy contact, review schedule and retention policy. Audit decisions and steward assignments. Database audit rows are not tamper-proof against a privileged operator. Keep any necessary offline consent records separate.
-- Run tests and a restore drill before launch. Dependency updates, independent review, penetration testing by an authorized team and continuous monitoring remain operational responsibilities.
+1. Treat everything in this branch as public, including old commits. Avoid credentials, private contact details and unpublished field notes. Check media metadata and visible details before adding files. Review publication rights and community consent separately.
+2. Run `node tools/check-security.mjs` from the branch root with Node 22 or newer. This checks the catalogue, static share pages, vendor fingerprints, policy restrictions and local PDF contents. It checks the structure of the remote PDF fingerprints offline. Verify source copies independently before changing those fingerprints.
+3. Obtain each PDF from the credited provider. Review the source, rights, size, page count and content before listing it. Run `node tools/pin-scans.mjs slug /path/to/reviewed.pdf` using the full file. Incomplete range captures are unsuitable. The script rejects empty blocks. Commit the manifest with any catalogue and file changes. Test a middle page and a late page on a phone.
+4. The reader compares each downloaded 256 KiB block against the release’s SHA-256 manifest before handing it to PDF.js. It stops if content changes. Scripts, interactive annotations and XFA forms in PDFs are inactive in this reader. A checksum identifies an edition. It cannot guarantee that an original document is safe, protect against changes to the whole site or verify third-party HTML. The reader needs HTTPS or localhost for Web Crypto.
+5. Review dependency advisories and compare vendor files against the official distribution before changing `tools/vendor-checks.json`. That file records npm package versions, archive integrity values and the SHA-256 digests of the shipped files. Leaflet's two source-map comments are omitted. Test text and image rendering, map navigation, audio and the publisher frame with the production policy enabled.
+
+Enable security notifications, private reporting and secret push protection where available. Restrict write access to trusted maintainers and protect both publishing and source branches against force pushes and deletion. Keep account two-factor authentication and recovery methods current.

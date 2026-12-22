@@ -1,0 +1,570 @@
+/* The jacket or title page is shown in its original proportions. */
+.bookstage,
+.book .cover {
+  background: linear-gradient(130deg, #e9e1d1, #f5eee2);
+}
+.bookstage .bookscan,
+.book .bookscan {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  height: 84%;
+  width: auto;
+  max-width: 84%;
+  object-fit: contain;
+  filter: drop-shadow(2px 5px 5px #2914003d);
+  transition: transform 0.22s ease;
+}
+.book .open:hover .bookscan {
+  transform: translateY(-2px);
+}
+.bookstage {
+  position: relative;
+  height: 300px;
+}
+.bookstage .bookscan {
+  height: 76%;
+  bottom: 17px;
+}
+.bookstage small {
+  position: absolute;
+  bottom: 8px;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  color: #65523d;
+}
+.tiles .book {
+  display: flex;
+  flex-direction: column;
+}
+.tiles .book .open {
+  height: auto;
+  flex: 1;
+}
+.tiles .book .copy {
+  padding-bottom: 8px;
+}
+.book .readNow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 7px;
+  font-weight: 600;
+  font-size: 15px;
+  padding: 5px 20px 14px;
+  min-height: 47px;
+  color: var(--red);
+  width: max-content;
+  max-width: 100%;
+}
+.readNow .here {
+  margin: 0;
+  font-size: inherit;
+}
+.readNow:hover {
+  text-decoration: underline;
+}
+.bookMeta {
+  display: block;
+  font-size: 13px;
+  color: #686358;
+  margin-top: 6px;
+  overflow-wrap: anywhere;
+}
+.book .copy h3 {
+  font-size: 24px;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.book .copy p {
+  font-size: 14px;
+}
+.book .copy h3:lang(ne),
+.details-book h2:lang(ne) {
+  line-height: 1.38;
+  letter-spacing: 0;
+}
+.list .book .open {
+  padding-bottom: 1px;
+}
+.list .book .readNow {
+  margin-left: 140px;
+  padding: 5px 0 12px;
+  min-height: 44px;
+}
+.list .book h3 {
+  display: block;
+}
+#content.books {
+  padding-top: 36px;
+}
+.shelfNote {
+  display: flex;
+  align-items: center;
+  gap: 10px 20px;
+  margin-top: 7px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.shelfNote p {
+  color: var(--muted);
+  font-size: 16px;
+}
+.shelfNote b {
+  font-weight: 600;
+  color: var(--ink);
+}
+.shelfNote button,
+footer button {
+  min-height: 44px;
+  font-size: 15px;
+  font-weight: 570;
+  color: var(--red);
+}
+.shelfNote button:hover,
+footer button:hover {
+  text-decoration: underline;
+}
+.books .localbar {
+  margin-top: 12px;
+}
+#content.books .localbar .smallsearch {
+  max-width: none;
+}
+.books #categories {
+  margin: 14px 0 20px;
+  padding-block: 6px;
+  display: flex;
+  overflow-x: auto;
+  flex-wrap: nowrap;
+  scrollbar-width: thin;
+}
+.seriesLinks {
+  max-width: 850px;
+  margin: 24px 0;
+}
+.seriesLinks summary {
+  color: var(--red);
+  min-height: 40px;
+  font-weight: 580;
+}
+.seriesLinks h3 {
+  font-size: 22px;
+  margin: 12px 0 6px;
+}
+.seriesLinks article {
+  border-top: 1px solid var(--line);
+  padding: 8px 0 16px;
+}
+.seriesLinks > p {
+  margin-bottom: 15px;
+}
+.seriesLinks p {
+  font-size: 15px;
+  color: var(--muted);
+}
+.chapters ol {
+  padding-left: 23px;
+}
+.chapters li {
+  margin-bottom: 14px;
+}
+.story .editionNote {
+  font-size: 14px;
+  color: #61594e;
+}
+#sharing {
+  padding: 32px;
+  width: min(94%, 460px);
+}
+#sharing h2 {
+  font-size: 30px;
+  margin: 8px 0 24px;
+}
+#sharing button.close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 44px;
+  height: 44px;
+}
+#sharing .shareOptions {
+  display: grid;
+  gap: 9px;
+}
+.shareOptions > * {
+  display: flex;
+  justify-content: space-between;
+  padding: 13px 18px;
+  align-items: center;
+  border-radius: 8px;
+}
+.shareOptions a {
+  background: #232122;
+  color: #fff;
+}
+.shareOptions .liShare {
+  background: #115e97;
+}
+.shareOptions button {
+  border: 1px solid var(--line);
+  color: var(--red);
+}
+.shareOptions a:hover {
+  filter: brightness(1.15);
+}
+#sharing input {
+  margin-top: 16px;
+  padding: 9px;
+  border: 0;
+  color: var(--muted);
+  font-size: 15px;
+  width: 100%;
+  background: transparent;
+}
+#reader.facsimile {
+  width: min(1050px, 98%);
+  height: 96dvh;
+  max-height: 100dvh;
+  overflow: hidden;
+}
+.volumeTop,
+.scanTools,
+.pager,
+.pager label,
+.pager form,
+.readerSource {
+  display: flex;
+  align-items: center;
+}
+.volumeTop {
+  padding: 5px 12px 5px 22px;
+  gap: 16px;
+  min-height: 56px;
+}
+.volumeTop strong {
+  font: 560 20px/1.26 var(--serif);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.readerSource {
+  gap: 4px;
+  color: var(--red);
+  font-size: 14px;
+  min-height: 44px;
+  margin-left: auto;
+}
+.volumeTop button,
+.scanTools button,
+.pager button {
+  min-width: 44px;
+  height: 44px;
+  touch-action: manipulation;
+  flex-shrink: 0;
+}
+.scanArea {
+  display: flex;
+  position: relative;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+.scanArea iframe {
+  border: 0;
+  height: 100%;
+  width: 100%;
+  background: white;
+}
+.scanTools {
+  border-block: 1px solid var(--line);
+  padding: 2px 14px;
+  gap: 4px;
+}
+.scanTools .divider {
+  height: 19px;
+  width: 1px;
+  background: var(--line);
+  margin: 0 10px;
+}
+.scanTools small {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 14px;
+}
+.scanTools button {
+  border-radius: 8px;
+  font-size: 15px;
+}
+.scanTools [data-increase],
+.scanTools [data-decrease] {
+  font-size: 23px;
+}
+.scanTools [data-fit] {
+  width: 68px;
+  font-variant-numeric: tabular-nums;
+}
+.scanArea button:disabled {
+  color: #867f72;
+  opacity: 0.6;
+  cursor: default;
+}
+.scanTools button:not(:disabled):hover,
+.pager button:not(:disabled):hover {
+  background: #eee4d7;
+}
+.scanFrame {
+  overflow: auto;
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  overscroll-behavior: contain;
+  background: #dfdcd4;
+  padding: 6px 0;
+  scrollbar-gutter: stable;
+  touch-action: pan-x pan-y pinch-zoom;
+}
+.scanFrame canvas {
+  display: block;
+  margin: auto;
+  box-shadow: 0 1px 4px #120d0120;
+}
+.scanFrame:focus-visible {
+  outline-offset: -3px;
+}
+.scanStatus {
+  box-shadow: 0 4px 12px #2a1c1314;
+  border: 1px solid var(--line);
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--paper);
+  padding: 15px 20px;
+  text-align: center;
+  border-radius: 12px;
+  max-width: 88%;
+  width: max-content;
+}
+.scanStatus button,
+.scanStatus a {
+  display: flex;
+  min-height: 44px;
+  margin: 6px auto auto;
+  color: var(--red);
+  justify-content: center;
+}
+.pager {
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 14px;
+  border-top: 1px solid var(--line);
+  font-size: 15px;
+  flex-wrap: nowrap;
+}
+.pager button {
+  border-radius: 8px;
+  padding: 0 9px;
+  color: var(--red);
+  font-weight: 600;
+  gap: 6px;
+}
+.pager label,
+.pager form {
+  gap: 7px;
+}
+.pager input {
+  width: 64px;
+  text-align: center;
+  height: 42px;
+  border-radius: 8px;
+  border: 1px solid #c6bfb6;
+  background: #fff;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+.screenText {
+  position: absolute;
+  left: 0;
+  top: 0;
+  clip-path: inset(50%);
+  height: 1px;
+  width: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+@media (max-width: 760px) {
+  .book .readNow {
+    font-size: 14px;
+    padding-left: 15px;
+  }
+  .book .copy h3 {
+    font-size: 20px;
+  }
+  #content.books {
+    padding-top: 23px;
+  }
+  .shelfNote {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+    margin: 9px 0 12px;
+  }
+  .shelfNote p {
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  .shelfNote button {
+    font-size: 0;
+    width: 44px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    gap: 0;
+  }
+  .shelfNote button svg {
+    width: 19px;
+    height: 19px;
+  }
+  .books #categories {
+    margin: 0 -4.8% 10px 0;
+    scrollbar-width: none;
+  }
+  #reader.facsimile {
+    max-height: 100dvh;
+    width: 100%;
+    height: 100dvh;
+    border-radius: 0;
+  }
+  .volumeTop {
+    gap: 8px;
+    padding-inline: 14px 4px;
+  }
+  .volumeTop strong {
+    font-size: 16px;
+  }
+  .readerSource {
+    font-size: 13px;
+  }
+  .scanTools {
+    gap: 1px;
+    padding-inline: 5px 14px;
+  }
+  .scanTools .divider {
+    margin: 0 4px;
+  }
+  .scanTools small {
+    max-width: 34%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 12px;
+  }
+  .scanFrame {
+    scrollbar-gutter: auto;
+  }
+  .pager {
+    padding: 5px 8px;
+  }
+  .pager form {
+    font-size: 14px;
+  }
+  #sharing {
+    padding: 27px 19px 19px;
+  }
+}
+@media (max-width: 650px) {
+  .list .book .readNow {
+    margin-left: 90px;
+  }
+  .bookstage {
+    height: 242px;
+  }
+  .bookstage .bookscan {
+    height: 74%;
+  }
+  .pager button span,
+  .scanTools button span {
+    display: none;
+  }
+  .scanTools [data-fit] {
+    width: 53px;
+  }
+  .scanTools small {
+    max-width: 30%;
+  }
+  .pager input {
+    width: 54px;
+  }
+  .pager button {
+    padding: 0;
+  }
+  .bookMeta {
+    font-size: 12px;
+  }
+}
+@media (max-width: 470px) {
+  .book .readNow {
+    font-size: 13px;
+    line-height: 1.25;
+    padding: 6px 10px 10px 11px;
+    gap: 5px;
+  }
+  .book .readNow .here {
+    text-align: left;
+  }
+  .book .bookscan {
+    max-width: 74%;
+    height: 79%;
+  }
+  .book .copy .kicker {
+    overflow-wrap: anywhere;
+  }
+  .book .cover .bookscan {
+    right: 6%;
+  }
+}
+@media (max-height: 500px) {
+  #reader.facsimile {
+    height: 100dvh;
+  }
+  .scanArea .scanTools {
+    position: absolute;
+    top: -52px;
+    right: 151px;
+    border: none;
+    padding: 0;
+  }
+  .scanTools small,
+  .scanTools .divider,
+  .scanTools [data-first] {
+    display: none;
+  }
+  .volumeTop strong {
+    max-width: calc(100% - 320px);
+    font-size: 14px;
+    -webkit-line-clamp: 2;
+  }
+  .pager {
+    padding-block: 1px;
+  }
+}
+
+@media (min-width: 900px) {
+  .books .tiles .book .cover {
+    aspect-ratio: 1.42;
+  }
+  .books .tiles .book .copy {
+    padding-top: 16px;
+  }
+  .books .tiles .book .copy h3 {
+    font-size: 23px;
+  }
+}
+.details-book .storyfoot {
+  flex-wrap: wrap;
+}

@@ -19,9 +19,17 @@ The [shelf images](assets/covers) identify the editions in the catalogue. Each b
 
 The reader requests 110 PDFs directly from Digital Himalaya’s collection storage and Zenodo. It also displays three [University of California Press web editions](https://publishing.cdlib.org/). Consult the linked sources for permissions, including any restrictions in the printed edition. The Mother Tongue Pipal Pustak titles follow [Digital Himalaya’s English catalogue](https://www.digitalhimalaya.com/collections/journals/mtpp/). The scans retain the original languages. The separate [Regmi Research Series guide](data/regmi.json) links to Digital Himalaya scans for private study. Later volumes restrict public sale, distribution and display.
 
-### PDFs included in this repository
+### Community reading pages
 
-The [library directory](library) contains 35 PDFs. The accompanying catalogue links to the sources and records reuse terms under `rights` and, where available, `licenseUrl`. The following credits apply to the supplied editions.
+Five single-page PDFs under `library/excerpt-*` are extracts from the following [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) editions. Only the cited text pages are included. Page content is unchanged. The archive removed links and annotations and added attribution metadata.
+
+- © 2026 Anna Stirr, Mason Brown, Hikmat Khadka and Lochan Rijal, acting as trustees for members of the Jyamrung and Sankhu Sohraghar communities. Anna Stirr, Mason Brown, Hikmat Khadka and Lochan Rijal (eds), [Music and Dances from Central Nepal: The Works of Subi Shah. Volume I](https://doi.org/10.11647/OBP.0246). Cambridge, UK, Open Book Publishers, 2026. Pages 12, 76 and 299. The text license does not cover all illustrations.
+- Janak Rai and Uddhav Sigdel, [Religions in Nepal](https://zenodo.org/records/15734539), National Statistics Office, Nepal, 2025, page 74.
+- Mayanath Ghimire, [Effect of Disaster on 3–5 Years Tharu Children’s Nutrition Status in West Terai Area of Nepal](https://zenodo.org/records/14859825), 2025, page 70.
+
+### Full PDFs included in this repository
+
+The [library directory](library) contains 35 full PDFs. The accompanying catalogue links to the sources and records reuse terms under `rights` and, where available, `licenseUrl`. The following credits apply to the supplied editions.
 
 - **25 historical volumes** from the Internet Archive are in the public domain in the United States. The Wellcome Library marks both volumes of *Sketches from Nipal* with the [Public Domain Mark](https://creativecommons.org/publicdomain/mark/1.0/). The Google Books scans of Lévi’s first two volumes and both Thomas Smith volumes retain the digitizer’s requests for attribution and noncommercial use.
 - Mark Turin, [*Linguistic Diversity and the Preservation of Endangered Languages*](https://zenodo.org/records/3940851), Kathmandu, © 2007 International Centre for Integrated Mountain Development (ICIMOD). Reproduced here for educational use with acknowledgement. The copyright page permits educational or non-profit reproduction with credit and requires prior written permission from ICIMOD for resale or other commercial use.

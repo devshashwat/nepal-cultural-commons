@@ -1,7 +1,14 @@
-import { openTool, handleToolNavigation } from './dialogs.js?v=secure1'
-import { inspectImage } from './viewer.js?v=secure1'
-import { readVolume, shareURL, shareDialog, currentRoute, routeURL } from './library.js?v=secure2'
-import { getArchive, normalize, topics } from './catalog.js?v=secure1'
+import { openTool, handleToolNavigation } from './dialogs.js?v=notes1'
+import { inspectImage } from './viewer.js?v=notes1'
+import {
+  readVolume,
+  shareURL,
+  shareDialog,
+  currentRoute,
+  routeURL,
+  scanURL,
+} from './library.js?v=notes1'
+import { getArchive, normalize, topics } from './catalog.js?v=notes1'
 
 const $ = (s) => document.querySelector(s)
 const $$ = (s) => Array.from(document.querySelectorAll(s))
@@ -292,6 +299,93 @@ function db() {
           : !key || key === 'all' || r.category === key,
   )
 }
+function readingPath(community) {
+  return '#readings/' + community.title.toLowerCase().replaceAll(' ', '-')
+}
+function readingPromo() {
+  const count = archive.records.filter((r) => r.category === 'community' && r.readings).length
+  const covers = ['newars', 'puma', 'brown']
+    .map((slug) => `<img alt="" loading="lazy" src="${escape(record('book-' + slug).cover.file)}">`)
+    .join('')
+  return `<a class="readingPromo" href="#readings">
+    <span class="readingStack">${covers}</span>
+    <span><small>From the reading room</small><strong>Community readings</strong>
+    <span>Explore ${count} communities through the pages of the archive.</span></span>
+    <span class="readingArrow">${icon('arrow-right', 23)}</span></a>`
+}
+function readingCard(c) {
+  const book = record('book-' + c.book)
+  const locator = c.page ? 'p. ' + c.page : c.section
+  return `<div class="passage">
+   <a class="passageEdition" href="#entry/${book.id}">
+     <img src="${escape(book.cover.file)}" alt="" loading="lazy">
+     <span><strong>${escape(book.title)}</strong>
+     <span>${escape(c.by || book.authors.join(', '))} · ${book.year}</span></span>
+   </a>
+   <p>${escape(c.note)}</p>
+   <a class="scanJump" href="${escape(scanURL(book, c.scan))}" data-edition="${book.id}" data-scan="${c.scan}"
+    aria-label="${escape('Open ' + locator + ' · scan ' + c.scan + ' of ' + book.title)}">${icon('book-open', 17)}${escape(locator)} · Scan ${c.scan}${icon('arrow-right', 16)}</a>
+   <small class="pageSource">${c.copyBytes ? 'Page copy · ' + link('CC BY 4.0', book.licenseUrl) : escape(hosts[readingHost(book)])}</small>
+   </div>`
+}
+function readingNote(note, community) {
+  const other = note.communities.filter((id) => id !== community.id)
+  return `<article class="readingNote">
+    <h3>${escape(note.title)}</h3>
+    <p>${escape(note.finding)}</p>
+    <div class="passages">${note.citations.map(readingCard).join('')}</div>
+    <div class="readingFoot">
+    ${other.map((id) => `<a href="#entry/${id}">Also in ${escape(record(id).title)} ${icon('arrow-right', 14)}</a>`).join('')}
+    ${link('Suggest a correction', github + '/issues/new?title=' + encodeURIComponent('Reading · ' + note.title) + '&body=' + encodeURIComponent('Reading: ' + routeURL(readingPath(community)) + '\n\nSuggested change:\n\nSource and page:\n'))}</div>
+  </article>`
+}
+function profileReadings(r) {
+  if (!r.readings) return ''
+  if (r.category === 'book') {
+    return `<section class="citedIn"><h3>Community readings citing this edition</h3>
+     ${r.readings
+       .map((note) => {
+         const citation = note.citations.find((c) => 'book-' + c.book === r.id)
+         const groups = note.communities.map(record)
+         return `<a href="${readingPath(groups[0])}"><span>${escape(groups.map((g) => g.title).join(' & '))} · ${escape(citation.section || 'p. ' + citation.page)}</span>${escape(note.title)} ${icon('arrow-right', 16)}</a>`
+       })
+       .join('')}</section>`
+  }
+  return `<section class="profileNotes"><a class="readingMore" href="${readingPath(r)}">${icon('book-open', 17)} Community readings ${icon('arrow-right', 16)}</a>
+    <p>Compare the passages below. Each citation opens the scan without changing your saved place.</p>
+    ${r.readings.map((n) => readingNote(n, r)).join('')}</section>`
+}
+function communityReadings() {
+  const communities = archive.records
+    .filter((r) => r.category === 'community' && r.readings)
+    .sort((a, b) => a.title.localeCompare(b.title, 'en'))
+  const group =
+    communities.find((r) => readingPath(r) === currentRoute()) || record('community-rai')
+  const citations = archive.readings.flatMap((n) => n.citations)
+  const editions = new Set(citations.map((c) => c.book))
+  const pages = new Set(citations.map((c) => c.book + '/' + c.scan))
+  document.title = group.title + ' · Community readings · Nepal Archive'
+  main.innerHTML = `<div class="readingIntro">
+    <small>From the reading room</small>
+    <h1>Community readings</h1>
+    <p>Choose a community, compare two accounts and open the pages they come from.</p>
+    <details><summary>How we compared ${pages.size} pages from ${editions.size} works</summary>
+      <p>These ${archive.readings.length} readings cover selected passages. Each compares at least two works. The notes under each title explain which details come from that page. Authors may draw on earlier accounts or disagree. A description of one village or time can’t speak for a whole community.</p>
+      <p>Page numbers follow the cited edition. Scan numbers count every image, including covers. Opening a citation leaves your reading place unchanged. You can suggest a correction with a source and page through GitHub.</p>
+    </details>
+  </div>
+  <nav class="readingChoices" aria-label="Community readings">${communities
+    .map(
+      (r) =>
+        `<a href="${readingPath(r)}" ${group === r ? 'aria-current="page"' : ''}>${escape(r.title)}</a>`,
+    )
+    .join('')}</nav>
+  <section class="readingGroup">
+    <div class="readingHead"><h2>${escape(group.title)} <span lang="ne">${escape(group.ne)}</span></h2>
+      <a href="#entry/${group.id}">View profile ${icon('arrow-right', 16)}</a></div>
+    ${group.readings.map((note) => readingNote(note, group)).join('')}
+  </section>`
+}
 function homepage() {
   const collections = [
     ['books', 'Books', 'thumbs/cma-133068.webp', 'book-open'],
@@ -328,6 +422,7 @@ function homepage() {
   main.innerHTML = `<section id="welcome">
  <div class="shelfTitle"><h2>Explore collections</h2><a href="#all">View all entries ${icon('arrow-right', 18)}</a></div>
  <div class="portals">${tiles}</div>
+ ${readingPromo()}
  <div class="shelfTitle features"><h2>Archive highlights</h2><div class="arrows"><button aria-label="Previous highlights" id="prev">${icon('arrow-left')}</button><button aria-label="Next highlights" id="next">${icon('arrow-right')}</button></div></div>
  <div class="tiles shelf">${spotlight.map(card).join('')}</div>
  <div class="feature"><div><span class="eyebrow"><span></span>Sound library</span><h2>Listen to Nepal</h2><p>Hear Balaram Gandarbha play the sarangi, then follow a flute procession through Lalitpur.</p><div id="preview"></div><a href="#sounds">Explore all recordings ${icon('arrow-right')}</a></div><a class="instrument" href="#entry/Q7423131"><img src="data/media/sarangi.webp" loading="lazy" alt="A Nepali sarangi photographed by Bishwo Ghimire"><span>About the sarangi ${icon('arrow-up-right', 16)}</span></a></div>
@@ -418,6 +513,7 @@ function controls(back) {
  <div class="actions"><button id="filter" aria-label="Filters" aria-haspopup="dialog">${icon('filters', 18)} <span>Filters</span></button>
  ${page === 'history' ? '' : `<div class="layout"><button data-view="tiles" title="Grid view" aria-label="Grid view">${icon('tiles', 18)}</button><button data-view="list" title="List view" aria-label="List view">${icon('list', 20)}</button></div>`}
  </div></div>
+ ${['books', 'culture'].includes(page) ? `<a href="#readings" class="readingMore">${icon('book-open', 17)} Community readings ${icon('arrow-right', 16)}</a>` : ''}
  ${page === 'books' ? `<div class="shelfNote"><p><b>${db().filter((r) => r.reader).length} titles open here</b>, including ${db().filter((r) => r.kind === 'Community book').length} community books and ${db().filter((r) => r.kind === 'Journal issue').length} journal issues.</p><button data-share="books" aria-label="Share library">${icon('share-2', 17)} Share library</button></div>` : page === 'research' ? seriesLinks() : ''}
  ${
    explore
@@ -696,6 +792,7 @@ function showEntry(r) {
     ?.map((c) => `<li>${link(c.predicate, c.url)} · ${escape(c.value)}</li>`)
     .join('')
   entry.className = 'details-' + r.category
+  entry.dataset.entryId = r.id
   entry.innerHTML = `<div class="dialogtools">
  ${modalDepth > 1 ? `<button class="previousRecord" aria-label="Back to previous entry">${icon('arrow-left')} Back</button>` : '<span class="recordBrand">Nepal Archive</span>'}
  <button id="sendRecord" aria-label="${navigator.share ? 'Share entry' : 'Copy entry link'}">${icon(navigator.share ? 'share-2' : 'link-2')}</button>
@@ -709,6 +806,7 @@ function showEntry(r) {
  ${r.region ? `<p class="location">${icon('map-pin', 16)} ${escape(r.region)}</p>` : ''}
  <p>${escape(r.description)}</p>
  ${r.descriptionNe ? `<p lang="ne">${escape(r.descriptionNe)}</p>` : ''}
+ ${profileReadings(r)}
  ${r.audio ? sound(r.audio) : ''}
  ${r.doi ? `<p class="read"> ${link('Open article on the journal website', 'https://doi.org/' + r.doi)}</p>` : ''}
  ${others.map((m, i) => `<figure><button data-enlarge="${i + 1}" aria-label="Enlarge ${escape(m.description)}"><img src="${escape(m.file)}" alt="${escape(m.description)}"></button><figcaption>${escape(m.description)}</figcaption></figure>`).join('')}
@@ -840,7 +938,12 @@ function sources() {
 }
 
 function saveBrowse() {
-  if (!page || entry.open || history.state?.tool || (currentRoute().slice(1) || 'explore') !== page)
+  if (
+    !page ||
+    entry.open ||
+    history.state?.tool ||
+    (currentRoute().slice(1).split('/')[0] || 'explore') !== page
+  )
     return
   const browse = {
     page,
@@ -889,6 +992,7 @@ function restoreBrowse() {
   }
 }
 function pageTitle() {
+  if (page === 'readings') return 'Community readings · Nepal Archive'
   const title =
     libraryNames[page]?.[1] ||
     { atlas: 'Cultural map', sounds: 'Sound library', about: 'About', sources: 'Source directory' }[
@@ -905,7 +1009,10 @@ function basePage(r) {
   return { book: 'books', artifact: 'artifacts', history: 'history' }[r.category] || 'all'
 }
 async function route() {
-  if (handleToolNavigation()) {
+  if (
+    handleToolNavigation() &&
+    (!entry.open || currentRoute() === '#entry/' + entry.dataset.entryId)
+  ) {
     saveBrowse()
     return
   }
@@ -914,7 +1021,21 @@ async function route() {
   const path = currentRoute().slice(1)
   const entryPath = path === 'entry' || path.startsWith('entry/')
   const item = entryPath ? record(path.slice(6)) : undefined
-  const target = entryPath && !item ? 'explore' : path
+  const target = entryPath && !item ? 'explore' : path.startsWith('readings/') ? 'readings' : path
+  const scanParam = new URLSearchParams(location.search).get('scan')
+  const scan =
+    !location.hash &&
+    item?.scan &&
+    /^[1-9]\d{0,3}$/.test(scanParam) &&
+    Number(scanParam) <= item.scan.pages
+      ? Number(scanParam)
+      : null
+  if (scan && page && history.state?.citationFrom) {
+    readVolume(item, icon, scan)
+    return
+  }
+  if (item && scanParam !== null && !history.state?.citationFrom)
+    history.replaceState(history.state, '', shareURL(item))
   if (location.hash && (target === 'books' || item?.category === 'book')) {
     history.replaceState(history.state, '', routeURL(location.hash))
   } else if (entryPath && !item) {
@@ -926,6 +1047,7 @@ async function route() {
   if (item && page) {
     stop()
     showEntry(item)
+    if (scan) readVolume(item, icon, scan)
     return
   }
   if (entry.open) {
@@ -933,7 +1055,7 @@ async function route() {
     entry.close()
     focusFrom?.focus?.({ preventScroll: true })
     document.title = pageTitle()
-    if (page === (target || 'explore')) {
+    if (page === (target || 'explore') && page !== 'readings') {
       syncTime()
       return
     }
@@ -942,7 +1064,9 @@ async function route() {
   atlasCleanup = null
   page = item
     ? basePage(item)
-    : [...Object.keys(libraryNames), 'atlas', 'sounds', 'about', 'sources'].includes(target)
+    : [...Object.keys(libraryNames), 'atlas', 'sounds', 'about', 'sources', 'readings'].includes(
+          target,
+        )
       ? target
       : 'explore'
   const back = restoreBrowse()
@@ -968,18 +1092,20 @@ async function route() {
     if (query.value) homeSearch()
   } else if (page === 'atlas') {
     main.innerHTML = '<p class="loading">Loading the map…</p>'
-    const { renderAtlas } = await import('./atlas.js?v=secure1')
+    const { renderAtlas } = await import('./atlas.js?v=notes1')
     if (page === 'atlas') atlasCleanup = renderAtlas(main, archive.records)
     else return
   } else if (page === 'sounds') sounds()
   else if (page === 'about') about()
   else if (page === 'sources') sources()
+  else if (page === 'readings') communityReadings()
   else controls(back)
   if (back) {
     if ($('#categories')) $('#categories').scrollLeft = back.topics
     window.scrollTo(0, back.y)
   }
   if (item) showEntry(item)
+  if (scan) readVolume(item, icon, scan)
 }
 
 function closeEntry() {
@@ -1033,6 +1159,12 @@ document.addEventListener('click', (e) => {
     return
   }
   const a = e.target.closest('a')
+  if (a?.dataset.scan && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+    e.preventDefault()
+    saveBrowse()
+    readVolume(record(a.dataset.edition), icon, Number(a.dataset.scan))
+    return
+  }
   if (
     a &&
     a.getAttribute('href')?.startsWith('#entry/') &&

@@ -1,14 +1,41 @@
 import { checkPlate } from './safety.js'
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync, statSync } from 'node:fs'
-import { getArchive, normalize } from './catalog.js'
+import { getArchive, indexReadings, normalize } from './catalog.js'
 
 globalThis.fetch = async (path) => ({
   ok: true,
   json: () => JSON.parse(readFileSync(path.split('?')[0], 'utf8')),
 })
-const { records, images, clips } = await getArchive()
+const { records, images, clips, readings } = await getArchive()
 assert.equal(new Set(records.map((r) => r.id)).size, records.length)
+const profiles = records.filter((r) => r.category === 'community' && r.readings)
+for (const name of ['Gurung', 'Limbu', 'Magar', 'Newar', 'Rai', 'Sherpa', 'Tamang', 'Tharu']) {
+  const profile = profiles.find((r) => r.title === name)
+  assert.ok(profile?.readings.length >= 2, name)
+  for (const note of profile.readings) {
+    assert.ok(profile.search.includes(normalize(note.title)), note.id)
+    const sources = new Set()
+    for (const c of note.citations) {
+      const book = records.find((r) => r.id === 'book-' + c.book)
+      assert.ok(book.readings.includes(note))
+      sources.add(book.scan.url)
+    }
+    assert.ok(sources.size >= 2, note.id)
+  }
+}
+const sample = readings[0]
+const [first, second] = sample.citations
+for (const invalid of [
+  { communities: ['no-such-profile'] },
+  { citations: [first] },
+  { citations: [first, first] },
+  { citations: [first, { ...second, scan: 999999 }] },
+  { citations: [first, { ...second, page: 0 }] },
+  { citations: [first, { ...second, book: '../unknown' }] },
+])
+  assert.throws(() => indexReadings(records, [{ ...sample, ...invalid }]))
+console.log(profiles.length, 'profiles and', readings.length, 'cross-source readings checked.')
 const plates = new Set()
 const originals = new Set(images.map((m) => m.file))
 const names = new Set()

@@ -2,10 +2,16 @@
 // Keep each tool's state out of the permanent, shareable record URL.
 const layers = []
 
-export function openTool(dialog) {
-  const layer = { dialog, address: location.href }
+export function openTool(dialog, address = location.href) {
+  // A citation can put the scan URL in the address bar above a community profile.
+  // Forward navigation restores that layer without adding another history entry.
+  const restored = history.state?.citationFrom
+  const layer = { dialog, address, from: restored || location.href }
   layers.push(layer)
-  history.pushState({ ...history.state, tool: layers.length }, '')
+  const state = { ...history.state, tool: layers.length }
+  if (address !== layer.from) state.citationFrom = layer.from
+  if (restored) history.replaceState(state, '', address)
+  else history.pushState(state, '', address)
   dialog.showModal()
   dialog.onclose = () => {
     if (layers.at(-1) === layer && !dialog.open && location.href === layer.address) history.back()
@@ -16,7 +22,7 @@ export function handleToolNavigation() {
   const layer = layers.at(-1)
   const stored = history.state?.tool
   const level = Number.isSafeInteger(stored) && stored > 0 && stored <= layers.length ? stored : 0
-  if (layer && layer.address === location.href && level < layers.length) {
+  if (layer && layer.from === location.href && level < layers.length) {
     while (layers.length > level) layers.pop().dialog.close()
     return true
   }

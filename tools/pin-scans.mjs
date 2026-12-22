@@ -59,6 +59,14 @@ for (const book of catalogue) {
   if (url.startsWith('library/')) assert.deepEqual(checksums(url, size), pins[url], book.id)
   sorted[url] = pins[url]
 }
+const citations = JSON.parse(readFileSync('data/readings.json', 'utf8')).flatMap((n) => n.citations)
+for (const c of citations.filter((ref) => ref.copyBytes)) {
+  assert.match(c.book, /^[a-z0-9-]+$/)
+  assert.ok(Number.isSafeInteger(c.scan) && c.scan > 0)
+  const url = 'library/excerpt-' + c.book + '-' + c.scan + '.pdf'
+  assert.deepEqual(checksums(url, c.copyBytes), pins[url], url)
+  sorted[url] = pins[url]
+}
 const output = JSON.stringify(sorted, null, 2) + '\n'
 if (check) assert.ok(readFileSync(manifest, 'utf8') === output, 'Review the PDF manifest')
 else writeFileSync(manifest, output)

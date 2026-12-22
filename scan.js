@@ -12,7 +12,7 @@ let manifest
 
 async function getManifest() {
   // Share a single in-flight request across books. A failed download can be retried.
-  manifest ??= fetch(new URL('./data/scan-checks.json?v=secure1', import.meta.url), {
+  manifest ??= fetch(new URL('./data/scan-checks.json?v=notes1', import.meta.url), {
     credentials: 'omit',
     redirect: 'error',
     signal: AbortSignal.timeout(30000),
@@ -155,8 +155,12 @@ export async function openPdf(scan, signal, fail) {
 }
 
 const clamp = (v, min, max) => Math.max(min, Math.min(v, max))
-export async function showScan(reader, r, icons) {
+export async function showScan(reader, r, icons, startScan) {
   const scan = r.scan
+  // A licensed single-page extract opens locally. Only fetch the rest of the
+  // source edition if the reader decides to move beyond that page.
+  const copy = r.pageCopies?.[startScan]
+  let inCopy = Boolean(copy)
   const key = 'nepal.read.' + r.id
   const $ = (s) => reader.querySelector(s)
   const controller = new AbortController()
@@ -167,11 +171,11 @@ export async function showScan(reader, r, icons) {
     resizeTimer,
     requestId = 0,
     // Start at the first identified cover or title page after blank flyleaves.
-    pageNumber = scan.startPage || r.cover?.page || 1,
+    pageNumber = startScan || scan.startPage || r.cover?.page || 1,
     zoom = 1,
     currentPage
   try {
-    const saved = JSON.parse(localStorage.getItem(key))
+    const saved = !startScan && JSON.parse(localStorage.getItem(key))
     if (Number.isInteger(saved?.page)) pageNumber = clamp(saved.page, 1, scan.pages)
     if (Number.isFinite(saved?.zoom)) zoom = clamp(saved.zoom, 1, 3.5)
   } catch {}
@@ -240,10 +244,14 @@ export async function showScan(reader, r, icons) {
     if (mismatch) source.href = r.sources[0].url
     status.textContent = mismatch
       ? 'This file does not match the archived edition. Reading stopped. '
-      : 'Could not load this scan from ' + provider + '. '
+      : 'Could not load scan ' +
+        pageNumber +
+        ' from ' +
+        (inCopy ? 'Nepal Archive' : provider) +
+        '. '
     const again = document.createElement('button')
-    again.textContent = 'Retry'
-    again.onclick = () => showScan(reader, r, icons)
+    again.textContent = copy && !inCopy ? 'Return to scan ' + startScan : 'Retry'
+    again.onclick = () => showScan(reader, r, icons, startScan)
     const direct = source.cloneNode(true)
     direct.textContent = mismatch ? 'View source record' : 'Open source edition'
     status.append(again, direct)
@@ -255,20 +263,21 @@ export async function showScan(reader, r, icons) {
     clearTimeout(resizeTimer)
     resizeTimer = setTimeout(() => draw(pageNumber, true), 160)
   })
-  reader.addEventListener(
-    'close',
-    () => {
-      observer.disconnect()
-      dispose()
-    },
-    { once: true },
-  )
+  reader.addEventListener('close', function cleanup() {
+    if (reader.open && host.isConnected) return
+    reader.removeEventListener('close', cleanup)
+    dispose()
+  })
   signal.addEventListener('abort', () => observer.disconnect())
-  $('.scanTools small').textContent = provider
+  $('.scanTools small').textContent = copy
+    ? 'Page copy · CC BY 4.0'
+    : startScan
+      ? 'Cited scan ' + startScan + ' · ' + provider
+      : provider
   loading('Opening the scan…')
   async function draw(n, keep = false) {
     if (!doc || signal.aborted) return
-    n = clamp(n, 1, doc.numPages)
+    n = clamp(n, 1, scan.pages)
     const id = ++requestId
     renderTask?.cancel()
     const top = frame.scrollTop / Math.max(1, frame.scrollHeight)
@@ -277,7 +286,17 @@ export async function showScan(reader, r, icons) {
     pageNumber = n
     refresh()
     try {
-      const p = await doc.getPage(n)
+      if (inCopy && n !== startScan) {
+        inCopy = false
+        lock()
+        doc = null
+        $('.scanTools small').textContent = provider
+        loading('Opening the full edition from ' + provider + '…')
+        doc = await openPdf(scan, signal, fail)
+        if (signal.aborted) return
+        refresh()
+      }
+      const p = await doc.getPage(inCopy ? 1 : n)
       if (id !== requestId || signal.aborted) return
       const natural = p.getViewport({ scale: 1 })
       const width = Math.floor(Math.min(frame.clientWidth - 12, 920) * zoom)
@@ -296,7 +315,7 @@ export async function showScan(reader, r, icons) {
       canvas.height = Math.floor(viewport.height)
       canvas.style.width = width + 'px'
       canvas.setAttribute('role', 'img')
-      canvas.setAttribute('aria-label', r.title + ', scan ' + n + ' of ' + doc.numPages)
+      canvas.setAttribute('aria-label', r.title + ', scan ' + n + ' of ' + scan.pages)
       renderTask = p.render({ canvas, viewport, background: 'white', annotationMode: 0 })
       await renderTask.promise
       if (id !== requestId || signal.aborted) return
@@ -309,7 +328,7 @@ export async function showScan(reader, r, icons) {
       clearTimeout(timer)
       status.hidden = true
       try {
-        localStorage.setItem(key, JSON.stringify({ page: n, zoom }))
+        if (!startScan) localStorage.setItem(key, JSON.stringify({ page: n, zoom }))
       } catch {}
       const text = await p.getTextContent().catch(() => null)
       if (text && id === requestId) {
@@ -359,7 +378,7 @@ export async function showScan(reader, r, icons) {
     { signal },
   )
   try {
-    doc = await openPdf(scan, signal, fail)
+    doc = await openPdf(copy || scan, signal, fail)
     if (signal.aborted) return
     observer.observe(frame)
     await draw(pageNumber)

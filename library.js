@@ -1,12 +1,16 @@
 import { checkBook } from './safety.js'
-import { openTool } from './dialogs.js?v=secure1'
-import { readBook } from './viewer.js?v=secure1'
-import { showScan } from './scan.js?v=secure2'
+import { openTool } from './dialogs.js?v=notes1'
+import { readBook } from './viewer.js?v=notes1'
+import { showScan } from './scan.js?v=notes1'
 
 const base = new URL('./', import.meta.url)
 // Preserve old hash links and give the shelf and each edition crawlable URLs.
 export function currentRoute() {
   if (location.hash) return location.hash
+  if (location.pathname === new URL('readings/', base).pathname) {
+    const name = new URLSearchParams(location.search).get('community')
+    return name && /^[a-z-]+$/.test(name) ? '#readings/' + name : '#readings'
+  }
   const shelf = new URL('books/', base).pathname
   if (location.pathname.startsWith(shelf)) {
     const slug = location.pathname.slice(shelf.length).split('/')[0]
@@ -17,6 +21,9 @@ export function currentRoute() {
 export function routeURL(hash) {
   if (typeof hash !== 'string' || !hash.startsWith('#')) throw new TypeError('Invalid route')
   if (hash === '#books') return new URL('books/', base).href
+  if (hash === '#readings') return new URL('readings/', base).href
+  if (/^#readings\/[a-z-]+$/.test(hash))
+    return new URL('readings/?community=' + hash.slice(10), base).href
   if (/^#entry\/book-[a-zA-Z0-9-]+$/.test(hash))
     return new URL('books/' + hash.slice(12) + '/', base).href
   return new URL(hash, base).href
@@ -25,7 +32,12 @@ export function shareURL(r) {
   if (r?.category === 'book') return new URL('books/' + r.id.slice(5) + '/', base).href
   return r ? routeURL('#entry/' + r.id) : base.href
 }
-export function readVolume(r, icon) {
+export function scanURL(r, n) {
+  if (!Number.isSafeInteger(n) || n < 1 || !r.scan || n > r.scan.pages)
+    throw new RangeError('Unknown scan')
+  return shareURL(r) + '?scan=' + n
+}
+export function readVolume(r, icon, startScan) {
   checkBook(r)
   if (r.text) return readBook(r)
   const reader = document.querySelector('#reader')
@@ -37,15 +49,15 @@ export function readVolume(r, icon) {
   head.querySelector('a').href = r.readUrl.startsWith('https://zenodo.org/api/')
     ? r.sources[0].url
     : r.readUrl
-  openTool(reader)
-  reader.addEventListener(
-    'close',
-    () => {
-      reader.classList.remove('facsimile')
-      if (!reader.open) reader.replaceChildren()
-    },
-    { once: true },
-  )
+  openTool(reader, startScan ? scanURL(r, startScan) : undefined)
+  reader.addEventListener('close', function cleanup() {
+    // A fast Forward can reopen the reader before the previous close event fires.
+    if (reader.open && head.isConnected) return
+    reader.removeEventListener('close', cleanup)
+    if (reader.open) return
+    reader.classList.remove('facsimile')
+    reader.replaceChildren()
+  })
   if (r.frame) {
     const frame = document.createElement('iframe')
     // UC Press supplies static HTML with native chapter links. Keep third-party scripts off.
@@ -59,7 +71,7 @@ export function readVolume(r, icon) {
     frame.src = r.frame + '#main-content'
     frame.title = r.title + ' · University of California Press'
     reader.querySelector('.scanArea').append(frame, loading)
-  } else showScan(reader, r, icon)
+  } else showScan(reader, r, icon, startScan)
 }
 
 export function shareDialog(target, icon) {

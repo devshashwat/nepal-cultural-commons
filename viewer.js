@@ -1,6 +1,6 @@
 import { checkPlate } from './safety.js'
-import { openTool } from './dialogs.js?v=secure1'
-import { load } from './catalog.js?v=secure1'
+import { openTool } from './dialogs.js?v=notes1'
+import { load } from './catalog.js?v=notes1'
 
 const viewer = document.querySelector('#viewer')
 const reader = document.querySelector('#reader')

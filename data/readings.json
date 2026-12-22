@@ -1,0 +1,351 @@
+[
+  {
+    "id": "newar-funeral",
+    "communities": [
+      "Q524007"
+    ],
+    "title": "Who brings the bamboo?",
+    "finding": "The work of a Newar funeral guthi can begin long before a procession sets out. Both accounts describe members sharing the practical work of preparing a funeral.",
+    "citations": [
+      {
+        "book": "newars",
+        "page": 215,
+        "scan": 243,
+        "note": "Nepali describes members of the Sie-Guthi bringing bamboo to build a rectangular bier with a handle at each corner."
+      },
+      {
+        "book": "newah-01",
+        "page": 6,
+        "scan": 11,
+        "by": "Juhee Suwal",
+        "note": "In her study of the Sii Guthi at Makhan Baha and Bahi in Kathmandu, Suwal explains how members take turns notifying families and arranging for bearers."
+      }
+    ]
+  },
+  {
+    "id": "newar-chariot",
+    "communities": [
+      "Q524007"
+    ],
+    "title": "Why did the chariot stop in Patan?",
+    "finding": "Two early visitors describe planned stops on the chariot route through Patan before the public display of the deity’s clothing. Their accounts describe the festival in their own time.",
+    "citations": [
+      {
+        "book": "oldfield-2",
+        "page": 333,
+        "scan": 363,
+        "note": "Oldfield connects three stops with feasts for different sections of Patan’s Newar population. He then describes a feast for everyone."
+      },
+      {
+        "book": "brown",
+        "page": 107,
+        "scan": 175,
+        "note": "Brown estimates that moving the Matsyendra Nath chariot about a mile and a half took at least four days. He mentions both the scheduled halts and the difficulty of moving the vehicle."
+      }
+    ]
+  },
+  {
+    "id": "rai-map",
+    "communities": [
+      "community-rai"
+    ],
+    "title": "Two languages on one map",
+    "finding": "Knowing that someone is Rai does not tell you which language they speak. Chintang and Puma are two distinct languages among the many associated with Rai communities.",
+    "citations": [
+      {
+        "book": "language-diversity",
+        "page": 28,
+        "scan": 37,
+        "note": "In example 2, Turin lists Chintang and Puma alongside Bantawa, Chamling, Dumi and others. He explains the difficulty of trying to match one community to one language."
+      },
+      {
+        "book": "puma",
+        "page": 6,
+        "scan": 16,
+        "note": "Figure 1 marks the main areas where people speak Puma and Chintang. Jänen points out that people also speak Bantawa and Chamling in the wider area around Puma speakers."
+      }
+    ]
+  },
+  {
+    "id": "rai-reading",
+    "communities": [
+      "community-rai"
+    ],
+    "title": "A storybook in Thulung",
+    "finding": "Writers preparing reading material for Rai communities have worked in several languages. The credits of one children’s story reveal how much local work went into a single edition.",
+    "citations": [
+      {
+        "book": "language-diversity",
+        "page": 28,
+        "scan": 37,
+        "note": "Turin names Thulung, Bantawa and Kulung among Rai-Kiranti languages and connects this diversity with the challenge of preparing textbooks."
+      },
+      {
+        "book": "kirat",
+        "page": 14,
+        "scan": 23,
+        "note": "Below table 3, the authors mention primary course books in Bantawa Rai and Kulung Rai and their use in informal classes."
+      },
+      {
+        "book": "pipal-bear-encounter-thulung",
+        "section": "Credits",
+        "scan": 2,
+        "by": "H. J. Jung",
+        "note": "In the unnumbered note opposite the title page, Jung thanks Sharada Rai and Tara Rai for helping translate the story and test its spelling in villages."
+      }
+    ]
+  },
+  {
+    "id": "limbu-recitation",
+    "communities": [
+      "community-limbu"
+    ],
+    "title": "Learning the Mundhum by heart",
+    "finding": "Both accounts identify the samba as a specialist who recites the Mundhum. Part of the skill lies in knowing which words fit a particular ritual.",
+    "citations": [
+      {
+        "book": "kirat",
+        "page": 53,
+        "scan": 62,
+        "note": "Below figure 8, the researchers describe choosing a myth or mantra for the occasion and the years of study it can take to learn the oral repertoire."
+      },
+      {
+        "book": "kirat-limbu",
+        "page": 392,
+        "scan": 410,
+        "note": "Subba names both Phedangba/ma and Samba as reciters. He also discusses the limits of using oral accounts to establish a genealogy."
+      }
+    ]
+  },
+  {
+    "id": "limbu-yakthung",
+    "communities": [
+      "community-limbu"
+    ],
+    "title": "What does Yakthung name?",
+    "finding": "Limbu speakers use Yakthung as a name for themselves. Both works record the forms Yakthungba for a man and Yakthungma for a woman.",
+    "citations": [
+      {
+        "book": "kirat",
+        "page": 51,
+        "scan": 60,
+        "note": "The authors give both forms and flag uncertainty about their literal meanings. Knowing how a name is used still leaves its origin open."
+      },
+      {
+        "book": "kirat-limbu",
+        "page": 102,
+        "scan": 120,
+        "note": "In section 1.12, Subba describes hearing Yakthung within the community and seeing Limbu and Kirat more often in writing."
+      }
+    ]
+  },
+  {
+    "id": "tharu-roof",
+    "communities": [
+      "Q1277626"
+    ],
+    "title": "A roof seen from below",
+    "finding": "Two accounts from the western Terai describe the use of wood and thatch in Tharu houses. They offer different views of those materials, from inside a home and after flooding.",
+    "citations": [
+      {
+        "book": "tharu",
+        "page": 12,
+        "scan": 49,
+        "note": "In Sukhrwar, Rajaure describes rows of wooden poles holding up a thatched roof. Higher poles down the middle give the roof its two slopes."
+      },
+      {
+        "book": "tharu-floods",
+        "page": 70,
+        "scan": 81,
+        "note": "Ghimire discusses wood and thatch alongside homes with galvanized sheet roofing. The opening paragraph describes what happened to walls when the water rose.",
+        "copyBytes": 359439
+      }
+    ]
+  },
+  {
+    "id": "tharu-textbooks",
+    "communities": [
+      "Q1277626"
+    ],
+    "title": "Which Tharu goes into a textbook?",
+    "finding": "Both works document Tharu in primary education. A close look at one school shows what a national list of textbook languages can leave out.",
+    "citations": [
+      {
+        "book": "kirat",
+        "page": 14,
+        "scan": 23,
+        "note": "The review of Nepal’s Ninth Plan lists Tharu among the languages of primary course books without naming a particular variety."
+      },
+      {
+        "book": "language-contact",
+        "page": 79,
+        "scan": 94,
+        "by": "Uma Pradhan",
+        "note": "At Jana Kalyan Higher Secondary School, Pradhan reports that teachers used Dangaura Tharu in grades 1–3. The school prepared textbooks in Tharu, Awadhi and Nepali. Chapter 3 opens here, on page 79 in the contents."
+      }
+    ]
+  },
+  {
+    "id": "gurung-ghantu",
+    "communities": [
+      "Q1341218"
+    ],
+    "title": "The full moon after Ghantu",
+    "finding": "Ghantu is part of Gurung musical and dance traditions. The more detailed account also describes other communities performing it and follows the dancers into the next month.",
+    "citations": [
+      {
+        "book": "voices",
+        "page": 61,
+        "scan": 69,
+        "note": "In a short survey of cultural traditions, Subba mentions Ghantu and Selo together when discussing Gurung and Tamang communities."
+      },
+      {
+        "book": "subi-shah",
+        "page": 76,
+        "scan": 89,
+        "by": "Anna Stirr",
+        "note": "Stirr names Gurung, Magar and Dura among communities who perform Ghantu at the April or May full moon. At the following full moon, groups often dance chuḍkā at a feast.",
+        "copyBytes": 80080
+      }
+    ]
+  },
+  {
+    "id": "magar-languages",
+    "communities": [
+      "community-magar"
+    ],
+    "title": "What does the name Magar tell us about language?",
+    "finding": "More than one language goes by a name that includes Magar. A field study in Thabang and a census table draw that distinction in different ways.",
+    "citations": [
+      {
+        "book": "kham-magar",
+        "page": 11,
+        "scan": 50,
+        "note": "In the section on the setting of her research, Molnar distinguishes Kham speakers from Magar people she describes as speaking Magarkura."
+      },
+      {
+        "book": "religions-census",
+        "page": 74,
+        "scan": 113,
+        "note": "Table 5.14 lists Magar Kham and Magar Dhut separately. The table groups people by religion, so its figures cannot tell us how many Magar people speak each language nationwide.",
+        "copyBytes": 298058
+      }
+    ]
+  },
+  {
+    "id": "songs-in-service",
+    "communities": [
+      "Q1341218",
+      "community-magar"
+    ],
+    "title": "Songs exchanged between soldiers",
+    "finding": "Both sources record Magar and Gurung service in the British Indian Army. A later account of the songs soldiers shared offers a glimpse of everyday contact missing from a recruiting manual.",
+    "citations": [
+      {
+        "book": "vansittart",
+        "page": 113,
+        "scan": 127,
+        "note": "A paragraph near the bottom of the page names Magar and Gurung recruits. The manual’s racial ranking of recruits reflects colonial prejudice."
+      },
+      {
+        "book": "subi-shah",
+        "page": 12,
+        "scan": 25,
+        "by": "Anna Stirr",
+        "note": "Stirr cites performers interviewed by John Hitchcock who described Magar and Gurung soldiers exchanging Krishna Charitra songs during the two world wars. Note 13 identifies Hitchcock’s account.",
+        "copyBytes": 79873
+      }
+    ]
+  },
+  {
+    "id": "tamang-selo",
+    "communities": [
+      "Q1144444"
+    ],
+    "title": "A snare drum in a selo performance",
+    "finding": "Both works associate selo with Tamang performance. A debate over which instruments belong in the music comes into focus when we read a musician’s argument alongside the translator’s note.",
+    "citations": [
+      {
+        "book": "voices",
+        "page": 61,
+        "scan": 69,
+        "note": "Subba includes Selo alongside Ghantu in a short passage about Gurung and Tamang traditions. He gives no rules for accompaniment here."
+      },
+      {
+        "book": "subi-shah",
+        "page": 299,
+        "scan": 312,
+        "by": "Subi Shah, translated by Anna Stirr",
+        "note": "Footnote 101 identifies selo as a Tamang genre of song and dance. In the main text, Shah objects to snare drum effects. This is his view on how the music should sound.",
+        "copyBytes": 80141
+      }
+    ]
+  },
+  {
+    "id": "tamang-school",
+    "communities": [
+      "Q1144444"
+    ],
+    "title": "Tamang in the classroom",
+    "finding": "Tamang appears in accounts of two different education efforts in Nepal, from primary reading material to a multilingual school pilot.",
+    "citations": [
+      {
+        "book": "kirat",
+        "page": 14,
+        "scan": 23,
+        "note": "The researchers list Tamang among the languages of primary course books used in informal classes during the Ninth Plan."
+      },
+      {
+        "book": "language-contact",
+        "page": 82,
+        "scan": 97,
+        "by": "Uma Pradhan",
+        "note": "Footnote 5 lists two schools in Rasuwa using Tamang in a 2009 multilingual pilot. Pradhan credits UNESCO for the list and specifies that she did her own fieldwork elsewhere."
+      }
+    ]
+  },
+  {
+    "id": "sherpa-trade",
+    "communities": [
+      "Q200513"
+    ],
+    "title": "Salt on the trail",
+    "finding": "Two visitors writing in the 1950s describe Sherpa journeys to move goods through the mountains. One tells the story of a single trip, the other follows the trade in everyday supplies.",
+    "citations": [
+      {
+        "book": "himalaya",
+        "page": 219,
+        "scan": 258,
+        "note": "Tilman met three Sherpa men carrying salt to Phedi. After delivering their loads, the three returned that evening to join his expedition."
+      },
+      {
+        "book": "sherpa",
+        "page": 83,
+        "scan": 113,
+        "note": "Stonor describes journeys to buy rice and maize, temporary grain stores in Namche and trade in salt and household goods."
+      }
+    ]
+  },
+  {
+    "id": "sherpa-monastery",
+    "communities": [
+      "Q200513"
+    ],
+    "title": "From a monastery to a family home",
+    "finding": "Two expedition accounts describe monks at the monastery both authors call Thyangboche. One encounter took place at the monastery itself, the other in a house in Namche.",
+    "citations": [
+      {
+        "book": "himalaya",
+        "page": 230,
+        "scan": 269,
+        "note": "Tilman describes a small community of monks and their abbot. He remembers the hospitality his party received at lunch and on a return visit."
+      },
+      {
+        "book": "sherpa",
+        "page": 73,
+        "scan": 103,
+        "note": "Stonor heard trumpets from a house in Namche. Monks had come from Thyangboche for a memorial service in a room the family had turned into a chapel."
+      }
+    ]
+  }
+]

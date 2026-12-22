@@ -6,6 +6,7 @@ const base = process.env.ARCHIVE_URL || 'https://devshashwat.github.io/nepal-cul
 const site = externalLink(base)
 assert.ok(site.href === base && !site.search && !site.hash && base.endsWith('/'))
 const books = JSON.parse(readFileSync('data/books.json', 'utf8'))
+const readings = JSON.parse(readFileSync('data/readings.json', 'utf8'))
 for (const b of books) checkBook(b)
 const template = readFileSync('index.html', 'utf8')
 const escape = (value) =>
@@ -59,9 +60,25 @@ function page(path, title, description, art, alt, book) {
   let html = template.replace(preview, () => meta)
   if (path) {
     const prefix = book ? '../../' : '../'
-    const fallback = book
-      ? `<h2>${escape(book.title)}</h2><p>${escape(book.authors.join(', '))} · ${book.year}</p><p>${escape(book.description)}</p><a href="${escape(book.readUrl)}">Open source edition</a>`
-      : `<h2>Books on Nepal</h2><ul>${books.map((b) => `<li><a href="books/${b.id.slice(5)}/">${escape(b.title)}</a> (${b.year})</li>`).join('')}</ul>`
+    const fallback =
+      path === 'readings/'
+        ? `<h2>Community readings</h2>${readings
+            .map(
+              (n) =>
+                `<h3>${escape(n.title)}</h3><p>${escape(n.finding)}</p><ul>${n.citations
+                  .map((c) => {
+                    const b = books.find((book) => book.id === 'book-' + c.book)
+                    const file = c.copyBytes
+                      ? 'library/excerpt-' + c.book + '-' + c.scan + '.pdf'
+                      : b.scan.url + '#page=' + c.scan
+                    return `<li><a href="${escape(file)}">${escape(b.title)} · ${escape(c.section || 'p. ' + c.page)} · Scan ${c.scan}</a></li>`
+                  })
+                  .join('')}</ul>`,
+            )
+            .join('')}`
+        : book
+          ? `<h2>${escape(book.title)}</h2><p>${escape(book.authors.join(', '))} · ${book.year}</p><p>${escape(book.description)}</p><a href="${escape(book.readUrl)}">Open source edition</a>`
+          : `<h2>Books on Nepal</h2><ul>${books.map((b) => `<li><a href="books/${b.id.slice(5)}/">${escape(b.title)}</a> (${b.year})</li>`).join('')}</ul>`
     html = html
       .replace('<base href="./"', `<base href="${prefix}"`)
       .replace('<html lang="en">', '<html lang="en" data-shelf="true">')
@@ -93,6 +110,13 @@ page(
   'library',
   'Nepal Archive reading room with four historical volumes by Percy Brown, A. H. Savage Landor, Henry Ambrose Oldfield and Sylvain Lévi.',
 )
+page(
+  'readings/',
+  'Community readings · Nepal Archive',
+  'Explore eight communities in Nepal through books, field studies and stories. Compare accounts and follow each citation to the scanned page.',
+  'archive',
+  'Boudhanath Stupa in Kathmandu framed by prayer flags at sunset. Photograph by Bijay Chaurasia Photography.',
+)
 for (const b of books) {
   assert.match(b.id, /^book-[a-z0-9-]+$/)
   const slug = b.id.slice(5)
@@ -107,4 +131,4 @@ for (const b of books) {
     b,
   )
 }
-console.log(check ? 'Checked' : 'Wrote', books.length + 2, 'social preview pages.')
+console.log(check ? 'Checked' : 'Wrote', books.length + 3, 'social preview pages.')

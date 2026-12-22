@@ -2,6 +2,14 @@
 
 [Nepal Archive](https://devshashwat.github.io/nepal-cultural-commons/) is an independent, open-source collection about the peoples, languages, history and cultural life of Nepal. Search 475 records in English or Nepali, save entries, copy citations or [download the catalogue](https://devshashwat.github.io/nepal-cultural-commons/#about).
 
+## [Community readings](https://devshashwat.github.io/nepal-cultural-commons/readings/)
+
+The first 15 comparisons cover Gurung, Limbu, Magar, Newar, Rai, Sherpa, Tamang and Tharu communities. Each compares passages from at least two works. The [reading notes](data/readings.json) distinguish a shared finding from details specific to each source. They cover selected passages and carry no claim of community endorsement or peer review.
+
+Use the printed number for citations and the scan number to open the exact page, as in [Birgit Jänen, page 6, scan 16](https://devshashwat.github.io/nepal-cultural-commons/books/puma/?scan=16). Following a citation leaves your saved reading position unchanged. Five [licensed page copies](NOTICE.md#community-reading-pages) open locally. Navigating beyond one of these pages loads the full source edition.
+
+Contributors should read and compare the relevant pages, identify the chapter or article author, preserve geographic and historical context, check both page numbers visually and note any disagreement. Use a section label only when a page is unnumbered. Each reading has a correction link. Please include the edition, page and reason for the correction.
+
 ## [Read books on Nepal](https://devshashwat.github.io/nepal-cultural-commons/books/)
 
 The library lists **157 titles from 1811 to 2026**. Choose **Read on this site** to see the 152 that open in the archive. Filter by genre, language or host, or look up an author. Choose **Filters → Hosted by → Nepal Archive** for the 39 titles served entirely by the archive. The other five records lead to a publisher’s PDF, individual chapters or selected extracts.

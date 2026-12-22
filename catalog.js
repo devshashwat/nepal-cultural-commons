@@ -62,6 +62,7 @@ export async function getArchive() {
     events,
     historyImages,
     regmi,
+    readings,
   ] = await Promise.all(
     [
       'records',
@@ -80,6 +81,7 @@ export async function getArchive() {
       'history',
       'history-images',
       'regmi',
+      'readings',
     ].map(load),
   )
   const clips = [...tracks, ...voices.map(mediaFromLegacy)]
@@ -350,7 +352,79 @@ export async function getArchive() {
     const duration = clip.duration ?? clip.duration_seconds
     if (!Number.isFinite(duration) || duration <= 0) throw new Error('Invalid recording duration')
   }
-  const catalogue = { records, clips, images, sources, regmi }
+  const catalogue = { records, clips, images, sources, regmi, readings }
   validateCatalogue(catalogue)
+  indexReadings(records, readings)
   return catalogue
+}
+
+// Each comparison belongs to the community profiles and the editions it cites.
+export function indexReadings(records, readings) {
+  const byId = new Map(records.map((r) => [r.id, r]))
+  const ids = new Set()
+  const text = (s) => typeof s === 'string' && s.trim().length > 0
+  for (const note of readings) {
+    if (
+      !/^[a-z0-9-]+$/.test(note.id) ||
+      ids.has(note.id) ||
+      !text(note.title) ||
+      !text(note.finding) ||
+      !Array.isArray(note.communities) ||
+      !note.communities.length ||
+      new Set(note.communities).size !== note.communities.length ||
+      !Array.isArray(note.citations) ||
+      note.citations.length < 2
+    )
+      throw new Error('Invalid comparison ' + note.id)
+    ids.add(note.id)
+    const groups = note.communities.map((id) => byId.get(id))
+    if (groups.some((r) => r?.category !== 'community'))
+      throw new Error('Unknown community in ' + note.id)
+    const editions = new Set()
+    for (const c of note.citations) {
+      const book = byId.get('book-' + c.book)
+      if (
+        !book?.scan ||
+        editions.has(book) ||
+        !Number.isSafeInteger(c.scan) ||
+        c.scan < 1 ||
+        c.scan > book.scan.pages ||
+        !text(c.note) ||
+        (c.by !== undefined && !text(c.by)) ||
+        (c.page === undefined
+          ? !text(c.section)
+          : !Number.isSafeInteger(c.page) || c.page < 1 || c.section !== undefined)
+      )
+        throw new Error('Invalid citation in ' + note.id)
+      editions.add(book)
+      if (c.copyBytes !== undefined) {
+        if (
+          book.licenseUrl !== 'https://creativecommons.org/licenses/by/4.0/' ||
+          !Number.isSafeInteger(c.copyBytes) ||
+          c.copyBytes < 1 ||
+          c.copyBytes > 2 * 1024 * 1024
+        )
+          throw new Error('Invalid local page copy in ' + note.id)
+        book.pageCopies ??= {}
+        book.pageCopies[c.scan] = {
+          url: 'library/excerpt-' + c.book + '-' + c.scan + '.pdf',
+          size: c.copyBytes,
+          pages: 1,
+        }
+      }
+    }
+    const keywords = normalize(
+      [
+        note.title,
+        note.finding,
+        ...groups.map((r) => r.title),
+        ...note.citations.flatMap((c) => [c.by, c.note]),
+      ].join(' '),
+    )
+    for (const r of [...groups, ...editions]) {
+      r.readings ??= []
+      r.readings.push(note)
+      r.search += ' ' + keywords
+    }
+  }
 }

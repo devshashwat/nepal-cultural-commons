@@ -11,13 +11,43 @@ Original software in this branch is available under [Apache 2.0](LICENSE). Origi
 
 ## Reading room
 
-The [book catalogue](data/books.json) links to editions from multiple institutions. Free access at a host site does not grant permission to republish a work. Check the rights on each edition. The digital bindings are new designs, with decorative details selected from historic plates across the collection. They are independent of the publishers’ original covers.
+The [book catalogue](data/books.json) records authors, editions, access methods and sources. Its CC0 dedication covers original catalogue contributions only. The books, artwork, scans and publisher editions have their own terms. Free online access alone gives no permission to republish them. Check the relevant edition and the law in your country before reuse.
 
-The [three reader texts](data/text) and [24 illustrations](assets/plates) derive from editions in the public domain in the United States. Check your local law before reuse. The site reflows paragraphs and tables, reorganizes sections, normalizes typography and omits original pagination and distribution wrappers. Consult the source editions for scholarly citation. Historical language and interpretations reflect their authors’ perspectives, including colonial biases.
+### Covers and source editions
+
+The [shelf images](assets/covers) identify the editions in the catalogue. Each book’s `cover` identifies the source and image type, with a page number where available. They include 112 covers, eight publisher cover images, 25 title pages, 11 library bindings and one opening illustration. Some bindings come from another copy of the same work. The archive resized the images, cropped some page margins and converted previews to WebP. Artists, photographers, authors and publishers retain applicable rights. The [individual link previews](assets/share/books) pair those images with bibliographic details.
+
+The reader requests 110 PDFs directly from Digital Himalaya’s collection storage and Zenodo. It also displays three [University of California Press web editions](https://publishing.cdlib.org/). Consult the linked sources for permissions, including any restrictions in the printed edition. The Mother Tongue Pipal Pustak titles follow [Digital Himalaya’s English catalogue](https://www.digitalhimalaya.com/collections/journals/mtpp/). The scans retain the original languages. The separate [Regmi Research Series guide](data/regmi.json) links to Digital Himalaya scans for private study. Later volumes restrict public sale, distribution and display.
+
+### PDFs included in this repository
+
+The [library directory](library) contains 35 PDFs. The accompanying catalogue links to the sources and records reuse terms under `rights` and, where available, `licenseUrl`. The following credits apply to the supplied editions.
+
+- **25 historical volumes** from the Internet Archive are in the public domain in the United States. The Wellcome Library marks both volumes of *Sketches from Nipal* with the [Public Domain Mark](https://creativecommons.org/publicdomain/mark/1.0/). The Google Books scans of Lévi’s first two volumes and both Thomas Smith volumes retain the digitizer’s requests for attribution and noncommercial use.
+- Mark Turin, [*Linguistic Diversity and the Preservation of Endangered Languages*](https://zenodo.org/records/3940851), Kathmandu, © 2007 International Centre for Integrated Mountain Development (ICIMOD). Reproduced here for educational use with acknowledgement. The copyright page permits educational or non-profit reproduction with credit and requires prior written permission from ICIMOD for resale or other commercial use.
+- Selma K. Sonntag and Mark Turin, editors, [*The Politics of Language Contact in the Himalaya*](https://doi.org/10.11647/OBP.0169), Open Book Publishers, Cambridge, UK, 2019. © The editors and individual chapter authors, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Cover by Anna Gatti after Edward Lear’s *Kinchinjunga* (1877), Yale Center for British Art, public domain.
+- Birgit Jänen, [*Ditransitives in Puma*](https://zenodo.org/records/245525), Universität Leipzig, 2009. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) as recorded by Zenodo.
+
+The seven World Bank publications below use [CC BY 3.0 IGO](https://creativecommons.org/licenses/by/3.0/igo/). © World Bank. Check each publication for separate third-party credits and permissions. Inclusion implies no endorsement.
+
+| World Bank publication | Author or institution | Year |
+| --- | --- | --- |
+| [Gender and Public Transport: Kathmandu, Nepal](https://hdl.handle.net/10986/17872) | World Bank | 2013 |
+| [The Political Economy of Social Accountability in Nepal](https://hdl.handle.net/10986/17661) | Seira Tamang, Carmen Malena | 2011 |
+| [Risk and Vulnerability in Nepal: Findings from the Household Risk and Vulnerability Survey](https://hdl.handle.net/10986/33365) | Thomas Walker, Yasuhiro Kawasoe, Jui Shrestha | 2019 |
+| [Youth Labor Migration in Nepal](https://hdl.handle.net/10986/29682) | Laurent Bossavie, Anastasiya Denisova | 2018 |
+| [Poverty, Social Divisions, and Conflict in Nepal](https://hdl.handle.net/10986/7074) | Quy-Toan Do, Lakshmi Iyer | 2007 |
+| [What Did the Maoists Ever Do for Us? Education and Marriage of Women Exposed to Civil Conflict in Nepal](https://hdl.handle.net/10986/3504) | Christine Valente | 2011 |
+| [The Evolution of Local Participatory Democracy in Nepal](https://hdl.handle.net/10986/43939) | Thaneshwar Bhusal, Michael G. Breen, Vijayendra Rao | 2025 |
+
+### Illustrated reading editions
+
+The [four reader texts](data/text) and [102 accompanying images](assets/plates) derive from editions in the public domain in the United States. Check your local law before reuse. The site reflows paragraphs and tables, reorganizes sections, normalizes typography and omits original pagination and distribution wrappers. Consult the source editions for scholarly citation. Historical language and interpretations reflect their authors’ perspectives, including colonial biases.
 
 - [An Account of the Kingdom of Nepal](https://www.gutenberg.org/ebooks/30364), Francis Buchanan Hamilton, 1819. Transcribed by Les Bowler. Includes `temple.jpg`, `p41a.jpg`, `p41b.jpg`, `p201.jpg`, `p213.jpg`, `p226.jpg`, `p263.jpg`, `viewwest.jpg` and `view1.jpg` through `view5.jpg`.
 - [A Journey to Katmandu](https://www.gutenberg.org/ebooks/16226), Laurence Oliphant, 1852. Transcribed by Les Bowler. Includes `maps.jpg`.
 - [Reis in Nepâl](https://www.gutenberg.org/ebooks/16102), Dutch adaptation of Gustave Le Bon, 1887. Produced by Jeroen Hellingman and the Distributed Proofreaders Team. Includes ten plates named `p1887-*.jpg`.
+- [Tibet & Nepal](https://www.gutenberg.org/ebooks/72818), A. Henry Savage Landor, 1905. Prepared for Project Gutenberg by Jeroen Hellingman and the Online Distributed Proofreading Team using scans from the Internet Archive and American Libraries. The [78 image files](assets/plates/landor) include the front cover, title page, frontispiece, map and illustrations.
 
 ## Museum collections and chronology
 
@@ -27,7 +57,7 @@ The [timeline](data/history.json) includes the sources used for each account. So
 
 ## Homepage and previews
 
-All photographs and historical illustrations on the current site come from credited collection material. The layout uses responsive crops and shading behind text. The interface symbols and digital bindings are graphic design elements.
+All photographs and historical illustrations on the current site come from credited collection material. The layout uses responsive crops and shading behind text. The archive uses no AI-generated imagery.
 
 | Placement | Image | Credit and terms |
 | --- | --- | --- |
@@ -37,6 +67,8 @@ All photographs and historical illustrations on the current site come from credi
 | History | [Reis in Nepâl](https://www.gutenberg.org/ebooks/16102), page 37 | 1887 engraving, tinted by the layout, public domain in the United States |
 | Living culture | [Tharu Mahila.jpg](https://commons.wikimedia.org/wiki/File:Tharu_Mahila.jpg) | Punya at ne.wikipedia, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
 | Sound library | [Nepali sarangi](https://commons.wikimedia.org/wiki/File:Nepali_sarangi.jpg) | Bishwo Ghimire, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+
+The two site-wide social previews are 1200 × 630 JPEGs. The [archive preview](assets/share/archive.jpg) crops Bijay Chaurasia Photography’s [Boudhanath Panorama 2016](https://commons.wikimedia.org/wiki/File:Boudhanath_Panorama_2016.jpg) and adds shading, the archive mark and text. This adaptation is distributed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The [library preview](assets/share/library.jpg) arranges four historical cover scans from [Brown](https://archive.org/details/cu31924024090072), [Landor](https://www.gutenberg.org/ebooks/72818), [Oldfield](https://archive.org/details/b2935304x_0001) and [Lévi](https://archive.org/details/lenpaltudehisto01lvgoog).
 
 The smaller WebP files in [assets/thumbs](assets/thumbs) are resized copies of the identically named photographs in the museum and image manifests. Each preview inherits the source image’s credit and license. See [the resize script](tools/thumbnails.mjs).
 
@@ -53,5 +85,6 @@ The following manifests contain individual Wikimedia Commons source links, title
 ## Map and interface
 
 - Administrative outlines in [geography.json](data/geography.json) come from the Survey Department of Nepal and UN Resident Coordinator’s Office in Nepal, [Nepal COD-AB v01 via OCHA HDX](https://data.humdata.org/dataset/cod-ab-npl), [CC BY 3.0 IGO](https://creativecommons.org/licenses/by/3.0/igo/). Nepal Cultural Commons selected attributes, simplified polygons, reduced precision and added labels. No endorsement is implied. Rivers and shaded relief derive from [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/), public domain.
+- [PDF.js](https://github.com/mozilla/pdf.js), distributed as `pdfjs-dist` 6.5.438, powers the scan reader. The local module and worker use the [Apache 2.0 license](assets/pdfjs/LICENSE). Retain the additional license files for [character maps](assets/pdfjs/cmaps/LICENSE), [ICC profiles](assets/pdfjs/iccs/LICENSE), [standard fonts](assets/pdfjs/standard_fonts) and [WebAssembly components](assets/pdfjs/wasm).
 - [Leaflet](assets/map/Leaflet-LICENSE.txt), [Leaflet.markercluster](assets/map/MarkerCluster-LICENSE.txt), [Lucide and Feather icons](assets/lucide-LICENSE.txt) include separate notices. The GitHub mark identifies the source repository and belongs to GitHub.
 - [Newsreader](assets/fonts/newsreader-LICENSE.txt), [DM Sans](assets/fonts/dm-sans-LICENSE.txt), [Noto Sans Devanagari](assets/fonts/noto-sans-devanagari-LICENSE.txt) and [Noto Serif Devanagari](assets/fonts/noto-serif-devanagari-LICENSE.txt) use the SIL Open Font License 1.1.

@@ -3,11 +3,33 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <base href="./" />
+    <script>
+      // Keep assets rooted at the project when navigating to a book with pushState.
+      const archiveBase = document.querySelector('base')
+      archiveBase.href = archiveBase.href
+    </script>
+    <!-- preview -->
     <title>Nepal Archive · Books, artifacts and history of Nepal</title>
-    <meta
-      name="description"
-      content="Read books, explore museum artifacts and trace Nepal’s history. Listen to recordings, browse an interactive map and follow sources into anthropology research."
-    />
+    <link rel="canonical" href="https://devshashwat.github.io/nepal-cultural-commons/" />
+    <meta name="description" content="Read books on Nepal, explore museum objects, listen to field recordings and follow the history of communities across the country." />
+    <meta property="og:site_name" content="Nepal Archive" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://devshashwat.github.io/nepal-cultural-commons/" />
+    <meta property="og:title" content="Nepal Archive · Books, artifacts and history of Nepal" />
+    <meta property="og:description" content="Read books on Nepal, explore museum objects, listen to field recordings and follow the history of communities across the country." />
+    <meta property="og:image" content="https://devshashwat.github.io/nepal-cultural-commons/assets/share/archive.jpg" />
+    <meta property="og:image:secure_url" content="https://devshashwat.github.io/nepal-cultural-commons/assets/share/archive.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Boudhanath Stupa in Kathmandu framed by prayer flags at sunset. Photograph by Bijay Chaurasia Photography." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Nepal Archive · Books, artifacts and history of Nepal" />
+    <meta name="twitter:description" content="Read books on Nepal, explore museum objects, listen to field recordings and follow the history of communities across the country." />
+    <meta name="twitter:image" content="https://devshashwat.github.io/nepal-cultural-commons/assets/share/archive.jpg" />
+    <meta name="twitter:image:alt" content="Boudhanath Stupa in Kathmandu framed by prayer flags at sunset. Photograph by Bijay Chaurasia Photography." />
+    <!-- /preview -->
     <meta name="theme-color" content="#faf8f1" />
     <link rel="icon" href="assets/mark.svg" />
 
@@ -20,9 +42,10 @@
     />
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="atlas.css" />
-    <link rel="stylesheet" href="collection.css" />
+    <link rel="stylesheet" href="collection.css?v=reading-room" />
     <link rel="stylesheet" href="viewer.css" />
-    <script type="module" src="app.js"></script>
+    <link rel="stylesheet" href="library.css" />
+    <script type="module" src="app.js?v=reading-room"></script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -84,7 +107,8 @@
       <a href="#saved"><span data-icon="bookmark"></span>Saved<b class="savedDot" hidden></b></a>
     </div>
     <script>
-      if (location.hash && location.hash !== '#explore') document.body.classList.add('openingRoute')
+      if (document.documentElement.dataset.shelf || (location.hash && location.hash !== '#explore'))
+        document.body.classList.add('openingRoute')
     </script>
     <main id="main" tabindex="-1">
       <section id="hero">
@@ -94,7 +118,10 @@
           fetchpriority="high"
         />
         <script>
-          if (!location.hash || location.hash === '#explore')
+          if (
+            !document.documentElement.dataset.shelf &&
+            (!location.hash || location.hash === '#explore')
+          )
             document.querySelector('#panorama').src = 'data/media/stupa.webp'
         </script>
         <div class="wrap landscape">
@@ -138,10 +165,12 @@
       <div class="wrap">
         <a class="brand" href="#explore"
           ><img width="32" height="32" src="assets/mark.svg" alt="" />Nepal Archive</a
+        ><button data-share="archive"><span data-icon="share-2"></span> Share archive</button
         ><a href="#about">About &amp; credits</a><a href="#sources">Source directory</a
         ><a href="https://github.com/devshashwat/nepal-cultural-commons/tree/gh-pages">GitHub</a>
       </div>
     </footer>
+    <dialog id="sharing" aria-label="Share a link"></dialog>
     <dialog id="entry" aria-labelledby="entrytitle"></dialog>
     <dialog id="viewer" aria-label="Enlarged image"></dialog>
     <dialog id="reader" aria-label="Book reader"></dialog>

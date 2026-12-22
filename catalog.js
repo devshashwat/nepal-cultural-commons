@@ -13,7 +13,7 @@ export const topics = {
   research: ['Research', 'book-open', 'Research'],
 }
 export const load = async (name) => {
-  const res = await fetch('data/' + name + '.json')
+  const res = await fetch('data/' + name + '.json' + (name === 'books' ? '?v=reading-room' : ''))
   if (!res.ok) throw new Error('Failed to load ' + name)
   return res.json()
 }
@@ -58,6 +58,7 @@ export async function getArchive() {
     artifacts,
     events,
     historyImages,
+    regmi,
   ] = await Promise.all(
     [
       'records',
@@ -75,6 +76,7 @@ export async function getArchive() {
       'artifacts',
       'history',
       'history-images',
+      'regmi',
     ].map(load),
   )
   const clips = [...tracks, ...voices.map(mediaFromLegacy)]
@@ -171,12 +173,11 @@ export async function getArchive() {
     'history-unesco': 'boudhanath',
     'history-restoration': 'patan-night',
   }
-  const texts = new Set(['book-oliphant', 'book-hamilton', 'book-lebon'])
   for (const [i, b] of books.entries()) {
     records.push({
       ...b,
       category: 'book',
-      reader: texts.has(b.id) ? b.id.slice(5) : null,
+      reader: b.text || (b.scan ? 'pdf' : b.frame ? 'web' : null),
       edition: i,
       images: [],
     })
@@ -284,6 +285,8 @@ export async function getArchive() {
         r.museum,
         r.type,
         r.genre,
+        r.kind,
+        r.series,
         r.publisher,
         r.language,
         r.authors?.join(' '),
@@ -308,10 +311,11 @@ export async function getArchive() {
                 : 50
   }
   for (const r of records) {
-    if (r.category === 'book') r.rank = r.reader ? 1 : 20
+    if (r.category === 'book')
+      r.rank = !r.reader ? 45 : r.edition < 16 ? 1 + r.edition : r.series ? 40 : 22
     if (r.category === 'artifact') r.rank = 2
     if (r.category === 'history') r.rank = r.images.length ? 3 : 24
   }
   records.sort((a, b) => a.rank - b.rank)
-  return { records, clips, images, sources }
+  return { records, clips, images, sources, regmi }
 }

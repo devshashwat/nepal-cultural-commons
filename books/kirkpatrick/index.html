@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en" data-shelf="true">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <base href="../../" />
+    <script>
+      // Keep assets rooted at the project when navigating to a book with pushState.
+      const archiveBase = document.querySelector('base')
+      archiveBase.href = archiveBase.href
+    </script>
+    <!-- preview -->
+    <title>An Account of the Kingdom of Nepaul · Nepal Archive</title>
+    <link rel="canonical" href="https://devshashwat.github.io/nepal-cultural-commons/books/kirkpatrick/" />
+    <meta name="description" content="William Kirkpatrick · 1811 · English. Kirkpatrick recorded routes, settlements and court affairs during an East India Company mission in 1793. The engravings and…" />
+    <meta property="og:site_name" content="Nepal Archive" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://devshashwat.github.io/nepal-cultural-commons/books/kirkpatrick/" />
+    <meta property="og:title" content="An Account of the Kingdom of Nepaul · Nepal Archive" />
+    <meta property="og:description" content="William Kirkpatrick · 1811 · English. Kirkpatrick recorded routes, settlements and court affairs during an East India Company mission in 1793. The engravings and…" />
+    <meta property="og:image" content="https://devshashwat.github.io/nepal-cultural-commons/assets/share/books/kirkpatrick.jpg" />
+    <meta property="og:image:secure_url" content="https://devshashwat.github.io/nepal-cultural-commons/assets/share/books/kirkpatrick.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Library binding · An Account of the Kingdom of Nepaul" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="An Account of the Kingdom of Nepaul · Nepal Archive" />
+    <meta name="twitter:description" content="William Kirkpatrick · 1811 · English. Kirkpatrick recorded routes, settlements and court affairs during an East India Company mission in 1793. The engravings and…" />
+    <meta name="twitter:image" content="https://devshashwat.github.io/nepal-cultural-commons/assets/share/books/kirkpatrick.jpg" />
+    <meta name="twitter:image:alt" content="Library binding · An Account of the Kingdom of Nepaul" />
+    <!-- /preview -->
+    <meta name="theme-color" content="#faf8f1" />
+    <link rel="icon" href="assets/mark.svg" />
+
+    <link
+      rel="preload"
+      href="assets/fonts/newsreader.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="atlas.css" />
+    <link rel="stylesheet" href="collection.css?v=reading-room" />
+    <link rel="stylesheet" href="viewer.css" />
+    <link rel="stylesheet" href="library.css" />
+    <script type="module" src="app.js?v=reading-room"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="#explore"
+          ><img width="44" height="44" src="assets/mark.svg" alt="" />Nepal Archive</a
+        >
+        <nav id="nav" aria-label="Main">
+          <a href="#explore">Explore</a>
+          <a href="#books">Books</a>
+          <a href="#artifacts">Artifacts</a>
+          <a href="#history">History</a>
+          <a href="#atlas">Map</a>
+          <div class="dropdown">
+            <button id="subnav" aria-expanded="false" aria-controls="links">
+              More <span data-icon="chevron-down"></span>
+            </button>
+            <div id="links" hidden>
+              <a href="#all"><span data-icon="layers"></span>All entries</a>
+              <a href="#culture"><span data-icon="users"></span>Living culture</a>
+              <a href="#sounds"><span data-icon="headphones"></span>Sound library</a>
+              <a href="#research"><span data-icon="library"></span>Research papers</a>
+              <a href="#sources"><span data-icon="archive"></span>Source directory</a>
+              <a href="#about"><span data-icon="info"></span>About the archive</a>
+            </div>
+          </div>
+        </nav>
+        <div class="tools">
+          <button id="find" aria-label="Search entire archive" title="Search entire archive">
+            <span data-icon="search"></span>
+          </button>
+          <a href="#saved" id="savedLink" aria-label="Saved entries"
+            ><span data-icon="bookmark"></span><span>Saved</span><b id="savedCount"></b
+          ></a>
+          <a
+            class="git"
+            href="https://github.com/devshashwat/nepal-cultural-commons/tree/gh-pages"
+            target="_blank"
+            rel="noopener"
+            aria-label="Source code on GitHub"
+            title="Source code on GitHub"
+            ><svg aria-hidden="true" viewBox="0 0 24 24" width="23" height="23" fill="currentColor">
+              <path
+                d="M12 .7a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.55v-2.13c-3.21.7-3.89-1.36-3.89-1.36-.52-1.34-1.28-1.7-1.28-1.7-1.04-.72.08-.7.08-.7 1.16.09 1.77 1.2 1.77 1.2 1.03 1.76 2.7 1.25 3.36.96.1-.74.4-1.25.73-1.54-2.56-.3-5.25-1.28-5.25-5.7 0-1.26.45-2.3 1.18-3.1-.12-.29-.51-1.46.11-3.06 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.16-1.18 3.16-1.18.64 1.6.24 2.77.12 3.07a4.47 4.47 0 0 1 1.18 3.1c0 4.43-2.7 5.4-5.27 5.69.42.35.79 1.06.79 2.14v3.13c0 .3.21.66.8.55A11.5 11.5 0 0 0 12 .7"
+              /></svg
+          ></a>
+          <button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu">
+            <span data-icon="menu"></span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <div class="dock" role="navigation" aria-label="Quick access">
+      <a href="#explore"><span data-icon="layers"></span>Explore</a>
+      <a href="#books"><span data-icon="book-open"></span>Books</a>
+      <a href="#artifacts"><span data-icon="landmark"></span>Artifacts</a>
+      <a href="#history"><span data-icon="history"></span>History</a>
+      <a href="#saved"><span data-icon="bookmark"></span>Saved<b class="savedDot" hidden></b></a>
+    </div>
+    <script>
+      if (document.documentElement.dataset.shelf || (location.hash && location.hash !== '#explore'))
+        document.body.classList.add('openingRoute')
+    </script>
+    <main id="main" tabindex="-1">
+      <section id="hero">
+        <img
+          id="panorama"
+          alt="Prayer flags radiate from Boudhanath Stupa in Kathmandu at sunset."
+          fetchpriority="high"
+        />
+        <script>
+          if (
+            !document.documentElement.dataset.shelf &&
+            (!location.hash || location.hash === '#explore')
+          )
+            document.querySelector('#panorama').src = 'data/media/stupa.webp'
+        </script>
+        <div class="wrap landscape">
+          <div class="intro">
+            <div class="eyebrow"><span></span>Open digital archive</div>
+            <h1>Nepal’s history<br />&amp; <em>heritage</em></h1>
+            <p>
+              Explore rare books, museum artifacts and stories<br class="wide" />
+              from communities across Nepal.
+            </p>
+            <form role="search" id="search">
+              <span data-icon="search"></span>
+              <input
+                type="search"
+                id="query"
+                aria-label="Search the archive in English or Nepali"
+                placeholder="Search the archive…"
+                enterkeyhint="search"
+                autocomplete="off"
+              />
+              <button class="go" aria-label="Show search results">
+                <span data-icon="arrow-right"></span>
+              </button>
+            </form>
+          </div>
+          <a class="scene" href="#entry/Q889902"
+            ><span data-icon="map-pin"></span>Boudhanath<span class="city">, Kathmandu</span
+            ><span data-icon="arrow-up-right"></span
+          ></a>
+        </div>
+      </section>
+      <div class="wrap" id="content">
+        <p class="loading" role="status">Opening the archive…</p>
+        <noscript><h2>An Account of the Kingdom of Nepaul</h2><p>William Kirkpatrick · 1811</p><p>Kirkpatrick recorded routes, settlements and court affairs during an East India Company mission in 1793. The engravings and descriptions give a British envoy’s view of Nepal in the early decades of Shah rule.</p><a href="https://archive.org/details/india.history.resource.74736">Open source edition</a></noscript>
+      </div>
+    </main>
+    <footer>
+      <div class="wrap">
+        <a class="brand" href="#explore"
+          ><img width="32" height="32" src="assets/mark.svg" alt="" />Nepal Archive</a
+        ><button data-share="archive"><span data-icon="share-2"></span> Share archive</button
+        ><a href="#about">About &amp; credits</a><a href="#sources">Source directory</a
+        ><a href="https://github.com/devshashwat/nepal-cultural-commons/tree/gh-pages">GitHub</a>
+      </div>
+    </footer>
+    <dialog id="sharing" aria-label="Share a link"></dialog>
+    <dialog id="entry" aria-labelledby="entrytitle"></dialog>
+    <dialog id="viewer" aria-label="Enlarged image"></dialog>
+    <dialog id="reader" aria-label="Book reader"></dialog>
+    <dialog id="filters" aria-labelledby="filtertitle"></dialog>
+    <div id="toast" role="status"></div>
+    <audio id="player" preload="none"></audio>
+  </body>
+</html>

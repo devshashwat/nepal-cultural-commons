@@ -1,35 +1,56 @@
 # Nepal Archive
 
-[Nepal Archive](https://devshashwat.github.io/nepal-cultural-commons/) is an open, searchable collection of Nepal’s anthropology and history. This branch contains the complete static site for GitHub Pages. The [main branch](https://github.com/devshashwat/nepal-cultural-commons/tree/main) hosts the separate Nepal Cultural Commons application and its original data.
+[Nepal Archive](https://devshashwat.github.io/nepal-cultural-commons/) is an independent, open-source collection about the peoples, languages, history and cultural life of Nepal. Search 475 records in English or Nepali, save entries, copy citations or [download the catalogue](https://devshashwat.github.io/nepal-cultural-commons/#about).
 
-Browse 363 records, search in English or Nepali, save entries, copy citations, and download the catalogue from [About](https://devshashwat.github.io/nepal-cultural-commons/#about). Bookmarks and reading progress stay in local browser storage. The mobile layout has quick links to the main collections, a two-column gallery and full-screen reading and magnification. Pinch and drag to inspect an image, or use the zoom buttons. Browser Back dismisses the topmost view. When returning from Saved, the collection restores the previous search, filters, layout, number of loaded results and scroll position.
+## [Read books on Nepal](https://devshashwat.github.io/nepal-cultural-commons/books/)
 
-The home photograph is Bijay Chaurasia Photography’s 2016 panorama of Boudhanath. [Image credits and licenses](NOTICE.md#homepage-and-previews) cover the banner, collection tiles and previews.
+The library lists **157 titles from 1811 to 2026**. Choose **Read on this site** to see the 152 that open in the archive. Filter by genre or language, or look up an author. The other five records lead to a publisher’s PDF, individual chapters or selected extracts.
+
+- Compare two editions of *Bear Encounter* in [Khaling](https://devshashwat.github.io/nepal-cultural-commons/books/pipal-bear-encounter-khaling/) and [Thulung](https://devshashwat.github.io/nepal-cultural-commons/books/pipal-bear-encounter-thulung/). The shelf includes 48 Mother Tongue Pipal Pustak booklets and seven issues of the *Journal of Newar Studies*.
+- Explore [Kirat Limbu culture](https://devshashwat.github.io/nepal-cultural-commons/books/kirat-limbu/), [the music and dances of central Nepal](https://devshashwat.github.io/nepal-cultural-commons/books/subi-shah/) or [inscriptions from the Kathmandu Valley](https://devshashwat.github.io/nepal-cultural-commons/books/indraji/).
+- In any of the **145 PDFs**, enter a page number in Arabic or Devanagari digits, zoom in or return to fit the page width. The number counts scanned pages, including covers. Check the printed page number when citing a passage.
+- Four illustrated historical texts offer passage search and adjustable type. Three more books open in the University of California Press web reader.
+
+The archive hosts 35 PDFs. The other 110 load from Digital Himalaya or Zenodo when opened. Those servers and the publisher’s web reader receive requests directly from your browser. If a scan fails to load, try **Retry** or **Open source edition**. Bookmarks and reading positions for PDFs and reflowed texts stay in your browser.
+
+The shelf shows reduced images of actual covers, publisher images, library bindings, title pages and one opening illustration. Each record identifies the image type. [Source and reuse notes](NOTICE.md#reading-room) distinguish public-domain works, licensed editions and material available for reading at its source.
+
+To share the collection, choose **Share library** and copy the link or open X or LinkedIn. For a single book, use **Copy link** on its record. The site generates a separate address for each title.
+
+## Explore the archive
 
 | Collection | What to explore |
 | --- | --- |
-| [Books](https://devshashwat.github.io/nepal-cultural-commons/#books) | 45 works from 1819 to 2022. Read three illustrated historical texts here with passage search and adjustable type. Other records link to their hosts, including two that offer selected chapters. |
-| [Artifacts](https://devshashwat.github.io/nepal-cultural-commons/#artifacts) | 64 museum records from Cleveland and The Met. Examine 65 photographs at full screen, search materials and accession numbers, and follow links to collection records. |
+| [Artifacts](https://devshashwat.github.io/nepal-cultural-commons/#artifacts) | 64 museum records from Cleveland and The Met. Inspect 65 photographs at full screen, search materials and accession numbers, and follow links to museum records. |
 | [History](https://devshashwat.github.io/nepal-cultural-commons/#history) | 46 sourced accounts spanning the sixth century BCE to 2018. Select a period or step through events in order. |
-| [Living culture](https://devshashwat.github.io/nepal-cultural-commons/#culture) | 26 community profiles, 25 language and script guides, music and dance, festivals, food, crafts and places. Listen to five music recordings and two spoken place names or explore [the map](https://devshashwat.github.io/nepal-cultural-commons/#atlas). |
-| [Research](https://devshashwat.github.io/nepal-cultural-commons/#research) | 70 scholarly citations with DOI links. |
+| [Living culture](https://devshashwat.github.io/nepal-cultural-commons/#culture) | 26 community profiles, 25 language and script guides, music and dance, festivals, food, crafts and places. Listen to [five music recordings](https://devshashwat.github.io/nepal-cultural-commons/#sounds) and two spoken place names or browse [the map](https://devshashwat.github.io/nepal-cultural-commons/#atlas). |
+| [Research](https://devshashwat.github.io/nepal-cultural-commons/#research) | 70 scholarly citations with DOI links and a separate guide to 21 volumes of the *Regmi Research Series* from 1969 to 1989. |
 
-The collection is selective and independent. Profiles and spellings still need community and specialist review. Entries present examples from particular places and sources. Avoid inferring an individual’s ethnicity from a place, language, instrument or image.
+The collection is selective. Profiles and spellings still need community and specialist review. Entries present examples from particular places and sources. Avoid inferring an individual’s ethnicity from a place, language, instrument or image.
+
+The homepage features Bijay Chaurasia Photography’s 2016 panorama of Boudhanath. See [image credits and licenses](NOTICE.md#homepage-and-previews) for the banner, collection tiles and social previews. No AI-generated imagery is used.
 
 ## Run and publish
 
-Serve the branch root with `python3 -m http.server 3000` and open [localhost](http://localhost:3000/). All interface assets, data and media are local. No API key, build step, trackers or backend are needed. A web server is necessary for JavaScript modules and JSON.
+This branch contains the static site for GitHub Pages. The [main branch](https://github.com/devshashwat/nepal-cultural-commons/tree/main) hosts the separate Nepal Cultural Commons application and its original data.
 
-GitHub Pages can serve this branch directly. Under Settings → Pages select **Deploy from a branch**, **gh-pages**, **/ (root)**. Keep the empty `.nojekyll` file. All local URLs are relative, and hash links such as `#entry/Q6726202` work under a project subdirectory.
+From the branch root, run `python3 -m http.server 3000` and open [localhost](http://localhost:3000/). JavaScript modules and JSON require a web server. The checked-in site runs without an API key, package installation or backend. External editions require internet access.
 
-Run `node check.mjs` with Node 22 or newer to validate the data and local files. For browser testing try both a phone and desktop width. Open a book and find a passage, enlarge an artifact, follow the timeline, search for मादल, save an entry and reload, play audio, follow a related entry, select a map marker and open a DOI.
+For GitHub Pages, choose **Settings → Pages → Deploy from a branch → gh-pages → / (root)**. Keep `.nojekyll`. The library and individual titles have static entry pages under `books/` for link previews. Existing hash links such as `#entry/Q6726202` still work.
+
+After updating a book record or cover, regenerate its preview with the slug from the book URL, for example `python3 tools/book-cards.py brown`. Omit the slug to rebuild all title previews. The script uses Python 3.10 or newer, Playwright and Chromium.
+
+After changing book records or the page template, run `node tools/share-pages.mjs` to refresh the homepage, library and title pages. Include the generated pages with your changes. For a fork, set `ARCHIVE_URL` to the public HTTPS base URL with a trailing slash. Run `node tools/share-pages.mjs --check` to verify the generated pages and image paths.
+
+Run `node check.mjs` with Node 22 or newer to validate data and local files. Test at phone and desktop widths. Open both a local and a remote PDF, change pages and reload, find a passage in a reading edition, check a shared title link, enlarge an artifact, search for मादल, save an entry, play audio and open a map marker.
 
 ## Contribute
 
-1. Use this branch for site contributions. Add original, carefully sourced writing to [books](data/books.json), [artifacts](data/artifacts.json), [history](data/history.json), [communities](data/communities.json), [languages](data/languages.json), [music](data/music.json) or [other guides](data/guides.json). Provide a stable source, local terminology, context and search tags. Preserve the names people use for themselves and acknowledge variation.
-2. [catalog.js](catalog.js) joins profiles to Wikidata by topic and title, assigns images and sound, and prepares the search index. Keep existing identifiers stable. [app.js](app.js) handles navigation and playback. [viewer.js](viewer.js) handles image zoom and the book reader. [atlas.js](atlas.js) handles mapping.
-3. Keep museum and event dates in the original precision in `date`. Use the approximate numeric `year` for ordering. For media, record the original title, creator, license, links, changes and relevant cultural permissions. Include only cleared, documented photography or archival material. Omit AI-generated imagery.
-4. Run `node tools/thumbnails.mjs` with ImageMagick to resize previews after adding WebP photographs. Run the checks and submit a pull request targeting `gh-pages`.
+1. Add carefully sourced writing to [books](data/books.json), [artifacts](data/artifacts.json), [history](data/history.json), [communities](data/communities.json), [languages](data/languages.json), [music](data/music.json) or [other guides](data/guides.json). Include a stable source, local terminology, context and search tags. Preserve the names people use for themselves and acknowledge variation.
+2. Keep identifiers stable. [catalog.js](catalog.js) builds the search index, [app.js](app.js) handles navigation and playback, and [atlas.js](atlas.js) handles mapping. [library.js](library.js) routes editions to the [PDF reader](scan.js), [text and image viewer](viewer.js) or publisher.
+3. For books, verify the edition, cover source, access terms and permission to redistribute before adding a file. Check that scan sizes in bytes and page counts match the edition. Record the image type and source in `cover`. Use photographs and archival material with documented origins. Omit AI-generated imagery.
+4. Preserve the original precision of museum and event dates in `date`. Use the approximate numeric `year` for ordering. Record the creator, license, source, changes and relevant cultural permissions for media. Run `node tools/thumbnails.mjs` with ImageMagick to resize previews after adding WebP photographs.
+5. Run the checks and submit a pull request targeting `gh-pages`.
 
 For a factual correction or withdrawal, [open an issue](https://github.com/devshashwat/nepal-cultural-commons/issues/new) identifying only the public entry, without sensitive details. Ask for material to be withheld when rights or consent are uncertain. Check new releases against outstanding requests.
 

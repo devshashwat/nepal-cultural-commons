@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict'
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync, readFileSync, statSync } from 'node:fs'
 import { getArchive, normalize } from './catalog.js'
 
 globalThis.fetch = async (path) => ({
   ok: true,
-  json: () => JSON.parse(readFileSync(path, 'utf8')),
+  json: () => JSON.parse(readFileSync(path.split('?')[0], 'utf8')),
 })
 const { records, images, clips } = await getArchive()
 assert.equal(new Set(records.map((r) => r.id)).size, records.length)
@@ -33,8 +33,22 @@ for (const r of records) {
     assert.match(r.readUrl, /^https?:\/\//)
     assert.ok(r.authors.length && r.publisher && r.language && r.access && r.genre, r.title)
     assert.ok(Number.isInteger(r.year))
-    if (r.reader) {
-      const sections = JSON.parse(readFileSync('data/text/' + r.reader + '.json', 'utf8'))
+    assert.ok(r.cover.type && existsSync(r.cover.file), r.id)
+    assert.match(r.cover.source, /^https?:\/\//)
+    assert.equal([r.text, r.scan, r.frame].filter(Boolean).length, r.reader ? 1 : 0)
+    if (r.frame) assert.match(r.frame, /^https:\/\//)
+    if (r.scan) {
+      assert.ok(Number.isInteger(r.scan.pages) && r.scan.pages > 0, r.id)
+      const start = r.scan.startPage || r.cover.page || 1
+      assert.ok(Number.isInteger(start) && start > 0 && start <= r.scan.pages, r.id)
+      assert.ok(Number.isInteger(r.scan.size) && r.scan.size > 0, r.id)
+      if (r.scan.url.startsWith('library/')) {
+        assert.equal(statSync(r.scan.url).size, r.scan.size, r.id)
+        assert.ok(r.rights, r.id)
+      } else assert.match(r.scan.url, /^https:\/\/(archivenepal\.s3\.amazonaws\.com|zenodo\.org)\//)
+    }
+    if (r.text) {
+      const sections = JSON.parse(readFileSync('data/text/' + r.text + '.json', 'utf8'))
       assert.ok(sections.length > 0)
       for (const section of sections) {
         assert.ok(section.title && section.blocks.length, r.title)
@@ -88,4 +102,14 @@ console.log(
   'book illustrations and',
   clips.length,
   'recordings checked.',
+)
+
+const books = records.filter((r) => r.category === 'book')
+console.log(
+  books.length,
+  'titles,',
+  books.filter((b) => b.reader).length,
+  'onsite,',
+  books.reduce((pages, b) => pages + (b.scan?.pages || 0), 0),
+  'PDF pages.',
 )

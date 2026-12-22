@@ -1,6 +1,7 @@
 import { openTool, handleToolNavigation } from './dialogs.js'
-import { readBook, inspectImage } from './viewer.js'
-import { getArchive, normalize, topics } from './catalog.js'
+import { inspectImage } from './viewer.js'
+import { readVolume, shareURL, shareDialog, currentRoute, routeURL } from './library.js'
+import { getArchive, normalize, topics } from './catalog.js?v=reading-room'
 
 const $ = (s) => document.querySelector(s)
 const $$ = (s) => Array.from(document.querySelectorAll(s))
@@ -161,30 +162,17 @@ function sounds() {
 function readLabel(r) {
   try {
     const progress = JSON.parse(localStorage.getItem('nepal.read.' + r.id))
-    if (progress?.section || progress?.fraction) return 'Continue reading'
+    if (progress?.section || progress?.fraction || progress?.page > 1) return 'Continue reading'
   } catch {}
   return 'Read here'
 }
 function bookCover(r) {
-  const palette = ['#7e3428', '#234e4b', '#47344d', '#173e51', '#864619', '#3f5938', '#55332d']
-  const plates = [
-    'p1887-033',
-    'p1887-053',
-    'p1887-056',
-    'viewwest',
-    'temple',
-    'view1',
-    'p1887-045',
-    'p1887-037',
-    'p1887-041',
-    'maps',
-    'p1887-049',
-  ]
-  const title = r.title.split(':')[0]
-  return `<div class="binding" aria-hidden="true" style="--binding:${palette[r.edition % palette.length]}"><div>
- <span>${escape(r.year)}</span><b class="${title.length > 44 ? 'compact' : ''}">${escape(title)}</b>
- <img src="assets/plates/${plates[r.edition % plates.length]}.jpg" alt="" loading="lazy">
- <small>${escape(r.authors[0])}</small></div></div>`
+  return `<img class="bookscan" loading="lazy" decoding="async" src="${escape(r.cover.file)}" alt="${escape(r.cover.type)} · ${escape(r.title)}">`
+}
+function seriesLinks() {
+  return `<details class="seriesLinks"><summary>Regmi Research Series · 1969–1989</summary>
+ <p>These 21 bound volumes bring together Mahesh Chandra Regmi’s translations and historical research. The links open Digital Himalaya scans for private study. Later volumes restrict public sale, distribution and display.</p>
+ ${archive.regmi.map((r) => `<article><h3>${link(r.title + ' · ' + r.year, r.readUrl)}</h3><p>${escape(r.description)}</p></article>`).join('')}</details>`
 }
 function entryDetails(r) {
   let fields = [],
@@ -194,7 +182,18 @@ function entryDetails(r) {
       ['Author', r.authors.join(', ')],
       ['Published', r.year + ' · ' + r.publisher],
       ['Language', r.language],
-      ['Access', r.access],
+      ['Edition', r.kind || 'Book'],
+      [
+        'Access',
+        r.frame
+          ? 'UC Press · online edition'
+          : r.scan
+            ? (r.scan.url.startsWith('https:') ? 'Online scan' : 'Archive PDF') +
+              ' · ' +
+              r.scan.pages +
+              ' pages'
+            : r.access,
+      ],
     ]
     actions = `<div class="readlinks">${r.reader ? `<button class="primary" id="read">${icon('book-open')} <span>${readLabel(r)}</span></button>` : ''}<a class="${r.reader ? '' : 'primary'}" href="${escape(r.readUrl)}" target="_blank" rel="noopener">${r.reader ? 'Open source edition' : r.access === 'Free chapters' ? 'Read selected chapters' : r.access === 'Free PDF' ? 'Open PDF' : r.access === 'Free scan' ? 'View digital scan' : 'Read online'} ${icon('arrow-up-right', 16)}</a></div>`
   } else if (r.category === 'artifact') {
@@ -219,7 +218,8 @@ function entryDetails(r) {
     .join('')}</dl>`
 }
 function banner(r, first) {
-  if (r.category === 'book') return `<div class="bookstage">${bookCover(r)}</div>`
+  if (r.category === 'book')
+    return `<div class="bookstage">${bookCover(r)}<small>${escape(r.cover.type)}</small></div>`
   if (!first) return ''
   return `<button class="leadimage" data-enlarge="0" aria-label="Zoom in on image">${artwork(r, true)}<span>${icon('focus', 18)} Enlarge</span></button>`
 }
@@ -240,8 +240,8 @@ function card(r) {
  <h3>${escape(r.title)}</h3>
  ${r.ne ? `<div class="ne" lang="ne">${escape(r.ne)}</div>` : ''}
  <p>${escape(r.category === 'book' ? r.authors.join(', ') + ' · ' + r.year : r.category === 'artifact' ? r.date + ' · ' + r.medium : r.category === 'history' ? r.date : r.description)}</p>
- ${r.reader ? `<strong class="here">${readLabel(r)}</strong>` : ''}</div>
- </a>${bookmark(r)}</article>`
+ ${r.category === 'book' ? `<small class="bookMeta">${escape(r.language)}${r.scan ? ' · ' + r.scan.pages + ' pp.' : ''}</small>` : ''}</div>
+ </a>${r.reader ? `<button class="readNow" data-read="${r.id}" aria-label="Read ${escape(r.title)}">${icon('book-open', 16)} <span class="here">${readLabel(r)}</span></button>` : r.category === 'book' ? `<a class="readNow" href="${escape(r.readUrl)}" target="_blank" rel="noopener">Publisher site ${icon('arrow-up-right', 16)}</a>` : ''}${bookmark(r)}</article>`
 }
 const libraryNames = {
   books: ['book', 'Books', 'Search titles or authors…'],
@@ -285,14 +285,14 @@ function homepage() {
     .join('')
   const spotlight = [
     'object-cma-147569',
-    'book-hamilton',
+    'book-brown',
     'object-cma-94681',
     'history-nyatapola',
-    'book-oliphant',
+    'book-kirat-limbu',
     'object-met-25590',
     'Q7423131',
     'object-cma-133068',
-    'book-lebon',
+    'book-subi-shah',
     'object-met-845857',
     'history-janaki',
     'Q301339',
@@ -362,11 +362,24 @@ function controls(back) {
       ]
     : []
   if (page !== 'history') available.sort()
+  if (page === 'books') {
+    const order = [
+      'Ethnography',
+      'History',
+      'Community stories',
+      'Society',
+      'Language',
+      'Music',
+      'Journals',
+    ]
+    const key = (x) => (order.includes(x) ? order.indexOf(x) : 99)
+    available.sort((a, b) => key(a) - key(b))
+  }
   const chips = field
     ? [
         [
           'all',
-          'All ' + (page === 'history' ? 'periods' : page === 'artifacts' ? 'objects' : 'books'),
+          'All ' + (page === 'history' ? 'periods' : page === 'artifacts' ? 'objects' : 'titles'),
         ],
         ...available.map((v) => [v, v]),
       ]
@@ -378,6 +391,7 @@ function controls(back) {
  <div class="actions"><button id="filter" aria-label="Filters" aria-haspopup="dialog">${icon('filters', 18)} <span>Filters</span></button>
  ${page === 'history' ? '' : `<div class="layout"><button data-view="tiles" title="Grid view" aria-label="Grid view">${icon('tiles', 18)}</button><button data-view="list" title="List view" aria-label="List view">${icon('list', 20)}</button></div>`}
  </div></div>
+ ${page === 'books' ? `<div class="shelfNote"><p><b>${db().filter((r) => r.reader).length} titles open here</b>, including ${db().filter((r) => r.kind === 'Community book').length} community books and ${db().filter((r) => r.kind === 'Journal issue').length} journal issues.</p><button data-share="books" aria-label="Share library">${icon('share-2', 17)} Share library</button></div>` : page === 'research' ? seriesLinks() : ''}
  ${
    explore
      ? ''
@@ -482,7 +496,15 @@ function showResults() {
           : 2
     rows.sort((a, b) => score(a) - score(b))
   }
-  $('#count').textContent = rows.length + (rows.length === 1 ? ' entry' : ' entries')
+  $('#count').textContent =
+    rows.length +
+    (page === 'books'
+      ? rows.length === 1
+        ? ' title'
+        : ' titles'
+      : rows.length === 1
+        ? ' entry'
+        : ' entries')
   $$('[data-category]').forEach((b) =>
     b.setAttribute('aria-pressed', b.dataset.category === current),
   )
@@ -663,33 +685,36 @@ function showEntry(r) {
  ${r.audio ? sound(r.audio) : ''}
  ${r.doi ? `<p class="read"> ${link('Open article on the journal website', 'https://doi.org/' + r.doi)}</p>` : ''}
  ${others.map((m, i) => `<figure><button data-enlarge="${i + 1}" aria-label="Enlarge ${escape(m.description)}"><img src="${escape(m.file)}" alt="${escape(m.description)}"></button><figcaption>${escape(m.description)}</figcaption></figure>`).join('')}
+ ${r.chapters?.length ? `<details class="chapters"><summary>Chapters at the publisher (${r.chapters.length})</summary><ol>${r.chapters.map((x) => `<li>${link(x.title, x.url)}</li>`).join('')}</ol></details>` : ''}
  ${connections ? `<h3>Related entries</h3><div class="related">${connections}</div>` : ''}
  <h3>Sources &amp; credits</h3>
  <ul>${r.sources.map((s) => `<li>${link(s.label, s.url)}</li>`).join('')}</ul>
+ ${r.cover ? `<p class="editionNote">${link(r.cover.type, r.cover.source)}${r.cover.page ? ' · scan ' + r.cover.page : ''}. ${escape(r.rights || (r.text ? 'Historical edition in the public domain in the United States.' : 'Rights remain with the authors and publisher. Check the source before reuse.'))} ${r.licenseUrl ? link('License', r.licenseUrl) : ''}</p>` : ''}
  ${r.images.map(credit).join('')}
  ${details ? `<details><summary>Additional Wikidata fields</summary><ul>${details}</ul></details>` : ''}
- <div class="storyfoot"><button id="copy">${icon('link-2', 17)} Copy link</button><button id="cite">${icon('book-open', 17)} Copy citation</button>${link('Suggest a correction', github + '/issues/new?title=' + encodeURIComponent('Correction · ' + r.title))}</div></div>`
+ <div class="storyfoot">${r.category === 'book' ? '<button id="shareEdition">' + icon('share-2', 17) + ' Share book</button>' : ''}<button id="copy">${icon('link-2', 17)} Copy link</button><button id="cite">${icon('book-open', 17)} Copy citation</button>${link('Suggest a correction', github + '/issues/new?title=' + encodeURIComponent('Correction · ' + r.title))}</div></div>`
   if (r.reader)
     $('#read').onclick = () => {
       $('#reader').addEventListener(
         'close',
         () => {
           const button = $('#read span')
-          if (button && location.hash === '#entry/' + r.id) button.textContent = readLabel(r)
+          if (button && currentRoute() === '#entry/' + r.id) button.textContent = readLabel(r)
           $$('[data-key="' + r.id + '"] .here').forEach((el) => (el.textContent = readLabel(r)))
         },
         { once: true },
       )
-      readBook(r)
+      readVolume(r, icon)
     }
+  if ($('#shareEdition')) $('#shareEdition').onclick = () => shareDialog(r, icon)
   if ($('.previousRecord')) $('.previousRecord').onclick = () => history.back()
   $('#sendRecord').onclick = async (e) => {
     const button = e.currentTarget
     try {
       if (navigator.share)
-        await navigator.share({ url: location.href, title: r.title + ' · Nepal Archive' })
+        await navigator.share({ url: shareURL(r), title: r.title + ' · Nepal Archive' })
       else {
-        await navigator.clipboard.writeText(location.href)
+        await navigator.clipboard.writeText(shareURL(r))
         button.innerHTML = icon('check')
         button.setAttribute('aria-label', 'Link copied')
         setTimeout(() => {
@@ -698,7 +723,7 @@ function showEntry(r) {
         }, 1800)
       }
     } catch (error) {
-      if (error.name !== 'AbortError') window.prompt('Copy this address', location.href)
+      if (error.name !== 'AbortError') window.prompt('Copy this address', shareURL(r))
     }
   }
   for (const button of entry.querySelectorAll('[data-enlarge]'))
@@ -708,7 +733,7 @@ function showEntry(r) {
   entry.querySelector('[data-close]').focus({ preventScroll: true })
   document.title = r.title + ' · Nepal Archive'
   for (const [id, value, label] of [
-    ['copy', location.href, 'Link'],
+    ['copy', shareURL(r), 'Link'],
     ['cite', citation(r), 'Citation'],
   ]) {
     const btn = entry.querySelector('#' + id)
@@ -739,7 +764,7 @@ function about() {
  <p>The collection includes ${archive.records.filter((r) => r.category === 'community').length} community profiles, ${archive.records.filter((r) => r.category === 'language').length} language and script guides, and ${archive.records.filter((r) => r.doi).length} scholarly citations. Many topics and perspectives are still missing. These editorial introductions await community and specialist review. A location refers to the example discussed. It does not define the boundaries of a community or the reach of a language.</p>
  <h2>Sources and reuse</h2>
  <p>Browse the <a href="#sources">source directory</a> or <button id="download">download the catalogue as JSON ${icon('download', 16)}</button>. Selected Wikidata records, geographic data, source descriptions and earlier media come from ${link('Nepal Cultural Commons', github + '/tree/27a03043ab755e48ff20169f6dde1a716baef277')}. Bibliographic metadata comes from ${link('Crossref', 'https://api.crossref.org/journals/1994-2672/works')}.</p>
- <p>Original code uses ${link('Apache 2.0', 'LICENSE')}. Original catalogue text and structured metadata use ${link('CC0', 'https://creativecommons.org/publicdomain/zero/1.0/')}. The homepage shows ${link('Boudhanath Panorama 2016', 'https://commons.wikimedia.org/wiki/File:Boudhanath_Panorama_2016.jpg')} by Bijay Chaurasia Photography, ${link('CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/')}. The collection tiles show <a href="#entry/object-cma-133068">seven leaves of the Gandavyuha Sutra</a>, <a href="#entry/object-met-78187">Bhairava</a>, an engraving from <a href="#entry/book-lebon">Reis in Nepâl</a> and a <a href="#entry/Q1277626">Tharu portrait</a>. The <a href="#entry/Q7423131">sarangi photograph</a> is by Bishwo Ghimire. Images are resized for previews and may be cropped on screen. The digital bindings are new designs using historic plates. They do not reproduce publishers’ covers. Three historical works are available in reflowed reader editions. Section divisions, typography and tables have been adapted. Other books open at their host institutions. The images in individual artifact records are from the Cleveland Museum of Art and The Metropolitan Museum of Art. Dates on objects follow the museum catalogues. The map and timeline use approximate dates or locations where indicated. Photographs and recordings retain the licenses listed below. Reuse of linked articles and websites is governed by their publishers. Ask before reusing material in ways that could misrepresent people or disregard cultural protocols.</p>
+ <p>Original code uses ${link('Apache 2.0', 'LICENSE')}. Original catalogue text and structured metadata use ${link('CC0', 'https://creativecommons.org/publicdomain/zero/1.0/')}. The homepage shows ${link('Boudhanath Panorama 2016', 'https://commons.wikimedia.org/wiki/File:Boudhanath_Panorama_2016.jpg')} by Bijay Chaurasia Photography, ${link('CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/')}. The collection tiles show <a href="#entry/object-cma-133068">seven leaves of the Gandavyuha Sutra</a>, <a href="#entry/object-met-78187">Bhairava</a>, an engraving from <a href="#entry/book-lebon">Reis in Nepâl</a> and a <a href="#entry/Q1277626">Tharu portrait</a>. The <a href="#entry/Q7423131">sarangi photograph</a> is by Bishwo Ghimire. Images are resized for previews and may be cropped on screen. The library uses reduced images of actual covers, publisher images, bindings or clearly identified pages from the editions. Four historical works are available as reflowed text with adapted section divisions, typography and tables. A number of scans load directly from external archives, which receive the requests required to display those pages. A source link is available for each edition. The catalogue includes historical accounts whose language and interpretations reflect the prejudices of their period. Mother Tongue Pipal Pustak booklets are listed by Digital Himalaya’s English catalogue titles and retain the languages of the originals. The images in individual artifact records are from the Cleveland Museum of Art and The Metropolitan Museum of Art. Dates on objects follow the museum catalogues. The map and timeline use approximate dates or locations where indicated. Photographs and recordings retain the licenses listed below. Reuse of linked articles and websites is governed by their publishers. Ask before reusing material in ways that could misrepresent people or disregard cultural protocols.</p>
  <h2>Contribute or correct an entry</h2><p>Propose a source, another interpretation or a correction on ${link('GitHub', github + '/issues/new')}. To request removal, identify the public entry and ask for it to be withheld. Keep sensitive information, private correspondence and restricted knowledge out of public issues.</p>
  <details><summary>Photograph and recording credits</summary>${[...archive.images, ...archive.clips].map((m) => `<p>${escape(m.description)}</p>${credit(m)}`).join('')}</details>
  <p>${link('Full attribution and licenses', github + '/blob/gh-pages/NOTICE.md')}</p></div>`
@@ -768,7 +793,7 @@ function sources() {
 }
 
 function saveBrowse() {
-  if (!page || entry.open || history.state?.tool || (location.hash.slice(1) || 'explore') !== page)
+  if (!page || entry.open || history.state?.tool || (currentRoute().slice(1) || 'explore') !== page)
     return
   const browse = {
     page,
@@ -807,7 +832,13 @@ async function route() {
   }
   toggleLinks(false)
   menu(false)
-  const [target, id] = location.hash.slice(1).split('/')
+  const [target, id] = currentRoute().slice(1).split('/')
+  if (
+    location.hash &&
+    (target === 'books' || (target === 'entry' && record(id)?.category === 'book'))
+  ) {
+    history.replaceState(history.state, '', routeURL(location.hash))
+  }
   if (target === 'entry' && page) {
     stop()
     modalDepth = history.state?.depth || 0
@@ -876,7 +907,7 @@ async function route() {
 function closeEntry() {
   if (modalDepth) history.go(-modalDepth)
   else {
-    history.replaceState(null, '', '#' + page)
+    history.replaceState(null, '', routeURL('#' + page))
     route()
   }
 }
@@ -910,7 +941,7 @@ document.addEventListener('click', (e) => {
       return
     }
     if (page !== 'explore') {
-      history.pushState(null, '', '#explore')
+      history.pushState(null, '', routeURL('#explore'))
       route()
     }
     window.scrollTo(0, 0)
@@ -932,7 +963,7 @@ document.addEventListener('click', (e) => {
     !e.shiftKey
   ) {
     e.preventDefault()
-    history.pushState({ depth: modalDepth + 1 }, '', a.hash)
+    history.pushState({ depth: modalDepth + 1 }, '', routeURL(a.hash))
     route()
     return
   }
@@ -947,6 +978,12 @@ document.addEventListener('click', (e) => {
     window.scrollTo(0, 0)
     return
   }
+  if (destination?.startsWith('#') && page) {
+    e.preventDefault()
+    history.pushState(null, '', routeURL(destination))
+    route()
+    return
+  }
   if (!button) return
   const d = button.dataset
   if (d.category) {
@@ -958,6 +995,14 @@ document.addEventListener('click', (e) => {
     view = d.view
     showResults()
   }
+  if (d.read) {
+    saveBrowse()
+    history.pushState({ depth: 1 }, '', routeURL('#entry/' + d.read))
+    route()
+    $('#read').click()
+    return
+  }
+  if (d.share) shareDialog(d.share, icon)
   if (d.save) toggleSave(d.save)
   if (d.play !== undefined) play(+d.play)
   if ('reset' in d) {
@@ -997,8 +1042,7 @@ document.addEventListener('keydown', (e) => {
     e.key === '/' &&
     !e.metaKey &&
     !e.ctrlKey &&
-    !entry.open &&
-    !filters.open &&
+    !$('dialog[open]') &&
     e.target.tagName !== 'INPUT'
   ) {
     e.preventDefault()
@@ -1006,7 +1050,7 @@ document.addEventListener('keydown', (e) => {
     else {
       if (page !== 'explore') {
         saveBrowse()
-        history.pushState(null, '', '#explore')
+        history.pushState(null, '', routeURL('#explore'))
         route()
       }
       query.focus()

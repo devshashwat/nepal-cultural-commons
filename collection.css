@@ -319,85 +319,6 @@
 .bookstage {
   height: 300px;
 }
-.binding {
-  height: 80%;
-  aspect-ratio: 0.71;
-  color: #f4d698;
-  background:
-    linear-gradient(
-      90deg,
-      #fff1,
-      transparent 3%,
-      #17020057 5%,
-      #fff2 6%,
-      transparent 7%,
-      #1909001f 99%,
-      #0002
-    ),
-    var(--binding);
-  padding: 6% 5% 6% 9%;
-  border-radius: 4px 2px 2px 4px;
-  box-shadow:
-    inset 1px 0 #0003,
-    0 2px 0 #fff9de,
-    0 4px 0 #847660,
-    2px 7px 9px #35100550;
-  display: grid;
-  container-type: inline-size;
-  transform: perspective(800px) rotateY(-6deg);
-  transition: 0.3s;
-}
-.bookstage .binding {
-  height: 240px;
-  width: 172px;
-  padding: 13px 10px 13px 16px;
-}
-.cover .binding {
-  position: absolute;
-  padding: 3% 2.6% 3% 4%;
-}
-.open:hover .binding {
-  transform: rotate(-3deg) scale(1.03);
-}
-.binding > div {
-  border: 1px solid #f4d6989c;
-  display: flex;
-  align-items: center;
-  text-align: center;
-  justify-content: space-evenly;
-  flex-direction: column;
-  gap: 3cqw;
-  padding: 5cqw;
-  overflow: hidden;
-  position: absolute;
-  inset: 0;
-  line-height: 1.15;
-}
-.binding b {
-  font: 530 12cqw/1.15 var(--serif);
-  text-wrap: balance;
-  overflow: hidden;
-}
-.binding b.compact {
-  font-size: 9cqw;
-}
-.binding img {
-  height: 34%;
-  width: 82%;
-  border: 1px solid #c69f5d;
-  object-fit: cover;
-  filter: sepia(55%);
-  opacity: 0.87;
-}
-.binding span {
-  font-size: 7cqw;
-  letter-spacing: 0.14em;
-}
-.binding small {
-  font: 500 7cqw var(--serif);
-  max-height: 17cqw;
-  overflow: hidden;
-}
 .story dl {
   display: grid;
   grid-template-columns: auto 1fr;
@@ -907,10 +828,6 @@ mark {
   }
   .bookstage {
     height: 240px;
-  }
-  .bookstage .binding {
-    height: 190px;
-    width: 140px;
   }
   .story dl {
     font-size: 14px;
@@ -1895,9 +1812,6 @@ select {
     top: 6px;
     right: 6px;
   }
-  .tiles:not(.shelf) .book .binding {
-    height: 75%;
-  }
   .tiles:not(.shelf) .book .cover {
     aspect-ratio: 1;
   }
@@ -1955,10 +1869,6 @@ select {
     width: 34px;
     height: 34px;
   }
-  .tiles:not(.shelf) .book .binding {
-    height: 74%;
-    left: 19%;
-  }
   .tiles:not(.shelf) .book .copy h3 {
     display: -webkit-box;
     -webkit-box-orient: vertical;
@@ -1967,9 +1877,6 @@ select {
   }
 }
 @media (max-width: 355px) {
-  .tiles:not(.shelf) .book .binding {
-    left: 13%;
-  }
   .titlebar h1,
   .titlebar h2 {
     font-size: 22px;
@@ -2039,9 +1946,6 @@ select {
   }
   #results.tiles .card:only-child .cover {
     aspect-ratio: 1.55;
-  }
-  #results.tiles .card:only-child .binding {
-    left: auto;
   }
   #results.tiles .card:only-child .copy h3 {
     font-size: 24px;

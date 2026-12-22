@@ -1,0 +1,57 @@
+[
+  {
+    "title": "Sarangi by Balaram Gandarbha",
+    "description": "Balaram Gandarbha plays the bowed sarangi in a public performance recorded on 15 September 2012. Converted to MP3 with the volume adjusted.",
+    "author": "Krish Dulal",
+    "source": "https://commons.wikimedia.org/wiki/File:Sarangi_Music_by_Balaram_Gandarbha.ogg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "file": "assets/audio/sarangi.mp3",
+    "duration": 23,
+    "originalTitle": "Sarangi Music by Balaram Gandarbha.ogg"
+  },
+  {
+    "title": "Newar musicians in Lalitpur",
+    "description": "Flute players walk together through a lane in Lalitpur on 20 February 2014. Audio extracted from video and converted to MP3 with the volume adjusted.",
+    "author": "Krish Dulal",
+    "source": "https://commons.wikimedia.org/wiki/File:Cultural_Program_in_Lalitpur.ogv",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "file": "assets/audio/lalitpur.mp3",
+    "duration": 115,
+    "originalTitle": "Cultural Program in Lalitpur.ogv"
+  },
+  {
+    "title": "Basuri flute melodies",
+    "description": "The opening minute of बाँसुरीको धुन, a collection of flute tunes dated 7 July 2014. Converted to MP3 with a fade-out and the volume adjusted.",
+    "author": "Learnerktm",
+    "source": "https://commons.wikimedia.org/wiki/File:%E0%A4%AC%E0%A4%BE%E0%A4%81%E0%A4%B8%E0%A5%81%E0%A4%B0%E0%A5%80%E0%A4%95%E0%A5%8B_%E0%A4%A7%E0%A5%81%E0%A4%A8_Basuri.ogg",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "file": "assets/audio/basuri.mp3",
+    "duration": 60,
+    "originalTitle": "बाँसुरीको धुन Basuri.ogg"
+  },
+  {
+    "title": "Khaijadi bhajan in Phoolbari",
+    "description": "Frame drums accompany a devotional gathering in Phoolbari on 25 November 2012. Audio extracted from video and converted to MP3 with the volume adjusted.",
+    "author": "Krish Dulal",
+    "source": "https://commons.wikimedia.org/wiki/File:Khaijadi_Bhajan.ogv",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "file": "assets/audio/khaijadi.mp3",
+    "duration": 36,
+    "originalTitle": "Khaijadi Bhajan.ogv"
+  },
+  {
+    "title": "Sunuwar music",
+    "description": "Khijee2 shared this track on 29 July 2014. The source gives no performer names or location. Converted to MP3 with the volume adjusted.",
+    "author": "Khijee2",
+    "source": "https://commons.wikimedia.org/wiki/File:SunuwarMusicTrack.ogg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "file": "assets/audio/sunuwar.mp3",
+    "duration": 37,
+    "originalTitle": "SunuwarMusicTrack.ogg"
+  }
+]

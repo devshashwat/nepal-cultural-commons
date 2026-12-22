@@ -1,0 +1,638 @@
+[
+  {
+    "title": "Nepali",
+    "ne": "नेपाली",
+    "region": "Across Nepal",
+    "description": "Some children learn Nepali at home. Others first use it at school or with neighbours who speak another language. This role as a shared language helps explain why the number of Nepali speakers differs from the number who name it as their mother tongue. Nepal’s constitution recognizes all the country’s mother tongues as languages of the nation and specifies Nepali in Devanagari for federal government business.",
+    "sources": [
+      {
+        "label": "Wikipedia · Nepali language",
+        "url": "https://en.wikipedia.org/wiki/Nepali_language"
+      },
+      {
+        "label": "Constitute Project · Constitution of Nepal, Articles 6 and 7",
+        "url": "https://www.constituteproject.org/constitution/Nepal_2015"
+      }
+    ],
+    "tags": [
+      "Indo-Aryan",
+      "Devanagari",
+      "Gorkhali",
+      "Khas Kura",
+      "multilingualism",
+      "education"
+    ]
+  },
+  {
+    "title": "Nepal Bhasa",
+    "ne": "नेपालभाषा",
+    "region": "Kathmandu Valley",
+    "description": "In the open-air drama of the Kathmandu Valley, actors can move between spoken dialogue and songs that help tell the story. These performances preserve one strand of literature in Nepal Bhasa, the language of the Newar community. Readers encounter it in several scripts, including Nepal Lipi, Ranjana and Devanagari. The English names Newar and Newari also turn up in older library catalogues.",
+    "sources": [
+      {
+        "label": "Wikipedia · Newar language",
+        "url": "https://en.wikipedia.org/wiki/Newar_language"
+      },
+      {
+        "label": "Wikipedia · Ranjana script",
+        "url": "https://en.wikipedia.org/wiki/Ranjana_script"
+      }
+    ],
+    "tags": [
+      "Newar",
+      "Newari",
+      "Nepal Lipi",
+      "Ranjana script",
+      "theatre",
+      "songs",
+      "Sino-Tibetan",
+      "Bhujimol"
+    ]
+  },
+  {
+    "title": "Maithili",
+    "ne": "मैथिली भाषा",
+    "region": "Madhesh and Koshi",
+    "description": "In Nepal’s Mithila region, Maithili connects households across much of the eastern Terai. A family collection of old letters and a recently printed Maithili book may look quite different. Earlier writers used scripts including Tirhuta and Kaithi, while Devanagari became more widespread during the twentieth century. Tirhuta, also called Mithilakshar, has continued in uses such as ceremonial correspondence and genealogical records.",
+    "sources": [
+      {
+        "label": "Wikipedia · Maithili language",
+        "url": "https://en.wikipedia.org/wiki/Maithili_language"
+      },
+      {
+        "label": "Wikipedia · Maithils",
+        "url": "https://en.wikipedia.org/wiki/Maithils"
+      },
+      {
+        "label": "Wikipedia · Tirhuta script",
+        "url": "https://en.wikipedia.org/wiki/Tirhuta_script"
+      }
+    ],
+    "tags": [
+      "Maithil",
+      "Mithila",
+      "Janakpur",
+      "Tirhuta",
+      "Devanagari",
+      "Indo-Aryan"
+    ]
+  },
+  {
+    "title": "Bhojpuri",
+    "ne": "भोजपुरी भाषा",
+    "region": "Terai",
+    "description": "Bhojpuri speakers in Nepal live across western Madhesh, eastern Lumbini and parts of Chitwan and Nawalpur. One clue to the relationships between people in a Bhojpuri conversation lies near the end of a sentence. A speaker can change the form of a verb to express respect for the person it describes. An English translation may need extra words to convey that social distinction.",
+    "sources": [
+      {
+        "label": "Wikipedia · Bhojpuri language",
+        "url": "https://en.wikipedia.org/wiki/Bhojpuri_language"
+      }
+    ],
+    "tags": [
+      "Madhesh",
+      "Lumbini",
+      "Chitwan",
+      "Nawalpur",
+      "politeness",
+      "honorifics",
+      "Indo-Aryan"
+    ]
+  },
+  {
+    "title": "Limbu",
+    "ne": "लिम्बू भाषा",
+    "region": "Eastern hills",
+    "description": "Yakthungpan is a name speakers use for the Limbu language. Regional varieties include Panthare and Phedape, and accounts differ on exactly how many varieties to distinguish. Learning to read the language in Nepal can happen in several settings. The government has published the Ani Paan textbook series, and the community organization Kirat Yakthung Chumlung has offered instruction in both speech and writing.",
+    "sources": [
+      {
+        "label": "National Foundation for Development of Indigenous Nationalities · लिम्बु",
+        "url": "https://nfdin.gov.np/pages/limbu/"
+      },
+      {
+        "label": "Wikipedia · Limbu language",
+        "url": "https://en.wikipedia.org/wiki/Limbu_language"
+      }
+    ],
+    "tags": [
+      "Yakthungpan",
+      "Yakthung",
+      "Panthare",
+      "Phedape",
+      "Limbu script",
+      "Sirijanga",
+      "education",
+      "Kiranti"
+    ]
+  },
+  {
+    "title": "Tamang",
+    "ne": "तामाङ भाषा",
+    "region": "Central hills",
+    "description": "The Trishuli River serves as a landmark in accounts of Tamang speech. The broad labels Eastern and Western Tamang refer to varieties spoken on either side of the river. Linguists distinguish additional varieties within this area, with differences in vocabulary that can affect understanding. Pitch matters too. In Tamang speech a change in the tone of a syllable can change the meaning of a word.",
+    "sources": [
+      {
+        "label": "National Foundation for Development of Indigenous Nationalities · तामाङ",
+        "url": "https://nfdin.gov.np/pages/tamang/"
+      },
+      {
+        "label": "Wikipedia · Tamang language",
+        "url": "https://en.wikipedia.org/wiki/Tamang_language"
+      }
+    ],
+    "tags": [
+      "Trishuli River",
+      "Eastern Tamang",
+      "Western Tamang",
+      "tone",
+      "Sino-Tibetan"
+    ]
+  },
+  {
+    "title": "Gurung",
+    "ne": "गुरुङ भाषा",
+    "region": "Gandaki hills",
+    "description": "In a Gurung dictionary published in Nepal in 2000, a reader might come across a small number beside a word. The editors used numbers to mark tone, distinguishing words for “eye” and “name” that otherwise look alike on the page. Writing Gurung, also called Tamu Kyi, has prompted a lively discussion of spelling systems, including adapted Devanagari, Roman letters and the Khema script.",
+    "sources": [
+      {
+        "label": "National Foundation for Development of Indigenous Nationalities · गुरुङ",
+        "url": "https://nfdin.gov.np/pages/gurung/"
+      },
+      {
+        "label": "Wikipedia · Gurung language",
+        "url": "https://en.wikipedia.org/wiki/Gurung_language"
+      }
+    ],
+    "tags": [
+      "Tamu Kyi",
+      "Tamu Bhasa",
+      "tone",
+      "Khema",
+      "Devanagari",
+      "dictionaries",
+      "Sino-Tibetan"
+    ]
+  },
+  {
+    "title": "Sherpa",
+    "ne": "शेर्पा भाषा",
+    "region": "Khumbu",
+    "description": "When a Sherpa speaker describes an event, a short word at the end of a phrase can tell the listener that the speaker saw it happen. Linguists call this kind of information evidentiality. Sherpa belongs to the Tibetic group of languages and has a strong presence in Khumbu. Writers have used both Tibetan script and Devanagari to put the language on paper.",
+    "sources": [
+      {
+        "label": "National Foundation for Development of Indigenous Nationalities · शेर्पा",
+        "url": "https://nfdin.gov.np/pages/sherpa/"
+      },
+      {
+        "label": "Wikipedia · Sherpa language",
+        "url": "https://en.wikipedia.org/wiki/Sherpa_language"
+      }
+    ],
+    "tags": [
+      "Solukhumbu",
+      "Tibetan script",
+      "Devanagari",
+      "evidentiality",
+      "Tibetic"
+    ]
+  },
+  {
+    "title": "Tharu",
+    "ne": "थारू भाषा",
+    "region": "Terai",
+    "description": "The name Tharu covers several related ways of speaking across the Terai. Dangaura and Kathariya are associated with the west, Chitwania with the Chitwan Valley and Kochila with parts of the central and eastern plains. Rana Tharu has separate recognition in Nepal. For anyone cataloguing an oral history, the speaker’s own name for the language and the place of recording can help future listeners identify the variety.",
+    "sources": [
+      {
+        "label": "Wikipedia · Tharu languages",
+        "url": "https://en.wikipedia.org/wiki/Tharu_languages"
+      },
+      {
+        "label": "National Foundation for Development of Indigenous Nationalities · रानाथारू",
+        "url": "https://nfdin.gov.np/pages/ranatharu/"
+      }
+    ],
+    "tags": [
+      "Dangaura",
+      "Kathariya",
+      "Rana Tharu",
+      "Kochila",
+      "Chitwania",
+      "Indo-Aryan"
+    ]
+  },
+  {
+    "title": "Devanagari",
+    "ne": "देवनागरी",
+    "region": "Across Nepal",
+    "description": "Look at the last two letters of नेपाली. The consonant ल takes the vowel sign ी to form ली. In Devanagari, a consonant letter carries a default vowel, and added signs change or suppress it. A horizontal line often joins the letters across the top of a word. Readers in Nepal encounter this writing system in many languages, including Nepali and Maithili.",
+    "sources": [
+      {
+        "label": "Wikipedia · Devanagari",
+        "url": "https://en.wikipedia.org/wiki/Devanagari"
+      },
+      {
+        "label": "Unicode · Devanagari chart (PDF)",
+        "url": "https://www.unicode.org/charts/PDF/U0900.pdf"
+      },
+      {
+        "label": "Wikipedia · Nepali language",
+        "url": "https://en.wikipedia.org/wiki/Nepali_language"
+      },
+      {
+        "label": "Wikipedia · Maithili language",
+        "url": "https://en.wikipedia.org/wiki/Maithili_language"
+      }
+    ],
+    "tags": [
+      "writing system",
+      "Nagari",
+      "Nepali",
+      "Maithili",
+      "vowel signs",
+      "Unicode"
+    ]
+  },
+  {
+    "title": "Ranjana script",
+    "ne": "रञ्जना लिपि",
+    "region": "Kathmandu Valley",
+    "description": "On a Newar wedding invitation or a book cover, a line of elaborate lettering may be written in Ranjana. Calligraphers in the Kathmandu Valley have used this script for both Nepal Bhasa and Sanskrit, including Buddhist and Hindu religious texts. Most writing runs from left to right. In a special form called kutakshar, the writer can stack letters vertically to make a monogram.",
+    "sources": [
+      {
+        "label": "Wikipedia · Ranjana script",
+        "url": "https://en.wikipedia.org/wiki/Ranjana_script"
+      },
+      {
+        "label": "Wikipedia · Newar language",
+        "url": "https://en.wikipedia.org/wiki/Newar_language"
+      }
+    ],
+    "tags": [
+      "Rañjanā",
+      "Lantsa",
+      "Nepal Bhasa",
+      "Newar",
+      "Sanskrit",
+      "calligraphy",
+      "writing system",
+      "Kutakshar"
+    ]
+  },
+  {
+    "title": "Limbu script",
+    "ne": "लिम्बू लिपि",
+    "region": "Eastern hills",
+    "description": "Also called Sirijanga, the Limbu script provides a way to write Yakthungpan. A basic consonant letter includes a vowel sound. Small signs change the vowel or mark a consonant at the end of a syllable. The script also has its own numerals. In Nepal, community classes have helped readers learn how these signs fit together alongside the language itself.",
+    "sources": [
+      {
+        "label": "Wikipedia · Limbu script",
+        "url": "https://en.wikipedia.org/wiki/Limbu_script"
+      },
+      {
+        "label": "Unicode · Limbu chart (PDF)",
+        "url": "https://www.unicode.org/charts/PDF/U1900.pdf"
+      },
+      {
+        "label": "Wikipedia · Limbu language",
+        "url": "https://en.wikipedia.org/wiki/Limbu_language"
+      }
+    ],
+    "tags": [
+      "Sirijanga",
+      "Sirijunga",
+      "Yakthungpan",
+      "writing system",
+      "Unicode"
+    ]
+  },
+  {
+    "title": "Nepali Sign Language",
+    "ne": "नेपाली साङ्केतिक भाषा",
+    "region": "Across Nepal",
+    "description": "Deaf signers in Nepal use hand movements, facial expressions and body position to tell stories and hold conversations. Nepali Sign Language grew through encounters in schools and Deaf associations. Forms used in Kathmandu and Pokhara have influenced teaching materials. Families can also learn signs through Mero Sanket, an app created with the National Federation of the Deaf Nepal. Other local sign languages exist in Nepal, including in Jumla.",
+    "sources": [
+      {
+        "label": "Humanity & Inclusion · Sign language education in Nepal",
+        "url": "https://www.hi-us.org/news-hi-nepal-sign-language-mother-tongue-deaf-children"
+      },
+      {
+        "label": "E. Mara Green · Nepali Sign Language and Nepali",
+        "url": "https://doi.org/10.3765/BLS.V35I2.3508"
+      },
+      {
+        "label": "Wikipedia · Nepali Sign Language",
+        "url": "https://en.wikipedia.org/wiki/Nepali_Sign_Language"
+      }
+    ],
+    "tags": [
+      "NSL",
+      "Deaf community",
+      "Mero Sanket",
+      "Kathmandu",
+      "Pokhara",
+      "fingerspelling",
+      "education"
+    ]
+  },
+  {
+    "title": "Kusunda",
+    "ne": "कुसुन्डा भाषा",
+    "region": "Dang",
+    "description": "In 2019, Gyanimaya and Kamala Kusunda helped teach their language in a school in Lamahi, Dang. Kusunda is a language isolate, meaning researchers have yet to demonstrate a family relationship to another language. Sustaining a class poses practical challenges. A study by U. Aaley and T. A. Bodt describes how distance between households, work and family responsibilities can shape who has time to attend.",
+    "sources": [
+      {
+        "label": "U. Aaley and T. A. Bodt · Speak to awaken, Living Languages",
+        "url": "https://openpublishing.library.umass.edu/livinglanguages/article/id/1859/"
+      },
+      {
+        "label": "The Kathmandu Post · Kusunda classes in Lamahi",
+        "url": "https://kathmandupost.com/national/2019/01/04/resuscitating-dying-kusunda-language"
+      },
+      {
+        "label": "Wikipedia · Kusunda language",
+        "url": "https://en.wikipedia.org/wiki/Kusunda_language"
+      }
+    ],
+    "tags": [
+      "language isolate",
+      "Lamahi",
+      "revitalization",
+      "education",
+      "Kusanda"
+    ]
+  },
+  {
+    "title": "Santali",
+    "ne": "सन्थाली भाषा",
+    "region": "Jhapa and Morang",
+    "description": "Santali adds a branch of the Austroasiatic language family to the linguistic landscape of Nepal’s eastern Terai. It belongs to the Munda group, alongside languages such as Ho and Mundari. Many Santhal families in Nepal live in Jhapa and Morang. One way to write Santali is Ol Chiki, an alphabet whose letter shapes draw inspiration from the natural world.",
+    "sources": [
+      {
+        "label": "National Foundation for Development of Indigenous Nationalities · सन्थाल",
+        "url": "https://nfdin.gov.np/pages/satar/"
+      },
+      {
+        "label": "Wikipedia · Santali language",
+        "url": "https://en.wikipedia.org/wiki/Santali_language"
+      },
+      {
+        "label": "Wikipedia · Ol Chiki script",
+        "url": "https://en.wikipedia.org/wiki/Ol_Chiki_script"
+      }
+    ],
+    "tags": [
+      "Santhal",
+      "Santal",
+      "Santali",
+      "Ol Chiki",
+      "Munda",
+      "Austroasiatic",
+      "eastern Terai"
+    ]
+  },
+  {
+    "title": "Dhimal",
+    "ne": "धिमाल भाषा",
+    "region": "Jhapa and Morang",
+    "description": "Dhimal speakers in the eastern Terai distinguish varieties on either side of the Kankai River. Western Dhimal is associated with the area between Belbari and Damak, while communities along the Mechi River speak the eastern variety. Writers commonly use Devanagari, adapting its spelling conventions to represent sounds in Dhimal. The language belongs to the Sino-Tibetan family.",
+    "sources": [
+      {
+        "label": "National Foundation for Development of Indigenous Nationalities · धिमाल",
+        "url": "https://nfdin.gov.np/pages/dhimal/"
+      },
+      {
+        "label": "Wikipedia · Dhimal language",
+        "url": "https://en.wikipedia.org/wiki/Dhimal_language"
+      }
+    ],
+    "tags": [
+      "Mechi",
+      "Kankai",
+      "Mai Khola",
+      "eastern Terai",
+      "Devanagari",
+      "Sino-Tibetan"
+    ]
+  },
+  {
+    "title": "Kurukh",
+    "ne": "कुरुख भाषा",
+    "region": "Eastern Terai",
+    "description": "A search for Kurukh in Nepal may also lead to records under Uranw or Oraon. The language belongs to the northern branch of the Dravidian family and is closely related to Malto. In Nepal, Sunsari is an important centre of the community. Differences in the names used by speakers, census takers and linguists can make the same language appear in several places in a catalogue.",
+    "sources": [
+      {
+        "label": "Wikipedia · Kurukh language",
+        "url": "https://en.wikipedia.org/wiki/Kurukh_language"
+      },
+      {
+        "label": "National Foundation for Development of Indigenous Nationalities · झांगड",
+        "url": "https://nfdin.gov.np/pages/zhangad/"
+      }
+    ],
+    "tags": [
+      "Uranw",
+      "उराँव",
+      "Oraon",
+      "Uraon",
+      "Kurux",
+      "Dravidian",
+      "Sunsari"
+    ]
+  },
+  {
+    "title": "Yakkha",
+    "ne": "याक्खा भाषा",
+    "region": "Eastern hills",
+    "description": "In Yakkha, a pronoun can tell a listener whether the speaker is talking about a pair of people or a larger group. Forms meaning “our” can also indicate whether the listener belongs to the group in question. Yakkha is an Eastern Kiranti language spoken in villages east of the Arun River, particularly in southern Sankhuwasabha and northern Dhankuta.",
+    "sources": [
+      {
+        "label": "Wikipedia · Yakkha language",
+        "url": "https://en.wikipedia.org/wiki/Yakkha_language"
+      },
+      {
+        "label": "National Foundation for Development of Indigenous Nationalities · याक्खा",
+        "url": "https://nfdin.gov.np/pages/yakkha/"
+      }
+    ],
+    "tags": [
+      "Kiranti",
+      "Sankhuwasabha",
+      "Dhankuta",
+      "Arun River",
+      "pronouns",
+      "grammar"
+    ]
+  },
+  {
+    "title": "Doteli",
+    "ne": "डोटेली",
+    "region": "Far western hills",
+    "description": "In Doti in far western Nepal, a question about language can also be a question about recognition. Doteli, sometimes written Dotyali, is an Indo-Aryan language closely related to Nepali. Some classifications place the two together. Speakers and writers in Doti have argued for recognizing Doteli in its own right, illustrating how local identity can shape the names people give their speech.",
+    "sources": [
+      {
+        "label": "Wikipedia · Doteli",
+        "url": "https://en.wikipedia.org/wiki/Doteli"
+      }
+    ],
+    "tags": [
+      "Dotyali",
+      "Doti",
+      "Sudurpashchim",
+      "Indo-Aryan",
+      "Nepali",
+      "language identity"
+    ]
+  },
+  {
+    "title": "Awadhi",
+    "ne": "अवधी भाषा",
+    "region": "Lumbini plains",
+    "description": "Awadhi is one of several Indo-Aryan languages spoken in the plains of Lumbini Province. One feature to listen for is reduplication, in which a speaker repeats a word or part of a word. Sometimes the repetition is exact. Sometimes only part of the original form returns. Nepal’s Language Commission has recommended Awadhi alongside Tharu for official use in Lumbini.",
+    "sources": [
+      {
+        "label": "Wikipedia · Awadhi language",
+        "url": "https://en.wikipedia.org/wiki/Awadhi_language"
+      }
+    ],
+    "tags": [
+      "Audhi",
+      "Terai",
+      "Indo-Aryan",
+      "Bhojpuri",
+      "reduplication"
+    ]
+  },
+  {
+    "title": "Yolmo",
+    "ne": "ह्योल्मो भाषा",
+    "region": "Helambu and Melamchi",
+    "description": "Descriptions of Yolmo vary depending on where a researcher worked. One account of speech in the Melamchi Valley distinguishes four tones, while recordings in Lamjung show a contrast between high and low tones. Some writers use an extra letter h to mark the breathy sound that can accompany a low tone. Yolmo, also spelled Hyolmo, belongs to the Tibetic group of languages.",
+    "sources": [
+      {
+        "label": "Wikipedia · Yolmo language",
+        "url": "https://en.wikipedia.org/wiki/Yolmo_language"
+      },
+      {
+        "label": "National Foundation for Development of Indigenous Nationalities · ह्योल्मो",
+        "url": "https://nfdin.gov.np/pages/hyolmo/"
+      }
+    ],
+    "tags": [
+      "Hyolmo",
+      "Tibetic",
+      "Lamjung",
+      "Ilam",
+      "tone",
+      "Syuba"
+    ]
+  },
+  {
+    "title": "Bantawa",
+    "ne": "बान्तावा भाषा",
+    "region": "Eastern hills",
+    "description": "Bantawa is one of several Kiranti languages spoken among Rai communities in eastern Nepal, including in Bhojpur and Dhankuta. A speaker might identify as Rai in one conversation and name Bantawa as the language spoken at home in another. Looking up both terms in a catalogue can bring together accounts of shared Rai institutions and material specific to Bantawa speakers.",
+    "sources": [
+      {
+        "label": "Wikipedia · Bantawa language",
+        "url": "https://en.wikipedia.org/wiki/Bantawa_language"
+      },
+      {
+        "label": "National Foundation for Development of Indigenous Nationalities · राई",
+        "url": "https://nfdin.gov.np/pages/rai/"
+      }
+    ],
+    "tags": [
+      "Rai",
+      "Kiranti",
+      "Bantaba",
+      "Bhojpur",
+      "Dharan",
+      "Dhankuta"
+    ]
+  },
+  {
+    "title": "Chepang",
+    "ne": "चेपाङ भाषा",
+    "region": "Mahabharat hills",
+    "description": "In a typical Chepang sentence the verb comes after the subject and object, though speakers can vary that order as the conversation unfolds. Linguists describe eastern and western varieties. In the hills of central Nepal, families face choices about when to use Chepang or Nepali with children. Writer Manish Rana Chepang discusses how those choices affect young people’s chances to learn the language.",
+    "sources": [
+      {
+        "label": "Wikipedia · Chepang language",
+        "url": "https://en.wikipedia.org/wiki/Chepang_language"
+      },
+      {
+        "label": "Manish Rana Chepang · Indigenous Voice on the Chepang language",
+        "url": "https://english.indigenousvoice.com/news/saving-chepang-indigenous-language-and-safeguarding-its-identity-for-future-generations"
+      },
+      {
+        "label": "National Foundation for Development of Indigenous Nationalities · चेपाङ",
+        "url": "https://nfdin.gov.np/pages/chepang/"
+      }
+    ],
+    "tags": [
+      "Chyobang",
+      "Dhading",
+      "Chitwan",
+      "Gorkha",
+      "Makwanpur",
+      "television",
+      "grammar"
+    ]
+  },
+  {
+    "title": "Tirhuta script",
+    "ne": "तिरहुता लिपि",
+    "region": "Mithila",
+    "description": "Tirhuta, or Mithilakshar, is a historic script for Maithili, a language widely spoken in the plains of Madhesh. Letters and family genealogies can preserve examples of this writing. In 2014 Unicode assigned codes to Tirhuta characters, making it possible to store a transcription as searchable text. To read those characters on screen, a device also needs a font that supports the script.",
+    "sources": [
+      {
+        "label": "Wikipedia · Tirhuta script",
+        "url": "https://en.wikipedia.org/wiki/Tirhuta_script"
+      },
+      {
+        "label": "Unicode · Tirhuta chart (PDF)",
+        "url": "https://www.unicode.org/charts/PDF/U11480.pdf"
+      },
+      {
+        "label": "Wikipedia · Maithili language",
+        "url": "https://en.wikipedia.org/wiki/Maithili_language"
+      }
+    ],
+    "tags": [
+      "Mithilakshar",
+      "Maithili",
+      "Madhesh",
+      "manuscripts",
+      "Unicode",
+      "writing system"
+    ]
+  },
+  {
+    "title": "Ol Chiki script",
+    "ne": "ओल चिकी लिपि",
+    "region": "Eastern Terai",
+    "description": "Ol Chiki is an alphabet for Santali, a language spoken by Santhal families in Nepal’s eastern Terai. Raghunath Murmu devised its thirty letters in the twentieth century. Readers follow the line from left to right. The letters can look different in print and in flowing handwriting, but a digital text uses the same character codes for both styles.",
+    "sources": [
+      {
+        "label": "Wikipedia · Ol Chiki script",
+        "url": "https://en.wikipedia.org/wiki/Ol_Chiki_script"
+      },
+      {
+        "label": "Unicode · Ol Chiki chart (PDF)",
+        "url": "https://www.unicode.org/charts/PDF/U1C50.pdf"
+      },
+      {
+        "label": "National Foundation for Development of Indigenous Nationalities · सन्थाल",
+        "url": "https://nfdin.gov.np/pages/satar/"
+      }
+    ],
+    "tags": [
+      "Santali",
+      "Santhal",
+      "Ol Ciki",
+      "Jhapa",
+      "Morang",
+      "writing system",
+      "Unicode"
+    ]
+  }
+]

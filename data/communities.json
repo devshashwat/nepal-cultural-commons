@@ -1,0 +1,636 @@
+[
+  {
+    "title": "Newar",
+    "ne": "नेवार",
+    "region": "Kathmandu Valley",
+    "description": "In the Kathmandu Valley, Newar associations called guthi help organize festivals where processions, worship and meals bring neighbours together. Listen for the dhime drum and bhushya cymbals. Members of the rock band Cobweb grew up hearing them at the Machhindranath chariot festival in Patan. When the band recorded the instruments in the studio, the players had to choose which rhythms to use. Even within Patan, the beats change from one neighbourhood to the next.",
+    "sources": [
+      {
+        "label": "National Foundation for Development of Indigenous Nationalities · नेवार",
+        "url": "https://nfdin.gov.np/pages/newar/"
+      },
+      {
+        "label": "Nepal News · Echoes of tradition in a modern melody",
+        "url": "https://english.nepalnews.com/s/feature/echoes-of-tradition-in-a-modern-melody/"
+      }
+    ],
+    "tags": [
+      "Newa",
+      "Nepal Bhasa",
+      "guthi",
+      "Patan",
+      "Dhime",
+      "Bhushya",
+      "jatra",
+      "music"
+    ]
+  },
+  {
+    "title": "Tharu",
+    "ne": "थारू",
+    "region": "Western Terai",
+    "description": "In parts of the western Terai, Maghi in January is a time to choose a village leader called a badghar. Tharu journalist Lucky Chaudhary describes how messengers announce meetings from rooftops or raised platforms and then walk from house to house. Representatives gather to discuss village affairs and decide how to divide the work. This account of local government comes from one part of the broad area where Tharu communities live across Nepal’s plains and inner valleys.",
+    "sources": [
+      {
+        "label": "National Foundation for Development of Indigenous Nationalities · थारू",
+        "url": "https://nfdin.gov.np/pages/tharu/"
+      },
+      {
+        "label": "Dev Kumar Sunuwar · Indigenous Voice on community communication",
+        "url": "https://english.indigenousvoice.com/news/indigenous-communication-system-keeps-remote-indigenous-communities-connected-in-nepal"
+      }
+    ],
+    "tags": [
+      "Maghi",
+      "Badghar",
+      "governance",
+      "village assemblies",
+      "Terai"
+    ]
+  },
+  {
+    "title": "Tamang",
+    "ne": "तामाङ",
+    "region": "Central hills",
+    "description": "A Tamang selo song might tell a story of everyday life, celebrate love or dwell on loss. A damphu drum, a madal or a tungna can accompany the singer. The music has found listeners across Nepal’s wider Nepali-speaking public. Tamang itself has several varieties, often grouped according to whether speakers live east or west of the Trishuli River. Many Tamang families mark the new year at Sonam Lhosar.",
+    "sources": [
+      {
+        "label": "National Foundation for Development of Indigenous Nationalities · तामाङ",
+        "url": "https://nfdin.gov.np/pages/tamang/"
+      },
+      {
+        "label": "Wikipedia · Tamang Selo",
+        "url": "https://en.wikipedia.org/wiki/Tamang_Selo"
+      },
+      {
+        "label": "Lal Bahadur Tamu · How we celebrate Lhosar",
+        "url": "https://english.indigenousvoice.com/news/how-we-celebrate-lhosar"
+      }
+    ],
+    "tags": [
+      "Tamang Selo",
+      "Damphu",
+      "Tungna",
+      "Madal",
+      "Sonam Lhosar",
+      "songs",
+      "Trishuli"
+    ]
+  },
+  {
+    "title": "Gurung",
+    "ne": "गुरुङ",
+    "region": "Gandaki hills",
+    "description": "Gurung communities, also known as Tamu, have long ties to the hills of Lamjung and Kaski. In his account of Tamu Lhosar, Lal Bahadur Tamu remembers how a village makes a New Year feast together. People pool rice, ghee, money and home-brewed beer, then sing and dance. In cities, Tamu associations organize public processions and performances, giving people who live far apart a chance to gather and speak about their identity.",
+    "sources": [
+      {
+        "label": "National Foundation for Development of Indigenous Nationalities · गुरुङ",
+        "url": "https://nfdin.gov.np/pages/gurung/"
+      },
+      {
+        "label": "Lal Bahadur Tamu · How we celebrate Lhosar",
+        "url": "https://english.indigenousvoice.com/news/how-we-celebrate-lhosar"
+      }
+    ],
+    "tags": [
+      "Tamu",
+      "Tamu Lhosar",
+      "Lhochhar",
+      "dance",
+      "food",
+      "Lamjung",
+      "Kaski"
+    ]
+  },
+  {
+    "title": "Gandharba",
+    "ne": "गन्धर्व",
+    "region": "Kathmandu Valley",
+    "description": "Gandharba musicians have carried songs about public events and personal experiences between villages, accompanying their voices on the bowed sarangi. Learning to play can involve some negotiation at home. Kathmandu musician Kiran Nepali told The Kathmandu Post that his father taught other students but hoped his son would choose a steadier occupation. His mother found him an instrument under a bed. He went on to perform with Kutumba and lead Project Sarangi.",
+    "sources": [
+      {
+        "label": "Wikipedia · Sarangi (Nepali)",
+        "url": "https://en.wikipedia.org/wiki/Nepali_sarangi"
+      },
+      {
+        "label": "The Kathmandu Post · Interview with Kiran Nepali",
+        "url": "https://kathmandupost.com/art-entertainment/2015/09/15/singing-the-sarangis-songs"
+      },
+      {
+        "label": "Nepal News · Echoes of tradition in a modern melody",
+        "url": "https://english.nepalnews.com/s/feature/echoes-of-tradition-in-a-modern-melody/"
+      }
+    ],
+    "tags": [
+      "Gandharva",
+      "Gandarbha",
+      "Gaine",
+      "Sarangi",
+      "Kiran Nepali",
+      "Kutumba",
+      "oral history",
+      "songs"
+    ]
+  },
+  {
+    "title": "Sherpa",
+    "ne": "शेर्पा",
+    "region": "Solukhumbu and Kathmandu",
+    "description": "Preparations for Gyalbo Lhosar can start a week before the new year. An account from Sherpa households describes sprouting wheat, making khapse pastries and cooking guthuk. Discovering a piece of chilli or another surprise inside a portion of dough gives relatives an occasion to joke about each other’s character. Sherpa communities have strong ties to Solukhumbu. In Kathmandu, families also join communal prayers at Boudha and Swayambhu.",
+    "sources": [
+      {
+        "label": "National Foundation for Development of Indigenous Nationalities · शेर्पा",
+        "url": "https://nfdin.gov.np/pages/sherpa/"
+      },
+      {
+        "label": "Indigenous Voice · Sherpa Gyalbo Lhosar",
+        "url": "https://english.indigenousvoice.com/news/sherpa-indigenous-peoples-observe-gylbo-lhosar"
+      }
+    ],
+    "tags": [
+      "Gyalbo Lhosar",
+      "Gyalpo Losar",
+      "Khapse",
+      "Guthuk",
+      "Boudha",
+      "Solu",
+      "Khumbu",
+      "food"
+    ]
+  },
+  {
+    "title": "Rai",
+    "ne": "राई",
+    "region": "Eastern hills",
+    "description": "What language does a Rai family speak? The name alone gives no single answer. Speakers of Bantawa, Chamling and Dumi, among others, have connections to the wider Rai community in the eastern hills. Some also identify separately in census records. At an Ubhauli gathering on Kathmandu’s Tundikhel grounds, Rai participants joined other Kirat communities in marking the start of the agricultural season and asking for a good harvest.",
+    "sources": [
+      {
+        "label": "National Foundation for Development of Indigenous Nationalities · राई",
+        "url": "https://nfdin.gov.np/pages/rai/"
+      },
+      {
+        "label": "Indigenous Voice · Ubhauli at Tundikhel",
+        "url": "https://english.indigenousvoice.com/news/kirat-community-observes-ubhauli-festival"
+      }
+    ],
+    "tags": [
+      "Kirat",
+      "Khambuwan",
+      "Bantawa",
+      "Chamling",
+      "Dumi",
+      "Ubhauli",
+      "Mundum",
+      "language"
+    ]
+  },
+  {
+    "title": "Limbu",
+    "ne": "लिम्बु",
+    "region": "Eastern hills",
+    "description": "Yakthung is a name Limbu people use for themselves in Nepal’s eastern hills. The Limbu language has several regional varieties, including Panthare and Phedappe, and a writing system known as Sirijanga. Spoken words also carry religious knowledge. Ritual specialists pass on the traditions known as Mundhum through oral performance. Limbu participants have joined Rai, Sunuwar and Yakkha neighbours at public celebrations of Ubhauli in Kathmandu.",
+    "sources": [
+      {
+        "label": "National Foundation for Development of Indigenous Nationalities · लिम्बु",
+        "url": "https://nfdin.gov.np/pages/limbu/"
+      },
+      {
+        "label": "Indigenous Voice · Ubhauli at Tundikhel",
+        "url": "https://english.indigenousvoice.com/news/kirat-community-observes-ubhauli-festival"
+      }
+    ],
+    "tags": [
+      "Yakthung",
+      "याक्थुङ",
+      "Limbuwan",
+      "Sirijanga",
+      "Mundhum",
+      "Kirat",
+      "Ubhauli",
+      "Panthare"
+    ]
+  },
+  {
+    "title": "Magar",
+    "ne": "मगर",
+    "region": "Western hills",
+    "description": "In some Magar villages of western Nepal, people could hear the difference between an invitation to a wedding and news of a death before anyone spoke. A messenger called the kotbale sounded drums and cymbals from high ground. Other calls brought neighbours together for irrigation work. Customs vary across the places Magar people call home, including the regions known as Bahra Magarat and Athara Magarat and the Kaike-speaking communities of Dolpa.",
+    "sources": [
+      {
+        "label": "National Foundation for Development of Indigenous Nationalities · मगर",
+        "url": "https://nfdin.gov.np/pages/magar/"
+      },
+      {
+        "label": "Dev Kumar Sunuwar · Indigenous Voice on community communication",
+        "url": "https://english.indigenousvoice.com/news/indigenous-communication-system-keeps-remote-indigenous-communities-connected-in-nepal"
+      }
+    ],
+    "tags": [
+      "Athara Magarat",
+      "Bahra Magarat",
+      "Kotbale",
+      "drums",
+      "cymbals",
+      "Kham",
+      "Kaike",
+      "governance"
+    ]
+  },
+  {
+    "title": "Maithil",
+    "ne": "मैथिल",
+    "region": "Madhesh",
+    "description": "Janakpurdham is an important city in Nepal’s Mithila region, where many Maithil families speak Maithili. Writers have used both the Tirhuta and Devanagari scripts for the language. The region’s name also figures in recent political history. When the provincial assembly debated names for Province 2, one proposal paired Mithila with Bhojpura. In 2022 the assembly chose Madhes and designated Janakpurdham as the provincial capital.",
+    "sources": [
+      {
+        "label": "Wikipedia · Maithils",
+        "url": "https://en.wikipedia.org/wiki/Maithils"
+      },
+      {
+        "label": "The Kathmandu Post · Naming Madhes Province",
+        "url": "https://kathmandupost.com/province-no-2/2022/01/17/province-2-endorses-madhes-as-its-name-janakpurdham-designated-as-provincial-capital"
+      }
+    ],
+    "tags": [
+      "Maithili",
+      "Mithila",
+      "Janakpur",
+      "Janakpurdham",
+      "Tirhuta",
+      "Mithilakshar",
+      "Devanagari",
+      "Madhes"
+    ]
+  },
+  {
+    "title": "Thakali",
+    "ne": "थकाली",
+    "region": "Mustang",
+    "description": "In Thakkhola, the Thakali institution called Terha Mukhiya links leaders from thirteen villages. Households take turns providing assistants known as kyambals. Former community association chair Basanta Sherchan recalls announcements from ridges about meetings, ceremonies and closures of grazing land. He describes another advantage of walking the message from one house to the next. At the doorstep, a resident can raise a concern and send word back.",
+    "sources": [
+      {
+        "label": "National Foundation for Development of Indigenous Nationalities · थकाली",
+        "url": "https://nfdin.gov.np/pages/thakali/"
+      },
+      {
+        "label": "Dev Kumar Sunuwar · Indigenous Voice on community communication",
+        "url": "https://english.indigenousvoice.com/news/indigenous-communication-system-keeps-remote-indigenous-communities-connected-in-nepal"
+      }
+    ],
+    "tags": [
+      "Thakkhola",
+      "Terha Mukhiya",
+      "Kyambal",
+      "trade",
+      "governance",
+      "pasture"
+    ]
+  },
+  {
+    "title": "Chepang",
+    "ne": "चेपाङ",
+    "region": "Mahabharat hills",
+    "description": "Chepang communities live across the hills where Chitwan, Makwanpur, Dhading and Gorkha meet. Manish Rana Chepang writes about children who hear the language at home but have few chances to speak it. He describes joining Krusakaisa–Paikkaisa, a Chepang-language television programme made with the Nepal Chepang Association. Broadcasting in Chepang gives speakers a public place to discuss how families can pass on songs, proverbs and everyday speech.",
+    "sources": [
+      {
+        "label": "National Foundation for Development of Indigenous Nationalities · चेपाङ",
+        "url": "https://nfdin.gov.np/pages/chepang/"
+      },
+      {
+        "label": "Manish Rana Chepang · Indigenous Voice on the Chepang language",
+        "url": "https://english.indigenousvoice.com/news/saving-chepang-indigenous-language-and-safeguarding-its-identity-for-future-generations"
+      }
+    ],
+    "tags": [
+      "Chyobang",
+      "Chitwan",
+      "Makwanpur",
+      "Dhading",
+      "Gorkha",
+      "television",
+      "language",
+      "oral traditions"
+    ]
+  },
+  {
+    "title": "Sunuwar",
+    "ne": "सुनुवार",
+    "region": "Likhu and Khimti valleys",
+    "description": "A bent shoot of mugwort can tell someone which way a traveller went. Uttam Kumar Sunuwar of the Sunuwar Welfare Society describes this practice alongside other ways of sharing news among Koĩts, also known as Sunuwar. A message can travel between settlements by word of mouth, while wood, stones and grass mark areas where grazing or forest use is restricted. Koĩts homelands include hills between the Likhu and Khimti rivers.",
+    "sources": [
+      {
+        "label": "National Foundation for Development of Indigenous Nationalities · सुनुवार",
+        "url": "https://nfdin.gov.np/pages/sunuwar/"
+      },
+      {
+        "label": "Dev Kumar Sunuwar · Indigenous Voice on community communication",
+        "url": "https://english.indigenousvoice.com/news/indigenous-communication-system-keeps-remote-indigenous-communities-connected-in-nepal"
+      }
+    ],
+    "tags": [
+      "Koĩts",
+      "Koich",
+      "कोइँच",
+      "Kirat",
+      "oral traditions",
+      "pasture",
+      "forests"
+    ]
+  },
+  {
+    "title": "Uranw",
+    "ne": "उराँव",
+    "region": "Eastern Terai",
+    "description": "In an account by journalist Bechan Uranw, the sound of a nagara kettledrum or a madal calls neighbours to the akhada. This gathering place can host a celebration one day and a discussion to settle a disagreement on another. A practice called hauli distributes work among households when a ceremony or emergency calls for many hands. In Nepal, many Uranw families live in Sunsari in the eastern Terai.",
+    "sources": [
+      {
+        "label": "National Foundation for Development of Indigenous Nationalities · झांगड",
+        "url": "https://nfdin.gov.np/pages/zhangad/"
+      },
+      {
+        "label": "Dev Kumar Sunuwar · Indigenous Voice on community communication",
+        "url": "https://english.indigenousvoice.com/news/indigenous-communication-system-keeps-remote-indigenous-communities-connected-in-nepal"
+      }
+    ],
+    "tags": [
+      "Oraon",
+      "Uraon",
+      "Jhangad",
+      "झांगड",
+      "Kurukh",
+      "Madal",
+      "Nagara",
+      "Akhada",
+      "Hauli",
+      "Sunsari"
+    ]
+  },
+  {
+    "title": "Khas",
+    "ne": "खस",
+    "region": "Sinja Valley",
+    "description": "Archaeologists in the Sinja Valley have uncovered traces of a medieval Khasa capital, including stone columns and earthen pipes that once carried water. Inscriptions survive on nearby cliffs. The name Khas also appears in a modern political context. For elections to Nepal’s House of Representatives, Article 84 of the constitution groups Chhetri, Brahmin, Thakuri and Sannyasi communities under the term Khas Arya. That legal definition serves a particular electoral purpose.",
+    "sources": [
+      {
+        "label": "UNESCO · Nepal’s Tentative List entry for Sinja Valley",
+        "url": "https://whc.unesco.org/en/tentativelists/5263/"
+      },
+      {
+        "label": "Constitute Project · Constitution of Nepal, Article 84",
+        "url": "https://www.constituteproject.org/constitution/Nepal_2015"
+      }
+    ],
+    "tags": [
+      "Khasa",
+      "Khas Arya",
+      "Karnali",
+      "Western Malla",
+      "archaeology",
+      "inscriptions",
+      "Chhetri",
+      "Brahmin",
+      "Thakuri",
+      "Sannyasi"
+    ]
+  },
+  {
+    "title": "Byansi",
+    "ne": "ब्याँसी",
+    "region": "Darchula",
+    "description": "The name Byansi recalls the Byans Valley in Nepal’s far west. Chhangru and Tinkar are among the settlements where Byansi families have lived. Herding and farming have long complemented trade across mountain passes, with Taklakot as an important market. In village affairs, a leader known as the bada works with other officeholders to settle disputes. Many Byansi families now live beyond the high valleys of Darchula.",
+    "sources": [
+      {
+        "label": "National Foundation for Development of Indigenous Nationalities · ब्याँसी",
+        "url": "https://nfdin.gov.np/pages/byansi/"
+      }
+    ],
+    "tags": [
+      "Byans",
+      "Shauka",
+      "Ranga",
+      "Chhangru",
+      "Tinkar",
+      "trade",
+      "pastoralism",
+      "governance"
+    ]
+  },
+  {
+    "title": "Rana Tharu",
+    "ne": "रानाथारू",
+    "region": "Kailali and Kanchanpur",
+    "description": "Rana Tharu settlements in the far western Terai include villages around Dhangadhi and across the plains of Kanchanpur. The title bhalmansa refers to a customary village leader. Elsewhere in the Terai, leaders with comparable responsibilities may hold different titles. Nepal’s official list of Indigenous nationalities now names Rana Tharu separately, and the Language Commission has also recognized Rana Tharu as a distinct language.",
+    "sources": [
+      {
+        "label": "National Foundation for Development of Indigenous Nationalities · रानाथारू",
+        "url": "https://nfdin.gov.np/pages/ranatharu/"
+      }
+    ],
+    "tags": [
+      "Ranatharu",
+      "language",
+      "Bhalmansa",
+      "governance",
+      "western Terai",
+      "Dhangadhi"
+    ]
+  },
+  {
+    "title": "Dolpo",
+    "ne": "डोल्पो",
+    "region": "Dolpa",
+    "description": "In the highlands of Dolpa, a household’s livelihood could follow several routes through the year. Families grew buckwheat, wheat, potatoes and beans, and kept livestock for food and transport. Animals that carried goods made seasonal journeys possible. Traders travelled north in one season and down towards the plains in another. Seen through these routes, the fields and herds of Dolpo communities connect distant markets to mountain households.",
+    "sources": [
+      {
+        "label": "National Foundation for Development of Indigenous Nationalities · डोल्पो",
+        "url": "https://nfdin.gov.np/pages/dolpo/"
+      }
+    ],
+    "tags": [
+      "Dolpo-pa",
+      "Karnali",
+      "pastoralism",
+      "trade",
+      "farming",
+      "buckwheat",
+      "livestock"
+    ]
+  },
+  {
+    "title": "Hyolmo",
+    "ne": "ह्योल्मो",
+    "region": "Helambu",
+    "description": "In Helambu in Sindhupalchok, Hyolmo families have looked to local Buddhist monasteries for education as well as worship. A lama may teach Buddhist texts and also officiate at ceremonies that mark stages of family life. Hyolmo speakers now live in many parts of Nepal, including Kathmandu, Ilam, Chitwan and Ramechhap. Following the language across these places reveals how far the community extends beyond Helambu.",
+    "sources": [
+      {
+        "label": "National Foundation for Development of Indigenous Nationalities · ह्योल्मो",
+        "url": "https://nfdin.gov.np/pages/hyolmo/"
+      }
+    ],
+    "tags": [
+      "Yolmo",
+      "Hyolmo language",
+      "Sindhupalchok",
+      "migration",
+      "monastery",
+      "Buddhism",
+      "education"
+    ]
+  },
+  {
+    "title": "Kumal",
+    "ne": "कुमाल",
+    "region": "Western hills and Terai",
+    "description": "Clay vessels are among the objects that link Kumal families to Nepal’s history of pottery. Families have also farmed for generations, and many people now earn a living through trade, salaried jobs and work abroad. Kumal settlements stretch from the hills between Dhading and Pyuthan to the plains between Chitwan and Kailali. A map of pottery workshops alone would miss much of that community.",
+    "sources": [
+      {
+        "label": "National Foundation for Development of Indigenous Nationalities · कुमाल",
+        "url": "https://nfdin.gov.np/pages/kumal/"
+      }
+    ],
+    "tags": [
+      "pottery",
+      "clay",
+      "crafts",
+      "farming",
+      "migration",
+      "Dhading",
+      "Pyuthan",
+      "Chitwan",
+      "Kailali"
+    ]
+  },
+  {
+    "title": "Dhimal",
+    "ne": "धिमाल",
+    "region": "Jhapa and Morang",
+    "description": "The Mai River helps explain why people speak of eastern and western Dhimal communities in the Terai. Families in Jhapa and Morang have combined fishing and weaving on looms with farming and raising animals. Some now grow fruit and vegetables for sale. Local decision-making can involve several levels of participation. A leader called the majhi can call a larger assembly, known as chaurasi, to discuss especially serious matters.",
+    "sources": [
+      {
+        "label": "National Foundation for Development of Indigenous Nationalities · धिमाल",
+        "url": "https://nfdin.gov.np/pages/dhimal/"
+      }
+    ],
+    "tags": [
+      "Eastern Terai",
+      "Mai Khola",
+      "weaving",
+      "fishing",
+      "agriculture",
+      "Chaurasi"
+    ]
+  },
+  {
+    "title": "Majhi",
+    "ne": "माझी",
+    "region": "Central river valleys",
+    "description": "In stories about Majhi settlement, the rivers of Ramechhap and Sindhuli feature prominently, although accounts differ on the location of an ancestral home. Riverbanks supported several kinds of work. Families operated boats, caught fish and sometimes searched for gold in the sand. Cultivating land also helped sustain households. A customary council of five members took responsibility for local disputes and helped organize social and religious events.",
+    "sources": [
+      {
+        "label": "National Foundation for Development of Indigenous Nationalities · माझी",
+        "url": "https://nfdin.gov.np/pages/majhi/"
+      }
+    ],
+    "tags": [
+      "boats",
+      "fishing",
+      "rivers",
+      "Ramechhap",
+      "Sindhuli",
+      "farming",
+      "gold panning"
+    ]
+  },
+  {
+    "title": "Lepcha",
+    "ne": "लेप्चा",
+    "region": "Ilam",
+    "description": "Many Lepcha people in Nepal call themselves Rong and live in Ilam. Accounts of religious life there describe both Buddhist lamas and local ritual specialists, with hills, streams and forests figuring prominently in belief. The community’s customary council has historically settled disagreements and organized voluntary labour. Its responsibilities have changed as elected local bodies have taken on more of the work of government.",
+    "sources": [
+      {
+        "label": "National Foundation for Development of Indigenous Nationalities · लेप्चा",
+        "url": "https://nfdin.gov.np/pages/lepcha/"
+      }
+    ],
+    "tags": [
+      "Rong",
+      "रोङ",
+      "eastern hills",
+      "Buddhism",
+      "customary law",
+      "forests",
+      "labour"
+    ]
+  },
+  {
+    "title": "Santhal",
+    "ne": "सन्थाल",
+    "region": "Jhapa and Morang",
+    "description": "In Nepal, most Santhal families live in the eastern Terai districts of Jhapa and Morang. Santali speakers have their own writing system, Ol Chiki. An account of village governance describes an assembly called Atumajhi that includes the head of each household. A smaller group of six members takes up local disagreements and helps set the arrangements for ceremonies and other community gatherings.",
+    "sources": [
+      {
+        "label": "National Foundation for Development of Indigenous Nationalities · सन्थाल",
+        "url": "https://nfdin.gov.np/pages/satar/"
+      }
+    ],
+    "tags": [
+      "Santal",
+      "Santali",
+      "Ol Chiki",
+      "Sarna",
+      "language",
+      "governance",
+      "eastern Terai"
+    ]
+  },
+  {
+    "title": "Yakkha",
+    "ne": "याक्खा",
+    "region": "Eastern hills",
+    "description": "Yakkha communities have deep roots in the hills of southern Sankhuwasabha and northern Dhankuta. White rice tika is one way some families mark Dashain. The same calendar can also include Kirat observances such as Ubhauli, which celebrates the beginning of the farming season. In Kathmandu, Yakkha participants have joined other Kirat communities on the open grounds of Tundikhel to mark the occasion together.",
+    "sources": [
+      {
+        "label": "National Foundation for Development of Indigenous Nationalities · याक्खा",
+        "url": "https://nfdin.gov.np/pages/yakkha/"
+      },
+      {
+        "label": "Indigenous Voice · Ubhauli at Tundikhel",
+        "url": "https://english.indigenousvoice.com/news/kirat-community-observes-ubhauli-festival"
+      }
+    ],
+    "tags": [
+      "Kirat",
+      "Sankhuwasabha",
+      "Dhankuta",
+      "Dashain",
+      "Ubhauli",
+      "Tihar",
+      "Mundum"
+    ]
+  },
+  {
+    "title": "Kulung",
+    "ne": "कुलुङ",
+    "region": "Mahakulung",
+    "description": "How far can the sound of a conch carry in the hills of Mahakulung? Kapil Kulung describes how a messenger called the karbari, assisted by the tehne, can call a meeting with a whistle, a shout or a blast on a conch. Where a ridge cuts off the sound, messengers walk to individual homes. These roles belong to the local system of governance known as Dware.",
+    "sources": [
+      {
+        "label": "Dev Kumar Sunuwar · Indigenous Voice on community communication",
+        "url": "https://english.indigenousvoice.com/news/indigenous-communication-system-keeps-remote-indigenous-communities-connected-in-nepal"
+      },
+      {
+        "label": "National Foundation for Development of Indigenous Nationalities · राई",
+        "url": "https://nfdin.gov.np/pages/rai/"
+      }
+    ],
+    "tags": [
+      "Solukhumbu",
+      "Dware",
+      "Karbari",
+      "Tehne",
+      "conch",
+      "governance",
+      "communication"
+    ]
+  }
+]

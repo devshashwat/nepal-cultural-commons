@@ -288,6 +288,12 @@
 #filters label {
   grid-template-columns: minmax(0, 1fr);
 }
+#filters small {
+  display: block;
+  margin-top: 6px;
+  color: var(--muted);
+  line-height: 1.35;
+}
 .artifact .cover,
 .book .cover,
 .bookstage {
@@ -1956,6 +1962,21 @@ select {
   }
   .tiles:not(.shelf) .card:only-child .copy .kicker .icon {
     display: inline-block;
+  }
+}
+@media (max-width: 700px) and (max-height: 640px) {
+  #filters label {
+    margin-top: 9px;
+    gap: 3px;
+  }
+  #filters form > div {
+    position: static;
+    margin-top: 4px;
+    padding-top: 8px;
+  }
+  #filters select {
+    min-height: 44px;
+    padding-block: 8px;
   }
 }
 @media (max-height: 500px) {

@@ -1,6 +1,6 @@
 import { openTool, handleToolNavigation } from './dialogs.js?v=secure1'
 import { inspectImage } from './viewer.js?v=secure1'
-import { readVolume, shareURL, shareDialog, currentRoute, routeURL } from './library.js?v=secure1'
+import { readVolume, shareURL, shareDialog, currentRoute, routeURL } from './library.js?v=secure2'
 import { getArchive, normalize, topics } from './catalog.js?v=secure1'
 
 const $ = (s) => document.querySelector(s)
@@ -34,7 +34,20 @@ let archive,
 let current = 'all',
   view = 'tiles',
   limit = 12
-const defaults = () => ({ sort: 'featured', format: 'any', region: '', extra: '' })
+const defaults = () => ({ sort: 'featured', format: 'any', region: '', extra: '', host: '' })
+const hosts = {
+  '': 'All hosts',
+  archive: 'Nepal Archive',
+  himalaya: 'Digital Himalaya',
+  zenodo: 'Zenodo',
+  press: 'UC Press',
+}
+function readingHost(book) {
+  if (book.text || book.scan?.url.startsWith('library/')) return 'archive'
+  if (book.frame) return 'press'
+  if (book.scan) return book.scan.url.startsWith('https://zenodo.org/') ? 'zenodo' : 'himalaya'
+  return ''
+}
 let options = defaults()
 const saved = new Set()
 const recordsById = new Map()
@@ -202,11 +215,10 @@ function entryDetails(r) {
         r.frame
           ? 'UC Press · online edition'
           : r.scan
-            ? (r.scan.url.startsWith('https:') ? 'Online scan' : 'Archive PDF') +
-              ' · ' +
-              r.scan.pages +
-              ' pages'
-            : r.access,
+            ? hosts[readingHost(r)] + ' · ' + r.scan.pages + ' pages'
+            : r.text
+              ? 'Nepal Archive · adjustable text'
+              : r.access,
       ],
     ]
     actions = `<div class="readlinks">${r.reader ? `<button class="primary" id="read">${icon('book-open')} <span>${readLabel(r)}</span></button>` : ''}<a class="${r.reader ? '' : 'primary'}" href="${escape(r.readUrl)}" target="_blank" rel="noopener noreferrer">${r.reader ? 'Open source edition' : r.access === 'Free chapters' ? 'Read selected chapters' : r.access === 'Free PDF' ? 'Open PDF' : r.access === 'Free scan' ? 'View digital scan' : 'Read online'} ${icon('arrow-up-right', 16)}</a></div>`
@@ -482,7 +494,7 @@ function showResults() {
   const raw = ($('#local') || query).value.trim()
   const q = normalize(raw)
   const words = q.split(' ')
-  const { format, region, sort, extra } = options
+  const { format, region, sort, extra, host } = options
   const key = facets[page]
   const selected = (r) => (key === 'period' ? period(r.year) : key ? r[key] : r.category)
   const rows = db().filter(
@@ -491,6 +503,7 @@ function showResults() {
       (!q || words.every((word) => r.search.includes(word))) &&
       (!region || r.region === region || r.province === region) &&
       (!extra || r.language === extra || r.museum === extra) &&
+      (!host || readingHost(r) === host) &&
       (!$('#onsite')?.checked || r.reader) &&
       (format === 'any' ||
         (format === 'audio' && r.audio) ||
@@ -533,6 +546,7 @@ function showResults() {
     $('#onsite')?.checked ? 'Read here' : '',
     region,
     extra,
+    host ? hosts[host] : '',
     format === 'any' ? '' : formats[format],
     sort === 'featured' ? '' : sorts[sort],
   ].filter(Boolean)
@@ -608,6 +622,7 @@ function openFilters() {
  ${Object.keys(categories).length ? select('category', { books: 'Genre', history: 'Period', artifacts: 'Object type' }[page] || 'Topic', categories) : ''}
  ${select('sort', 'Sort by', page === 'history' ? { featured: 'Chronological', year: 'Most recent first' } : sorts)}
 ${selectField ? select('extra', page === 'books' ? 'Language' : 'Museum', { '': 'All', ...Object.fromEntries(extras.map((x) => [x, x])) }) : ''}
+ ${page === 'books' ? select('host', 'Hosted by', hosts) + '<small>Choose Nepal Archive to read without contacting another library.</small>' : ''}
  ${['culture', 'saved', 'all', 'explore'].includes(page) ? select('format', 'Entry format', relevant) : ''}
  ${regions.length ? select('region', 'Location mentioned', { '': 'All locations', ...Object.fromEntries(regions.map((x) => [x, x])) }) : ''}
  <div><button type="button" id="defaults">Reset filters</button><button class="primary">Apply filters</button></div></form>`
@@ -851,7 +866,7 @@ function restoreBrowse() {
   if (state?.page !== page) return null
   const text = (value) => (typeof value === 'string' ? value : '')
   const position = (value) => (Number.isFinite(value) ? Math.max(0, value) : 0)
-  const { sort, format, region, extra } = state.options || {}
+  const { sort, format, region, extra, host } = state.options || {}
   return {
     current: text(state.current),
     view: ['list', 'tiles'].includes(state.view) ? state.view : null,
@@ -864,6 +879,7 @@ function restoreBrowse() {
       format: Object.hasOwn(formats, text(format)) ? format : 'any',
       region: text(region),
       extra: text(extra),
+      host: page === 'books' && Object.hasOwn(hosts, text(host)) ? text(host) : '',
     },
     search: text(state.search),
     onsite: state.onsite === true,

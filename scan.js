@@ -72,6 +72,7 @@ async function request(scan, signal, begin, end) {
     throw Error('Invalid scan range')
   let last
   for (let attempt = 0; attempt < 2; attempt++) {
+    if (attempt) await new Promise((resolve) => setTimeout(resolve, 1200))
     signal.throwIfAborted()
     const controller = new AbortController()
     const stop = () => controller.abort()
@@ -175,6 +176,11 @@ export async function showScan(reader, r, icons) {
     if (Number.isFinite(saved?.zoom)) zoom = clamp(saved.zoom, 1, 3.5)
   } catch {}
   const source = $('.readerSource')
+  const provider = scan.url.startsWith('library/')
+    ? 'Nepal Archive'
+    : scan.url.startsWith('https://zenodo.org/')
+      ? 'Zenodo'
+      : 'Digital Himalaya'
   const host = $('.scanArea')
   host.innerHTML = `<div class="scanTools">
  <button data-decrease aria-label="Zoom out">−</button><button data-fit title="Fit page width" aria-label="Fit page width">100%</button><button data-increase aria-label="Zoom in">+</button>
@@ -234,7 +240,7 @@ export async function showScan(reader, r, icons) {
     if (mismatch) source.href = r.sources[0].url
     status.textContent = mismatch
       ? 'This file does not match the archived edition. Reading stopped. '
-      : 'This scan could not load. '
+      : 'Could not load this scan from ' + provider + '. '
     const again = document.createElement('button')
     again.textContent = 'Retry'
     again.onclick = () => showScan(reader, r, icons)
@@ -258,11 +264,7 @@ export async function showScan(reader, r, icons) {
     { once: true },
   )
   signal.addEventListener('abort', () => observer.disconnect())
-  $('.scanTools small').textContent = scan.url.includes('archivenepal.s3.')
-    ? 'Digital Himalaya'
-    : scan.url.startsWith('https:')
-      ? 'Zenodo'
-      : 'Nepal Archive'
+  $('.scanTools small').textContent = provider
   loading('Opening the scan…')
   async function draw(n, keep = false) {
     if (!doc || signal.aborted) return

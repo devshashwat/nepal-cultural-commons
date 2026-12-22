@@ -1,7 +1,7 @@
 import { checkBook } from './safety.js'
 import { openTool } from './dialogs.js?v=secure1'
 import { readBook } from './viewer.js?v=secure1'
-import { showScan } from './scan.js?v=secure1'
+import { showScan } from './scan.js?v=secure2'
 
 const base = new URL('./', import.meta.url)
 // Preserve old hash links and give the shelf and each edition crawlable URLs.

@@ -1,0 +1,1741 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "Nepal Cultural Commons",
+    "version": "1.0.0",
+    "description": "Read-only public catalogue. Requests are limited to 120 per minute per client IP per worker. Answer requests have a separate limit of ten. Consult item rights before reuse."
+  },
+  "paths": {
+    "/api/": {
+      "get": {
+        "operationId": "index",
+        "summary": "Discover public resources",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Public catalogue response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Index"
+                }
+              }
+            },
+            "headers": {
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/InvalidRequest"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "304": {
+            "$ref": "#/components/responses/NotModified"
+          }
+        }
+      }
+    },
+    "/api/entities/": {
+      "get": {
+        "operationId": "listEntities",
+        "summary": "List published records",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/page"
+          },
+          {
+            "$ref": "#/components/parameters/page_size"
+          },
+          {
+            "$ref": "#/components/parameters/q"
+          },
+          {
+            "$ref": "#/components/parameters/kind"
+          },
+          {
+            "$ref": "#/components/parameters/source"
+          },
+          {
+            "$ref": "#/components/parameters/province"
+          },
+          {
+            "$ref": "#/components/parameters/district"
+          },
+          {
+            "$ref": "#/components/parameters/municipality"
+          },
+          {
+            "$ref": "#/components/parameters/from"
+          },
+          {
+            "$ref": "#/components/parameters/to"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Public catalogue response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Page"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "results": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/Entity"
+                          }
+                        }
+                      },
+                      "required": [
+                        "results"
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            "headers": {
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/InvalidRequest"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "304": {
+            "$ref": "#/components/responses/NotModified"
+          }
+        }
+      }
+    },
+    "/api/search/": {
+      "get": {
+        "operationId": "listSearch",
+        "summary": "Search public records",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/page"
+          },
+          {
+            "$ref": "#/components/parameters/page_size"
+          },
+          {
+            "$ref": "#/components/parameters/q"
+          },
+          {
+            "$ref": "#/components/parameters/kind"
+          },
+          {
+            "$ref": "#/components/parameters/source"
+          },
+          {
+            "$ref": "#/components/parameters/province"
+          },
+          {
+            "$ref": "#/components/parameters/district"
+          },
+          {
+            "$ref": "#/components/parameters/municipality"
+          },
+          {
+            "$ref": "#/components/parameters/from"
+          },
+          {
+            "$ref": "#/components/parameters/to"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Public catalogue response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Page"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "results": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/Entity"
+                          }
+                        }
+                      },
+                      "required": [
+                        "results"
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            "headers": {
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/InvalidRequest"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "304": {
+            "$ref": "#/components/responses/NotModified"
+          }
+        }
+      }
+    },
+    "/api/places/": {
+      "get": {
+        "operationId": "listPlaces",
+        "summary": "List public records with geographic coordinates",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/page"
+          },
+          {
+            "$ref": "#/components/parameters/page_size"
+          },
+          {
+            "$ref": "#/components/parameters/q"
+          },
+          {
+            "$ref": "#/components/parameters/kind"
+          },
+          {
+            "$ref": "#/components/parameters/source"
+          },
+          {
+            "$ref": "#/components/parameters/province"
+          },
+          {
+            "$ref": "#/components/parameters/district"
+          },
+          {
+            "$ref": "#/components/parameters/municipality"
+          },
+          {
+            "$ref": "#/components/parameters/from"
+          },
+          {
+            "$ref": "#/components/parameters/to"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Public catalogue response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Page"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "results": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/Entity"
+                          }
+                        }
+                      },
+                      "required": [
+                        "results"
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            "headers": {
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/InvalidRequest"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "304": {
+            "$ref": "#/components/responses/NotModified"
+          }
+        }
+      }
+    },
+    "/api/media/": {
+      "get": {
+        "operationId": "listMedia",
+        "summary": "List public media metadata and attribution",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/page"
+          },
+          {
+            "$ref": "#/components/parameters/page_size"
+          },
+          {
+            "$ref": "#/components/parameters/entity"
+          },
+          {
+            "$ref": "#/components/parameters/kind"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Public catalogue response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Page"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "results": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/Media"
+                          }
+                        }
+                      },
+                      "required": [
+                        "results"
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            "headers": {
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/InvalidRequest"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "304": {
+            "$ref": "#/components/responses/NotModified"
+          }
+        }
+      }
+    },
+    "/api/relationships/": {
+      "get": {
+        "operationId": "listRelationships",
+        "summary": "List visible edges with sources and scope",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/page"
+          },
+          {
+            "$ref": "#/components/parameters/page_size"
+          },
+          {
+            "$ref": "#/components/parameters/entity"
+          },
+          {
+            "$ref": "#/components/parameters/predicate"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Public catalogue response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Page"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "results": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/Relationship"
+                          }
+                        }
+                      },
+                      "required": [
+                        "results"
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            "headers": {
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/InvalidRequest"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "304": {
+            "$ref": "#/components/responses/NotModified"
+          }
+        }
+      }
+    },
+    "/api/revisions/": {
+      "get": {
+        "operationId": "listRevisions",
+        "summary": "List public change summaries",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/page"
+          },
+          {
+            "$ref": "#/components/parameters/page_size"
+          },
+          {
+            "$ref": "#/components/parameters/entity"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Public catalogue response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Page"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "results": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/Revision"
+                          }
+                        }
+                      },
+                      "required": [
+                        "results"
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            "headers": {
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/InvalidRequest"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "304": {
+            "$ref": "#/components/responses/NotModified"
+          }
+        }
+      }
+    },
+    "/api/sources/": {
+      "get": {
+        "operationId": "listSources",
+        "summary": "List source rights and ingestion policy",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/page"
+          },
+          {
+            "$ref": "#/components/parameters/page_size"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Public catalogue response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Page"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "results": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/Source"
+                          }
+                        }
+                      },
+                      "required": [
+                        "results"
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            "headers": {
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/InvalidRequest"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "304": {
+            "$ref": "#/components/responses/NotModified"
+          }
+        }
+      }
+    },
+    "/api/entities/{id}/": {
+      "get": {
+        "operationId": "getEntity",
+        "summary": "Read a record with evidence, incoming and outgoing edges, and media credits",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/id"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Public catalogue response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Detail"
+                }
+              }
+            },
+            "headers": {
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/InvalidRequest"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "304": {
+            "$ref": "#/components/responses/NotModified"
+          }
+        }
+      }
+    },
+    "/api/datasets/": {
+      "get": {
+        "operationId": "getDatasets",
+        "summary": "Read reusable record counts and download links",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Public catalogue response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Datasets"
+                }
+              }
+            },
+            "headers": {
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/InvalidRequest"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "304": {
+            "$ref": "#/components/responses/NotModified"
+          }
+        }
+      }
+    },
+    "/api/export/": {
+      "get": {
+        "operationId": "exportData",
+        "summary": "Download the selected reusable CC0 metadata",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/format"
+          },
+          {
+            "$ref": "#/components/parameters/q"
+          },
+          {
+            "$ref": "#/components/parameters/kind"
+          },
+          {
+            "$ref": "#/components/parameters/source"
+          },
+          {
+            "$ref": "#/components/parameters/province"
+          },
+          {
+            "$ref": "#/components/parameters/district"
+          },
+          {
+            "$ref": "#/components/parameters/municipality"
+          },
+          {
+            "$ref": "#/components/parameters/from"
+          },
+          {
+            "$ref": "#/components/parameters/to"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Public catalogue response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Snapshot"
+                }
+              },
+              "application/ld+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LinkedData"
+                }
+              },
+              "application/geo+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GeoJSON"
+                }
+              },
+              "text/csv": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "headers": {
+              "Content-Disposition": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/InvalidRequest"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "304": {
+            "$ref": "#/components/responses/NotModified"
+          }
+        }
+      }
+    },
+    "/api/answer/": {
+      "get": {
+        "operationId": "answer",
+        "summary": "Retrieve cited excerpts or abstain",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/question"
+          },
+          {
+            "$ref": "#/components/parameters/semantic"
+          },
+          {
+            "$ref": "#/components/parameters/kind"
+          },
+          {
+            "$ref": "#/components/parameters/source"
+          },
+          {
+            "$ref": "#/components/parameters/province"
+          },
+          {
+            "$ref": "#/components/parameters/district"
+          },
+          {
+            "$ref": "#/components/parameters/municipality"
+          },
+          {
+            "$ref": "#/components/parameters/from"
+          },
+          {
+            "$ref": "#/components/parameters/to"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Public catalogue response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Answer"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/InvalidRequest"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Index": {
+        "type": "object",
+        "properties": {
+          "schema": {
+            "type": "string"
+          },
+          "endpoints": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "schema",
+          "endpoints"
+        ]
+      },
+      "Error": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "error"
+        ]
+      },
+      "Page": {
+        "type": "object",
+        "properties": {
+          "count": {
+            "type": "integer"
+          },
+          "page": {
+            "type": "integer"
+          },
+          "page_size": {
+            "type": "integer"
+          },
+          "next": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "previous": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "count",
+          "page",
+          "page_size",
+          "next",
+          "previous"
+        ]
+      },
+      "Name": {
+        "type": "object",
+        "properties": {
+          "language": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "language",
+          "value",
+          "url"
+        ]
+      },
+      "Entity": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "name_ne": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "description_ne": {
+            "type": "string"
+          },
+          "description_url": {
+            "type": "string"
+          },
+          "description_ne_url": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "license": {
+            "type": "string"
+          },
+          "period": {
+            "type": "string"
+          },
+          "province": {
+            "type": "string"
+          },
+          "district": {
+            "type": "string"
+          },
+          "municipality": {
+            "type": "string"
+          },
+          "community_credit": {
+            "type": "string"
+          },
+          "tk_label": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "year": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "lat": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "lon": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "verified_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "names": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Name"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "name_ne",
+          "kind",
+          "description",
+          "description_ne",
+          "description_url",
+          "description_ne_url",
+          "source",
+          "url",
+          "license",
+          "period",
+          "province",
+          "district",
+          "municipality",
+          "community_credit",
+          "tk_label",
+          "path",
+          "year",
+          "lat",
+          "lon",
+          "verified_at",
+          "updated_at",
+          "names"
+        ]
+      },
+      "Record": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Entity"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "claims": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/Claim"
+                }
+              },
+              "relationships": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/Relationship"
+                }
+              }
+            },
+            "required": [
+              "claims",
+              "relationships"
+            ]
+          }
+        ]
+      },
+      "Detail": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Record"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "media": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/Media"
+                }
+              }
+            },
+            "required": [
+              "media"
+            ]
+          }
+        ]
+      },
+      "Media": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "title_ne": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "creator": {
+            "type": "string"
+          },
+          "credit": {
+            "type": "string"
+          },
+          "license": {
+            "type": "string"
+          },
+          "license_url": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "entity": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "title_ne",
+          "kind",
+          "creator",
+          "credit",
+          "license",
+          "license_url",
+          "url",
+          "entity"
+        ]
+      },
+      "Citation": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string"
+          },
+          "locator": {
+            "type": "string"
+          },
+          "source": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "url",
+          "locator",
+          "source"
+        ]
+      },
+      "Evidence": {
+        "type": "object",
+        "properties": {
+          "predicate": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "string"
+          },
+          "uncertainty": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string"
+          },
+          "verification": {
+            "type": "string"
+          },
+          "license": {
+            "type": "string"
+          },
+          "id": {
+            "type": "integer"
+          },
+          "recorded_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "citations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Citation"
+            }
+          }
+        },
+        "required": [
+          "predicate",
+          "url",
+          "scope",
+          "uncertainty",
+          "date",
+          "verification",
+          "license",
+          "id",
+          "recorded_at",
+          "citations"
+        ]
+      },
+      "Claim": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Evidence"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "value"
+            ]
+          }
+        ]
+      },
+      "Relationship": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Evidence"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "subject": {
+                "type": "string"
+              },
+              "target": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "subject",
+              "target"
+            ]
+          }
+        ]
+      },
+      "Revision": {
+        "type": "object",
+        "properties": {
+          "summary": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "entity": {
+            "type": "string"
+          },
+          "id": {
+            "type": "integer"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "summary",
+          "url",
+          "entity",
+          "id",
+          "created_at"
+        ]
+      },
+      "Source": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "coverage": {
+            "type": "string"
+          },
+          "license": {
+            "type": "string"
+          },
+          "strategy": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "url",
+          "coverage",
+          "license",
+          "strategy"
+        ]
+      },
+      "Datasets": {
+        "type": "object",
+        "properties": {
+          "license": {
+            "type": "string"
+          },
+          "license_url": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer"
+          },
+          "geocoded": {
+            "type": "integer"
+          },
+          "downloads": {
+            "type": "object",
+            "properties": {
+              "json": {
+                "type": "string"
+              },
+              "csv": {
+                "type": "string"
+              },
+              "jsonld": {
+                "type": "string"
+              },
+              "geojson": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "json",
+              "csv",
+              "jsonld",
+              "geojson"
+            ]
+          }
+        },
+        "required": [
+          "license",
+          "license_url",
+          "scope",
+          "count",
+          "geocoded",
+          "downloads"
+        ]
+      },
+      "Snapshot": {
+        "type": "object",
+        "properties": {
+          "license": {
+            "type": "string"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Record"
+            }
+          }
+        },
+        "required": [
+          "license",
+          "results"
+        ]
+      },
+      "LinkedData": {
+        "type": "object",
+        "properties": {
+          "@context": {
+            "type": "object"
+          },
+          "@graph": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "@id": {
+                  "type": "string"
+                },
+                "dct:identifier": {
+                  "type": "string"
+                },
+                "dct:source": {
+                  "type": "object",
+                  "properties": {
+                    "@id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "@id"
+                  ]
+                },
+                "dct:license": {
+                  "type": "object",
+                  "properties": {
+                    "@id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "@id"
+                  ]
+                }
+              },
+              "required": [
+                "@id",
+                "dct:identifier",
+                "dct:source",
+                "dct:license"
+              ]
+            }
+          }
+        },
+        "required": [
+          "@context",
+          "@graph"
+        ]
+      },
+      "GeoJSON": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "const": "FeatureCollection"
+          },
+          "features": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "type": {
+                  "const": "Feature"
+                },
+                "properties": {
+                  "type": "object"
+                },
+                "geometry": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "const": "Point"
+                    },
+                    "coordinates": {
+                      "type": "array",
+                      "items": {
+                        "type": "number"
+                      },
+                      "minItems": 2,
+                      "maxItems": 2
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "coordinates"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "type",
+                "properties",
+                "geometry"
+              ]
+            }
+          }
+        },
+        "required": [
+          "type",
+          "features"
+        ]
+      },
+      "Answer": {
+        "type": "object",
+        "properties": {
+          "answer": {
+            "type": "string"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "keyword",
+              "semantic",
+              "extractive-rag"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "excerpts",
+              "uncertain",
+              "insufficient"
+            ]
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "name_ne": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "license": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string"
+                },
+                "path": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "name_ne",
+                "description",
+                "license",
+                "url",
+                "path"
+              ]
+            }
+          },
+          "qualifications": {
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Claim"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "entity": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "entity"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "$ref": "#/components/schemas/Relationship"
+                }
+              ]
+            }
+          }
+        },
+        "required": [
+          "answer",
+          "mode",
+          "status",
+          "evidence",
+          "qualifications"
+        ]
+      }
+    },
+    "parameters": {
+      "page": {
+        "name": "page",
+        "in": "query",
+        "description": "One-based page number",
+        "schema": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 1
+        },
+        "required": false
+      },
+      "page_size": {
+        "name": "page_size",
+        "in": "query",
+        "description": "Records per page",
+        "schema": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100,
+          "default": 20
+        },
+        "required": false
+      },
+      "id": {
+        "name": "id",
+        "in": "path",
+        "description": "Stable local identifier",
+        "schema": {
+          "type": "string"
+        },
+        "required": true
+      },
+      "q": {
+        "name": "q",
+        "in": "query",
+        "description": "Search names, multilingual aliases, descriptions and public statements.",
+        "schema": {
+          "type": "string",
+          "maxLength": 180
+        },
+        "required": false
+      },
+      "question": {
+        "name": "q",
+        "in": "query",
+        "description": "Public search phrase. Avoid personal or sensitive details.",
+        "schema": {
+          "type": "string",
+          "maxLength": 180,
+          "minLength": 1
+        },
+        "required": true
+      },
+      "semantic": {
+        "name": "semantic",
+        "in": "query",
+        "description": "Use configured local inference, if enabled.",
+        "schema": {
+          "type": "string",
+          "enum": [
+            "0",
+            "1"
+          ],
+          "default": "0"
+        },
+        "required": false
+      },
+      "kind": {
+        "name": "kind",
+        "in": "query",
+        "description": "Category code",
+        "schema": {
+          "type": "string"
+        },
+        "required": false
+      },
+      "source": {
+        "name": "source",
+        "in": "query",
+        "description": "Source ID",
+        "schema": {
+          "type": "string"
+        },
+        "required": false
+      },
+      "province": {
+        "name": "province",
+        "in": "query",
+        "description": "Province",
+        "schema": {
+          "type": "string"
+        },
+        "required": false
+      },
+      "district": {
+        "name": "district",
+        "in": "query",
+        "description": "District",
+        "schema": {
+          "type": "string"
+        },
+        "required": false
+      },
+      "municipality": {
+        "name": "municipality",
+        "in": "query",
+        "description": "Municipality",
+        "schema": {
+          "type": "string"
+        },
+        "required": false
+      },
+      "entity": {
+        "name": "entity",
+        "in": "query",
+        "description": "Stable entity identifier",
+        "schema": {
+          "type": "string"
+        },
+        "required": false
+      },
+      "predicate": {
+        "name": "predicate",
+        "in": "query",
+        "description": "Exact relationship label",
+        "schema": {
+          "type": "string"
+        },
+        "required": false
+      },
+      "from": {
+        "name": "from",
+        "in": "query",
+        "description": "Earliest year, inclusive",
+        "schema": {
+          "type": "integer",
+          "minimum": -9999,
+          "maximum": 9999
+        },
+        "required": false
+      },
+      "to": {
+        "name": "to",
+        "in": "query",
+        "description": "Latest year, inclusive",
+        "schema": {
+          "type": "integer",
+          "minimum": -9999,
+          "maximum": 9999
+        },
+        "required": false
+      },
+      "format": {
+        "name": "format",
+        "in": "query",
+        "description": "Metadata download format",
+        "schema": {
+          "type": "string",
+          "enum": [
+            "json",
+            "jsonld",
+            "csv",
+            "geojson"
+          ],
+          "default": "json"
+        },
+        "required": false
+      }
+    },
+    "responses": {
+      "InvalidRequest": {
+        "description": "Invalid query or page",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "NotFound": {
+        "description": "Record missing or withheld",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "RateLimited": {
+        "description": "Too many requests. Retry in 60 seconds.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        },
+        "headers": {
+          "Retry-After": {
+            "schema": {
+              "type": "integer"
+            }
+          }
+        }
+      },
+      "Unavailable": {
+        "description": "Local inference unavailable",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "NotModified": {
+        "description": "Representation unchanged after current access checks."
+      }
+    }
+  }
+}

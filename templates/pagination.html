@@ -1,0 +1,6 @@
+{% load commons %}{% if page.has_other_pages %}
+<nav class="actions pages" aria-label="{% t 'Pages' 'पृष्ठ' %}">
+{% if page.has_previous %}<a href="?{{ params }}&amp;page={{ page.previous_page_number }}" class="button secondary">{% icon 'arrow-left' %}{% t 'Previous' 'अघिल्लो' %}</a>{% endif %}
+<span>{{ page.number }} / {{ page.paginator.num_pages }}</span>
+{% if page.has_next %}<a href="?{{ params }}&amp;page={{ page.next_page_number }}" class="button secondary">{% t 'Next' 'अर्को' %}{% icon 'arrow-right' %}</a>{% endif %}
+</nav>{% endif %}

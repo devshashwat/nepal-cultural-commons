@@ -1,0 +1,6150 @@
+[
+  {
+    "id": "Q837",
+    "name": "Nepal",
+    "name_ne": "नेपाल",
+    "aliases": [
+      "Federal Democratic Republic of Nepal",
+      "सङ्घीय लोकतान्त्रिक गणतन्त्र नेपाल"
+    ],
+    "names": {
+      "new": "नेपाः",
+      "mai": "नेपाल",
+      "bho": "नेपाल",
+      "awa": "नेपाल"
+    },
+    "kind": "place",
+    "description": "Country in South Asia.",
+    "description_ne": "",
+    "source": "wikidata",
+    "url": "https://www.wikidata.org/w/index.php?title=Q837&oldid=2585176894",
+    "year": null,
+    "lat": null,
+    "lon": null,
+    "province": "",
+    "district": "",
+    "municipality": "",
+    "claims": [
+      {
+        "value": "country in South Asia",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q837&oldid=2585176894",
+        "scope": "Wikidata · English",
+        "date": "2026-12-20",
+        "uncertainty": ""
+      },
+      {
+        "value": "1282988",
+        "predicate": "GeoNames identifier",
+        "url": "https://www.wikidata.org/w/index.php?title=Q837&oldid=2585176894#P1566",
+        "scope": "Wikidata · P1566",
+        "date": "2026-12-20",
+        "uncertainty": ""
+      }
+    ],
+    "relations": [
+      {
+        "target": "Q3037",
+        "predicate": "has capital",
+        "url": "https://www.wikidata.org/w/index.php?title=Q837&oldid=2585176894#P36",
+        "scope": "Wikidata · P36",
+        "date": "2026-12-20",
+        "uncertainty": ""
+      },
+      {
+        "target": "Q33823",
+        "predicate": "lists official language",
+        "url": "https://www.wikidata.org/w/index.php?title=Q837&oldid=2585176894#P37",
+        "scope": "Wikidata · P37",
+        "date": "2026-12-20",
+        "uncertainty": ""
+      }
+    ]
+  },
+  {
+    "id": "Q970717",
+    "name": "Kathmandu Valley",
+    "name_ne": "काठमाडौं उपत्यका",
+    "aliases": [
+      "Nepal Valley",
+      "नेपाल उपत्यका",
+      "काठमाडौँ उपत्यका"
+    ],
+    "names": {
+      "mai": "काठमाडौं उपत्यका",
+      "bho": "काठमांडो घाटी"
+    },
+    "kind": "place",
+    "description": "Valley in Bagmati Province, Nepal.",
+    "description_ne": "",
+    "source": "wikidata",
+    "url": "https://www.wikidata.org/w/index.php?title=Q970717&oldid=2565984507",
+    "year": null,
+    "lat": 27.7,
+    "lon": 85.31,
+    "province": "Bagmati Province",
+    "district": "",
+    "municipality": "",
+    "claims": [
+      {
+        "value": "valley in Bagmati Province, Nepal",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q970717&oldid=2565984507",
+        "scope": "Wikidata · English",
+        "date": "2026-11-07",
+        "uncertainty": ""
+      },
+      {
+        "value": "sh86004100",
+        "predicate": "Library of Congress identifier",
+        "url": "https://www.wikidata.org/w/index.php?title=Q970717&oldid=2565984507#P244",
+        "scope": "Wikidata · P244",
+        "date": "2026-11-07",
+        "uncertainty": ""
+      },
+      {
+        "value": "1283239",
+        "predicate": "GeoNames identifier",
+        "url": "https://www.wikidata.org/w/index.php?title=Q970717&oldid=2565984507#P1566",
+        "scope": "Wikidata · P1566",
+        "date": "2026-11-07",
+        "uncertainty": ""
+      },
+      {
+        "value": "27.70, 85.31",
+        "predicate": "Approximate location",
+        "url": "https://www.wikidata.org/w/index.php?title=Q970717&oldid=2565984507#P625",
+        "scope": "WGS 84 · latitude, longitude",
+        "date": "2026-11-07",
+        "uncertainty": "Rounded to 0.01°. No boundary is implied."
+      }
+    ],
+    "relations": [
+      {
+        "target": "Q25104015",
+        "predicate": "located in",
+        "url": "https://www.wikidata.org/w/index.php?title=Q970717&oldid=2565984507#P131",
+        "scope": "Since 2015",
+        "date": "2026-11-07",
+        "uncertainty": ""
+      }
+    ]
+  },
+  {
+    "id": "Q3037",
+    "name": "Kathmandu",
+    "name_ne": "काठमाडौँ",
+    "aliases": [
+      "Kathmandu Metropolitan City",
+      "Khatmandu",
+      "Katmandu",
+      "Kantipur",
+      "काठमाण्डू",
+      "काठमाण्डौं"
+    ],
+    "names": {
+      "mai": "काठमाडौँ",
+      "bho": "काठमाडौं महानगरपालिका",
+      "awa": "काठमाडौं"
+    },
+    "kind": "place",
+    "description": "Capital of Nepal.",
+    "description_ne": "",
+    "source": "wikidata",
+    "url": "https://www.wikidata.org/w/index.php?title=Q3037&oldid=2583256091",
+    "year": null,
+    "lat": 27.71,
+    "lon": 85.32,
+    "province": "Bagmati Province",
+    "district": "Kathmandu District",
+    "municipality": "Kathmandu",
+    "claims": [
+      {
+        "value": "capital of Nepal",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q3037&oldid=2583256091",
+        "scope": "Wikidata · English",
+        "date": "2026-12-16",
+        "uncertainty": ""
+      },
+      {
+        "value": "n81047119",
+        "predicate": "Library of Congress identifier",
+        "url": "https://www.wikidata.org/w/index.php?title=Q3037&oldid=2583256091#P244",
+        "scope": "Wikidata · P244",
+        "date": "2026-12-16",
+        "uncertainty": ""
+      },
+      {
+        "value": "1283240",
+        "predicate": "GeoNames identifier",
+        "url": "https://www.wikidata.org/w/index.php?title=Q3037&oldid=2583256091#P1566",
+        "scope": "Wikidata · P1566",
+        "date": "2026-12-16",
+        "uncertainty": ""
+      },
+      {
+        "value": "27.71, 85.32",
+        "predicate": "Approximate location",
+        "url": "https://www.wikidata.org/w/index.php?title=Q3037&oldid=2583256091#P625",
+        "scope": "WGS 84 · latitude, longitude",
+        "date": "2026-12-16",
+        "uncertainty": "Rounded to 0.01°. No boundary is implied."
+      }
+    ],
+    "relations": [
+      {
+        "target": "Q33823",
+        "predicate": "lists official language",
+        "url": "https://www.wikidata.org/w/index.php?title=Q3037&oldid=2583256091#P37",
+        "scope": "Wikidata · P37",
+        "date": "2026-12-16",
+        "uncertainty": ""
+      },
+      {
+        "target": "Q797472",
+        "predicate": "located in",
+        "url": "https://www.wikidata.org/w/index.php?title=Q3037&oldid=2583256091#P131",
+        "scope": "Wikidata · P131",
+        "date": "2026-12-16",
+        "uncertainty": ""
+      }
+    ]
+  },
+  {
+    "id": "Q6647",
+    "name": "Lalitpur",
+    "name_ne": "ललितपुर",
+    "aliases": [
+      "Patan",
+      "Pāṭana",
+      "Yala",
+      "Lalitpur Metropolitan City",
+      "Lalitpur, Nepal",
+      "ललितपुर महानगरपालिका"
+    ],
+    "names": {
+      "bho": "ललितपुर"
+    },
+    "kind": "place",
+    "description": "City in Kathmandu Valley, Nepal.",
+    "description_ne": "नेपालमा रहेको एक महानगरपालिका",
+    "source": "wikidata",
+    "url": "https://www.wikidata.org/w/index.php?title=Q6647&oldid=2584199346",
+    "year": null,
+    "lat": 27.68,
+    "lon": 85.33,
+    "province": "Bagmati Province",
+    "district": "Lalitpur District",
+    "municipality": "Lalitpur",
+    "claims": [
+      {
+        "value": "city in Kathmandu Valley, Nepal",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q6647&oldid=2584199346",
+        "scope": "Wikidata · English",
+        "date": "2026-12-17",
+        "uncertainty": ""
+      },
+      {
+        "value": "नेपालमा रहेको एक महानगरपालिका",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q6647&oldid=2584199346",
+        "scope": "Wikidata · नेपाली",
+        "date": "2026-12-17",
+        "uncertainty": ""
+      },
+      {
+        "value": "n84112070",
+        "predicate": "Library of Congress identifier",
+        "url": "https://www.wikidata.org/w/index.php?title=Q6647&oldid=2584199346#P244",
+        "scope": "Wikidata · P244",
+        "date": "2026-12-17",
+        "uncertainty": ""
+      },
+      {
+        "value": "1282931",
+        "predicate": "GeoNames identifier",
+        "url": "https://www.wikidata.org/w/index.php?title=Q6647&oldid=2584199346#P1566",
+        "scope": "Wikidata · P1566",
+        "date": "2026-12-17",
+        "uncertainty": ""
+      },
+      {
+        "value": "27.68, 85.33",
+        "predicate": "Approximate location",
+        "url": "https://www.wikidata.org/w/index.php?title=Q6647&oldid=2584199346#P625",
+        "scope": "WGS 84 · latitude, longitude",
+        "date": "2026-12-17",
+        "uncertainty": "Rounded to 0.01°. No boundary is implied."
+      }
+    ],
+    "relations": [
+      {
+        "target": "Q1108338",
+        "predicate": "located in",
+        "url": "https://www.wikidata.org/w/index.php?title=Q6647&oldid=2584199346#P131",
+        "scope": "Wikidata · P131",
+        "date": "2026-12-17",
+        "uncertainty": ""
+      },
+      {
+        "target": "Q970717",
+        "predicate": "located in",
+        "url": "https://www.wikidata.org/w/index.php?title=Q6647&oldid=2584199346#P706",
+        "scope": "Wikidata · P706",
+        "date": "2026-12-17",
+        "uncertainty": ""
+      }
+    ]
+  },
+  {
+    "id": "Q843138",
+    "name": "Bhaktapur",
+    "name_ne": "भक्तपुर",
+    "aliases": [
+      "Bhadgaon",
+      "Khwopa",
+      "Bhatgaon",
+      "भादगाउँ",
+      "भक्तपुर नगरपालिका"
+    ],
+    "names": {
+      "new": "ख्वप नगरपालिका",
+      "mai": "भक्तपुर",
+      "bho": "भादगाउँ",
+      "awa": "भक्तपुर"
+    },
+    "kind": "place",
+    "description": "Municipality in Bhaktapur District, Nepal.",
+    "description_ne": "भक्तपुर जिल्लामा रहेको एक नगरपालिका",
+    "source": "wikidata",
+    "url": "https://www.wikidata.org/w/index.php?title=Q843138&oldid=2584984909",
+    "year": null,
+    "lat": 27.67,
+    "lon": 85.43,
+    "province": "Bagmati Province",
+    "district": "Bhaktapur District",
+    "municipality": "Bhaktapur",
+    "claims": [
+      {
+        "value": "municipality in Bhaktapur District, Nepal",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q843138&oldid=2584984909",
+        "scope": "Wikidata · English",
+        "date": "2026-12-20",
+        "uncertainty": ""
+      },
+      {
+        "value": "भक्तपुर जिल्लामा रहेको एक नगरपालिका",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q843138&oldid=2584984909",
+        "scope": "Wikidata · नेपाली",
+        "date": "2026-12-20",
+        "uncertainty": ""
+      },
+      {
+        "value": "n81033459",
+        "predicate": "Library of Congress identifier",
+        "url": "https://www.wikidata.org/w/index.php?title=Q843138&oldid=2584984909#P244",
+        "scope": "Wikidata · P244",
+        "date": "2026-12-20",
+        "uncertainty": ""
+      },
+      {
+        "value": "1283617",
+        "predicate": "GeoNames identifier",
+        "url": "https://www.wikidata.org/w/index.php?title=Q843138&oldid=2584984909#P1566",
+        "scope": "Wikidata · P1566",
+        "date": "2026-12-20",
+        "uncertainty": ""
+      },
+      {
+        "value": "27.67, 85.43",
+        "predicate": "Approximate location",
+        "url": "https://www.wikidata.org/w/index.php?title=Q843138&oldid=2584984909#P625",
+        "scope": "WGS 84 · latitude, longitude",
+        "date": "2026-12-20",
+        "uncertainty": "Rounded to 0.01°. No boundary is implied."
+      }
+    ],
+    "relations": [
+      {
+        "target": "Q28451",
+        "predicate": "located in",
+        "url": "https://www.wikidata.org/w/index.php?title=Q843138&oldid=2584984909#P131",
+        "scope": "Wikidata · P131",
+        "date": "2026-12-20",
+        "uncertainty": ""
+      },
+      {
+        "target": "Q970717",
+        "predicate": "located in",
+        "url": "https://www.wikidata.org/w/index.php?title=Q843138&oldid=2584984909#P706",
+        "scope": "Wikidata · P706",
+        "date": "2026-12-20",
+        "uncertainty": ""
+      }
+    ]
+  },
+  {
+    "id": "Q378649",
+    "name": "Janakpurdham",
+    "name_ne": "जनकपुर उपमहानगरपालिका",
+    "aliases": [
+      "Janakpur",
+      "Janak Pur",
+      "Janakpur Dham",
+      "जनकपुरधाम",
+      "जनकपुरधाम उपमहानगरपालिका"
+    ],
+    "names": {
+      "mai": "जनकपुर उपमहानगरपालिका",
+      "bho": "जनकपुर",
+      "awa": "जनकपुर"
+    },
+    "kind": "place",
+    "description": "City in Dhanusha District, Nepal.",
+    "description_ne": "",
+    "source": "wikidata",
+    "url": "https://www.wikidata.org/w/index.php?title=Q378649&oldid=2584981469",
+    "year": null,
+    "lat": 26.71,
+    "lon": 85.92,
+    "province": "Madhesh Province",
+    "district": "Dhanusha District",
+    "municipality": "Janakpurdham",
+    "claims": [
+      {
+        "value": "city in Dhanusha District, Nepal",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q378649&oldid=2584981469",
+        "scope": "Wikidata · English",
+        "date": "2026-12-20",
+        "uncertainty": ""
+      },
+      {
+        "value": "n81029756",
+        "predicate": "Library of Congress identifier",
+        "url": "https://www.wikidata.org/w/index.php?title=Q378649&oldid=2584981469#P244",
+        "scope": "Wikidata · P244",
+        "date": "2026-12-20",
+        "uncertainty": ""
+      },
+      {
+        "value": "1283318",
+        "predicate": "GeoNames identifier",
+        "url": "https://www.wikidata.org/w/index.php?title=Q378649&oldid=2584981469#P1566",
+        "scope": "Wikidata · P1566",
+        "date": "2026-12-20",
+        "uncertainty": ""
+      },
+      {
+        "value": "26.71, 85.92",
+        "predicate": "Approximate location",
+        "url": "https://www.wikidata.org/w/index.php?title=Q378649&oldid=2584981469#P625",
+        "scope": "WGS 84 · latitude, longitude",
+        "date": "2026-12-20",
+        "uncertainty": "Rounded to 0.01°. No boundary is implied."
+      }
+    ],
+    "relations": [
+      {
+        "target": "Q29036",
+        "predicate": "located in",
+        "url": "https://www.wikidata.org/w/index.php?title=Q378649&oldid=2584981469#P131",
+        "scope": "Wikidata · P131",
+        "date": "2026-12-20",
+        "uncertainty": ""
+      }
+    ]
+  },
+  {
+    "id": "Q6640",
+    "name": "Pokhara",
+    "name_ne": "पोखरा",
+    "aliases": [
+      "पोखरा महानगरपालिका"
+    ],
+    "names": {
+      "mai": "पोखरा",
+      "bho": "पोखरा",
+      "awa": "पोखरा"
+    },
+    "kind": "place",
+    "description": "Metropolitan city of Nepal.",
+    "description_ne": "नेपालको गण्डकी प्रदेशमा अवस्थित महानगरपालिका",
+    "source": "wikidata",
+    "url": "https://www.wikidata.org/w/index.php?title=Q6640&oldid=2583944859",
+    "year": null,
+    "lat": 28.21,
+    "lon": 83.99,
+    "province": "Gandaki Province",
+    "district": "Kaski District",
+    "municipality": "Pokhara",
+    "claims": [
+      {
+        "value": "metropolitan city of Nepal",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q6640&oldid=2583944859",
+        "scope": "Wikidata · English",
+        "date": "2026-12-17",
+        "uncertainty": ""
+      },
+      {
+        "value": "नेपालको गण्डकी प्रदेशमा अवस्थित महानगरपालिका",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q6640&oldid=2583944859",
+        "scope": "Wikidata · नेपाली",
+        "date": "2026-12-17",
+        "uncertainty": ""
+      },
+      {
+        "value": "n82128656",
+        "predicate": "Library of Congress identifier",
+        "url": "https://www.wikidata.org/w/index.php?title=Q6640&oldid=2583944859#P244",
+        "scope": "Wikidata · P244",
+        "date": "2026-12-17",
+        "uncertainty": ""
+      },
+      {
+        "value": "1282898",
+        "predicate": "GeoNames identifier",
+        "url": "https://www.wikidata.org/w/index.php?title=Q6640&oldid=2583944859#P1566",
+        "scope": "Wikidata · P1566",
+        "date": "2026-12-17",
+        "uncertainty": ""
+      },
+      {
+        "value": "28.21, 83.99",
+        "predicate": "Approximate location",
+        "url": "https://www.wikidata.org/w/index.php?title=Q6640&oldid=2583944859#P625",
+        "scope": "WGS 84 · latitude, longitude",
+        "date": "2026-12-17",
+        "uncertainty": "Rounded to 0.01°. No boundary is implied."
+      }
+    ],
+    "relations": [
+      {
+        "target": "Q28436",
+        "predicate": "located in",
+        "url": "https://www.wikidata.org/w/index.php?title=Q6640&oldid=2583944859#P131",
+        "scope": "Wikidata · P131",
+        "date": "2026-12-17",
+        "uncertainty": ""
+      }
+    ]
+  },
+  {
+    "id": "Q1517030",
+    "name": "Kirtipur",
+    "name_ne": "कीर्तिपुर नगरपालिका",
+    "aliases": [
+      "Kipoo",
+      "कीर्तिपुर",
+      "किपु"
+    ],
+    "names": {
+      "new": "कीपु नगरपालिका",
+      "mai": "कीर्तिपुर नगरपालिका"
+    },
+    "kind": "place",
+    "description": "Municipality in Kathmandu District, Nepal.",
+    "description_ne": "काठमाडौँ जिल्लामा रहेको एक नगरपालिका",
+    "source": "wikidata",
+    "url": "https://www.wikidata.org/w/index.php?title=Q1517030&oldid=2584977814",
+    "year": null,
+    "lat": 27.67,
+    "lon": 85.28,
+    "province": "Bagmati Province",
+    "district": "Kathmandu District",
+    "municipality": "Kirtipur",
+    "claims": [
+      {
+        "value": "municipality in Kathmandu District, Nepal",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q1517030&oldid=2584977814",
+        "scope": "Wikidata · English",
+        "date": "2026-12-20",
+        "uncertainty": ""
+      },
+      {
+        "value": "काठमाडौँ जिल्लामा रहेको एक नगरपालिका",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q1517030&oldid=2584977814",
+        "scope": "Wikidata · नेपाली",
+        "date": "2026-12-20",
+        "uncertainty": ""
+      },
+      {
+        "value": "n90642260",
+        "predicate": "Library of Congress identifier",
+        "url": "https://www.wikidata.org/w/index.php?title=Q1517030&oldid=2584977814#P244",
+        "scope": "Wikidata · P244",
+        "date": "2026-12-20",
+        "uncertainty": ""
+      },
+      {
+        "value": "1283190",
+        "predicate": "GeoNames identifier",
+        "url": "https://www.wikidata.org/w/index.php?title=Q1517030&oldid=2584977814#P1566",
+        "scope": "Wikidata · P1566",
+        "date": "2026-12-20",
+        "uncertainty": ""
+      },
+      {
+        "value": "27.67, 85.28",
+        "predicate": "Approximate location",
+        "url": "https://www.wikidata.org/w/index.php?title=Q1517030&oldid=2584977814#P625",
+        "scope": "WGS 84 · latitude, longitude",
+        "date": "2026-12-20",
+        "uncertainty": "Rounded to 0.01°. No boundary is implied."
+      }
+    ],
+    "relations": [
+      {
+        "target": "Q797472",
+        "predicate": "located in",
+        "url": "https://www.wikidata.org/w/index.php?title=Q1517030&oldid=2584977814#P131",
+        "scope": "Wikidata · P131",
+        "date": "2026-12-20",
+        "uncertainty": ""
+      }
+    ]
+  },
+  {
+    "id": "Q262223",
+    "name": "Gorkha",
+    "name_ne": "गोरखा नगरपालिका",
+    "aliases": [
+      "Gorkha Municipality"
+    ],
+    "names": {},
+    "kind": "place",
+    "description": "Municipality in Gorkha District, Nepal.",
+    "description_ne": "गोरखा जिल्लामा रहेको एक नगरपालिका",
+    "source": "wikidata",
+    "url": "https://www.wikidata.org/w/index.php?title=Q262223&oldid=2574991843",
+    "year": null,
+    "lat": 28,
+    "lon": 84.63,
+    "province": "Gandaki Province",
+    "district": "Gorkha District",
+    "municipality": "Gorkha",
+    "claims": [
+      {
+        "value": "municipality in Gorkha District, Nepal",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q262223&oldid=2574991843",
+        "scope": "Wikidata · English",
+        "date": "2026-11-26",
+        "uncertainty": ""
+      },
+      {
+        "value": "गोरखा जिल्लामा रहेको एक नगरपालिका",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q262223&oldid=2574991843",
+        "scope": "Wikidata · नेपाली",
+        "date": "2026-11-26",
+        "uncertainty": ""
+      },
+      {
+        "value": "n85082461",
+        "predicate": "Library of Congress identifier",
+        "url": "https://www.wikidata.org/w/index.php?title=Q262223&oldid=2574991843#P244",
+        "scope": "Wikidata · P244",
+        "date": "2026-11-26",
+        "uncertainty": ""
+      },
+      {
+        "value": "1283378",
+        "predicate": "GeoNames identifier",
+        "url": "https://www.wikidata.org/w/index.php?title=Q262223&oldid=2574991843#P1566",
+        "scope": "Wikidata · P1566",
+        "date": "2026-11-26",
+        "uncertainty": ""
+      },
+      {
+        "value": "28.00, 84.63",
+        "predicate": "Approximate location",
+        "url": "https://www.wikidata.org/w/index.php?title=Q262223&oldid=2574991843#P625",
+        "scope": "WGS 84 · latitude, longitude",
+        "date": "2026-11-26",
+        "uncertainty": "Rounded to 0.01°. No boundary is implied."
+      }
+    ],
+    "relations": [
+      {
+        "target": "Q28476",
+        "predicate": "located in",
+        "url": "https://www.wikidata.org/w/index.php?title=Q262223&oldid=2574991843#P131",
+        "scope": "Wikidata · P131",
+        "date": "2026-11-26",
+        "uncertainty": ""
+      }
+    ]
+  },
+  {
+    "id": "Q806327",
+    "name": "Bandipur",
+    "name_ne": "बन्दिपुर गाउँपालिका",
+    "aliases": [
+      "बन्दीपुर",
+      "Bandipur Rural Municipality"
+    ],
+    "names": {
+      "new": "बन्दीपुर",
+      "mai": "बन्दिपुर गाउँपालिका"
+    },
+    "kind": "place",
+    "description": "Rural municipality in Tanahun District, Nepal.",
+    "description_ne": "",
+    "source": "wikidata",
+    "url": "https://www.wikidata.org/w/index.php?title=Q806327&oldid=2549834452",
+    "year": null,
+    "lat": 27.94,
+    "lon": 84.41,
+    "province": "Gandaki Province",
+    "district": "Tanahun District",
+    "municipality": "Bandipur",
+    "claims": [
+      {
+        "value": "rural municipality in Tanahun District, Nepal",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q806327&oldid=2549834452",
+        "scope": "Wikidata · English",
+        "date": "2026-09-27",
+        "uncertainty": ""
+      },
+      {
+        "value": "n2015232189",
+        "predicate": "Library of Congress identifier",
+        "url": "https://www.wikidata.org/w/index.php?title=Q806327&oldid=2549834452#P244",
+        "scope": "Wikidata · P244",
+        "date": "2026-09-27",
+        "uncertainty": ""
+      },
+      {
+        "value": "1283680",
+        "predicate": "GeoNames identifier",
+        "url": "https://www.wikidata.org/w/index.php?title=Q806327&oldid=2549834452#P1566",
+        "scope": "Wikidata · P1566",
+        "date": "2026-09-27",
+        "uncertainty": ""
+      },
+      {
+        "value": "27.94, 84.41",
+        "predicate": "Approximate location",
+        "url": "https://www.wikidata.org/w/index.php?title=Q806327&oldid=2549834452#P625",
+        "scope": "WGS 84 · latitude, longitude",
+        "date": "2026-09-27",
+        "uncertainty": "Rounded to 0.01°. No boundary is implied."
+      }
+    ],
+    "relations": [
+      {
+        "target": "Q28446",
+        "predicate": "located in",
+        "url": "https://www.wikidata.org/w/index.php?title=Q806327&oldid=2549834452#P131",
+        "scope": "Wikidata · P131",
+        "date": "2026-09-27",
+        "uncertainty": ""
+      }
+    ]
+  },
+  {
+    "id": "Q1499762",
+    "name": "Tansen",
+    "name_ne": "तानसेन नगरपालिका",
+    "aliases": [
+      "Tānsen",
+      "तानसिङ",
+      "Tansen, Nepal"
+    ],
+    "names": {
+      "new": "तानसेन नगरपालिका",
+      "mai": "तानसेन नगरपालिका"
+    },
+    "kind": "place",
+    "description": "Municipality in Palpa District, Nepal.",
+    "description_ne": "पाल्पा जिल्लामा रहेको एक नगरपालिका",
+    "source": "wikidata",
+    "url": "https://www.wikidata.org/w/index.php?title=Q1499762&oldid=2584977798",
+    "year": null,
+    "lat": 27.87,
+    "lon": 83.55,
+    "province": "Lumbini Province",
+    "district": "Palpa District",
+    "municipality": "Tansen",
+    "claims": [
+      {
+        "value": "municipality in Palpa District, Nepal",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q1499762&oldid=2584977798",
+        "scope": "Wikidata · English",
+        "date": "2026-12-20",
+        "uncertainty": ""
+      },
+      {
+        "value": "पाल्पा जिल्लामा रहेको एक नगरपालिका",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q1499762&oldid=2584977798",
+        "scope": "Wikidata · नेपाली",
+        "date": "2026-12-20",
+        "uncertainty": ""
+      },
+      {
+        "value": "n84053129",
+        "predicate": "Library of Congress identifier",
+        "url": "https://www.wikidata.org/w/index.php?title=Q1499762&oldid=2584977798#P244",
+        "scope": "Wikidata · P244",
+        "date": "2026-12-20",
+        "uncertainty": ""
+      },
+      {
+        "value": "1282714",
+        "predicate": "GeoNames identifier",
+        "url": "https://www.wikidata.org/w/index.php?title=Q1499762&oldid=2584977798#P1566",
+        "scope": "Wikidata · P1566",
+        "date": "2026-12-20",
+        "uncertainty": ""
+      },
+      {
+        "value": "27.87, 83.55",
+        "predicate": "Approximate location",
+        "url": "https://www.wikidata.org/w/index.php?title=Q1499762&oldid=2584977798#P625",
+        "scope": "WGS 84 · latitude, longitude",
+        "date": "2026-12-20",
+        "uncertainty": "Rounded to 0.01°. No boundary is implied."
+      }
+    ],
+    "relations": [
+      {
+        "target": "Q28440",
+        "predicate": "located in",
+        "url": "https://www.wikidata.org/w/index.php?title=Q1499762&oldid=2584977798#P131",
+        "scope": "Wikidata · P131",
+        "date": "2026-12-20",
+        "uncertainty": ""
+      }
+    ]
+  },
+  {
+    "id": "Q8254",
+    "name": "Dharan",
+    "name_ne": "धरान",
+    "aliases": [
+      "धरान उपमहानगरपालिका"
+    ],
+    "names": {
+      "new": "धरान",
+      "mai": "धरान",
+      "bho": "धरान",
+      "awa": "धरान"
+    },
+    "kind": "place",
+    "description": "City in Sunsari District, Nepal.",
+    "description_ne": "नेपालमा रहेको एक उपमहानगरपालिका",
+    "source": "wikidata",
+    "url": "https://www.wikidata.org/w/index.php?title=Q8254&oldid=2530505375",
+    "year": null,
+    "lat": 26.82,
+    "lon": 87.27,
+    "province": "Koshi Province",
+    "district": "Sunsari District",
+    "municipality": "Dharan",
+    "claims": [
+      {
+        "value": "city in Sunsari District, Nepal",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q8254&oldid=2530505375",
+        "scope": "Wikidata · English",
+        "date": "2026-08-12",
+        "uncertainty": ""
+      },
+      {
+        "value": "नेपालमा रहेको एक उपमहानगरपालिका",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q8254&oldid=2530505375",
+        "scope": "Wikidata · नेपाली",
+        "date": "2026-08-12",
+        "uncertainty": ""
+      },
+      {
+        "value": "n83024956",
+        "predicate": "Library of Congress identifier",
+        "url": "https://www.wikidata.org/w/index.php?title=Q8254&oldid=2530505375#P244",
+        "scope": "Wikidata · P244",
+        "date": "2026-08-12",
+        "uncertainty": ""
+      },
+      {
+        "value": "1283460",
+        "predicate": "GeoNames identifier",
+        "url": "https://www.wikidata.org/w/index.php?title=Q8254&oldid=2530505375#P1566",
+        "scope": "Wikidata · P1566",
+        "date": "2026-08-12",
+        "uncertainty": ""
+      },
+      {
+        "value": "26.82, 87.27",
+        "predicate": "Approximate location",
+        "url": "https://www.wikidata.org/w/index.php?title=Q8254&oldid=2530505375#P625",
+        "scope": "WGS 84 · latitude, longitude",
+        "date": "2026-08-12",
+        "uncertainty": "Rounded to 0.01°. No boundary is implied."
+      }
+    ],
+    "relations": [
+      {
+        "target": "Q28157",
+        "predicate": "located in",
+        "url": "https://www.wikidata.org/w/index.php?title=Q8254&oldid=2530505375#P131",
+        "scope": "Wikidata · P131",
+        "date": "2026-08-12",
+        "uncertainty": ""
+      }
+    ]
+  },
+  {
+    "id": "Q950072",
+    "name": "Ilam Municipality",
+    "name_ne": "इलाम नगरपालिका",
+    "aliases": [
+      "Ilam"
+    ],
+    "names": {
+      "new": "इलाम नगरपालिका",
+      "mai": "इलाम नगरपालिका",
+      "bho": "इलाम"
+    },
+    "kind": "place",
+    "description": "Municipality in Ilam District, Nepal.",
+    "description_ne": "इलाम जिल्लामा रहेको एक नगरपालिका",
+    "source": "wikidata",
+    "url": "https://www.wikidata.org/w/index.php?title=Q950072&oldid=2585426163",
+    "year": null,
+    "lat": 26.91,
+    "lon": 87.93,
+    "province": "Koshi Province",
+    "district": "Ilam District",
+    "municipality": "Ilam Municipality",
+    "claims": [
+      {
+        "value": "municipality in Ilam District, Nepal",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q950072&oldid=2585426163",
+        "scope": "Wikidata · English",
+        "date": "2026-12-21",
+        "uncertainty": ""
+      },
+      {
+        "value": "इलाम जिल्लामा रहेको एक नगरपालिका",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q950072&oldid=2585426163",
+        "scope": "Wikidata · नेपाली",
+        "date": "2026-12-21",
+        "uncertainty": ""
+      },
+      {
+        "value": "n83184782",
+        "predicate": "Library of Congress identifier",
+        "url": "https://www.wikidata.org/w/index.php?title=Q950072&oldid=2585426163#P244",
+        "scope": "Wikidata · P244",
+        "date": "2026-12-21",
+        "uncertainty": ""
+      },
+      {
+        "value": "1283333",
+        "predicate": "GeoNames identifier",
+        "url": "https://www.wikidata.org/w/index.php?title=Q950072&oldid=2585426163#P1566",
+        "scope": "Wikidata · P1566",
+        "date": "2026-12-21",
+        "uncertainty": ""
+      },
+      {
+        "value": "26.91, 87.93",
+        "predicate": "Approximate location",
+        "url": "https://www.wikidata.org/w/index.php?title=Q950072&oldid=2585426163#P625",
+        "scope": "WGS 84 · latitude, longitude",
+        "date": "2026-12-21",
+        "uncertainty": "Rounded to 0.01°. No boundary is implied."
+      }
+    ],
+    "relations": [
+      {
+        "target": "Q29016",
+        "predicate": "located in",
+        "url": "https://www.wikidata.org/w/index.php?title=Q950072&oldid=2585426163#P131",
+        "scope": "Wikidata · P131",
+        "date": "2026-12-21",
+        "uncertainty": ""
+      }
+    ]
+  },
+  {
+    "id": "Q1446993",
+    "name": "Dhangadhi",
+    "name_ne": "धनगढी नगरपालिका",
+    "aliases": [
+      "धनगढी उपमहानगरपालिका"
+    ],
+    "names": {
+      "new": "धनगढी नगरपालिका",
+      "mai": "धनगढी नगरपालिका",
+      "bho": "धनगढी"
+    },
+    "kind": "place",
+    "description": "City in Kailali District, Nepal.",
+    "description_ne": "नेपालमा रहेको एक उपमहानगरपालिका",
+    "source": "wikidata",
+    "url": "https://www.wikidata.org/w/index.php?title=Q1446993&oldid=2582178716",
+    "year": null,
+    "lat": 28.71,
+    "lon": 80.58,
+    "province": "Sudurpashchim Province",
+    "district": "Kailali District",
+    "municipality": "Dhangadhi",
+    "claims": [
+      {
+        "value": "city in Kailali District, Nepal",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q1446993&oldid=2582178716",
+        "scope": "Wikidata · English",
+        "date": "2026-12-13",
+        "uncertainty": ""
+      },
+      {
+        "value": "नेपालमा रहेको एक उपमहानगरपालिका",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q1446993&oldid=2582178716",
+        "scope": "Wikidata · नेपाली",
+        "date": "2026-12-13",
+        "uncertainty": ""
+      },
+      {
+        "value": "1283467",
+        "predicate": "GeoNames identifier",
+        "url": "https://www.wikidata.org/w/index.php?title=Q1446993&oldid=2582178716#P1566",
+        "scope": "Wikidata · P1566",
+        "date": "2026-12-13",
+        "uncertainty": ""
+      },
+      {
+        "value": "28.71, 80.58",
+        "predicate": "Approximate location",
+        "url": "https://www.wikidata.org/w/index.php?title=Q1446993&oldid=2582178716#P625",
+        "scope": "WGS 84 · latitude, longitude",
+        "date": "2026-12-13",
+        "uncertainty": "Rounded to 0.01°. No boundary is implied."
+      }
+    ],
+    "relations": [
+      {
+        "target": "Q28153",
+        "predicate": "located in",
+        "url": "https://www.wikidata.org/w/index.php?title=Q1446993&oldid=2582178716#P131",
+        "scope": "Wikidata · P131",
+        "date": "2026-12-13",
+        "uncertainty": ""
+      }
+    ]
+  },
+  {
+    "id": "Q865146",
+    "name": "Birendranagar",
+    "name_ne": "वीरेन्द्रनगर नगरपालिका",
+    "aliases": [],
+    "names": {
+      "new": "वीरेन्द्रनगर",
+      "mai": "वीरेन्द्रनगर नगरपालिका",
+      "bho": "वीरेन्द्रनगर",
+      "awa": "वीरेन्द्रनगर"
+    },
+    "kind": "place",
+    "description": "City.",
+    "description_ne": "सुर्खेत जिल्लामा रहेको एक नगरपालिका",
+    "source": "wikidata",
+    "url": "https://www.wikidata.org/w/index.php?title=Q865146&oldid=2575424238",
+    "year": null,
+    "lat": 28.6,
+    "lon": 81.63,
+    "province": "Karnali Province",
+    "district": "Surkhet District",
+    "municipality": "Birendranagar",
+    "claims": [
+      {
+        "value": "city",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q865146&oldid=2575424238",
+        "scope": "Wikidata · English",
+        "date": "2026-11-27",
+        "uncertainty": ""
+      },
+      {
+        "value": "सुर्खेत जिल्लामा रहेको एक नगरपालिका",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q865146&oldid=2575424238",
+        "scope": "Wikidata · नेपाली",
+        "date": "2026-11-27",
+        "uncertainty": ""
+      },
+      {
+        "value": "n86008354",
+        "predicate": "Library of Congress identifier",
+        "url": "https://www.wikidata.org/w/index.php?title=Q865146&oldid=2575424238#P244",
+        "scope": "Wikidata · P244",
+        "date": "2026-11-27",
+        "uncertainty": ""
+      },
+      {
+        "value": "6254843",
+        "predicate": "GeoNames identifier",
+        "url": "https://www.wikidata.org/w/index.php?title=Q865146&oldid=2575424238#P1566",
+        "scope": "Wikidata · P1566",
+        "date": "2026-11-27",
+        "uncertainty": ""
+      },
+      {
+        "value": "28.60, 81.63",
+        "predicate": "Approximate location",
+        "url": "https://www.wikidata.org/w/index.php?title=Q865146&oldid=2575424238#P625",
+        "scope": "WGS 84 · latitude, longitude",
+        "date": "2026-11-27",
+        "uncertainty": "Rounded to 0.01°. No boundary is implied."
+      }
+    ],
+    "relations": [
+      {
+        "target": "Q28589",
+        "predicate": "located in",
+        "url": "https://www.wikidata.org/w/index.php?title=Q865146&oldid=2575424238#P131",
+        "scope": "Wikidata · P131",
+        "date": "2026-11-27",
+        "uncertainty": ""
+      }
+    ]
+  },
+  {
+    "id": "Q8247",
+    "name": "Biratnagar",
+    "name_ne": "विराटनगर",
+    "aliases": [
+      "बिराटनगर",
+      "विराटनगर महानगरपालिका"
+    ],
+    "names": {
+      "new": "बिराटनगर",
+      "mai": "बिराटनगर",
+      "bho": "बिराटनगर",
+      "awa": "बिराटनगर"
+    },
+    "kind": "place",
+    "description": "Metropolitan city in Nepal.",
+    "description_ne": "नेपालमा रहेको एक महानगरपालिका",
+    "source": "wikidata",
+    "url": "https://www.wikidata.org/w/index.php?title=Q8247&oldid=2582875091",
+    "year": null,
+    "lat": 26.48,
+    "lon": 87.28,
+    "province": "Koshi Province",
+    "district": "Morang District",
+    "municipality": "Biratnagar",
+    "claims": [
+      {
+        "value": "metropolitan city in Nepal",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q8247&oldid=2582875091",
+        "scope": "Wikidata · English",
+        "date": "2026-12-15",
+        "uncertainty": ""
+      },
+      {
+        "value": "नेपालमा रहेको एक महानगरपालिका",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q8247&oldid=2582875091",
+        "scope": "Wikidata · नेपाली",
+        "date": "2026-12-15",
+        "uncertainty": ""
+      },
+      {
+        "value": "1283582",
+        "predicate": "GeoNames identifier",
+        "url": "https://www.wikidata.org/w/index.php?title=Q8247&oldid=2582875091#P1566",
+        "scope": "Wikidata · P1566",
+        "date": "2026-12-15",
+        "uncertainty": ""
+      },
+      {
+        "value": "26.48, 87.28",
+        "predicate": "Approximate location",
+        "url": "https://www.wikidata.org/w/index.php?title=Q8247&oldid=2582875091#P625",
+        "scope": "WGS 84 · latitude, longitude",
+        "date": "2026-12-15",
+        "uncertainty": "Rounded to 0.01°. No boundary is implied."
+      }
+    ],
+    "relations": [
+      {
+        "target": "Q28083",
+        "predicate": "located in",
+        "url": "https://www.wikidata.org/w/index.php?title=Q8247&oldid=2582875091#P131",
+        "scope": "Wikidata · P131",
+        "date": "2026-12-15",
+        "uncertainty": ""
+      }
+    ]
+  },
+  {
+    "id": "Q797472",
+    "name": "Kathmandu District",
+    "name_ne": "काठमाडौं जिल्ला",
+    "aliases": [
+      "काठमाडौँ जिल्ला"
+    ],
+    "names": {
+      "new": "येँ जिल्ला",
+      "mai": "काठमाडौं जिला",
+      "bho": "काठमांडो जिला",
+      "awa": "काठमाडौं जिला"
+    },
+    "kind": "place",
+    "description": "District of Nepal.",
+    "description_ne": "नेपालको एक जिल्ला",
+    "source": "wikidata",
+    "url": "https://www.wikidata.org/w/index.php?title=Q797472&oldid=2584761361",
+    "year": null,
+    "lat": null,
+    "lon": null,
+    "province": "Bagmati Province",
+    "district": "Kathmandu District",
+    "municipality": "",
+    "claims": [
+      {
+        "value": "district of Nepal",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q797472&oldid=2584761361",
+        "scope": "Wikidata · English",
+        "date": "2026-12-19",
+        "uncertainty": ""
+      },
+      {
+        "value": "नेपालको एक जिल्ला",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q797472&oldid=2584761361",
+        "scope": "Wikidata · नेपाली",
+        "date": "2026-12-19",
+        "uncertainty": ""
+      },
+      {
+        "value": "n2007200077",
+        "predicate": "Library of Congress identifier",
+        "url": "https://www.wikidata.org/w/index.php?title=Q797472&oldid=2584761361#P244",
+        "scope": "Wikidata · P244",
+        "date": "2026-12-19",
+        "uncertainty": ""
+      },
+      {
+        "value": "1283241",
+        "predicate": "GeoNames identifier",
+        "url": "https://www.wikidata.org/w/index.php?title=Q797472&oldid=2584761361#P1566",
+        "scope": "Wikidata · P1566",
+        "date": "2026-12-19",
+        "uncertainty": ""
+      }
+    ],
+    "relations": [
+      {
+        "target": "Q3037",
+        "predicate": "has capital",
+        "url": "https://www.wikidata.org/w/index.php?title=Q797472&oldid=2584761361#P36",
+        "scope": "Wikidata · P36",
+        "date": "2026-12-19",
+        "uncertainty": ""
+      },
+      {
+        "target": "Q25104015",
+        "predicate": "located in",
+        "url": "https://www.wikidata.org/w/index.php?title=Q797472&oldid=2584761361#P131",
+        "scope": "Wikidata · P131",
+        "date": "2026-12-19",
+        "uncertainty": ""
+      }
+    ]
+  },
+  {
+    "id": "Q28451",
+    "name": "Bhaktapur District",
+    "name_ne": "भक्तपुर जिल्ला",
+    "aliases": [],
+    "names": {
+      "new": "ख्वप जिल्ला",
+      "mai": "भक्तपुर जिला",
+      "bho": "भक्तपुर जिला",
+      "awa": "भक्तपुर जिला"
+    },
+    "kind": "place",
+    "description": "District of Nepal.",
+    "description_ne": "नेपालको एक जिल्ला",
+    "source": "wikidata",
+    "url": "https://www.wikidata.org/w/index.php?title=Q28451&oldid=2584832710",
+    "year": null,
+    "lat": null,
+    "lon": null,
+    "province": "Bagmati Province",
+    "district": "Bhaktapur District",
+    "municipality": "",
+    "claims": [
+      {
+        "value": "district of Nepal",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q28451&oldid=2584832710",
+        "scope": "Wikidata · English",
+        "date": "2026-12-19",
+        "uncertainty": ""
+      },
+      {
+        "value": "नेपालको एक जिल्ला",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q28451&oldid=2584832710",
+        "scope": "Wikidata · नेपाली",
+        "date": "2026-12-19",
+        "uncertainty": ""
+      },
+      {
+        "value": "n83184553",
+        "predicate": "Library of Congress identifier",
+        "url": "https://www.wikidata.org/w/index.php?title=Q28451&oldid=2584832710#P244",
+        "scope": "Wikidata · P244",
+        "date": "2026-12-19",
+        "uncertainty": ""
+      },
+      {
+        "value": "1283618",
+        "predicate": "GeoNames identifier",
+        "url": "https://www.wikidata.org/w/index.php?title=Q28451&oldid=2584832710#P1566",
+        "scope": "Wikidata · P1566",
+        "date": "2026-12-19",
+        "uncertainty": ""
+      }
+    ],
+    "relations": [
+      {
+        "target": "Q843138",
+        "predicate": "has capital",
+        "url": "https://www.wikidata.org/w/index.php?title=Q28451&oldid=2584832710#P36",
+        "scope": "Wikidata · P36",
+        "date": "2026-12-19",
+        "uncertainty": ""
+      },
+      {
+        "target": "Q25104015",
+        "predicate": "located in",
+        "url": "https://www.wikidata.org/w/index.php?title=Q28451&oldid=2584832710#P131",
+        "scope": "Wikidata · P131",
+        "date": "2026-12-19",
+        "uncertainty": ""
+      }
+    ]
+  },
+  {
+    "id": "Q1108338",
+    "name": "Lalitpur District",
+    "name_ne": "ललितपुर जिल्ला",
+    "aliases": [
+      "Lalitpur District, Nepal"
+    ],
+    "names": {
+      "new": "यल जिल्ला",
+      "mai": "ललितपुर जिला",
+      "bho": "ललितपुर जिला",
+      "awa": "ललितपुर जिला"
+    },
+    "kind": "place",
+    "description": "District of Nepal.",
+    "description_ne": "नेपालको एक जिल्ला",
+    "source": "wikidata",
+    "url": "https://www.wikidata.org/w/index.php?title=Q1108338&oldid=2584764089",
+    "year": null,
+    "lat": null,
+    "lon": null,
+    "province": "Bagmati Province",
+    "district": "Lalitpur District",
+    "municipality": "",
+    "claims": [
+      {
+        "value": "district of Nepal",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q1108338&oldid=2584764089",
+        "scope": "Wikidata · English",
+        "date": "2026-12-19",
+        "uncertainty": ""
+      },
+      {
+        "value": "नेपालको एक जिल्ला",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q1108338&oldid=2584764089",
+        "scope": "Wikidata · नेपाली",
+        "date": "2026-12-19",
+        "uncertainty": ""
+      }
+    ],
+    "relations": [
+      {
+        "target": "Q6647",
+        "predicate": "has capital",
+        "url": "https://www.wikidata.org/w/index.php?title=Q1108338&oldid=2584764089#P36",
+        "scope": "Wikidata · P36",
+        "date": "2026-12-19",
+        "uncertainty": ""
+      },
+      {
+        "target": "Q25104015",
+        "predicate": "located in",
+        "url": "https://www.wikidata.org/w/index.php?title=Q1108338&oldid=2584764089#P131",
+        "scope": "Wikidata · P131",
+        "date": "2026-12-19",
+        "uncertainty": ""
+      }
+    ]
+  },
+  {
+    "id": "Q28438",
+    "name": "Rupandehi District",
+    "name_ne": "रुपन्देही जिल्ला",
+    "aliases": [],
+    "names": {
+      "new": "रुपन्देही जिल्ला",
+      "mai": "रुपन्देही जिला",
+      "bho": "रुपनदेही जिला",
+      "awa": "रूपन्देही जिला"
+    },
+    "kind": "place",
+    "description": "District of Nepal.",
+    "description_ne": "नेपालको एक जिल्ला",
+    "source": "wikidata",
+    "url": "https://www.wikidata.org/w/index.php?title=Q28438&oldid=2578766844",
+    "year": null,
+    "lat": null,
+    "lon": null,
+    "province": "Lumbini Province",
+    "district": "Rupandehi District",
+    "municipality": "",
+    "claims": [
+      {
+        "value": "district of Nepal",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q28438&oldid=2578766844",
+        "scope": "Wikidata · English",
+        "date": "2026-12-07",
+        "uncertainty": ""
+      },
+      {
+        "value": "नेपालको एक जिल्ला",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q28438&oldid=2578766844",
+        "scope": "Wikidata · नेपाली",
+        "date": "2026-12-07",
+        "uncertainty": ""
+      },
+      {
+        "value": "n88124226",
+        "predicate": "Library of Congress identifier",
+        "url": "https://www.wikidata.org/w/index.php?title=Q28438&oldid=2578766844#P244",
+        "scope": "Wikidata · P244",
+        "date": "2026-12-07",
+        "uncertainty": ""
+      }
+    ],
+    "relations": [
+      {
+        "target": "Q25104014",
+        "predicate": "located in",
+        "url": "https://www.wikidata.org/w/index.php?title=Q28438&oldid=2578766844#P131",
+        "scope": "Wikidata · P131",
+        "date": "2026-12-07",
+        "uncertainty": ""
+      }
+    ]
+  },
+  {
+    "id": "Q29036",
+    "name": "Dhanusha District",
+    "name_ne": "धनुषा जिल्ला",
+    "aliases": [],
+    "names": {
+      "new": "धनुषा",
+      "mai": "धनुषा जिला",
+      "bho": "धनुषा जिला",
+      "awa": "धनुषा जिला"
+    },
+    "kind": "place",
+    "description": "District of Nepal.",
+    "description_ne": "नेपालको एक जिल्ला",
+    "source": "wikidata",
+    "url": "https://www.wikidata.org/w/index.php?title=Q29036&oldid=2583843850",
+    "year": null,
+    "lat": null,
+    "lon": null,
+    "province": "Madhesh Province",
+    "district": "Dhanusha District",
+    "municipality": "",
+    "claims": [
+      {
+        "value": "district of Nepal",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q29036&oldid=2583843850",
+        "scope": "Wikidata · English",
+        "date": "2026-12-17",
+        "uncertainty": ""
+      },
+      {
+        "value": "नेपालको एक जिल्ला",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q29036&oldid=2583843850",
+        "scope": "Wikidata · नेपाली",
+        "date": "2026-12-17",
+        "uncertainty": ""
+      },
+      {
+        "value": "n2007210783",
+        "predicate": "Library of Congress identifier",
+        "url": "https://www.wikidata.org/w/index.php?title=Q29036&oldid=2583843850#P244",
+        "scope": "Wikidata · P244",
+        "date": "2026-12-17",
+        "uncertainty": ""
+      }
+    ],
+    "relations": [
+      {
+        "target": "Q378649",
+        "predicate": "has capital",
+        "url": "https://www.wikidata.org/w/index.php?title=Q29036&oldid=2583843850#P36",
+        "scope": "Wikidata · P36",
+        "date": "2026-12-17",
+        "uncertainty": ""
+      },
+      {
+        "target": "Q25104009",
+        "predicate": "located in",
+        "url": "https://www.wikidata.org/w/index.php?title=Q29036&oldid=2583843850#P131",
+        "scope": "Since 2015-09-20",
+        "date": "2026-12-17",
+        "uncertainty": ""
+      }
+    ]
+  },
+  {
+    "id": "Q28436",
+    "name": "Kaski District",
+    "name_ne": "कास्की जिल्ला",
+    "aliases": [],
+    "names": {
+      "new": "कास्की जिल्ला",
+      "mai": "कास्की जिला",
+      "bho": "कास्की जिला",
+      "awa": "कास्की जिला"
+    },
+    "kind": "place",
+    "description": "District in Nepal.",
+    "description_ne": "नेपालको एक जिल्ला",
+    "source": "wikidata",
+    "url": "https://www.wikidata.org/w/index.php?title=Q28436&oldid=2583899349",
+    "year": null,
+    "lat": null,
+    "lon": null,
+    "province": "Gandaki Province",
+    "district": "Kaski District",
+    "municipality": "",
+    "claims": [
+      {
+        "value": "district in Nepal",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q28436&oldid=2583899349",
+        "scope": "Wikidata · English",
+        "date": "2026-12-17",
+        "uncertainty": ""
+      },
+      {
+        "value": "नेपालको एक जिल्ला",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q28436&oldid=2583899349",
+        "scope": "Wikidata · नेपाली",
+        "date": "2026-12-17",
+        "uncertainty": ""
+      },
+      {
+        "value": "n90621910",
+        "predicate": "Library of Congress identifier",
+        "url": "https://www.wikidata.org/w/index.php?title=Q28436&oldid=2583899349#P244",
+        "scope": "Wikidata · P244",
+        "date": "2026-12-17",
+        "uncertainty": ""
+      },
+      {
+        "value": "1283243",
+        "predicate": "GeoNames identifier",
+        "url": "https://www.wikidata.org/w/index.php?title=Q28436&oldid=2583899349#P1566",
+        "scope": "Wikidata · P1566",
+        "date": "2026-12-17",
+        "uncertainty": ""
+      }
+    ],
+    "relations": [
+      {
+        "target": "Q6640",
+        "predicate": "has capital",
+        "url": "https://www.wikidata.org/w/index.php?title=Q28436&oldid=2583899349#P36",
+        "scope": "Wikidata · P36",
+        "date": "2026-12-17",
+        "uncertainty": ""
+      },
+      {
+        "target": "Q25104016",
+        "predicate": "located in",
+        "url": "https://www.wikidata.org/w/index.php?title=Q28436&oldid=2583899349#P131",
+        "scope": "Wikidata · P131",
+        "date": "2026-12-17",
+        "uncertainty": ""
+      }
+    ]
+  },
+  {
+    "id": "Q28476",
+    "name": "Gorkha District",
+    "name_ne": "गोरखा जिल्ला",
+    "aliases": [],
+    "names": {
+      "new": "गोरखा जिल्ला",
+      "mai": "गोरखा जिला",
+      "bho": "गोरखा जिला",
+      "awa": "गोरखा जिला"
+    },
+    "kind": "place",
+    "description": "District of Nepal.",
+    "description_ne": "नेपालको एक जिल्ला",
+    "source": "wikidata",
+    "url": "https://www.wikidata.org/w/index.php?title=Q28476&oldid=2583841879",
+    "year": null,
+    "lat": null,
+    "lon": null,
+    "province": "Gandaki Province",
+    "district": "Gorkha District",
+    "municipality": "",
+    "claims": [
+      {
+        "value": "district of Nepal",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q28476&oldid=2583841879",
+        "scope": "Wikidata · English",
+        "date": "2026-12-17",
+        "uncertainty": ""
+      },
+      {
+        "value": "नेपालको एक जिल्ला",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q28476&oldid=2583841879",
+        "scope": "Wikidata · नेपाली",
+        "date": "2026-12-17",
+        "uncertainty": ""
+      },
+      {
+        "value": "n89280241",
+        "predicate": "Library of Congress identifier",
+        "url": "https://www.wikidata.org/w/index.php?title=Q28476&oldid=2583841879#P244",
+        "scope": "Wikidata · P244",
+        "date": "2026-12-17",
+        "uncertainty": ""
+      }
+    ],
+    "relations": [
+      {
+        "target": "Q262223",
+        "predicate": "has capital",
+        "url": "https://www.wikidata.org/w/index.php?title=Q28476&oldid=2583841879#P36",
+        "scope": "Wikidata · P36",
+        "date": "2026-12-17",
+        "uncertainty": ""
+      },
+      {
+        "target": "Q25104016",
+        "predicate": "located in",
+        "url": "https://www.wikidata.org/w/index.php?title=Q28476&oldid=2583841879#P131",
+        "scope": "Wikidata · P131",
+        "date": "2026-12-17",
+        "uncertainty": ""
+      }
+    ]
+  },
+  {
+    "id": "Q28446",
+    "name": "Tanahun District",
+    "name_ne": "तनहुँ जिल्ला",
+    "aliases": [],
+    "names": {
+      "new": "तनहुँ जिल्ला",
+      "mai": "तनहुँ जिला",
+      "bho": "तनहुँ जिला",
+      "awa": "तनहुँ जिला"
+    },
+    "kind": "place",
+    "description": "District of Nepal.",
+    "description_ne": "नेपालको एक जिल्ला",
+    "source": "wikidata",
+    "url": "https://www.wikidata.org/w/index.php?title=Q28446&oldid=2579313926",
+    "year": null,
+    "lat": null,
+    "lon": null,
+    "province": "Gandaki Province",
+    "district": "Tanahun District",
+    "municipality": "",
+    "claims": [
+      {
+        "value": "district of Nepal",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q28446&oldid=2579313926",
+        "scope": "Wikidata · English",
+        "date": "2026-12-08",
+        "uncertainty": ""
+      },
+      {
+        "value": "नेपालको एक जिल्ला",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q28446&oldid=2579313926",
+        "scope": "Wikidata · नेपाली",
+        "date": "2026-12-08",
+        "uncertainty": ""
+      },
+      {
+        "value": "n85045283",
+        "predicate": "Library of Congress identifier",
+        "url": "https://www.wikidata.org/w/index.php?title=Q28446&oldid=2579313926#P244",
+        "scope": "Wikidata · P244",
+        "date": "2026-12-08",
+        "uncertainty": ""
+      },
+      {
+        "value": "1282722",
+        "predicate": "GeoNames identifier",
+        "url": "https://www.wikidata.org/w/index.php?title=Q28446&oldid=2579313926#P1566",
+        "scope": "Wikidata · P1566",
+        "date": "2026-12-08",
+        "uncertainty": ""
+      }
+    ],
+    "relations": [
+      {
+        "target": "Q25104016",
+        "predicate": "located in",
+        "url": "https://www.wikidata.org/w/index.php?title=Q28446&oldid=2579313926#P131",
+        "scope": "Wikidata · P131",
+        "date": "2026-12-08",
+        "uncertainty": ""
+      }
+    ]
+  },
+  {
+    "id": "Q28440",
+    "name": "Palpa District",
+    "name_ne": "पाल्पा जिल्ला",
+    "aliases": [],
+    "names": {
+      "mai": "पाल्पा जिला",
+      "bho": "पाल्पा जिला",
+      "awa": "पाल्पा जिला"
+    },
+    "kind": "place",
+    "description": "District of Nepal.",
+    "description_ne": "नेपालको एक जिल्ला",
+    "source": "wikidata",
+    "url": "https://www.wikidata.org/w/index.php?title=Q28440&oldid=2583931018",
+    "year": null,
+    "lat": null,
+    "lon": null,
+    "province": "Lumbini Province",
+    "district": "Palpa District",
+    "municipality": "",
+    "claims": [
+      {
+        "value": "district of Nepal",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q28440&oldid=2583931018",
+        "scope": "Wikidata · English",
+        "date": "2026-12-17",
+        "uncertainty": ""
+      },
+      {
+        "value": "नेपालको एक जिल्ला",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q28440&oldid=2583931018",
+        "scope": "Wikidata · नेपाली",
+        "date": "2026-12-17",
+        "uncertainty": ""
+      },
+      {
+        "value": "n97923906",
+        "predicate": "Library of Congress identifier",
+        "url": "https://www.wikidata.org/w/index.php?title=Q28440&oldid=2583931018#P244",
+        "scope": "Wikidata · P244",
+        "date": "2026-12-17",
+        "uncertainty": ""
+      },
+      {
+        "value": "1282952",
+        "predicate": "GeoNames identifier",
+        "url": "https://www.wikidata.org/w/index.php?title=Q28440&oldid=2583931018#P1566",
+        "scope": "Wikidata · P1566",
+        "date": "2026-12-17",
+        "uncertainty": ""
+      }
+    ],
+    "relations": [
+      {
+        "target": "Q1499762",
+        "predicate": "has capital",
+        "url": "https://www.wikidata.org/w/index.php?title=Q28440&oldid=2583931018#P36",
+        "scope": "Wikidata · P36",
+        "date": "2026-12-17",
+        "uncertainty": ""
+      },
+      {
+        "target": "Q25104014",
+        "predicate": "located in",
+        "url": "https://www.wikidata.org/w/index.php?title=Q28440&oldid=2583931018#P131",
+        "scope": "Wikidata · P131",
+        "date": "2026-12-17",
+        "uncertainty": ""
+      }
+    ]
+  },
+  {
+    "id": "Q28157",
+    "name": "Sunsari District",
+    "name_ne": "सुनसरी जिल्ला",
+    "aliases": [],
+    "names": {
+      "new": "सुनसरी जिल्ला",
+      "mai": "सुनसरी जिला",
+      "bho": "सुनसरी जिला",
+      "awa": "सुनसरी जिला"
+    },
+    "kind": "place",
+    "description": "District of Koshi Province, Nepal.",
+    "description_ne": "नेपालको एक जिल्ला",
+    "source": "wikidata",
+    "url": "https://www.wikidata.org/w/index.php?title=Q28157&oldid=2579192661",
+    "year": null,
+    "lat": null,
+    "lon": null,
+    "province": "Koshi Province",
+    "district": "Sunsari District",
+    "municipality": "",
+    "claims": [
+      {
+        "value": "district of Koshi Province, Nepal",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q28157&oldid=2579192661",
+        "scope": "Wikidata · English",
+        "date": "2026-12-08",
+        "uncertainty": ""
+      },
+      {
+        "value": "नेपालको एक जिल्ला",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q28157&oldid=2579192661",
+        "scope": "Wikidata · नेपाली",
+        "date": "2026-12-08",
+        "uncertainty": ""
+      },
+      {
+        "value": "n84153671",
+        "predicate": "Library of Congress identifier",
+        "url": "https://www.wikidata.org/w/index.php?title=Q28157&oldid=2579192661#P244",
+        "scope": "Wikidata · P244",
+        "date": "2026-12-08",
+        "uncertainty": ""
+      }
+    ],
+    "relations": [
+      {
+        "target": "Q25104008",
+        "predicate": "located in",
+        "url": "https://www.wikidata.org/w/index.php?title=Q28157&oldid=2579192661#P131",
+        "scope": "Since 2015-09-20",
+        "date": "2026-12-08",
+        "uncertainty": ""
+      }
+    ]
+  },
+  {
+    "id": "Q28589",
+    "name": "Surkhet District",
+    "name_ne": "सुर्खेत जिल्ला",
+    "aliases": [],
+    "names": {
+      "new": "सुर्खेत जिल्ला",
+      "mai": "सुर्खेत जिला",
+      "bho": "सुर्खेत जिला",
+      "awa": "सुर्खेत जिला"
+    },
+    "kind": "place",
+    "description": "District of Nepal.",
+    "description_ne": "नेपालको एक जिल्ला",
+    "source": "wikidata",
+    "url": "https://www.wikidata.org/w/index.php?title=Q28589&oldid=2580311560",
+    "year": null,
+    "lat": null,
+    "lon": null,
+    "province": "Karnali Province",
+    "district": "Surkhet District",
+    "municipality": "",
+    "claims": [
+      {
+        "value": "district of Nepal",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q28589&oldid=2580311560",
+        "scope": "Wikidata · English",
+        "date": "2026-12-10",
+        "uncertainty": ""
+      },
+      {
+        "value": "नेपालको एक जिल्ला",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q28589&oldid=2580311560",
+        "scope": "Wikidata · नेपाली",
+        "date": "2026-12-10",
+        "uncertainty": ""
+      },
+      {
+        "value": "n2009215277",
+        "predicate": "Library of Congress identifier",
+        "url": "https://www.wikidata.org/w/index.php?title=Q28589&oldid=2580311560#P244",
+        "scope": "Wikidata · P244",
+        "date": "2026-12-10",
+        "uncertainty": ""
+      },
+      {
+        "value": "7667450",
+        "predicate": "GeoNames identifier",
+        "url": "https://www.wikidata.org/w/index.php?title=Q28589&oldid=2580311560#P1566",
+        "scope": "Wikidata · P1566",
+        "date": "2026-12-10",
+        "uncertainty": ""
+      }
+    ],
+    "relations": [
+      {
+        "target": "Q865146",
+        "predicate": "has capital",
+        "url": "https://www.wikidata.org/w/index.php?title=Q28589&oldid=2580311560#P36",
+        "scope": "Wikidata · P36",
+        "date": "2026-12-10",
+        "uncertainty": ""
+      },
+      {
+        "target": "Q25104017",
+        "predicate": "located in",
+        "url": "https://www.wikidata.org/w/index.php?title=Q28589&oldid=2580311560#P131",
+        "scope": "Wikidata · P131",
+        "date": "2026-12-10",
+        "uncertainty": ""
+      }
+    ]
+  },
+  {
+    "id": "Q29016",
+    "name": "Ilam District",
+    "name_ne": "इलाम जिल्ला",
+    "aliases": [],
+    "names": {
+      "new": "इलाम जिल्ला",
+      "mai": "इलाम जिला",
+      "bho": "इलाम जिला",
+      "awa": "ईलाम जिला"
+    },
+    "kind": "place",
+    "description": "District of Nepal.",
+    "description_ne": "नेपालको एक जिल्ला",
+    "source": "wikidata",
+    "url": "https://www.wikidata.org/w/index.php?title=Q29016&oldid=2583843961",
+    "year": null,
+    "lat": null,
+    "lon": null,
+    "province": "Koshi Province",
+    "district": "Ilam District",
+    "municipality": "",
+    "claims": [
+      {
+        "value": "district of Nepal",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q29016&oldid=2583843961",
+        "scope": "Wikidata · English",
+        "date": "2026-12-17",
+        "uncertainty": ""
+      },
+      {
+        "value": "नेपालको एक जिल्ला",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q29016&oldid=2583843961",
+        "scope": "Wikidata · नेपाली",
+        "date": "2026-12-17",
+        "uncertainty": ""
+      },
+      {
+        "value": "n84042130",
+        "predicate": "Library of Congress identifier",
+        "url": "https://www.wikidata.org/w/index.php?title=Q29016&oldid=2583843961#P244",
+        "scope": "Wikidata · P244",
+        "date": "2026-12-17",
+        "uncertainty": ""
+      }
+    ],
+    "relations": [
+      {
+        "target": "Q950072",
+        "predicate": "has capital",
+        "url": "https://www.wikidata.org/w/index.php?title=Q29016&oldid=2583843961#P36",
+        "scope": "Wikidata · P36",
+        "date": "2026-12-17",
+        "uncertainty": ""
+      },
+      {
+        "target": "Q25104008",
+        "predicate": "located in",
+        "url": "https://www.wikidata.org/w/index.php?title=Q29016&oldid=2583843961#P131",
+        "scope": "Since 2015-09-20",
+        "date": "2026-12-17",
+        "uncertainty": ""
+      }
+    ]
+  },
+  {
+    "id": "Q28153",
+    "name": "Kailali District",
+    "name_ne": "कैलाली जिल्ला",
+    "aliases": [],
+    "names": {
+      "new": "कैलाली जिल्ला",
+      "mai": "कैलाली जिला",
+      "bho": "कैलाली जिला",
+      "awa": "कैलाली जिला"
+    },
+    "kind": "place",
+    "description": "District in Sudurpashchim Province, Nepal.",
+    "description_ne": "नेपालको एक जिल्ला",
+    "source": "wikidata",
+    "url": "https://www.wikidata.org/w/index.php?title=Q28153&oldid=2583898549",
+    "year": null,
+    "lat": null,
+    "lon": null,
+    "province": "Sudurpashchim Province",
+    "district": "Kailali District",
+    "municipality": "",
+    "claims": [
+      {
+        "value": "District in Sudurpashchim Province, Nepal",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q28153&oldid=2583898549",
+        "scope": "Wikidata · English",
+        "date": "2026-12-17",
+        "uncertainty": ""
+      },
+      {
+        "value": "नेपालको एक जिल्ला",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q28153&oldid=2583898549",
+        "scope": "Wikidata · नेपाली",
+        "date": "2026-12-17",
+        "uncertainty": ""
+      },
+      {
+        "value": "1283275",
+        "predicate": "GeoNames identifier",
+        "url": "https://www.wikidata.org/w/index.php?title=Q28153&oldid=2583898549#P1566",
+        "scope": "Wikidata · P1566",
+        "date": "2026-12-17",
+        "uncertainty": ""
+      }
+    ],
+    "relations": [
+      {
+        "target": "Q1446993",
+        "predicate": "has capital",
+        "url": "https://www.wikidata.org/w/index.php?title=Q28153&oldid=2583898549#P36",
+        "scope": "Wikidata · P36",
+        "date": "2026-12-17",
+        "uncertainty": ""
+      },
+      {
+        "target": "Q25104019",
+        "predicate": "located in",
+        "url": "https://www.wikidata.org/w/index.php?title=Q28153&oldid=2583898549#P131",
+        "scope": "Wikidata · P131",
+        "date": "2026-12-17",
+        "uncertainty": ""
+      }
+    ]
+  },
+  {
+    "id": "Q28083",
+    "name": "Morang District",
+    "name_ne": "मोरङ जिल्ला",
+    "aliases": [],
+    "names": {
+      "new": "मोरङ जिल्ला",
+      "mai": "मोरङ जिला",
+      "bho": "मोरङ जिला",
+      "awa": "मोरङ जिला"
+    },
+    "kind": "place",
+    "description": "District of Koshi Province, Nepal.",
+    "description_ne": "नेपालको एक जिल्ला",
+    "source": "wikidata",
+    "url": "https://www.wikidata.org/w/index.php?title=Q28083&oldid=2583928066",
+    "year": null,
+    "lat": null,
+    "lon": null,
+    "province": "Koshi Province",
+    "district": "Morang District",
+    "municipality": "",
+    "claims": [
+      {
+        "value": "district of Koshi Province, Nepal",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q28083&oldid=2583928066",
+        "scope": "Wikidata · English",
+        "date": "2026-12-17",
+        "uncertainty": ""
+      },
+      {
+        "value": "नेपालको एक जिल्ला",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q28083&oldid=2583928066",
+        "scope": "Wikidata · नेपाली",
+        "date": "2026-12-17",
+        "uncertainty": ""
+      },
+      {
+        "value": "n84153670",
+        "predicate": "Library of Congress identifier",
+        "url": "https://www.wikidata.org/w/index.php?title=Q28083&oldid=2583928066#P244",
+        "scope": "Wikidata · P244",
+        "date": "2026-12-17",
+        "uncertainty": ""
+      },
+      {
+        "value": "1283040",
+        "predicate": "GeoNames identifier",
+        "url": "https://www.wikidata.org/w/index.php?title=Q28083&oldid=2583928066#P1566",
+        "scope": "Wikidata · P1566",
+        "date": "2026-12-17",
+        "uncertainty": ""
+      }
+    ],
+    "relations": [
+      {
+        "target": "Q8247",
+        "predicate": "has capital",
+        "url": "https://www.wikidata.org/w/index.php?title=Q28083&oldid=2583928066#P36",
+        "scope": "Wikidata · P36",
+        "date": "2026-12-17",
+        "uncertainty": ""
+      },
+      {
+        "target": "Q25104008",
+        "predicate": "located in",
+        "url": "https://www.wikidata.org/w/index.php?title=Q28083&oldid=2583928066#P131",
+        "scope": "Since 2015-09-20",
+        "date": "2026-12-17",
+        "uncertainty": ""
+      }
+    ]
+  },
+  {
+    "id": "Q25104008",
+    "name": "Koshi Province",
+    "name_ne": "कोशी प्रदेश",
+    "aliases": [],
+    "names": {},
+    "kind": "place",
+    "description": "Province of Nepal.",
+    "description_ne": "नेपालको एक प्रदेश",
+    "source": "wikidata",
+    "url": "https://www.wikidata.org/w/index.php?title=Q25104008&oldid=2581981225",
+    "year": 2015,
+    "lat": null,
+    "lon": null,
+    "province": "Koshi Province",
+    "district": "",
+    "municipality": "",
+    "claims": [
+      {
+        "value": "province of Nepal",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q25104008&oldid=2581981225",
+        "scope": "Wikidata · English",
+        "date": "2026-12-13",
+        "uncertainty": ""
+      },
+      {
+        "value": "नेपालको एक प्रदेश",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q25104008&oldid=2581981225",
+        "scope": "Wikidata · नेपाली",
+        "date": "2026-12-13",
+        "uncertainty": ""
+      },
+      {
+        "value": "2015-09-20",
+        "predicate": "Inception",
+        "url": "https://www.wikidata.org/w/index.php?title=Q25104008&oldid=2581981225#P571",
+        "scope": "Gregorian calendar",
+        "date": "2015-09-20",
+        "uncertainty": ""
+      }
+    ],
+    "relations": [
+      {
+        "target": "Q837",
+        "predicate": "located in",
+        "url": "https://www.wikidata.org/w/index.php?title=Q25104008&oldid=2581981225#P131",
+        "scope": "Wikidata · P131",
+        "date": "2026-12-13",
+        "uncertainty": ""
+      }
+    ]
+  },
+  {
+    "id": "Q25104009",
+    "name": "Madhesh Province",
+    "name_ne": "मधेश प्रदेश",
+    "aliases": [],
+    "names": {
+      "new": "मधेश प्रदेश",
+      "mai": "मधेश प्रदेश",
+      "bho": "मधेश प्रदेश"
+    },
+    "kind": "place",
+    "description": "Province of Nepal in Mithila Region.",
+    "description_ne": "नेपालको प्रदेश",
+    "source": "wikidata",
+    "url": "https://www.wikidata.org/w/index.php?title=Q25104009&oldid=2582655075",
+    "year": 2015,
+    "lat": null,
+    "lon": null,
+    "province": "Madhesh Province",
+    "district": "",
+    "municipality": "",
+    "claims": [
+      {
+        "value": "province of Nepal in Mithila Region",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q25104009&oldid=2582655075",
+        "scope": "Wikidata · English",
+        "date": "2026-12-14",
+        "uncertainty": ""
+      },
+      {
+        "value": "नेपालको प्रदेश",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q25104009&oldid=2582655075",
+        "scope": "Wikidata · नेपाली",
+        "date": "2026-12-14",
+        "uncertainty": ""
+      },
+      {
+        "value": "12095448",
+        "predicate": "GeoNames identifier",
+        "url": "https://www.wikidata.org/w/index.php?title=Q25104009&oldid=2582655075#P1566",
+        "scope": "Wikidata · P1566",
+        "date": "2026-12-14",
+        "uncertainty": ""
+      },
+      {
+        "value": "2015-09-20",
+        "predicate": "Inception",
+        "url": "https://www.wikidata.org/w/index.php?title=Q25104009&oldid=2582655075#P571",
+        "scope": "Gregorian calendar",
+        "date": "2015-09-20",
+        "uncertainty": ""
+      }
+    ],
+    "relations": [
+      {
+        "target": "Q837",
+        "predicate": "located in",
+        "url": "https://www.wikidata.org/w/index.php?title=Q25104009&oldid=2582655075#P131",
+        "scope": "Wikidata · P131",
+        "date": "2026-12-14",
+        "uncertainty": ""
+      }
+    ]
+  },
+  {
+    "id": "Q25104015",
+    "name": "Bagmati Province",
+    "name_ne": "बागमती प्रदेश",
+    "aliases": [],
+    "names": {
+      "mai": "बागमती प्रदेश",
+      "awa": "बागमती प्रदेश"
+    },
+    "kind": "place",
+    "description": "Province of Nepal.",
+    "description_ne": "नेपालको एक प्रदेश",
+    "source": "wikidata",
+    "url": "https://www.wikidata.org/w/index.php?title=Q25104015&oldid=2581750166",
+    "year": 2015,
+    "lat": null,
+    "lon": null,
+    "province": "Bagmati Province",
+    "district": "",
+    "municipality": "",
+    "claims": [
+      {
+        "value": "province of Nepal",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q25104015&oldid=2581750166",
+        "scope": "Wikidata · English",
+        "date": "2026-12-12",
+        "uncertainty": ""
+      },
+      {
+        "value": "नेपालको एक प्रदेश",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q25104015&oldid=2581750166",
+        "scope": "Wikidata · नेपाली",
+        "date": "2026-12-12",
+        "uncertainty": ""
+      },
+      {
+        "value": "2015-09-20",
+        "predicate": "Inception",
+        "url": "https://www.wikidata.org/w/index.php?title=Q25104015&oldid=2581750166#P571",
+        "scope": "Gregorian calendar",
+        "date": "2015-09-20",
+        "uncertainty": ""
+      }
+    ],
+    "relations": [
+      {
+        "target": "Q837",
+        "predicate": "located in",
+        "url": "https://www.wikidata.org/w/index.php?title=Q25104015&oldid=2581750166#P131",
+        "scope": "Wikidata · P131",
+        "date": "2026-12-12",
+        "uncertainty": ""
+      }
+    ]
+  },
+  {
+    "id": "Q25104016",
+    "name": "Gandaki Province",
+    "name_ne": "गण्डकी प्रदेश",
+    "aliases": [],
+    "names": {
+      "awa": "गण्डकी प्रदेश"
+    },
+    "kind": "place",
+    "description": "Province of Nepal.",
+    "description_ne": "नेपालको एक प्रदेश",
+    "source": "wikidata",
+    "url": "https://www.wikidata.org/w/index.php?title=Q25104016&oldid=2580701609",
+    "year": 2015,
+    "lat": null,
+    "lon": null,
+    "province": "Gandaki Province",
+    "district": "",
+    "municipality": "",
+    "claims": [
+      {
+        "value": "province of Nepal",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q25104016&oldid=2580701609",
+        "scope": "Wikidata · English",
+        "date": "2026-12-10",
+        "uncertainty": ""
+      },
+      {
+        "value": "नेपालको एक प्रदेश",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q25104016&oldid=2580701609",
+        "scope": "Wikidata · नेपाली",
+        "date": "2026-12-10",
+        "uncertainty": ""
+      },
+      {
+        "value": "2015-09-20",
+        "predicate": "Inception",
+        "url": "https://www.wikidata.org/w/index.php?title=Q25104016&oldid=2580701609#P571",
+        "scope": "Gregorian calendar",
+        "date": "2015-09-20",
+        "uncertainty": ""
+      }
+    ],
+    "relations": [
+      {
+        "target": "Q6640",
+        "predicate": "has capital",
+        "url": "https://www.wikidata.org/w/index.php?title=Q25104016&oldid=2580701609#P36",
+        "scope": "Wikidata · P36",
+        "date": "2026-12-10",
+        "uncertainty": ""
+      },
+      {
+        "target": "Q837",
+        "predicate": "located in",
+        "url": "https://www.wikidata.org/w/index.php?title=Q25104016&oldid=2580701609#P131",
+        "scope": "Wikidata · P131",
+        "date": "2026-12-10",
+        "uncertainty": ""
+      },
+      {
+        "target": "Q5164217",
+        "predicate": "established by",
+        "url": "https://www.wikidata.org/w/index.php?title=Q25104016&oldid=2580701609#P457",
+        "scope": "Wikidata · P457",
+        "date": "2026-12-10",
+        "uncertainty": ""
+      }
+    ]
+  },
+  {
+    "id": "Q25104014",
+    "name": "Lumbini Province",
+    "name_ne": "लुम्बिनी प्रदेश",
+    "aliases": [],
+    "names": {
+      "mai": "लुम्बिनी प्रदेश",
+      "bho": "लुम्बिनी प्रदेश",
+      "awa": "लुम्बिनी प्रदेश"
+    },
+    "kind": "place",
+    "description": "Province of Nepal.",
+    "description_ne": "नेपालको प्रदेश",
+    "source": "wikidata",
+    "url": "https://www.wikidata.org/w/index.php?title=Q25104014&oldid=2580701728",
+    "year": 2015,
+    "lat": null,
+    "lon": null,
+    "province": "Lumbini Province",
+    "district": "",
+    "municipality": "",
+    "claims": [
+      {
+        "value": "province of Nepal",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q25104014&oldid=2580701728",
+        "scope": "Wikidata · English",
+        "date": "2026-12-10",
+        "uncertainty": ""
+      },
+      {
+        "value": "नेपालको प्रदेश",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q25104014&oldid=2580701728",
+        "scope": "Wikidata · नेपाली",
+        "date": "2026-12-10",
+        "uncertainty": ""
+      },
+      {
+        "value": "2015-09-20",
+        "predicate": "Inception",
+        "url": "https://www.wikidata.org/w/index.php?title=Q25104014&oldid=2580701728#P571",
+        "scope": "Gregorian calendar",
+        "date": "2015-09-20",
+        "uncertainty": ""
+      }
+    ],
+    "relations": [
+      {
+        "target": "Q837",
+        "predicate": "located in",
+        "url": "https://www.wikidata.org/w/index.php?title=Q25104014&oldid=2580701728#P131",
+        "scope": "Wikidata · P131",
+        "date": "2026-12-10",
+        "uncertainty": ""
+      }
+    ]
+  },
+  {
+    "id": "Q25104017",
+    "name": "Karnali Province",
+    "name_ne": "कर्णाली प्रदेश",
+    "aliases": [],
+    "names": {
+      "awa": "कर्णाली प्रदेश"
+    },
+    "kind": "place",
+    "description": "Province of Nepal.",
+    "description_ne": "नेपालको एक प्रदेश",
+    "source": "wikidata",
+    "url": "https://www.wikidata.org/w/index.php?title=Q25104017&oldid=2581753770",
+    "year": 2015,
+    "lat": null,
+    "lon": null,
+    "province": "Karnali Province",
+    "district": "",
+    "municipality": "",
+    "claims": [
+      {
+        "value": "province of Nepal",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q25104017&oldid=2581753770",
+        "scope": "Wikidata · English",
+        "date": "2026-12-12",
+        "uncertainty": ""
+      },
+      {
+        "value": "नेपालको एक प्रदेश",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q25104017&oldid=2581753770",
+        "scope": "Wikidata · नेपाली",
+        "date": "2026-12-12",
+        "uncertainty": ""
+      },
+      {
+        "value": "2015-09-20",
+        "predicate": "Inception",
+        "url": "https://www.wikidata.org/w/index.php?title=Q25104017&oldid=2581753770#P571",
+        "scope": "Gregorian calendar",
+        "date": "2015-09-20",
+        "uncertainty": ""
+      }
+    ],
+    "relations": [
+      {
+        "target": "Q865146",
+        "predicate": "has capital",
+        "url": "https://www.wikidata.org/w/index.php?title=Q25104017&oldid=2581753770#P36",
+        "scope": "Wikidata · P36",
+        "date": "2026-12-12",
+        "uncertainty": ""
+      },
+      {
+        "target": "Q837",
+        "predicate": "located in",
+        "url": "https://www.wikidata.org/w/index.php?title=Q25104017&oldid=2581753770#P131",
+        "scope": "Wikidata · P131",
+        "date": "2026-12-12",
+        "uncertainty": ""
+      },
+      {
+        "target": "Q5164217",
+        "predicate": "established by",
+        "url": "https://www.wikidata.org/w/index.php?title=Q25104017&oldid=2581753770#P457",
+        "scope": "Wikidata · P457",
+        "date": "2026-12-12",
+        "uncertainty": ""
+      }
+    ]
+  },
+  {
+    "id": "Q25104019",
+    "name": "Sudurpashchim Province",
+    "name_ne": "सुदूरपश्चिम प्रदेश",
+    "aliases": [
+      "Far-Western Province",
+      "Sudur Paschim"
+    ],
+    "names": {
+      "awa": "सुदूरपश्चिम प्रदेश"
+    },
+    "kind": "place",
+    "description": "Province of Nepal.",
+    "description_ne": "नेपालको प्रदेश",
+    "source": "wikidata",
+    "url": "https://www.wikidata.org/w/index.php?title=Q25104019&oldid=2582311097",
+    "year": 2015,
+    "lat": null,
+    "lon": null,
+    "province": "Sudurpashchim Province",
+    "district": "",
+    "municipality": "",
+    "claims": [
+      {
+        "value": "province of Nepal",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q25104019&oldid=2582311097",
+        "scope": "Wikidata · English",
+        "date": "2026-12-14",
+        "uncertainty": ""
+      },
+      {
+        "value": "नेपालको प्रदेश",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q25104019&oldid=2582311097",
+        "scope": "Wikidata · नेपाली",
+        "date": "2026-12-14",
+        "uncertainty": ""
+      },
+      {
+        "value": "2015-09-20",
+        "predicate": "Inception",
+        "url": "https://www.wikidata.org/w/index.php?title=Q25104019&oldid=2582311097#P571",
+        "scope": "Gregorian calendar",
+        "date": "2015-09-20",
+        "uncertainty": ""
+      }
+    ],
+    "relations": [
+      {
+        "target": "Q837",
+        "predicate": "located in",
+        "url": "https://www.wikidata.org/w/index.php?title=Q25104019&oldid=2582311097#P131",
+        "scope": "Wikidata · P131",
+        "date": "2026-12-14",
+        "uncertainty": ""
+      }
+    ]
+  },
+  {
+    "id": "Q7144236",
+    "name": "Patan Durbar Square",
+    "name_ne": "पाटन दरवार क्षेत्र",
+    "aliases": [
+      "पाटन दरवार परिसर",
+      "पाटन दरबार संरक्षित स्मारकक्षेत्र",
+      "पाटन दरबार क्षेत्र"
+    ],
+    "names": {
+      "new": "पाटन दरवार क्षेत्र",
+      "mai": "पाटन दरवार क्षेत्र"
+    },
+    "kind": "heritage",
+    "description": "Square in Lalitpur, Nepal.",
+    "description_ne": "",
+    "source": "wikidata",
+    "url": "https://www.wikidata.org/w/index.php?title=Q7144236&oldid=2582539096",
+    "year": null,
+    "lat": 27.67,
+    "lon": 85.33,
+    "province": "Bagmati Province",
+    "district": "Lalitpur District",
+    "municipality": "Lalitpur",
+    "claims": [
+      {
+        "value": "square in Lalitpur, Nepal",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q7144236&oldid=2582539096",
+        "scope": "Wikidata · English",
+        "date": "2026-12-14",
+        "uncertainty": ""
+      },
+      {
+        "value": "121bis-002",
+        "predicate": "World Heritage identifier",
+        "url": "https://www.wikidata.org/w/index.php?title=Q7144236&oldid=2582539096#P757",
+        "scope": "Wikidata · P757",
+        "date": "2026-12-14",
+        "uncertainty": ""
+      },
+      {
+        "value": "27.67, 85.33",
+        "predicate": "Approximate location",
+        "url": "https://www.wikidata.org/w/index.php?title=Q7144236&oldid=2582539096#P625",
+        "scope": "WGS 84 · latitude, longitude",
+        "date": "2026-12-14",
+        "uncertainty": "Rounded to 0.01°. No boundary is implied."
+      }
+    ],
+    "relations": [
+      {
+        "target": "Q6647",
+        "predicate": "located in",
+        "url": "https://www.wikidata.org/w/index.php?title=Q7144236&oldid=2582539096#P131",
+        "scope": "Wikidata · P131",
+        "date": "2026-12-14",
+        "uncertainty": ""
+      },
+      {
+        "target": "Q970717",
+        "predicate": "part of",
+        "url": "https://www.wikidata.org/w/index.php?title=Q7144236&oldid=2582539096#P361",
+        "scope": "Wikidata · P361",
+        "date": "2026-12-14",
+        "uncertainty": ""
+      },
+      {
+        "target": "Q7016535",
+        "predicate": "architectural style",
+        "url": "https://www.wikidata.org/w/index.php?title=Q7144236&oldid=2582539096#P149",
+        "scope": "Wikidata · P149",
+        "date": "2026-12-14",
+        "uncertainty": ""
+      }
+    ]
+  },
+  {
+    "id": "Q6122177",
+    "name": "Kathmandu Durbar Square",
+    "name_ne": "वसन्तपुर दरवार क्षेत्र",
+    "aliases": [
+      "Basantapur Durbar Square",
+      "Hanuman Dhoka Durbar Square",
+      "वसन्तपुर दरबार क्षेत्र"
+    ],
+    "names": {
+      "mai": "वसन्तपुर दरवार क्षेत्र"
+    },
+    "kind": "heritage",
+    "description": "Square in Kathmandu, Nepal.",
+    "description_ne": "",
+    "source": "wikidata",
+    "url": "https://www.wikidata.org/w/index.php?title=Q6122177&oldid=2584033427",
+    "year": null,
+    "lat": 27.7,
+    "lon": 85.31,
+    "province": "Bagmati Province",
+    "district": "Kathmandu District",
+    "municipality": "Kathmandu",
+    "claims": [
+      {
+        "value": "square in Kathmandu, Nepal",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q6122177&oldid=2584033427",
+        "scope": "Wikidata · English",
+        "date": "2026-12-17",
+        "uncertainty": ""
+      },
+      {
+        "value": "n2017240790",
+        "predicate": "Library of Congress identifier",
+        "url": "https://www.wikidata.org/w/index.php?title=Q6122177&oldid=2584033427#P244",
+        "scope": "Wikidata · P244",
+        "date": "2026-12-17",
+        "uncertainty": ""
+      },
+      {
+        "value": "121bis-001",
+        "predicate": "World Heritage identifier",
+        "url": "https://www.wikidata.org/w/index.php?title=Q6122177&oldid=2584033427#P757",
+        "scope": "Wikidata · P757",
+        "date": "2026-12-17",
+        "uncertainty": ""
+      },
+      {
+        "value": "27.70, 85.31",
+        "predicate": "Approximate location",
+        "url": "https://www.wikidata.org/w/index.php?title=Q6122177&oldid=2584033427#P625",
+        "scope": "WGS 84 · latitude, longitude",
+        "date": "2026-12-17",
+        "uncertainty": "Rounded to 0.01°. No boundary is implied."
+      }
+    ],
+    "relations": [
+      {
+        "target": "Q3037",
+        "predicate": "located in",
+        "url": "https://www.wikidata.org/w/index.php?title=Q6122177&oldid=2584033427#P131",
+        "scope": "Wikidata · P131",
+        "date": "2026-12-17",
+        "uncertainty": ""
+      },
+      {
+        "target": "Q970717",
+        "predicate": "part of",
+        "url": "https://www.wikidata.org/w/index.php?title=Q6122177&oldid=2584033427#P361",
+        "scope": "Wikidata · P361",
+        "date": "2026-12-17",
+        "uncertainty": ""
+      }
+    ]
+  },
+  {
+    "id": "Q4900869",
+    "name": "Bhaktapur Durbar Square",
+    "name_ne": "भक्तपुर दरवार क्षेत्र",
+    "aliases": [
+      "भक्तपुर दरबार क्षेत्र"
+    ],
+    "names": {
+      "mai": "भक्तपुर दरवार क्षेत्र"
+    },
+    "kind": "heritage",
+    "description": "Royal square in Bhaktapur, Nepal.",
+    "description_ne": "",
+    "source": "wikidata",
+    "url": "https://www.wikidata.org/w/index.php?title=Q4900869&oldid=2582977537",
+    "year": null,
+    "lat": 27.67,
+    "lon": 85.43,
+    "province": "Bagmati Province",
+    "district": "Bhaktapur District",
+    "municipality": "Bhaktapur",
+    "claims": [
+      {
+        "value": "Royal square in Bhaktapur, Nepal",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q4900869&oldid=2582977537",
+        "scope": "Wikidata · English",
+        "date": "2026-12-15",
+        "uncertainty": ""
+      },
+      {
+        "value": "121bis-003",
+        "predicate": "World Heritage identifier",
+        "url": "https://www.wikidata.org/w/index.php?title=Q4900869&oldid=2582977537#P757",
+        "scope": "Wikidata · P757",
+        "date": "2026-12-15",
+        "uncertainty": ""
+      },
+      {
+        "value": "27.67, 85.43",
+        "predicate": "Approximate location",
+        "url": "https://www.wikidata.org/w/index.php?title=Q4900869&oldid=2582977537#P625",
+        "scope": "WGS 84 · latitude, longitude",
+        "date": "2026-12-15",
+        "uncertainty": "Rounded to 0.01°. No boundary is implied."
+      }
+    ],
+    "relations": [
+      {
+        "target": "Q843138",
+        "predicate": "located in",
+        "url": "https://www.wikidata.org/w/index.php?title=Q4900869&oldid=2582977537#P131",
+        "scope": "Wikidata · P131",
+        "date": "2026-12-15",
+        "uncertainty": ""
+      },
+      {
+        "target": "Q970717",
+        "predicate": "part of",
+        "url": "https://www.wikidata.org/w/index.php?title=Q4900869&oldid=2582977537#P361",
+        "scope": "Wikidata · P361",
+        "date": "2026-12-15",
+        "uncertainty": ""
+      }
+    ]
+  },
+  {
+    "id": "Q9213",
+    "name": "Lumbini",
+    "name_ne": "लुम्बिनी",
+    "aliases": [],
+    "names": {
+      "mai": "लुम्बिनी",
+      "bho": "लुंबिनी",
+      "awa": "लुम्बिनी"
+    },
+    "kind": "heritage",
+    "description": "Buddhist pilgrimage site in Nepal.",
+    "description_ne": "गौतम बुद्धको जन्मस्थल",
+    "source": "wikidata",
+    "url": "https://www.wikidata.org/w/index.php?title=Q9213&oldid=2573282616",
+    "year": null,
+    "lat": 27.48,
+    "lon": 83.28,
+    "province": "Lumbini Province",
+    "district": "Rupandehi District",
+    "municipality": "",
+    "claims": [
+      {
+        "value": "Buddhist pilgrimage site in Nepal",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q9213&oldid=2573282616",
+        "scope": "Wikidata · English",
+        "date": "2026-11-21",
+        "uncertainty": ""
+      },
+      {
+        "value": "गौतम बुद्धको जन्मस्थल",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q9213&oldid=2573282616",
+        "scope": "Wikidata · नेपाली",
+        "date": "2026-11-21",
+        "uncertainty": ""
+      },
+      {
+        "value": "666",
+        "predicate": "World Heritage identifier",
+        "url": "https://www.wikidata.org/w/index.php?title=Q9213&oldid=2573282616#P757",
+        "scope": "Wikidata · P757",
+        "date": "2026-11-21",
+        "uncertainty": ""
+      },
+      {
+        "value": "27.48, 83.28",
+        "predicate": "Approximate location",
+        "url": "https://www.wikidata.org/w/index.php?title=Q9213&oldid=2573282616#P625",
+        "scope": "WGS 84 · latitude, longitude",
+        "date": "2026-11-21",
+        "uncertainty": "Rounded to 0.01°. No boundary is implied."
+      }
+    ],
+    "relations": [
+      {
+        "target": "Q28438",
+        "predicate": "located in",
+        "url": "https://www.wikidata.org/w/index.php?title=Q9213&oldid=2573282616#P131",
+        "scope": "Wikidata · P131",
+        "date": "2026-11-21",
+        "uncertainty": ""
+      },
+      {
+        "target": "Q25104014",
+        "predicate": "located in",
+        "url": "https://www.wikidata.org/w/index.php?title=Q9213&oldid=2573282616#P131",
+        "scope": "Wikidata · P131",
+        "date": "2026-11-21",
+        "uncertainty": ""
+      }
+    ]
+  },
+  {
+    "id": "Q1513892",
+    "name": "Nyatapola Temple",
+    "name_ne": "न्यातपोल मन्दिर",
+    "aliases": [
+      "Nyatapola",
+      "पाँचतले मन्दिर"
+    ],
+    "names": {
+      "mai": "न्यातपोल मन्दिर"
+    },
+    "kind": "heritage",
+    "description": "Hindu temple in Bhaktapur, Nepal.",
+    "description_ne": "",
+    "source": "wikidata",
+    "url": "https://www.wikidata.org/w/index.php?title=Q1513892&oldid=2582970987",
+    "year": null,
+    "lat": 27.67,
+    "lon": 85.43,
+    "province": "Bagmati Province",
+    "district": "Bhaktapur District",
+    "municipality": "Bhaktapur",
+    "claims": [
+      {
+        "value": "Hindu temple in Bhaktapur, Nepal",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q1513892&oldid=2582970987",
+        "scope": "Wikidata · English",
+        "date": "2026-12-15",
+        "uncertainty": ""
+      },
+      {
+        "value": "27.67, 85.43",
+        "predicate": "Approximate location",
+        "url": "https://www.wikidata.org/w/index.php?title=Q1513892&oldid=2582970987#P625",
+        "scope": "WGS 84 · latitude, longitude",
+        "date": "2026-12-15",
+        "uncertainty": "Rounded to 0.01°. No boundary is implied."
+      }
+    ],
+    "relations": [
+      {
+        "target": "Q843138",
+        "predicate": "located in",
+        "url": "https://www.wikidata.org/w/index.php?title=Q1513892&oldid=2582970987#P131",
+        "scope": "Wikidata · P131",
+        "date": "2026-12-15",
+        "uncertainty": ""
+      }
+    ]
+  },
+  {
+    "id": "Q889902",
+    "name": "Boudhanath",
+    "name_ne": "बौद्धनाथ",
+    "aliases": [
+      "Boudha",
+      "Bauddhanāth",
+      "Bauddhanath",
+      "Boudha Stupa"
+    ],
+    "names": {
+      "new": "खास्ति चैत्य",
+      "mai": "बौध्दनाथ स्तुप"
+    },
+    "kind": "heritage",
+    "description": "Buddhist stupa in Kathmandu, Nepal.",
+    "description_ne": "",
+    "source": "wikidata",
+    "url": "https://www.wikidata.org/w/index.php?title=Q889902&oldid=2582559648",
+    "year": null,
+    "lat": 27.72,
+    "lon": 85.36,
+    "province": "Bagmati Province",
+    "district": "Kathmandu District",
+    "municipality": "Kathmandu",
+    "claims": [
+      {
+        "value": "Buddhist stupa in Kathmandu, Nepal",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q889902&oldid=2582559648",
+        "scope": "Wikidata · English",
+        "date": "2026-12-14",
+        "uncertainty": ""
+      },
+      {
+        "value": "121bis-005",
+        "predicate": "World Heritage identifier",
+        "url": "https://www.wikidata.org/w/index.php?title=Q889902&oldid=2582559648#P757",
+        "scope": "Wikidata · P757",
+        "date": "2026-12-14",
+        "uncertainty": ""
+      },
+      {
+        "value": "27.72, 85.36",
+        "predicate": "Approximate location",
+        "url": "https://www.wikidata.org/w/index.php?title=Q889902&oldid=2582559648#P625",
+        "scope": "WGS 84 · latitude, longitude",
+        "date": "2026-12-14",
+        "uncertainty": "Rounded to 0.01°. No boundary is implied."
+      }
+    ],
+    "relations": [
+      {
+        "target": "Q3037",
+        "predicate": "located in",
+        "url": "https://www.wikidata.org/w/index.php?title=Q889902&oldid=2582559648#P131",
+        "scope": "Wikidata · P131",
+        "date": "2026-12-14",
+        "uncertainty": ""
+      },
+      {
+        "target": "Q970717",
+        "predicate": "part of",
+        "url": "https://www.wikidata.org/w/index.php?title=Q889902&oldid=2582559648#P361",
+        "scope": "Wikidata · P361",
+        "date": "2026-12-14",
+        "uncertainty": ""
+      }
+    ]
+  },
+  {
+    "id": "Q12946982",
+    "name": "Swayambhunath",
+    "name_ne": "स्वयम्भूनाथ",
+    "aliases": [
+      "Swoyambhu",
+      "स्वयम्भूनाथ मन्दिर",
+      "स्वयंभू",
+      "स्वयम्भू"
+    ],
+    "names": {
+      "new": "स्वयम्भूनाथ",
+      "mai": "स्वयम्भूनाथ"
+    },
+    "kind": "heritage",
+    "description": "Holy place and tourist center in Kathmandu, Nepal.",
+    "description_ne": "हिन्दू र बौद्ध मन्दिरहरू",
+    "source": "wikidata",
+    "url": "https://www.wikidata.org/w/index.php?title=Q12946982&oldid=2548784674",
+    "year": null,
+    "lat": 27.71,
+    "lon": 85.29,
+    "province": "Bagmati Province",
+    "district": "Kathmandu District",
+    "municipality": "Kathmandu",
+    "claims": [
+      {
+        "value": "holy place and tourist center in Kathmandu, Nepal",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q12946982&oldid=2548784674",
+        "scope": "Wikidata · English excerpt",
+        "date": "2026-09-23",
+        "uncertainty": ""
+      },
+      {
+        "value": "हिन्दू र बौद्ध मन्दिरहरू",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q12946982&oldid=2548784674",
+        "scope": "Wikidata · नेपाली",
+        "date": "2026-09-23",
+        "uncertainty": ""
+      },
+      {
+        "value": "121bis-004",
+        "predicate": "World Heritage identifier",
+        "url": "https://www.wikidata.org/w/index.php?title=Q12946982&oldid=2548784674#P757",
+        "scope": "Wikidata · P757",
+        "date": "2026-09-23",
+        "uncertainty": ""
+      },
+      {
+        "value": "27.71, 85.29",
+        "predicate": "Approximate location",
+        "url": "https://www.wikidata.org/w/index.php?title=Q12946982&oldid=2548784674#P625",
+        "scope": "WGS 84 · latitude, longitude",
+        "date": "2026-09-23",
+        "uncertainty": "Rounded to 0.01°. No boundary is implied."
+      }
+    ],
+    "relations": [
+      {
+        "target": "Q3037",
+        "predicate": "located in",
+        "url": "https://www.wikidata.org/w/index.php?title=Q12946982&oldid=2548784674#P131",
+        "scope": "Wikidata · P131",
+        "date": "2026-09-23",
+        "uncertainty": ""
+      },
+      {
+        "target": "Q970717",
+        "predicate": "part of",
+        "url": "https://www.wikidata.org/w/index.php?title=Q12946982&oldid=2548784674#P361",
+        "scope": "Wikidata · P361",
+        "date": "2026-09-23",
+        "uncertainty": ""
+      }
+    ]
+  },
+  {
+    "id": "Q380384",
+    "name": "Pashupatinath Temple",
+    "name_ne": "पशुपतिनाथको मन्दिर",
+    "aliases": [
+      "Pashupatinath",
+      "पशुपतिनाथ मन्दिर"
+    ],
+    "names": {
+      "mai": "पशुपतिनाथ मन्दिर",
+      "bho": "पशुपतिनाथ मन्दिर"
+    },
+    "kind": "heritage",
+    "description": "Hindu temple in Kathmandu.",
+    "description_ne": "काठमाडौंमा अवस्थित ऐतिहासिक एबम् धार्मिक स्थल",
+    "source": "wikidata",
+    "url": "https://www.wikidata.org/w/index.php?title=Q380384&oldid=2564905629",
+    "year": null,
+    "lat": 27.71,
+    "lon": 85.35,
+    "province": "Bagmati Province",
+    "district": "Kathmandu District",
+    "municipality": "Kathmandu",
+    "claims": [
+      {
+        "value": "Hindu temple in Kathmandu",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q380384&oldid=2564905629",
+        "scope": "Wikidata · English",
+        "date": "2026-11-05",
+        "uncertainty": ""
+      },
+      {
+        "value": "काठमाडौंमा अवस्थित ऐतिहासिक एबम् धार्मिक स्थल",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q380384&oldid=2564905629",
+        "scope": "Wikidata · नेपाली",
+        "date": "2026-11-05",
+        "uncertainty": ""
+      },
+      {
+        "value": "n85161959",
+        "predicate": "Library of Congress identifier",
+        "url": "https://www.wikidata.org/w/index.php?title=Q380384&oldid=2564905629#P244",
+        "scope": "Wikidata · P244",
+        "date": "2026-11-05",
+        "uncertainty": ""
+      },
+      {
+        "value": "121bis-006",
+        "predicate": "World Heritage identifier",
+        "url": "https://www.wikidata.org/w/index.php?title=Q380384&oldid=2564905629#P757",
+        "scope": "Wikidata · P757",
+        "date": "2026-11-05",
+        "uncertainty": ""
+      },
+      {
+        "value": "27.71, 85.35",
+        "predicate": "Approximate location",
+        "url": "https://www.wikidata.org/w/index.php?title=Q380384&oldid=2564905629#P625",
+        "scope": "WGS 84 · latitude, longitude",
+        "date": "2026-11-05",
+        "uncertainty": "Rounded to 0.01°. No boundary is implied."
+      }
+    ],
+    "relations": [
+      {
+        "target": "Q3037",
+        "predicate": "located in",
+        "url": "https://www.wikidata.org/w/index.php?title=Q380384&oldid=2564905629#P131",
+        "scope": "Wikidata · P131",
+        "date": "2026-11-05",
+        "uncertainty": ""
+      },
+      {
+        "target": "Q970717",
+        "predicate": "part of",
+        "url": "https://www.wikidata.org/w/index.php?title=Q380384&oldid=2564905629#P361",
+        "scope": "Wikidata · P361",
+        "date": "2026-11-05",
+        "uncertainty": ""
+      }
+    ]
+  },
+  {
+    "id": "Q1062150",
+    "name": "Changu Narayan Temple",
+    "name_ne": "चाँगुनारायण मन्दिर",
+    "aliases": [],
+    "names": {},
+    "kind": "heritage",
+    "description": "Hindu temple in Changunarayan, Nepal.",
+    "description_ne": "",
+    "source": "wikidata",
+    "url": "https://www.wikidata.org/w/index.php?title=Q1062150&oldid=2582551965",
+    "year": null,
+    "lat": 27.72,
+    "lon": 85.43,
+    "province": "Bagmati Province",
+    "district": "Bhaktapur District",
+    "municipality": "",
+    "claims": [
+      {
+        "value": "Hindu temple in Changunarayan, Nepal",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q1062150&oldid=2582551965",
+        "scope": "Wikidata · English",
+        "date": "2026-12-14",
+        "uncertainty": ""
+      },
+      {
+        "value": "121bis-007",
+        "predicate": "World Heritage identifier",
+        "url": "https://www.wikidata.org/w/index.php?title=Q1062150&oldid=2582551965#P757",
+        "scope": "Wikidata · P757",
+        "date": "2026-12-14",
+        "uncertainty": ""
+      },
+      {
+        "value": "27.72, 85.43",
+        "predicate": "Approximate location",
+        "url": "https://www.wikidata.org/w/index.php?title=Q1062150&oldid=2582551965#P625",
+        "scope": "WGS 84 · latitude, longitude",
+        "date": "2026-12-14",
+        "uncertainty": "Rounded to 0.01°. No boundary is implied."
+      }
+    ],
+    "relations": [
+      {
+        "target": "Q28451",
+        "predicate": "located in",
+        "url": "https://www.wikidata.org/w/index.php?title=Q1062150&oldid=2582551965#P131",
+        "scope": "Wikidata · P131",
+        "date": "2026-12-14",
+        "uncertainty": ""
+      },
+      {
+        "target": "Q970717",
+        "predicate": "part of",
+        "url": "https://www.wikidata.org/w/index.php?title=Q1062150&oldid=2582551965#P361",
+        "scope": "Wikidata · P361",
+        "date": "2026-12-14",
+        "uncertainty": ""
+      }
+    ]
+  },
+  {
+    "id": "Q3161830",
+    "name": "Janaki Mandir",
+    "name_ne": "जानकी मन्दिर",
+    "aliases": [
+      "Temple of Sita",
+      "Sita Mandir"
+    ],
+    "names": {
+      "mai": "जानकी मन्दिर",
+      "bho": "जानकी मंदिर",
+      "awa": "जानकी मन्दिर, नेपाल"
+    },
+    "kind": "heritage",
+    "description": "Hindu temple dedicated to Goddess Sita.",
+    "description_ne": "",
+    "source": "wikidata",
+    "url": "https://www.wikidata.org/w/index.php?title=Q3161830&oldid=2451481502",
+    "year": null,
+    "lat": 26.73,
+    "lon": 85.93,
+    "province": "Madhesh Province",
+    "district": "Dhanusha District",
+    "municipality": "Janakpurdham",
+    "claims": [
+      {
+        "value": "Hindu temple dedicated to Goddess Sita",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q3161830&oldid=2451481502",
+        "scope": "Wikidata · English excerpt",
+        "date": "2026-01-05",
+        "uncertainty": ""
+      },
+      {
+        "value": "26.73, 85.93",
+        "predicate": "Approximate location",
+        "url": "https://www.wikidata.org/w/index.php?title=Q3161830&oldid=2451481502#P625",
+        "scope": "WGS 84 · latitude, longitude",
+        "date": "2026-01-05",
+        "uncertainty": "Rounded to 0.01°. No boundary is implied."
+      }
+    ],
+    "relations": [
+      {
+        "target": "Q378649",
+        "predicate": "located in",
+        "url": "https://www.wikidata.org/w/index.php?title=Q3161830&oldid=2451481502#P131",
+        "scope": "Wikidata · P131",
+        "date": "2026-01-05",
+        "uncertainty": ""
+      }
+    ]
+  },
+  {
+    "id": "Q7016535",
+    "name": "Newa architecture",
+    "name_ne": "",
+    "aliases": [
+      "Newar architecture"
+    ],
+    "names": {},
+    "kind": "practice",
+    "description": "Newari architectural style in Nepal.",
+    "description_ne": "",
+    "source": "wikidata",
+    "url": "https://www.wikidata.org/w/index.php?title=Q7016535&oldid=2516508163",
+    "year": null,
+    "lat": null,
+    "lon": null,
+    "province": "",
+    "district": "",
+    "municipality": "",
+    "claims": [
+      {
+        "value": "Newari architectural style in Nepal",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q7016535&oldid=2516508163",
+        "scope": "Wikidata · English",
+        "date": "2026-07-12",
+        "uncertainty": "One catalogue description. Usage and interpretations can vary."
+      }
+    ],
+    "relations": [
+      {
+        "target": "Q837",
+        "predicate": "associated with",
+        "url": "https://www.wikidata.org/w/index.php?title=Q7016535&oldid=2516508163",
+        "scope": "Wikidata description (en) · Nepal",
+        "date": "2026-07-12",
+        "uncertainty": "This association is non-exclusive."
+      }
+    ]
+  },
+  {
+    "id": "Q2364784",
+    "name": "Nepali literature",
+    "name_ne": "नेपाली साहित्य",
+    "aliases": [],
+    "names": {
+      "mai": "नेपाली साहित्य"
+    },
+    "kind": "practice",
+    "description": "Literature of Nepali language.",
+    "description_ne": "",
+    "source": "wikidata",
+    "url": "https://www.wikidata.org/w/index.php?title=Q2364784&oldid=2498594981",
+    "year": null,
+    "lat": null,
+    "lon": null,
+    "province": "",
+    "district": "",
+    "municipality": "",
+    "claims": [
+      {
+        "value": "literature of Nepali language",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q2364784&oldid=2498594981",
+        "scope": "Wikidata · English",
+        "date": "2026-05-28",
+        "uncertainty": "One catalogue description. Usage and interpretations can vary."
+      }
+    ],
+    "relations": [
+      {
+        "target": "Q33823",
+        "predicate": "in language",
+        "url": "https://www.wikidata.org/w/index.php?title=Q2364784&oldid=2498594981#P407",
+        "scope": "Wikidata · P407",
+        "date": "2026-05-28",
+        "uncertainty": ""
+      }
+    ]
+  },
+  {
+    "id": "Q3634589",
+    "name": "Dhaka topi",
+    "name_ne": "ढाका टोपी",
+    "aliases": [
+      "Nepali topi"
+    ],
+    "names": {},
+    "kind": "object",
+    "description": "Nepali hat.",
+    "description_ne": "नेपालीले लगाउने एक शिरपोश",
+    "source": "wikidata",
+    "url": "https://www.wikidata.org/w/index.php?title=Q3634589&oldid=2569684949",
+    "year": null,
+    "lat": null,
+    "lon": null,
+    "province": "",
+    "district": "",
+    "municipality": "",
+    "claims": [
+      {
+        "value": "Nepali hat",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q3634589&oldid=2569684949",
+        "scope": "Wikidata · English",
+        "date": "2026-11-15",
+        "uncertainty": ""
+      },
+      {
+        "value": "नेपालीले लगाउने एक शिरपोश",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q3634589&oldid=2569684949",
+        "scope": "Wikidata · नेपाली",
+        "date": "2026-11-15",
+        "uncertainty": ""
+      }
+    ],
+    "relations": [
+      {
+        "target": "Q837",
+        "predicate": "origin recorded in",
+        "url": "https://www.wikidata.org/w/index.php?title=Q3634589&oldid=2569684949#P495",
+        "scope": "Wikidata · P495",
+        "date": "2026-11-15",
+        "uncertainty": ""
+      }
+    ]
+  },
+  {
+    "id": "Q2510589",
+    "name": "Bhanubhakta Acharya",
+    "name_ne": "भानुभक्त आचार्य",
+    "aliases": [
+      "भानुभक्त",
+      "आदिकवि भानुभक्त आचार्य"
+    ],
+    "names": {
+      "mai": "भानुभक्त आचार्य",
+      "bho": "भानुभक्त आचार्य"
+    },
+    "kind": "person",
+    "description": "Poet of Nepali Language.",
+    "description_ne": "नेपाली भाषाका आदिकवि",
+    "source": "wikidata",
+    "url": "https://www.wikidata.org/w/index.php?title=Q2510589&oldid=2554279223",
+    "year": null,
+    "lat": null,
+    "lon": null,
+    "province": "",
+    "district": "",
+    "municipality": "",
+    "claims": [
+      {
+        "value": "poet of Nepali Language",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q2510589&oldid=2554279223",
+        "scope": "Wikidata · English excerpt",
+        "date": "2026-10-07",
+        "uncertainty": ""
+      },
+      {
+        "value": "नेपाली भाषाका आदिकवि",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q2510589&oldid=2554279223",
+        "scope": "Wikidata · नेपाली",
+        "date": "2026-10-07",
+        "uncertainty": ""
+      },
+      {
+        "value": "n81014468",
+        "predicate": "Library of Congress identifier",
+        "url": "https://www.wikidata.org/w/index.php?title=Q2510589&oldid=2554279223#P244",
+        "scope": "Wikidata · P244",
+        "date": "2026-10-07",
+        "uncertainty": ""
+      }
+    ],
+    "relations": [
+      {
+        "target": "Q33823",
+        "predicate": "uses language",
+        "url": "https://www.wikidata.org/w/index.php?title=Q2510589&oldid=2554279223#P1412",
+        "scope": "Wikidata · P1412",
+        "date": "2026-10-07",
+        "uncertainty": ""
+      }
+    ]
+  },
+  {
+    "id": "Q3328735",
+    "name": "Music of Nepal",
+    "name_ne": "नेपाली संगीत",
+    "aliases": [
+      "Nepalese music",
+      "Nepal music",
+      "music in Nepal",
+      "नेपाली सङ्गीत"
+    ],
+    "names": {},
+    "kind": "music",
+    "description": "Music and musical traditions of Nepal.",
+    "description_ne": "",
+    "source": "wikidata",
+    "url": "https://www.wikidata.org/w/index.php?title=Q3328735&oldid=2515930415",
+    "year": null,
+    "lat": null,
+    "lon": null,
+    "province": "",
+    "district": "",
+    "municipality": "",
+    "claims": [
+      {
+        "value": "music and musical traditions of Nepal",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q3328735&oldid=2515930415",
+        "scope": "Wikidata · English",
+        "date": "2026-07-10",
+        "uncertainty": "One catalogue description. Usage and interpretations can vary."
+      }
+    ],
+    "relations": [
+      {
+        "target": "Q837",
+        "predicate": "associated with",
+        "url": "https://www.wikidata.org/w/index.php?title=Q3328735&oldid=2515930415#P17",
+        "scope": "Wikidata · P17",
+        "date": "2026-07-10",
+        "uncertainty": "Other countries may also be associated."
+      }
+    ]
+  },
+  {
+    "id": "Q7016547",
+    "name": "Newar music",
+    "name_ne": "नेवा: संगीत",
+    "aliases": [
+      "Newa music",
+      "Newari music",
+      "नेवार संगित"
+    ],
+    "names": {
+      "new": "नेवाः संगीत"
+    },
+    "kind": "music",
+    "description": "Music of the Newar people of Nepal.",
+    "description_ne": "नेवार जातिको संगित",
+    "source": "wikidata",
+    "url": "https://www.wikidata.org/w/index.php?title=Q7016547&oldid=2505072608",
+    "year": null,
+    "lat": null,
+    "lon": null,
+    "province": "",
+    "district": "",
+    "municipality": "",
+    "claims": [
+      {
+        "value": "music of the Newar people of Nepal",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q7016547&oldid=2505072608",
+        "scope": "Wikidata · English",
+        "date": "2026-06-12",
+        "uncertainty": "One catalogue description. Usage and interpretations can vary."
+      },
+      {
+        "value": "नेवार जातिको संगित",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q7016547&oldid=2505072608",
+        "scope": "Wikidata · नेपाली",
+        "date": "2026-06-12",
+        "uncertainty": ""
+      }
+    ],
+    "relations": [
+      {
+        "target": "Q3328735",
+        "predicate": "type of",
+        "url": "https://www.wikidata.org/w/index.php?title=Q7016547&oldid=2505072608#P279",
+        "scope": "Wikidata · P279",
+        "date": "2026-06-12",
+        "uncertainty": "Associations are non-exclusive and may vary."
+      },
+      {
+        "target": "Q524007",
+        "predicate": "associated with",
+        "url": "https://www.wikidata.org/w/index.php?title=Q7016547&oldid=2505072608",
+        "scope": "Wikidata description (en) · Newar people",
+        "date": "2026-06-12",
+        "uncertainty": "This association is non-exclusive."
+      }
+    ]
+  },
+  {
+    "id": "Q6726202",
+    "name": "Madal",
+    "name_ne": "मादल",
+    "aliases": [
+      "maadal",
+      "māḍal",
+      "mā̃dal",
+      "magaḥkhĩ"
+    ],
+    "names": {},
+    "kind": "music",
+    "description": "Folk instrument from Nepal and India.",
+    "description_ne": "",
+    "source": "wikidata",
+    "url": "https://www.wikidata.org/w/index.php?title=Q6726202&oldid=2525931532",
+    "year": null,
+    "lat": null,
+    "lon": null,
+    "province": "",
+    "district": "",
+    "municipality": "",
+    "claims": [
+      {
+        "value": "folk instrument from Nepal and India",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q6726202&oldid=2525931532",
+        "scope": "Wikidata · English",
+        "date": "2026-08-02",
+        "uncertainty": "One catalogue description. Usage and interpretations can vary."
+      }
+    ],
+    "relations": [
+      {
+        "target": "Q212892",
+        "predicate": "type of",
+        "url": "https://www.wikidata.org/w/index.php?title=Q6726202&oldid=2525931532#P279",
+        "scope": "Wikidata · P279",
+        "date": "2026-08-02",
+        "uncertainty": "Associations are non-exclusive and may vary."
+      },
+      {
+        "target": "Q837",
+        "predicate": "origin recorded in",
+        "url": "https://www.wikidata.org/w/index.php?title=Q6726202&oldid=2525931532#P495",
+        "scope": "Wikidata · P495",
+        "date": "2026-08-02",
+        "uncertainty": "Associations are non-exclusive and may vary."
+      }
+    ]
+  },
+  {
+    "id": "Q7423131",
+    "name": "Nepalese sarangi",
+    "name_ne": "सारङ्गी",
+    "aliases": [
+      "sarangi"
+    ],
+    "names": {},
+    "kind": "music",
+    "description": "Sarangi from Nepal.",
+    "description_ne": "",
+    "source": "wikidata",
+    "url": "https://www.wikidata.org/w/index.php?title=Q7423131&oldid=2525943730",
+    "year": null,
+    "lat": null,
+    "lon": null,
+    "province": "",
+    "district": "",
+    "municipality": "",
+    "claims": [
+      {
+        "value": "sarangi from Nepal",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q7423131&oldid=2525943730",
+        "scope": "Wikidata · English",
+        "date": "2026-08-02",
+        "uncertainty": "One catalogue description. Usage and interpretations can vary."
+      }
+    ],
+    "relations": [
+      {
+        "target": "Q1051772",
+        "predicate": "type of",
+        "url": "https://www.wikidata.org/w/index.php?title=Q7423131&oldid=2525943730#P279",
+        "scope": "Wikidata · P279",
+        "date": "2026-08-02",
+        "uncertainty": "Associations are non-exclusive and may vary."
+      },
+      {
+        "target": "Q837",
+        "predicate": "origin recorded in",
+        "url": "https://www.wikidata.org/w/index.php?title=Q7423131&oldid=2525943730#P495",
+        "scope": "Wikidata · P495",
+        "date": "2026-08-02",
+        "uncertainty": "Associations are non-exclusive and may vary."
+      }
+    ]
+  },
+  {
+    "id": "Q7130187",
+    "name": "Panchai baja",
+    "name_ne": "पञ्चैबाजा",
+    "aliases": [
+      "Pancai baja",
+      "पञ्चे बाजा",
+      "पञ्चेबाजा",
+      "Panche baja"
+    ],
+    "names": {},
+    "kind": "music",
+    "description": "Set of Nepali musical instruments.",
+    "description_ne": "पाँच ओटा बाजाहरूको समुह",
+    "source": "wikidata",
+    "url": "https://www.wikidata.org/w/index.php?title=Q7130187&oldid=2429573002",
+    "year": null,
+    "lat": null,
+    "lon": null,
+    "province": "",
+    "district": "",
+    "municipality": "",
+    "claims": [
+      {
+        "value": "set of Nepali musical instruments",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q7130187&oldid=2429573002",
+        "scope": "Wikidata · English",
+        "date": "2025-11-14",
+        "uncertainty": "One catalogue description. Usage and interpretations can vary."
+      },
+      {
+        "value": "पाँच ओटा बाजाहरूको समुह",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q7130187&oldid=2429573002",
+        "scope": "Wikidata · नेपाली",
+        "date": "2025-11-14",
+        "uncertainty": ""
+      }
+    ],
+    "relations": [
+      {
+        "target": "Q34379",
+        "predicate": "type of",
+        "url": "https://www.wikidata.org/w/index.php?title=Q7130187&oldid=2429573002#P279",
+        "scope": "Wikidata · P279",
+        "date": "2025-11-14",
+        "uncertainty": "Associations are non-exclusive and may vary."
+      },
+      {
+        "target": "Q837",
+        "predicate": "origin recorded in",
+        "url": "https://www.wikidata.org/w/index.php?title=Q7130187&oldid=2429573002#P495",
+        "scope": "Wikidata · P495",
+        "date": "2025-11-14",
+        "uncertainty": "Associations are non-exclusive and may vary."
+      }
+    ]
+  },
+  {
+    "id": "Q440856",
+    "name": "Dhimay",
+    "name_ne": "धिमय्",
+    "aliases": [
+      "dhimaya",
+      "dhime",
+      "धिमे"
+    ],
+    "names": {},
+    "kind": "music",
+    "description": "Type of drum.",
+    "description_ne": "",
+    "source": "wikidata",
+    "url": "https://www.wikidata.org/w/index.php?title=Q440856&oldid=2433265705",
+    "year": null,
+    "lat": null,
+    "lon": null,
+    "province": "",
+    "district": "",
+    "municipality": "",
+    "claims": [
+      {
+        "value": "type of drum",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q440856&oldid=2433265705",
+        "scope": "Wikidata · English",
+        "date": "2025-11-24",
+        "uncertainty": "One catalogue description. Usage and interpretations can vary."
+      }
+    ],
+    "relations": [
+      {
+        "target": "Q11404",
+        "predicate": "type of",
+        "url": "https://www.wikidata.org/w/index.php?title=Q440856&oldid=2433265705#P279",
+        "scope": "Wikidata · P279",
+        "date": "2025-11-24",
+        "uncertainty": "Associations are non-exclusive and may vary."
+      },
+      {
+        "target": "Q837",
+        "predicate": "origin recorded in",
+        "url": "https://www.wikidata.org/w/index.php?title=Q440856&oldid=2433265705#P495",
+        "scope": "Wikidata · P495",
+        "date": "2025-11-24",
+        "uncertainty": "Associations are non-exclusive and may vary."
+      }
+    ]
+  },
+  {
+    "id": "Q6191226",
+    "name": "Jhyali",
+    "name_ne": "झ्याली",
+    "aliases": [],
+    "names": {},
+    "kind": "music",
+    "description": "Type of folk percussion instrument.",
+    "description_ne": "",
+    "source": "wikidata",
+    "url": "https://www.wikidata.org/w/index.php?title=Q6191226&oldid=2418194207",
+    "year": null,
+    "lat": null,
+    "lon": null,
+    "province": "",
+    "district": "",
+    "municipality": "",
+    "claims": [
+      {
+        "value": "Type of folk percussion instrument",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q6191226&oldid=2418194207",
+        "scope": "Wikidata · English",
+        "date": "2025-10-18",
+        "uncertainty": "One catalogue description. Usage and interpretations can vary."
+      }
+    ],
+    "relations": [
+      {
+        "target": "Q34379",
+        "predicate": "type of",
+        "url": "https://www.wikidata.org/w/index.php?title=Q6191226&oldid=2418194207#P279",
+        "scope": "Wikidata · P279",
+        "date": "2025-10-18",
+        "uncertainty": "Associations are non-exclusive and may vary."
+      }
+    ]
+  },
+  {
+    "id": "Q34379",
+    "name": "Musical instrument",
+    "name_ne": "बाजा",
+    "aliases": [],
+    "names": {
+      "new": "बाजं"
+    },
+    "kind": "music",
+    "description": "Device created or adapted to make musical sounds.",
+    "description_ne": "",
+    "source": "wikidata",
+    "url": "https://www.wikidata.org/w/index.php?title=Q34379&oldid=2585154243",
+    "year": null,
+    "lat": null,
+    "lon": null,
+    "province": "",
+    "district": "",
+    "municipality": "",
+    "claims": [
+      {
+        "value": "device created or adapted to make musical sounds",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q34379&oldid=2585154243",
+        "scope": "Wikidata · English excerpt",
+        "date": "2026-12-20",
+        "uncertainty": "One catalogue description. Usage and interpretations can vary."
+      },
+      {
+        "value": "sh85088961",
+        "predicate": "Library of Congress identifier",
+        "url": "https://www.wikidata.org/w/index.php?title=Q34379&oldid=2585154243#P244",
+        "scope": "Wikidata · P244",
+        "date": "2026-12-20",
+        "uncertainty": ""
+      }
+    ],
+    "relations": []
+  },
+  {
+    "id": "Q11404",
+    "name": "Drum",
+    "name_ne": "",
+    "aliases": [],
+    "names": {
+      "new": "द्रम"
+    },
+    "kind": "music",
+    "description": "Type of musical instrument of the percussion family.",
+    "description_ne": "",
+    "source": "wikidata",
+    "url": "https://www.wikidata.org/w/index.php?title=Q11404&oldid=2576866686",
+    "year": null,
+    "lat": null,
+    "lon": null,
+    "province": "",
+    "district": "",
+    "municipality": "",
+    "claims": [
+      {
+        "value": "type of musical instrument of the percussion family",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q11404&oldid=2576866686",
+        "scope": "Wikidata · English",
+        "date": "2026-12-02",
+        "uncertainty": "One catalogue description. Usage and interpretations can vary."
+      },
+      {
+        "value": "sh85039773",
+        "predicate": "Library of Congress identifier",
+        "url": "https://www.wikidata.org/w/index.php?title=Q11404&oldid=2576866686#P244",
+        "scope": "Wikidata · P244",
+        "date": "2026-12-02",
+        "uncertainty": ""
+      }
+    ],
+    "relations": [
+      {
+        "target": "Q34379",
+        "predicate": "type of",
+        "url": "https://www.wikidata.org/w/index.php?title=Q11404&oldid=2576866686#P279",
+        "scope": "Wikidata · P279",
+        "date": "2026-12-02",
+        "uncertainty": "Associations are non-exclusive and may vary."
+      }
+    ]
+  },
+  {
+    "id": "Q212892",
+    "name": "Membranophone",
+    "name_ne": "",
+    "aliases": [],
+    "names": {},
+    "kind": "music",
+    "description": "Class of musical instruments which produce sound primarily by way of a vibrating stretched membrane.",
+    "description_ne": "",
+    "source": "wikidata",
+    "url": "https://www.wikidata.org/w/index.php?title=Q212892&oldid=2579381661",
+    "year": null,
+    "lat": null,
+    "lon": null,
+    "province": "",
+    "district": "",
+    "municipality": "",
+    "claims": [
+      {
+        "value": "class of musical instruments which produce sound primarily by way of a vibrating stretched membrane",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q212892&oldid=2579381661",
+        "scope": "Wikidata · English",
+        "date": "2026-12-08",
+        "uncertainty": "One catalogue description. Usage and interpretations can vary."
+      }
+    ],
+    "relations": [
+      {
+        "target": "Q34379",
+        "predicate": "type of",
+        "url": "https://www.wikidata.org/w/index.php?title=Q212892&oldid=2579381661#P279",
+        "scope": "Wikidata · P279",
+        "date": "2026-12-08",
+        "uncertainty": "Associations are non-exclusive and may vary."
+      }
+    ]
+  },
+  {
+    "id": "Q1051772",
+    "name": "Chordophone",
+    "name_ne": "",
+    "aliases": [],
+    "names": {},
+    "kind": "music",
+    "description": "Class of musical instruments that makes sound by way of a vibrating string or strings stretched between two points.",
+    "description_ne": "",
+    "source": "wikidata",
+    "url": "https://www.wikidata.org/w/index.php?title=Q1051772&oldid=2572676300",
+    "year": null,
+    "lat": null,
+    "lon": null,
+    "province": "",
+    "district": "",
+    "municipality": "",
+    "claims": [
+      {
+        "value": "class of musical instruments that makes sound by way of a vibrating string or strings stretched between two points",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q1051772&oldid=2572676300",
+        "scope": "Wikidata · English",
+        "date": "2026-11-20",
+        "uncertainty": "One catalogue description. Usage and interpretations can vary."
+      }
+    ],
+    "relations": [
+      {
+        "target": "Q34379",
+        "predicate": "type of",
+        "url": "https://www.wikidata.org/w/index.php?title=Q1051772&oldid=2572676300#P279",
+        "scope": "Wikidata · P279",
+        "date": "2026-11-20",
+        "uncertainty": "Associations are non-exclusive and may vary."
+      }
+    ]
+  },
+  {
+    "id": "Q524007",
+    "name": "Newar people",
+    "name_ne": "नेवार जाति",
+    "aliases": [
+      "Newa people"
+    ],
+    "names": {
+      "mai": "नेवार जाति"
+    },
+    "kind": "community",
+    "description": "Ethnic group of Nepal.",
+    "description_ne": "",
+    "source": "wikidata",
+    "url": "https://www.wikidata.org/w/index.php?title=Q524007&oldid=2584693612",
+    "year": null,
+    "lat": null,
+    "lon": null,
+    "province": "",
+    "district": "",
+    "municipality": "",
+    "claims": [
+      {
+        "value": "ethnic group of Nepal",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q524007&oldid=2584693612",
+        "scope": "Wikidata · English excerpt",
+        "date": "2026-12-19",
+        "uncertainty": "One catalogue description. Usage and interpretations can vary."
+      },
+      {
+        "value": "sh85091539",
+        "predicate": "Library of Congress identifier",
+        "url": "https://www.wikidata.org/w/index.php?title=Q524007&oldid=2584693612#P244",
+        "scope": "Wikidata · P244",
+        "date": "2026-12-19",
+        "uncertainty": ""
+      }
+    ],
+    "relations": []
+  },
+  {
+    "id": "Q1277626",
+    "name": "Tharu people",
+    "name_ne": "थारू जाति",
+    "aliases": [
+      "थारु",
+      "थारू"
+    ],
+    "names": {
+      "new": "थारू",
+      "mai": "थारु",
+      "bho": "थारू"
+    },
+    "kind": "community",
+    "description": "Ethnic group indigenous to the Terai region of southern Nepal and northern India.",
+    "description_ne": "दक्षिणी नेपाल र उत्तरी भारतको तराईका आदिवासी जनजाति समूह",
+    "source": "wikidata",
+    "url": "https://www.wikidata.org/w/index.php?title=Q1277626&oldid=2583854149",
+    "year": null,
+    "lat": null,
+    "lon": null,
+    "province": "",
+    "district": "",
+    "municipality": "",
+    "claims": [
+      {
+        "value": "Ethnic group indigenous to the Terai region of southern Nepal and northern India",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q1277626&oldid=2583854149",
+        "scope": "Wikidata · English",
+        "date": "2026-12-17",
+        "uncertainty": "One catalogue description. Usage and interpretations can vary."
+      },
+      {
+        "value": "दक्षिणी नेपाल र उत्तरी भारतको तराईका आदिवासी जनजाति समूह",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q1277626&oldid=2583854149",
+        "scope": "Wikidata · नेपाली",
+        "date": "2026-12-17",
+        "uncertainty": ""
+      },
+      {
+        "value": "sh85134509",
+        "predicate": "Library of Congress identifier",
+        "url": "https://www.wikidata.org/w/index.php?title=Q1277626&oldid=2583854149#P244",
+        "scope": "Wikidata · P244",
+        "date": "2026-12-17",
+        "uncertainty": ""
+      }
+    ],
+    "relations": [
+      {
+        "target": "Q837",
+        "predicate": "associated with",
+        "url": "https://www.wikidata.org/w/index.php?title=Q1277626&oldid=2583854149#P17",
+        "scope": "Wikidata · P17",
+        "date": "2026-12-17",
+        "uncertainty": "Other countries may also be associated."
+      }
+    ]
+  },
+  {
+    "id": "Q1341218",
+    "name": "Gurung people",
+    "name_ne": "गुरुङ जाति",
+    "aliases": [
+      "Tamu",
+      "गुरूङ",
+      "गुरुङ"
+    ],
+    "names": {
+      "new": "गुरुङ"
+    },
+    "kind": "community",
+    "description": "An ethnic group.",
+    "description_ne": "",
+    "source": "wikidata",
+    "url": "https://www.wikidata.org/w/index.php?title=Q1341218&oldid=2574881296",
+    "year": null,
+    "lat": null,
+    "lon": null,
+    "province": "",
+    "district": "",
+    "municipality": "",
+    "claims": [
+      {
+        "value": "an ethnic group",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q1341218&oldid=2574881296",
+        "scope": "Wikidata · English excerpt",
+        "date": "2026-11-25",
+        "uncertainty": "One catalogue description. Usage and interpretations can vary."
+      },
+      {
+        "value": "sh85057978",
+        "predicate": "Library of Congress identifier",
+        "url": "https://www.wikidata.org/w/index.php?title=Q1341218&oldid=2574881296#P244",
+        "scope": "Wikidata · P244",
+        "date": "2026-11-25",
+        "uncertainty": ""
+      }
+    ],
+    "relations": [
+      {
+        "target": "Q2392342",
+        "predicate": "uses language",
+        "url": "https://www.wikidata.org/w/index.php?title=Q1341218&oldid=2574881296#P1412",
+        "scope": "Wikidata · P1412",
+        "date": "2026-11-25",
+        "uncertainty": "Associations are non-exclusive and may vary."
+      }
+    ]
+  },
+  {
+    "id": "Q1144444",
+    "name": "Tamang people",
+    "name_ne": "तामाङ जाति",
+    "aliases": [
+      "Tamang",
+      "तामाङ"
+    ],
+    "names": {
+      "new": "तामाङ"
+    },
+    "kind": "community",
+    "description": "Ethnic group.",
+    "description_ne": "",
+    "source": "wikidata",
+    "url": "https://www.wikidata.org/w/index.php?title=Q1144444&oldid=2553991940",
+    "year": null,
+    "lat": null,
+    "lon": null,
+    "province": "",
+    "district": "",
+    "municipality": "",
+    "claims": [
+      {
+        "value": "ethnic group",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q1144444&oldid=2553991940",
+        "scope": "Wikidata · English excerpt",
+        "date": "2026-10-06",
+        "uncertainty": "One catalogue description. Usage and interpretations can vary."
+      },
+      {
+        "value": "sh85132158",
+        "predicate": "Library of Congress identifier",
+        "url": "https://www.wikidata.org/w/index.php?title=Q1144444&oldid=2553991940#P244",
+        "scope": "Wikidata · P244",
+        "date": "2026-10-06",
+        "uncertainty": ""
+      }
+    ],
+    "relations": [
+      {
+        "target": "Q2449073",
+        "predicate": "language association",
+        "url": "https://www.wikidata.org/w/index.php?title=Q1144444&oldid=2553991940#P103",
+        "scope": "Wikidata · P103",
+        "date": "2026-10-06",
+        "uncertainty": "Associations are non-exclusive and may vary."
+      }
+    ]
+  },
+  {
+    "id": "Q200513",
+    "name": "Sherpa people",
+    "name_ne": "शेर्पा जाति",
+    "aliases": [
+      "Sherpa",
+      "शेर्पा"
+    ],
+    "names": {
+      "new": "शेर्पा",
+      "mai": "शेर्पा जाति",
+      "bho": "शेरपा लोग"
+    },
+    "kind": "community",
+    "description": "Ethnic group.",
+    "description_ne": "",
+    "source": "wikidata",
+    "url": "https://www.wikidata.org/w/index.php?title=Q200513&oldid=2564601191",
+    "year": null,
+    "lat": null,
+    "lon": null,
+    "province": "",
+    "district": "",
+    "municipality": "",
+    "claims": [
+      {
+        "value": "ethnic group",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q200513&oldid=2564601191",
+        "scope": "Wikidata · English excerpt",
+        "date": "2026-11-04",
+        "uncertainty": "One catalogue description. Usage and interpretations can vary."
+      },
+      {
+        "value": "sh85121375",
+        "predicate": "Library of Congress identifier",
+        "url": "https://www.wikidata.org/w/index.php?title=Q200513&oldid=2564601191#P244",
+        "scope": "Wikidata · P244",
+        "date": "2026-11-04",
+        "uncertainty": ""
+      }
+    ],
+    "relations": [
+      {
+        "target": "Q36612",
+        "predicate": "language association",
+        "url": "https://www.wikidata.org/w/index.php?title=Q200513&oldid=2564601191#P2936",
+        "scope": "Wikidata · P2936",
+        "date": "2026-11-04",
+        "uncertainty": "Associations are non-exclusive and may vary."
+      },
+      {
+        "target": "Q33823",
+        "predicate": "language association",
+        "url": "https://www.wikidata.org/w/index.php?title=Q200513&oldid=2564601191#P2936",
+        "scope": "Wikidata · P2936",
+        "date": "2026-11-04",
+        "uncertainty": "Associations are non-exclusive and may vary."
+      }
+    ]
+  },
+  {
+    "id": "Q33823",
+    "name": "Nepali",
+    "name_ne": "नेपाली",
+    "aliases": [
+      "Nepalese",
+      "Nepali language",
+      "Gorkhali",
+      "नेपाली भाषा"
+    ],
+    "names": {
+      "new": "खेँ भाषा",
+      "mai": "नेपाली भाषा",
+      "bho": "नेपाली भाषा",
+      "awa": "नेपाली भाषा"
+    },
+    "kind": "language",
+    "description": "Official language of Nepal.",
+    "description_ne": "नेपालमा बोलिने एक आर्य भाषा",
+    "source": "wikidata",
+    "url": "https://www.wikidata.org/w/index.php?title=Q33823&oldid=2582169778",
+    "year": null,
+    "lat": null,
+    "lon": null,
+    "province": "",
+    "district": "",
+    "municipality": "",
+    "claims": [
+      {
+        "value": "official language of Nepal",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q33823&oldid=2582169778",
+        "scope": "Wikidata · English",
+        "date": "2026-12-13",
+        "uncertainty": "One catalogue description. Usage and interpretations can vary."
+      },
+      {
+        "value": "नेपालमा बोलिने एक आर्य भाषा",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q33823&oldid=2582169778",
+        "scope": "Wikidata · नेपाली",
+        "date": "2026-12-13",
+        "uncertainty": ""
+      },
+      {
+        "value": "nep",
+        "predicate": "ISO 639-3 code",
+        "url": "https://www.wikidata.org/w/index.php?title=Q33823&oldid=2582169778#P220",
+        "scope": "Wikidata · P220",
+        "date": "2026-12-13",
+        "uncertainty": ""
+      },
+      {
+        "value": "sh85090833",
+        "predicate": "Library of Congress identifier",
+        "url": "https://www.wikidata.org/w/index.php?title=Q33823&oldid=2582169778#P244",
+        "scope": "Wikidata · P244",
+        "date": "2026-12-13",
+        "uncertainty": ""
+      }
+    ],
+    "relations": [
+      {
+        "target": "Q38592",
+        "predicate": "written in",
+        "url": "https://www.wikidata.org/w/index.php?title=Q33823&oldid=2582169778#P282",
+        "scope": "Wikidata · P282",
+        "date": "2026-12-13",
+        "uncertainty": "Associations are non-exclusive and may vary."
+      },
+      {
+        "target": "Q6994322",
+        "predicate": "regulated by",
+        "url": "https://www.wikidata.org/w/index.php?title=Q33823&oldid=2582169778#P1018",
+        "scope": "Wikidata · P1018",
+        "date": "2026-12-13",
+        "uncertainty": "Associations are non-exclusive and may vary."
+      }
+    ]
+  },
+  {
+    "id": "Q33979",
+    "name": "Nepal Bhasa",
+    "name_ne": "नेपालभाषा",
+    "aliases": [
+      "Newar",
+      "Newāh Bhāy",
+      "Nepal Bhasa language",
+      "Newar language",
+      "Newah Bhaye",
+      "Newari",
+      "Newari language",
+      "नेवारी भाषा",
+      "नेपाल भाषा",
+      "नेवा भाय्"
+    ],
+    "names": {
+      "new": "नेपालभाषा",
+      "mai": "नेपाल भाषा",
+      "bho": "नेपाल भाषा",
+      "awa": "नेपालभाषा"
+    },
+    "kind": "language",
+    "description": "Sino-Tibetan language of central-eastern Nepal.",
+    "description_ne": "मध्य-पूर्वी नेपालको सिनो-तिब्बती भाषा",
+    "source": "wikidata",
+    "url": "https://www.wikidata.org/w/index.php?title=Q33979&oldid=2556432821",
+    "year": null,
+    "lat": null,
+    "lon": null,
+    "province": "",
+    "district": "",
+    "municipality": "",
+    "claims": [
+      {
+        "value": "Sino-Tibetan language of central-eastern Nepal",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q33979&oldid=2556432821",
+        "scope": "Wikidata · English",
+        "date": "2026-10-13",
+        "uncertainty": "One catalogue description. Usage and interpretations can vary."
+      },
+      {
+        "value": "मध्य-पूर्वी नेपालको सिनो-तिब्बती भाषा",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q33979&oldid=2556432821",
+        "scope": "Wikidata · नेपाली",
+        "date": "2026-10-13",
+        "uncertainty": ""
+      },
+      {
+        "value": "new",
+        "predicate": "ISO 639-3 code",
+        "url": "https://www.wikidata.org/w/index.php?title=Q33979&oldid=2556432821#P220",
+        "scope": "Wikidata · P220",
+        "date": "2026-10-13",
+        "uncertainty": ""
+      },
+      {
+        "value": "sh85091532",
+        "predicate": "Library of Congress identifier",
+        "url": "https://www.wikidata.org/w/index.php?title=Q33979&oldid=2556432821#P244",
+        "scope": "Wikidata · P244",
+        "date": "2026-10-13",
+        "uncertainty": ""
+      }
+    ],
+    "relations": [
+      {
+        "target": "Q38592",
+        "predicate": "written in",
+        "url": "https://www.wikidata.org/w/index.php?title=Q33979&oldid=2556432821#P282",
+        "scope": "Wikidata · P282",
+        "date": "2026-10-13",
+        "uncertainty": "Associations are non-exclusive and may vary."
+      },
+      {
+        "target": "Q2385276",
+        "predicate": "written in",
+        "url": "https://www.wikidata.org/w/index.php?title=Q33979&oldid=2556432821#P282",
+        "scope": "Wikidata · P282",
+        "date": "2026-10-13",
+        "uncertainty": "Associations are non-exclusive and may vary."
+      },
+      {
+        "target": "Q524007",
+        "predicate": "associated with",
+        "url": "https://www.wikidata.org/w/index.php?title=Q33979&oldid=2556432821#P2341",
+        "scope": "Wikidata · P2341",
+        "date": "2026-10-13",
+        "uncertainty": "Associations are non-exclusive and may vary."
+      }
+    ]
+  },
+  {
+    "id": "Q36109",
+    "name": "Maithili",
+    "name_ne": "मैथिली भाषा",
+    "aliases": [
+      "Maithili language",
+      "मैथिली"
+    ],
+    "names": {
+      "new": "मैथिली भाषा",
+      "mai": "मैथिली भाषा",
+      "bho": "मैथिली",
+      "awa": "मैथिली भाषा"
+    },
+    "kind": "language",
+    "description": "Indo-Aryan language spoken in India and Nepal.",
+    "description_ne": "पूर्वी नेपाल तथा उत्तर भारतमा बोलिने एक आर्य भाषा",
+    "source": "wikidata",
+    "url": "https://www.wikidata.org/w/index.php?title=Q36109&oldid=2584573262",
+    "year": null,
+    "lat": null,
+    "lon": null,
+    "province": "",
+    "district": "",
+    "municipality": "",
+    "claims": [
+      {
+        "value": "Indo-Aryan language spoken in India and Nepal",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q36109&oldid=2584573262",
+        "scope": "Wikidata · English",
+        "date": "2026-12-18",
+        "uncertainty": "One catalogue description. Usage and interpretations can vary."
+      },
+      {
+        "value": "पूर्वी नेपाल तथा उत्तर भारतमा बोलिने एक आर्य भाषा",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q36109&oldid=2584573262",
+        "scope": "Wikidata · नेपाली",
+        "date": "2026-12-18",
+        "uncertainty": ""
+      },
+      {
+        "value": "mai",
+        "predicate": "ISO 639-3 code",
+        "url": "https://www.wikidata.org/w/index.php?title=Q36109&oldid=2584573262#P220",
+        "scope": "Wikidata · P220",
+        "date": "2026-12-18",
+        "uncertainty": ""
+      }
+    ],
+    "relations": [
+      {
+        "target": "Q38592",
+        "predicate": "written in",
+        "url": "https://www.wikidata.org/w/index.php?title=Q36109&oldid=2584573262#P282",
+        "scope": "Wikidata · P282",
+        "date": "2026-12-18",
+        "uncertainty": "Associations are non-exclusive and may vary."
+      }
+    ]
+  },
+  {
+    "id": "Q33268",
+    "name": "Bhojpuri",
+    "name_ne": "भोजपुरी भाषा",
+    "aliases": [
+      "Bhojpuri language",
+      "भोजपुरी"
+    ],
+    "names": {
+      "new": "भोजपुरी भाषा",
+      "mai": "भोजपुरी भाषा",
+      "bho": "भोजपुरी",
+      "awa": "भोजपुरी भाषा"
+    },
+    "kind": "language",
+    "description": "Indo-Aryan language native to India and Nepal.",
+    "description_ne": "भारतमा बोलिने एक आर्य भाषा",
+    "source": "wikidata",
+    "url": "https://www.wikidata.org/w/index.php?title=Q33268&oldid=2584572085",
+    "year": null,
+    "lat": null,
+    "lon": null,
+    "province": "",
+    "district": "",
+    "municipality": "",
+    "claims": [
+      {
+        "value": "Indo-Aryan language native to India and Nepal",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q33268&oldid=2584572085",
+        "scope": "Wikidata · English",
+        "date": "2026-12-18",
+        "uncertainty": "One catalogue description. Usage and interpretations can vary."
+      },
+      {
+        "value": "भारतमा बोलिने एक आर्य भाषा",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q33268&oldid=2584572085",
+        "scope": "Wikidata · नेपाली",
+        "date": "2026-12-18",
+        "uncertainty": ""
+      },
+      {
+        "value": "bho",
+        "predicate": "ISO 639-3 code",
+        "url": "https://www.wikidata.org/w/index.php?title=Q33268&oldid=2584572085#P220",
+        "scope": "Wikidata · P220",
+        "date": "2026-12-18",
+        "uncertainty": ""
+      }
+    ],
+    "relations": [
+      {
+        "target": "Q38592",
+        "predicate": "written in",
+        "url": "https://www.wikidata.org/w/index.php?title=Q33268&oldid=2584572085#P282",
+        "scope": "Wikidata · P282",
+        "date": "2026-12-18",
+        "uncertainty": "Associations are non-exclusive and may vary."
+      }
+    ]
+  },
+  {
+    "id": "Q56477",
+    "name": "Limbu",
+    "name_ne": "लिम्बू भाषा",
+    "aliases": [
+      "Limbu language",
+      "लिम्बु भाषा"
+    ],
+    "names": {
+      "new": "लिम्बू भाषा",
+      "mai": "लिम्बू भाषा",
+      "awa": "लिंबू भाषा"
+    },
+    "kind": "language",
+    "description": "Sino-Tibetan language of eastern Nepal and India.",
+    "description_ne": "नेपालमा बोलिने एक भाषा",
+    "source": "wikidata",
+    "url": "https://www.wikidata.org/w/index.php?title=Q56477&oldid=2580885226",
+    "year": null,
+    "lat": null,
+    "lon": null,
+    "province": "",
+    "district": "",
+    "municipality": "",
+    "claims": [
+      {
+        "value": "Sino-Tibetan language of eastern Nepal and India",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q56477&oldid=2580885226",
+        "scope": "Wikidata · English",
+        "date": "2026-12-11",
+        "uncertainty": "One catalogue description. Usage and interpretations can vary."
+      },
+      {
+        "value": "नेपालमा बोलिने एक भाषा",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q56477&oldid=2580885226",
+        "scope": "Wikidata · नेपाली",
+        "date": "2026-12-11",
+        "uncertainty": ""
+      },
+      {
+        "value": "lif",
+        "predicate": "ISO 639-3 code",
+        "url": "https://www.wikidata.org/w/index.php?title=Q56477&oldid=2580885226#P220",
+        "scope": "Wikidata · P220",
+        "date": "2026-12-11",
+        "uncertainty": ""
+      }
+    ],
+    "relations": [
+      {
+        "target": "Q933796",
+        "predicate": "written in",
+        "url": "https://www.wikidata.org/w/index.php?title=Q56477&oldid=2580885226#P282",
+        "scope": "Wikidata · P282",
+        "date": "2026-12-11",
+        "uncertainty": "Associations are non-exclusive and may vary."
+      },
+      {
+        "target": "Q38592",
+        "predicate": "written in",
+        "url": "https://www.wikidata.org/w/index.php?title=Q56477&oldid=2580885226#P282",
+        "scope": "Wikidata · P282",
+        "date": "2026-12-11",
+        "uncertainty": "Associations are non-exclusive and may vary."
+      }
+    ]
+  },
+  {
+    "id": "Q2449073",
+    "name": "Tamang",
+    "name_ne": "तामाङ भाषा",
+    "aliases": [
+      "Tamang language"
+    ],
+    "names": {
+      "new": "तामाङ भाषा",
+      "mai": "तामाङ भाषा",
+      "awa": "तामाङ भाषा"
+    },
+    "kind": "language",
+    "description": "Dialect cluster.",
+    "description_ne": "",
+    "source": "wikidata",
+    "url": "https://www.wikidata.org/w/index.php?title=Q2449073&oldid=2582414593",
+    "year": null,
+    "lat": null,
+    "lon": null,
+    "province": "",
+    "district": "",
+    "municipality": "",
+    "claims": [
+      {
+        "value": "dialect cluster",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q2449073&oldid=2582414593",
+        "scope": "Wikidata · English excerpt",
+        "date": "2026-12-14",
+        "uncertainty": "One catalogue description. Usage and interpretations can vary."
+      }
+    ],
+    "relations": [
+      {
+        "target": "Q38592",
+        "predicate": "written in",
+        "url": "https://www.wikidata.org/w/index.php?title=Q2449073&oldid=2582414593#P282",
+        "scope": "Wikidata · P282",
+        "date": "2026-12-14",
+        "uncertainty": "Associations are non-exclusive and may vary."
+      },
+      {
+        "target": "Q1144444",
+        "predicate": "associated with",
+        "url": "https://www.wikidata.org/w/index.php?title=Q2449073&oldid=2582414593#P2341",
+        "scope": "Wikidata · P2341",
+        "date": "2026-12-14",
+        "uncertainty": "Associations are non-exclusive and may vary."
+      }
+    ]
+  },
+  {
+    "id": "Q2392342",
+    "name": "Gurung",
+    "name_ne": "गुरूङ भाषा",
+    "aliases": [
+      "गुरुङ भाषा",
+      "Gurung language"
+    ],
+    "names": {
+      "new": "गुरुङ भाषा",
+      "mai": "गुरूङ भाषा",
+      "awa": "गुरूङ भाषा"
+    },
+    "kind": "language",
+    "description": "Language spoken by the Gurung people, indigenous to Nepal and Sikkim.",
+    "description_ne": "",
+    "source": "wikidata",
+    "url": "https://www.wikidata.org/w/index.php?title=Q2392342&oldid=2553307276",
+    "year": null,
+    "lat": null,
+    "lon": null,
+    "province": "",
+    "district": "",
+    "municipality": "",
+    "claims": [
+      {
+        "value": "language spoken by the Gurung people, indigenous to Nepal and Sikkim",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q2392342&oldid=2553307276",
+        "scope": "Wikidata · English",
+        "date": "2026-10-05",
+        "uncertainty": "One catalogue description. Usage and interpretations can vary."
+      },
+      {
+        "value": "gvr",
+        "predicate": "ISO 639-3 code",
+        "url": "https://www.wikidata.org/w/index.php?title=Q2392342&oldid=2553307276#P220",
+        "scope": "Wikidata · P220",
+        "date": "2026-10-05",
+        "uncertainty": ""
+      }
+    ],
+    "relations": [
+      {
+        "target": "Q38592",
+        "predicate": "written in",
+        "url": "https://www.wikidata.org/w/index.php?title=Q2392342&oldid=2553307276#P282",
+        "scope": "Wikidata · P282",
+        "date": "2026-10-05",
+        "uncertainty": "Associations are non-exclusive and may vary."
+      },
+      {
+        "target": "Q1341218",
+        "predicate": "associated with",
+        "url": "https://www.wikidata.org/w/index.php?title=Q2392342&oldid=2553307276#P2341",
+        "scope": "Wikidata · P2341",
+        "date": "2026-10-05",
+        "uncertainty": "Associations are non-exclusive and may vary."
+      }
+    ]
+  },
+  {
+    "id": "Q36612",
+    "name": "Sherpa",
+    "name_ne": "शेर्पा भाषा",
+    "aliases": [
+      "Sherpa language"
+    ],
+    "names": {
+      "mai": "शेर्पा भाषा",
+      "awa": "शेर्पा भाषा"
+    },
+    "kind": "language",
+    "description": "Sino-Tibetan language spoken in Sherpa community.",
+    "description_ne": "",
+    "source": "wikidata",
+    "url": "https://www.wikidata.org/w/index.php?title=Q36612&oldid=2573830793",
+    "year": null,
+    "lat": null,
+    "lon": null,
+    "province": "",
+    "district": "",
+    "municipality": "",
+    "claims": [
+      {
+        "value": "Sino-Tibetan language spoken in Sherpa community",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q36612&oldid=2573830793",
+        "scope": "Wikidata · English",
+        "date": "2026-11-22",
+        "uncertainty": "One catalogue description. Usage and interpretations can vary."
+      },
+      {
+        "value": "xsr",
+        "predicate": "ISO 639-3 code",
+        "url": "https://www.wikidata.org/w/index.php?title=Q36612&oldid=2573830793#P220",
+        "scope": "Wikidata · P220",
+        "date": "2026-11-22",
+        "uncertainty": ""
+      }
+    ],
+    "relations": [
+      {
+        "target": "Q38592",
+        "predicate": "written in",
+        "url": "https://www.wikidata.org/w/index.php?title=Q36612&oldid=2573830793#P282",
+        "scope": "Wikidata · P282",
+        "date": "2026-11-22",
+        "uncertainty": "Associations are non-exclusive and may vary."
+      }
+    ]
+  },
+  {
+    "id": "Q34035",
+    "name": "Tharu",
+    "name_ne": "थारू भाषा",
+    "aliases": [
+      "Tharuic languages",
+      "Tharu languages",
+      "थारु भाषा"
+    ],
+    "names": {
+      "mai": "थारु भाषा",
+      "bho": "थारु भाषा",
+      "awa": "थारु भाषा"
+    },
+    "kind": "language",
+    "description": "Group of languages spoken in India and Nepal.",
+    "description_ne": "",
+    "source": "wikidata",
+    "url": "https://www.wikidata.org/w/index.php?title=Q34035&oldid=2575837198",
+    "year": null,
+    "lat": null,
+    "lon": null,
+    "province": "",
+    "district": "",
+    "municipality": "",
+    "claims": [
+      {
+        "value": "group of languages spoken in India and Nepal",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q34035&oldid=2575837198",
+        "scope": "Wikidata · English",
+        "date": "2026-11-28",
+        "uncertainty": "One catalogue description. Usage and interpretations can vary."
+      }
+    ],
+    "relations": [
+      {
+        "target": "Q38592",
+        "predicate": "written in",
+        "url": "https://www.wikidata.org/w/index.php?title=Q34035&oldid=2575837198#P282",
+        "scope": "Wikidata · P282",
+        "date": "2026-11-28",
+        "uncertainty": "Associations are non-exclusive and may vary."
+      },
+      {
+        "target": "Q1277626",
+        "predicate": "associated with",
+        "url": "https://www.wikidata.org/w/index.php?title=Q34035&oldid=2575837198#P2341",
+        "scope": "Wikidata · P2341",
+        "date": "2026-11-28",
+        "uncertainty": "Associations are non-exclusive and may vary."
+      }
+    ]
+  },
+  {
+    "id": "Q38592",
+    "name": "Devanagari",
+    "name_ne": "देवनागरी",
+    "aliases": [
+      "Deva Nagari Lipi",
+      "Nagari",
+      "Devanagari script",
+      "Devnagari",
+      "देवनागरी लिपी",
+      "देवनागरी लिपि"
+    ],
+    "names": {
+      "new": "देवनागरी लिपि",
+      "mai": "देवनागरी",
+      "bho": "देवनागरी"
+    },
+    "kind": "language",
+    "description": "Writing system.",
+    "description_ne": "दक्षिण एसियाली भाषाहरू लेख्न प्रयोग गरिने एक लिपि",
+    "source": "wikidata",
+    "url": "https://www.wikidata.org/w/index.php?title=Q38592&oldid=2585325002",
+    "year": null,
+    "lat": null,
+    "lon": null,
+    "province": "",
+    "district": "",
+    "municipality": "",
+    "claims": [
+      {
+        "value": "writing system",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q38592&oldid=2585325002",
+        "scope": "Wikidata · English excerpt",
+        "date": "2026-12-21",
+        "uncertainty": "One catalogue description. Usage and interpretations can vary."
+      },
+      {
+        "value": "दक्षिण एसियाली भाषाहरू लेख्न प्रयोग गरिने एक लिपि",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q38592&oldid=2585325002",
+        "scope": "Wikidata · नेपाली",
+        "date": "2026-12-21",
+        "uncertainty": ""
+      },
+      {
+        "value": "sh85037334",
+        "predicate": "Library of Congress identifier",
+        "url": "https://www.wikidata.org/w/index.php?title=Q38592&oldid=2585325002#P244",
+        "scope": "Wikidata · P244",
+        "date": "2026-12-21",
+        "uncertainty": ""
+      }
+    ],
+    "relations": []
+  },
+  {
+    "id": "Q2385276",
+    "name": "Ranjana script",
+    "name_ne": "रञ्जना लिपि",
+    "aliases": [
+      "Ranjana",
+      "Rañjanā script",
+      "Ranjana alphabet",
+      "रंजना लिपि"
+    ],
+    "names": {
+      "new": "रञ्जना लिपि",
+      "mai": "रञ्जना लिपि"
+    },
+    "kind": "language",
+    "description": "Language script.",
+    "description_ne": "",
+    "source": "wikidata",
+    "url": "https://www.wikidata.org/w/index.php?title=Q2385276&oldid=2553942651",
+    "year": null,
+    "lat": null,
+    "lon": null,
+    "province": "",
+    "district": "",
+    "municipality": "",
+    "claims": [
+      {
+        "value": "language script",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q2385276&oldid=2553942651",
+        "scope": "Wikidata · English excerpt",
+        "date": "2026-10-06",
+        "uncertainty": "One catalogue description. Usage and interpretations can vary."
+      }
+    ],
+    "relations": [
+      {
+        "target": "Q837",
+        "predicate": "associated with",
+        "url": "https://www.wikidata.org/w/index.php?title=Q2385276&oldid=2553942651#P17",
+        "scope": "Wikidata · P17",
+        "date": "2026-10-06",
+        "uncertainty": "Other countries may also be associated."
+      }
+    ]
+  },
+  {
+    "id": "Q933796",
+    "name": "Limbu script",
+    "name_ne": "लिम्बू लिपि",
+    "aliases": [],
+    "names": {},
+    "kind": "language",
+    "description": "Language script.",
+    "description_ne": "लिम्बू भाषा लेख्न प्रयोग गरिने लिपि",
+    "source": "wikidata",
+    "url": "https://www.wikidata.org/w/index.php?title=Q933796&oldid=2582162610",
+    "year": null,
+    "lat": null,
+    "lon": null,
+    "province": "",
+    "district": "",
+    "municipality": "",
+    "claims": [
+      {
+        "value": "language script",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q933796&oldid=2582162610",
+        "scope": "Wikidata · English excerpt",
+        "date": "2026-12-13",
+        "uncertainty": "One catalogue description. Usage and interpretations can vary."
+      },
+      {
+        "value": "लिम्बू भाषा लेख्न प्रयोग गरिने लिपि",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q933796&oldid=2582162610",
+        "scope": "Wikidata · नेपाली",
+        "date": "2026-12-13",
+        "uncertainty": ""
+      }
+    ],
+    "relations": []
+  },
+  {
+    "id": "Q10379695",
+    "name": "Dashain",
+    "name_ne": "दशैं",
+    "aliases": [
+      "Dashai",
+      "Bada Dashai",
+      "Dasai",
+      "Daśãi",
+      "Bijayā Daśamī",
+      "बडादशैँ",
+      "दसैँ"
+    ],
+    "names": {},
+    "kind": "festival",
+    "description": "Hindu festival of Nepal.",
+    "description_ne": "",
+    "source": "wikidata",
+    "url": "https://www.wikidata.org/w/index.php?title=Q10379695&oldid=2480137300",
+    "year": null,
+    "lat": null,
+    "lon": null,
+    "province": "",
+    "district": "",
+    "municipality": "",
+    "claims": [
+      {
+        "value": "Hindu festival of Nepal",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q10379695&oldid=2480137300",
+        "scope": "Wikidata · English",
+        "date": "2026-04-10",
+        "uncertainty": "One catalogue description. Usage and interpretations can vary."
+      }
+    ],
+    "relations": [
+      {
+        "target": "Q837",
+        "predicate": "observed in",
+        "url": "https://www.wikidata.org/w/index.php?title=Q10379695&oldid=2480137300#P17",
+        "scope": "Wikidata · P17",
+        "date": "2026-04-10",
+        "uncertainty": "Other countries may also be associated."
+      }
+    ]
+  },
+  {
+    "id": "Q15128500",
+    "name": "Tihar",
+    "name_ne": "तिहार",
+    "aliases": [
+      "Deepawali",
+      "Dipavali",
+      "दीपावली",
+      "यमपञ्चक"
+    ],
+    "names": {},
+    "kind": "festival",
+    "description": "Festival of lights in Nepal.",
+    "description_ne": "",
+    "source": "wikidata",
+    "url": "https://www.wikidata.org/w/index.php?title=Q15128500&oldid=2575733959",
+    "year": null,
+    "lat": null,
+    "lon": null,
+    "province": "",
+    "district": "",
+    "municipality": "",
+    "claims": [
+      {
+        "value": "festival of lights in Nepal",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q15128500&oldid=2575733959",
+        "scope": "Wikidata · English",
+        "date": "2026-11-28",
+        "uncertainty": "One catalogue description. Usage and interpretations can vary."
+      }
+    ],
+    "relations": [
+      {
+        "target": "Q837",
+        "predicate": "observed in",
+        "url": "https://www.wikidata.org/w/index.php?title=Q15128500&oldid=2575733959#P17",
+        "scope": "Wikidata · P17",
+        "date": "2026-11-28",
+        "uncertainty": "Other countries may also be associated."
+      }
+    ]
+  },
+  {
+    "id": "Q301339",
+    "name": "Indra Jatra",
+    "name_ne": "इन्द्रजात्रा",
+    "aliases": [
+      "Yenyā Punhi"
+    ],
+    "names": {
+      "new": "येँया",
+      "mai": "इन्द्रजात्रा"
+    },
+    "kind": "festival",
+    "description": "Holiday.",
+    "description_ne": "काठमाडौँ उपत्यका को प्रमुख चाड",
+    "source": "wikidata",
+    "url": "https://www.wikidata.org/w/index.php?title=Q301339&oldid=2569315320",
+    "year": null,
+    "lat": null,
+    "lon": null,
+    "province": "",
+    "district": "",
+    "municipality": "",
+    "claims": [
+      {
+        "value": "holiday",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q301339&oldid=2569315320",
+        "scope": "Wikidata · English",
+        "date": "2026-11-14",
+        "uncertainty": "One catalogue description. Usage and interpretations can vary."
+      },
+      {
+        "value": "काठमाडौँ उपत्यका को प्रमुख चाड",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q301339&oldid=2569315320",
+        "scope": "Wikidata · नेपाली",
+        "date": "2026-11-14",
+        "uncertainty": ""
+      }
+    ],
+    "relations": [
+      {
+        "target": "Q970717",
+        "predicate": "observed in",
+        "url": "https://www.wikidata.org/w/index.php?title=Q301339&oldid=2569315320",
+        "scope": "Wikidata description (ne) · काठमाडौँ उपत्यका",
+        "date": "2026-11-14",
+        "uncertainty": "This association is non-exclusive."
+      }
+    ]
+  },
+  {
+    "id": "Q40887536",
+    "name": "Gai Jatra",
+    "name_ne": "सापारु",
+    "aliases": [
+      "Sā Pāru",
+      "Sa: Paru",
+      "गाइजात्रा",
+      "गाईजात्रा"
+    ],
+    "names": {
+      "new": "सा पारु",
+      "mai": "सापारु"
+    },
+    "kind": "festival",
+    "description": "Hindu festival in Nepal.",
+    "description_ne": "",
+    "source": "wikidata",
+    "url": "https://www.wikidata.org/w/index.php?title=Q40887536&oldid=2550159906",
+    "year": null,
+    "lat": null,
+    "lon": null,
+    "province": "",
+    "district": "",
+    "municipality": "",
+    "claims": [
+      {
+        "value": "Hindu festival in Nepal",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q40887536&oldid=2550159906",
+        "scope": "Wikidata · English",
+        "date": "2026-09-27",
+        "uncertainty": "One catalogue description. Usage and interpretations can vary."
+      }
+    ],
+    "relations": [
+      {
+        "target": "Q837",
+        "predicate": "observed in",
+        "url": "https://www.wikidata.org/w/index.php?title=Q40887536&oldid=2550159906",
+        "scope": "Wikidata description (en) · Nepal",
+        "date": "2026-09-27",
+        "uncertainty": "This association is non-exclusive."
+      }
+    ]
+  },
+  {
+    "id": "Q10259",
+    "name": "Holi",
+    "name_ne": "होली",
+    "aliases": [
+      "Holii",
+      "Fagu Purnima",
+      "Festival of Colours",
+      "फागुपुर्णिमा"
+    ],
+    "names": {
+      "mai": "होली",
+      "bho": "होली",
+      "awa": "फगुवा"
+    },
+    "kind": "festival",
+    "description": "Hindu spring festival of colors.",
+    "description_ne": "",
+    "source": "wikidata",
+    "url": "https://www.wikidata.org/w/index.php?title=Q10259&oldid=2575054315",
+    "year": null,
+    "lat": null,
+    "lon": null,
+    "province": "",
+    "district": "",
+    "municipality": "",
+    "claims": [
+      {
+        "value": "Hindu spring festival of colors",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q10259&oldid=2575054315",
+        "scope": "Wikidata · English",
+        "date": "2026-11-26",
+        "uncertainty": "One catalogue description. Usage and interpretations can vary."
+      },
+      {
+        "value": "sh86002490",
+        "predicate": "Library of Congress identifier",
+        "url": "https://www.wikidata.org/w/index.php?title=Q10259&oldid=2575054315#P244",
+        "scope": "Wikidata · P244",
+        "date": "2026-11-26",
+        "uncertainty": ""
+      }
+    ],
+    "relations": [
+      {
+        "target": "Q837",
+        "predicate": "observed in",
+        "url": "https://www.wikidata.org/w/index.php?title=Q10259&oldid=2575054315#P17",
+        "scope": "Wikidata · P17",
+        "date": "2026-11-26",
+        "uncertainty": "Other countries may also be associated."
+      }
+    ]
+  },
+  {
+    "id": "Q2671645",
+    "name": "Chhath Parwa",
+    "name_ne": "छठ",
+    "aliases": [
+      "Chhath",
+      "छठ पर्व",
+      "छठपर्व"
+    ],
+    "names": {
+      "mai": "छठि",
+      "bho": "छठ पूजा",
+      "awa": "छठ पर्व"
+    },
+    "kind": "festival",
+    "description": "Indo-Nepalese Hindu festival.",
+    "description_ne": "उत्तर भारतीय र नेपालीको चाड",
+    "source": "wikidata",
+    "url": "https://www.wikidata.org/w/index.php?title=Q2671645&oldid=2561429037",
+    "year": null,
+    "lat": null,
+    "lon": null,
+    "province": "",
+    "district": "",
+    "municipality": "",
+    "claims": [
+      {
+        "value": "Indo-Nepalese Hindu festival",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q2671645&oldid=2561429037",
+        "scope": "Wikidata · English excerpt",
+        "date": "2026-10-27",
+        "uncertainty": "One catalogue description. Usage and interpretations can vary."
+      },
+      {
+        "value": "उत्तर भारतीय र नेपालीको चाड",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q2671645&oldid=2561429037",
+        "scope": "Wikidata · नेपाली",
+        "date": "2026-10-27",
+        "uncertainty": ""
+      },
+      {
+        "value": "sh2009030051",
+        "predicate": "Library of Congress identifier",
+        "url": "https://www.wikidata.org/w/index.php?title=Q2671645&oldid=2561429037#P244",
+        "scope": "Wikidata · P244",
+        "date": "2026-10-27",
+        "uncertainty": ""
+      }
+    ],
+    "relations": [
+      {
+        "target": "Q837",
+        "predicate": "observed in",
+        "url": "https://www.wikidata.org/w/index.php?title=Q2671645&oldid=2561429037#P17",
+        "scope": "Wikidata · P17",
+        "date": "2026-10-27",
+        "uncertainty": "Other countries may also be associated."
+      }
+    ]
+  },
+  {
+    "id": "Q1347838",
+    "name": "Losar",
+    "name_ne": "ल्होसार",
+    "aliases": [
+      "ह्लोसार",
+      "लोसार"
+    ],
+    "names": {
+      "mai": "लोसार"
+    },
+    "kind": "festival",
+    "description": "Tibetan new year.",
+    "description_ne": "",
+    "source": "wikidata",
+    "url": "https://www.wikidata.org/w/index.php?title=Q1347838&oldid=2503387298",
+    "year": null,
+    "lat": null,
+    "lon": null,
+    "province": "",
+    "district": "",
+    "municipality": "",
+    "claims": [
+      {
+        "value": "Tibetan new year",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q1347838&oldid=2503387298",
+        "scope": "Wikidata · English",
+        "date": "2026-06-08",
+        "uncertainty": "One catalogue description. Usage and interpretations can vary."
+      }
+    ],
+    "relations": [
+      {
+        "target": "Q200513",
+        "predicate": "observed by members of",
+        "url": "https://www.wikidata.org/w/index.php?title=Q1347838&oldid=2503387298",
+        "scope": "Wikidata description (ne) · शेर्पा",
+        "date": "2026-06-08",
+        "uncertainty": "This association is non-exclusive."
+      },
+      {
+        "target": "Q1341218",
+        "predicate": "observed by members of",
+        "url": "https://www.wikidata.org/w/index.php?title=Q1347838&oldid=2503387298",
+        "scope": "Wikidata description (ne) · गुरुङ",
+        "date": "2026-06-08",
+        "uncertainty": "This association is non-exclusive."
+      },
+      {
+        "target": "Q1144444",
+        "predicate": "observed by members of",
+        "url": "https://www.wikidata.org/w/index.php?title=Q1347838&oldid=2503387298",
+        "scope": "Wikidata description (ne) · तामाङ",
+        "date": "2026-06-08",
+        "uncertainty": "This association is non-exclusive."
+      }
+    ]
+  },
+  {
+    "id": "Q20704257",
+    "name": "Biska Jatra",
+    "name_ne": "विस्केट जात्रा",
+    "aliases": [
+      "Bisket Jatra",
+      "Viskeṭa Jātrā",
+      "बिस्केट जात्रा"
+    ],
+    "names": {
+      "new": "बिस्का जात्रा",
+      "mai": "बिस्का जात्रा"
+    },
+    "kind": "festival",
+    "description": "Annual religious festival in Nepal.",
+    "description_ne": "",
+    "source": "wikidata",
+    "url": "https://www.wikidata.org/w/index.php?title=Q20704257&oldid=2568591198",
+    "year": null,
+    "lat": null,
+    "lon": null,
+    "province": "",
+    "district": "",
+    "municipality": "",
+    "claims": [
+      {
+        "value": "Annual religious festival in Nepal",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q20704257&oldid=2568591198",
+        "scope": "Wikidata · English",
+        "date": "2026-11-13",
+        "uncertainty": "One catalogue description. Usage and interpretations can vary."
+      }
+    ],
+    "relations": [
+      {
+        "target": "Q837",
+        "predicate": "observed in",
+        "url": "https://www.wikidata.org/w/index.php?title=Q20704257&oldid=2568591198#P17",
+        "scope": "Wikidata · P17",
+        "date": "2026-11-13",
+        "uncertainty": "Other countries may also be associated."
+      }
+    ]
+  },
+  {
+    "id": "Q16257775",
+    "name": "Maghe Sankranti",
+    "name_ne": "",
+    "aliases": [
+      "Maghi Parwa"
+    ],
+    "names": {
+      "mai": "माघे सङ्क्रान्ति"
+    },
+    "kind": "festival",
+    "description": "Nepalese festival.",
+    "description_ne": "",
+    "source": "wikidata",
+    "url": "https://www.wikidata.org/w/index.php?title=Q16257775&oldid=2430940364",
+    "year": null,
+    "lat": null,
+    "lon": null,
+    "province": "",
+    "district": "",
+    "municipality": "",
+    "claims": [
+      {
+        "value": "Nepalese festival",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q16257775&oldid=2430940364",
+        "scope": "Wikidata · English",
+        "date": "2025-11-18",
+        "uncertainty": "One catalogue description. Usage and interpretations can vary."
+      }
+    ],
+    "relations": [
+      {
+        "target": "Q837",
+        "predicate": "associated with",
+        "url": "https://www.wikidata.org/w/index.php?title=Q16257775&oldid=2430940364",
+        "scope": "Wikidata description (en) · Nepalese",
+        "date": "2025-11-18",
+        "uncertainty": "This association is non-exclusive."
+      }
+    ]
+  },
+  {
+    "id": "Q19830062",
+    "name": "April 2015 Nepal earthquake",
+    "name_ne": "विसं २०७२ को महाभूकम्प",
+    "aliases": [
+      "Gorkha earthquake",
+      "2015 Nepal earthquake"
+    ],
+    "names": {
+      "awa": "२०१५ नेपाल भूइँडोल"
+    },
+    "kind": "event",
+    "description": "Magnitude 7.8 earthquake in Nepal.",
+    "description_ne": "",
+    "source": "wikidata",
+    "url": "https://www.wikidata.org/w/index.php?title=Q19830062&oldid=2573802305",
+    "year": 2015,
+    "lat": null,
+    "lon": null,
+    "province": "",
+    "district": "",
+    "municipality": "",
+    "claims": [
+      {
+        "value": "magnitude 7.8 earthquake in Nepal",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q19830062&oldid=2573802305",
+        "scope": "Wikidata · English",
+        "date": "2026-11-22",
+        "uncertainty": ""
+      },
+      {
+        "value": "sh2017002974",
+        "predicate": "Library of Congress identifier",
+        "url": "https://www.wikidata.org/w/index.php?title=Q19830062&oldid=2573802305#P244",
+        "scope": "Wikidata · P244",
+        "date": "2026-11-22",
+        "uncertainty": ""
+      },
+      {
+        "value": "2015-04-25",
+        "predicate": "Start date",
+        "url": "https://www.wikidata.org/w/index.php?title=Q19830062&oldid=2573802305#P580",
+        "scope": "Gregorian calendar",
+        "date": "2015-04-25",
+        "uncertainty": ""
+      }
+    ],
+    "relations": [
+      {
+        "target": "Q837",
+        "predicate": "event in",
+        "url": "https://www.wikidata.org/w/index.php?title=Q19830062&oldid=2573802305#P17",
+        "scope": "Wikidata · P17",
+        "date": "2026-11-22",
+        "uncertainty": "Other countries may also be associated."
+      }
+    ]
+  },
+  {
+    "id": "Q3492593",
+    "name": "1934 Bihar earthquake",
+    "name_ne": "१९९०को महाभूकम्प",
+    "aliases": [
+      "1934 Bihar-Nepal earthquake",
+      "1934 Nepal–India earthquake",
+      "विसं १९९० को महाभूकम्प"
+    ],
+    "names": {},
+    "kind": "event",
+    "description": "January 1934 earthquake in India and Nepal.",
+    "description_ne": "",
+    "source": "wikidata",
+    "url": "https://www.wikidata.org/w/index.php?title=Q3492593&oldid=2557547699",
+    "year": 1934,
+    "lat": null,
+    "lon": null,
+    "province": "",
+    "district": "",
+    "municipality": "",
+    "claims": [
+      {
+        "value": "January 1934 earthquake in India and Nepal",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q3492593&oldid=2557547699",
+        "scope": "Wikidata · English",
+        "date": "2026-10-16",
+        "uncertainty": ""
+      },
+      {
+        "value": "1934-01-15",
+        "predicate": "Event date",
+        "url": "https://www.wikidata.org/w/index.php?title=Q3492593&oldid=2557547699#P585",
+        "scope": "Gregorian calendar",
+        "date": "1934-01-15",
+        "uncertainty": ""
+      }
+    ],
+    "relations": [
+      {
+        "target": "Q837",
+        "predicate": "event in",
+        "url": "https://www.wikidata.org/w/index.php?title=Q3492593&oldid=2557547699#P17",
+        "scope": "Wikidata · P17",
+        "date": "2026-10-16",
+        "uncertainty": "Other countries may also be associated."
+      }
+    ]
+  },
+  {
+    "id": "Q2996861",
+    "name": "2006 democracy movement in Nepal",
+    "name_ne": "जनआन्दोलन २",
+    "aliases": [
+      "जनआन्दोलन २०६२-६३",
+      "जनआन्दोलन-२",
+      "लोकतान्त्रिक आन्दोलन",
+      "2006 Nepalese revolution",
+      "नेपालको जनआन्दोलन २०६३"
+    ],
+    "names": {},
+    "kind": "event",
+    "description": "Movement against the direct rule of King Gyanendra.",
+    "description_ne": "",
+    "source": "wikidata",
+    "url": "https://www.wikidata.org/w/index.php?title=Q2996861&oldid=2575461745",
+    "year": 2006,
+    "lat": null,
+    "lon": null,
+    "province": "",
+    "district": "",
+    "municipality": "",
+    "claims": [
+      {
+        "value": "movement against the direct rule of King Gyanendra",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q2996861&oldid=2575461745",
+        "scope": "Wikidata · English",
+        "date": "2026-11-27",
+        "uncertainty": ""
+      },
+      {
+        "value": "2006",
+        "predicate": "Event date",
+        "url": "https://www.wikidata.org/w/index.php?title=Q2996861&oldid=2575461745#P585",
+        "scope": "Gregorian calendar",
+        "date": "2006",
+        "uncertainty": ""
+      }
+    ],
+    "relations": [
+      {
+        "target": "Q837",
+        "predicate": "event in",
+        "url": "https://www.wikidata.org/w/index.php?title=Q2996861&oldid=2575461745#P17",
+        "scope": "Wikidata · P17",
+        "date": "2026-11-27",
+        "uncertainty": "Other countries may also be associated."
+      }
+    ]
+  },
+  {
+    "id": "Q588239",
+    "name": "Tribhuvan University",
+    "name_ne": "त्रिभुवन विश्वविद्यालय",
+    "aliases": [],
+    "names": {
+      "mai": "त्रिभुवन विश्वविद्यालय",
+      "awa": "त्रिभुवन विश्वविद्यालय"
+    },
+    "kind": "institution",
+    "description": "Public university in Kathmandu, Nepal.",
+    "description_ne": "नेपालको सार्वजनिक विश्वविद्यालय",
+    "source": "wikidata",
+    "url": "https://www.wikidata.org/w/index.php?title=Q588239&oldid=2570237762",
+    "year": 1959,
+    "lat": 27.68,
+    "lon": 85.28,
+    "province": "Bagmati Province",
+    "district": "Kathmandu District",
+    "municipality": "",
+    "claims": [
+      {
+        "value": "public university in Kathmandu, Nepal",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q588239&oldid=2570237762",
+        "scope": "Wikidata · English",
+        "date": "2026-11-16",
+        "uncertainty": ""
+      },
+      {
+        "value": "नेपालको सार्वजनिक विश्वविद्यालय",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q588239&oldid=2570237762",
+        "scope": "Wikidata · नेपाली",
+        "date": "2026-11-16",
+        "uncertainty": ""
+      },
+      {
+        "value": "n80075866",
+        "predicate": "Library of Congress identifier",
+        "url": "https://www.wikidata.org/w/index.php?title=Q588239&oldid=2570237762#P244",
+        "scope": "Wikidata · P244",
+        "date": "2026-11-16",
+        "uncertainty": ""
+      },
+      {
+        "value": "1959-06-25",
+        "predicate": "Inception",
+        "url": "https://www.wikidata.org/w/index.php?title=Q588239&oldid=2570237762#P571",
+        "scope": "Gregorian calendar",
+        "date": "1959-06-25",
+        "uncertainty": ""
+      },
+      {
+        "value": "27.68, 85.28",
+        "predicate": "Approximate location",
+        "url": "https://www.wikidata.org/w/index.php?title=Q588239&oldid=2570237762#P625",
+        "scope": "WGS 84 · latitude, longitude",
+        "date": "2026-11-16",
+        "uncertainty": "Rounded to 0.01°. No boundary is implied."
+      }
+    ],
+    "relations": [
+      {
+        "target": "Q797472",
+        "predicate": "located in",
+        "url": "https://www.wikidata.org/w/index.php?title=Q588239&oldid=2570237762#P131",
+        "scope": "Wikidata · P131",
+        "date": "2026-11-16",
+        "uncertainty": ""
+      }
+    ]
+  },
+  {
+    "id": "Q17013603",
+    "name": "Patan Museum",
+    "name_ne": "पाटन सङ्ग्रहालय",
+    "aliases": [],
+    "names": {},
+    "kind": "institution",
+    "description": "History museum in Lalitpur, Nepal.",
+    "description_ne": "",
+    "source": "wikidata",
+    "url": "https://www.wikidata.org/w/index.php?title=Q17013603&oldid=2581147467",
+    "year": null,
+    "lat": 27.67,
+    "lon": 85.33,
+    "province": "Bagmati Province",
+    "district": "Lalitpur District",
+    "municipality": "Lalitpur",
+    "claims": [
+      {
+        "value": "history museum in Lalitpur, Nepal",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q17013603&oldid=2581147467",
+        "scope": "Wikidata · English",
+        "date": "2026-12-11",
+        "uncertainty": ""
+      },
+      {
+        "value": "27.67, 85.33",
+        "predicate": "Approximate location",
+        "url": "https://www.wikidata.org/w/index.php?title=Q17013603&oldid=2581147467#P625",
+        "scope": "WGS 84 · latitude, longitude",
+        "date": "2026-12-11",
+        "uncertainty": "Rounded to 0.01°. No boundary is implied."
+      }
+    ],
+    "relations": [
+      {
+        "target": "Q6647",
+        "predicate": "located in",
+        "url": "https://www.wikidata.org/w/index.php?title=Q17013603&oldid=2581147467",
+        "scope": "Wikidata description (en) · Lalitpur",
+        "date": "2026-12-11",
+        "uncertainty": "This association is non-exclusive."
+      }
+    ]
+  },
+  {
+    "id": "Q2157355",
+    "name": "National Museum of Nepal",
+    "name_ne": "राष्ट्रिय संग्रहालय, छाउनी",
+    "aliases": [
+      "राष्ट्रिय सङ्ग्रहालय, छाउनी"
+    ],
+    "names": {},
+    "kind": "institution",
+    "description": "Museum.",
+    "description_ne": "सङ्ग्रहालय",
+    "source": "wikidata",
+    "url": "https://www.wikidata.org/w/index.php?title=Q2157355&oldid=2582574176",
+    "year": 1928,
+    "lat": null,
+    "lon": null,
+    "province": "Bagmati Province",
+    "district": "Kathmandu District",
+    "municipality": "Kathmandu",
+    "claims": [
+      {
+        "value": "museum",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q2157355&oldid=2582574176",
+        "scope": "Wikidata · English",
+        "date": "2026-12-14",
+        "uncertainty": ""
+      },
+      {
+        "value": "सङ्ग्रहालय",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q2157355&oldid=2582574176",
+        "scope": "Wikidata · नेपाली",
+        "date": "2026-12-14",
+        "uncertainty": ""
+      },
+      {
+        "value": "n80021063",
+        "predicate": "Library of Congress identifier",
+        "url": "https://www.wikidata.org/w/index.php?title=Q2157355&oldid=2582574176#P244",
+        "scope": "Wikidata · P244",
+        "date": "2026-12-14",
+        "uncertainty": ""
+      },
+      {
+        "value": "1928",
+        "predicate": "Inception",
+        "url": "https://www.wikidata.org/w/index.php?title=Q2157355&oldid=2582574176#P571",
+        "scope": "Gregorian calendar",
+        "date": "1928",
+        "uncertainty": ""
+      }
+    ],
+    "relations": [
+      {
+        "target": "Q3037",
+        "predicate": "located in",
+        "url": "https://www.wikidata.org/w/index.php?title=Q2157355&oldid=2582574176#P131",
+        "scope": "Wikidata · P131",
+        "date": "2026-12-14",
+        "uncertainty": ""
+      }
+    ]
+  },
+  {
+    "id": "Q6994322",
+    "name": "Nepal Academy",
+    "name_ne": "नेपाल प्रज्ञा प्रतिष्ठान",
+    "aliases": [],
+    "names": {
+      "mai": "नेपाल प्रज्ञा प्रतिष्ठान"
+    },
+    "kind": "institution",
+    "description": "Nepali Language Literary Institution.",
+    "description_ne": "",
+    "source": "wikidata",
+    "url": "https://www.wikidata.org/w/index.php?title=Q6994322&oldid=2583412327",
+    "year": null,
+    "lat": null,
+    "lon": null,
+    "province": "",
+    "district": "",
+    "municipality": "",
+    "claims": [
+      {
+        "value": "Nepali Language Literary Institution",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q6994322&oldid=2583412327",
+        "scope": "Wikidata · English",
+        "date": "2026-12-16",
+        "uncertainty": ""
+      },
+      {
+        "value": "n82075473",
+        "predicate": "Library of Congress identifier",
+        "url": "https://www.wikidata.org/w/index.php?title=Q6994322&oldid=2583412327#P244",
+        "scope": "Wikidata · P244",
+        "date": "2026-12-16",
+        "uncertainty": ""
+      }
+    ],
+    "relations": [
+      {
+        "target": "Q3037",
+        "predicate": "headquarters in",
+        "url": "https://www.wikidata.org/w/index.php?title=Q6994322&oldid=2583412327#P159",
+        "scope": "Wikidata · P159",
+        "date": "2026-12-16",
+        "uncertainty": ""
+      }
+    ]
+  },
+  {
+    "id": "Q5164217",
+    "name": "Constitution of Nepal",
+    "name_ne": "नेपालको संविधान",
+    "aliases": [],
+    "names": {
+      "bho": "नेपाल के संबिधान"
+    },
+    "kind": "publication",
+    "description": "Present constitution of Nepal.",
+    "description_ne": "नेपालमा लागू भएको हालको संविधान",
+    "source": "wikidata",
+    "url": "https://www.wikidata.org/w/index.php?title=Q5164217&oldid=2585339191",
+    "year": null,
+    "lat": null,
+    "lon": null,
+    "province": "",
+    "district": "",
+    "municipality": "",
+    "claims": [
+      {
+        "value": "present constitution of Nepal",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q5164217&oldid=2585339191",
+        "scope": "Wikidata · English",
+        "date": "2026-12-21",
+        "uncertainty": ""
+      },
+      {
+        "value": "नेपालमा लागू भएको हालको संविधान",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q5164217&oldid=2585339191",
+        "scope": "Wikidata · नेपाली",
+        "date": "2026-12-21",
+        "uncertainty": ""
+      }
+    ],
+    "relations": [
+      {
+        "target": "Q837",
+        "predicate": "associated with",
+        "url": "https://www.wikidata.org/w/index.php?title=Q5164217&oldid=2585339191#P17",
+        "scope": "Wikidata · P17",
+        "date": "2026-12-21",
+        "uncertainty": "Other countries may also be associated."
+      }
+    ]
+  },
+  {
+    "id": "Q3521460",
+    "name": "The Kathmandu Post",
+    "name_ne": "द काठमान्डू पोस्ट",
+    "aliases": [],
+    "names": {},
+    "kind": "publication",
+    "description": "English newspaper in Nepal.",
+    "description_ne": "",
+    "source": "wikidata",
+    "url": "https://www.wikidata.org/w/index.php?title=Q3521460&oldid=2581318830",
+    "year": 1993,
+    "lat": null,
+    "lon": null,
+    "province": "",
+    "district": "",
+    "municipality": "",
+    "claims": [
+      {
+        "value": "English newspaper in Nepal",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q3521460&oldid=2581318830",
+        "scope": "Wikidata · English",
+        "date": "2026-12-12",
+        "uncertainty": ""
+      },
+      {
+        "value": "1993-02",
+        "predicate": "Inception",
+        "url": "https://www.wikidata.org/w/index.php?title=Q3521460&oldid=2581318830#P571",
+        "scope": "Gregorian calendar",
+        "date": "1993-02",
+        "uncertainty": ""
+      }
+    ],
+    "relations": [
+      {
+        "target": "Q837",
+        "predicate": "origin recorded in",
+        "url": "https://www.wikidata.org/w/index.php?title=Q3521460&oldid=2581318830#P495",
+        "scope": "Wikidata · P495",
+        "date": "2026-12-12",
+        "uncertainty": ""
+      }
+    ]
+  },
+  {
+    "id": "Q5586573",
+    "name": "Gorkhapatra",
+    "name_ne": "गोरखापत्र",
+    "aliases": [],
+    "names": {
+      "new": "गोरखापत्र",
+      "mai": "गोरखापत्र",
+      "awa": "गोरखापत्र"
+    },
+    "kind": "publication",
+    "description": "State-run daily newspaper of Nepal.",
+    "description_ne": "नेपाली भाषाको पत्रिका",
+    "source": "wikidata",
+    "url": "https://www.wikidata.org/w/index.php?title=Q5586573&oldid=2556133161",
+    "year": 1901,
+    "lat": null,
+    "lon": null,
+    "province": "",
+    "district": "",
+    "municipality": "",
+    "claims": [
+      {
+        "value": "State-run daily newspaper of Nepal",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q5586573&oldid=2556133161",
+        "scope": "Wikidata · English",
+        "date": "2026-10-12",
+        "uncertainty": ""
+      },
+      {
+        "value": "नेपाली भाषाको पत्रिका",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q5586573&oldid=2556133161",
+        "scope": "Wikidata · नेपाली",
+        "date": "2026-10-12",
+        "uncertainty": ""
+      },
+      {
+        "value": "1901-05-06",
+        "predicate": "Inception",
+        "url": "https://www.wikidata.org/w/index.php?title=Q5586573&oldid=2556133161#P571",
+        "scope": "Gregorian calendar",
+        "date": "1901-05-06",
+        "uncertainty": ""
+      }
+    ],
+    "relations": [
+      {
+        "target": "Q837",
+        "predicate": "origin recorded in",
+        "url": "https://www.wikidata.org/w/index.php?title=Q5586573&oldid=2556133161#P495",
+        "scope": "Wikidata · P495",
+        "date": "2026-10-12",
+        "uncertainty": ""
+      },
+      {
+        "target": "Q33823",
+        "predicate": "in language",
+        "url": "https://www.wikidata.org/w/index.php?title=Q5586573&oldid=2556133161#P407",
+        "scope": "Wikidata · P407",
+        "date": "2026-10-12",
+        "uncertainty": ""
+      }
+    ]
+  },
+  {
+    "id": "Q2407339",
+    "name": "Himal Southasian",
+    "name_ne": "",
+    "aliases": [],
+    "names": {},
+    "kind": "publication",
+    "description": "Journal.",
+    "description_ne": "",
+    "source": "wikidata",
+    "url": "https://www.wikidata.org/w/index.php?title=Q2407339&oldid=2323182338",
+    "year": 1987,
+    "lat": null,
+    "lon": null,
+    "province": "",
+    "district": "",
+    "municipality": "",
+    "claims": [
+      {
+        "value": "journal",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q2407339&oldid=2323182338",
+        "scope": "Wikidata · English",
+        "date": "2025-03-11",
+        "uncertainty": ""
+      },
+      {
+        "value": "1987",
+        "predicate": "Inception",
+        "url": "https://www.wikidata.org/w/index.php?title=Q2407339&oldid=2323182338#P571",
+        "scope": "Gregorian calendar",
+        "date": "1987",
+        "uncertainty": ""
+      }
+    ],
+    "relations": [
+      {
+        "target": "Q837",
+        "predicate": "origin recorded in",
+        "url": "https://www.wikidata.org/w/index.php?title=Q2407339&oldid=2323182338#P495",
+        "scope": "Wikidata · P495",
+        "date": "2025-03-11",
+        "uncertainty": ""
+      }
+    ]
+  },
+  {
+    "id": "Q619789",
+    "name": "Nepal National Library",
+    "name_ne": "राष्ट्रिय पुस्तकालय",
+    "aliases": [
+      "National Library of Nepal",
+      "नेपाल राष्ट्रिय पुस्तकालय"
+    ],
+    "names": {},
+    "kind": "archive",
+    "description": "National library.",
+    "description_ne": "",
+    "source": "wikidata",
+    "url": "https://www.wikidata.org/w/index.php?title=Q619789&oldid=2575180002",
+    "year": 1957,
+    "lat": null,
+    "lon": null,
+    "province": "Bagmati Province",
+    "district": "Lalitpur District",
+    "municipality": "Lalitpur",
+    "claims": [
+      {
+        "value": "national library",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q619789&oldid=2575180002",
+        "scope": "Wikidata · English",
+        "date": "2026-11-26",
+        "uncertainty": ""
+      },
+      {
+        "value": "n84163913",
+        "predicate": "Library of Congress identifier",
+        "url": "https://www.wikidata.org/w/index.php?title=Q619789&oldid=2575180002#P244",
+        "scope": "Wikidata · P244",
+        "date": "2026-11-26",
+        "uncertainty": ""
+      },
+      {
+        "value": "1957",
+        "predicate": "Inception",
+        "url": "https://www.wikidata.org/w/index.php?title=Q619789&oldid=2575180002#P571",
+        "scope": "Gregorian calendar",
+        "date": "1957",
+        "uncertainty": ""
+      }
+    ],
+    "relations": [
+      {
+        "target": "Q6647",
+        "predicate": "located in",
+        "url": "https://www.wikidata.org/w/index.php?title=Q619789&oldid=2575180002#P131",
+        "scope": "Wikidata · P131",
+        "date": "2026-11-26",
+        "uncertainty": ""
+      }
+    ]
+  },
+  {
+    "id": "Q3634140",
+    "name": "Madan Puraskar Pustakalaya",
+    "name_ne": "मदन पुरस्कार पुस्तकालय",
+    "aliases": [],
+    "names": {
+      "awa": "मदन पुरस्कार पुस्तकालय"
+    },
+    "kind": "archive",
+    "description": "Library in Nepal.",
+    "description_ne": "",
+    "source": "wikidata",
+    "url": "https://www.wikidata.org/w/index.php?title=Q3634140&oldid=2446690063",
+    "year": 1955,
+    "lat": 27.68,
+    "lon": 85.32,
+    "province": "Bagmati Province",
+    "district": "Lalitpur District",
+    "municipality": "Lalitpur",
+    "claims": [
+      {
+        "value": "library in Nepal",
+        "predicate": "Source description",
+        "url": "https://www.wikidata.org/w/index.php?title=Q3634140&oldid=2446690063",
+        "scope": "Wikidata · English",
+        "date": "2025-12-24",
+        "uncertainty": ""
+      },
+      {
+        "value": "n84086421",
+        "predicate": "Library of Congress identifier",
+        "url": "https://www.wikidata.org/w/index.php?title=Q3634140&oldid=2446690063#P244",
+        "scope": "Wikidata · P244",
+        "date": "2025-12-24",
+        "uncertainty": ""
+      },
+      {
+        "value": "1955",
+        "predicate": "Inception",
+        "url": "https://www.wikidata.org/w/index.php?title=Q3634140&oldid=2446690063#P571",
+        "scope": "Gregorian calendar",
+        "date": "1955",
+        "uncertainty": ""
+      },
+      {
+        "value": "27.68, 85.32",
+        "predicate": "Approximate location",
+        "url": "https://www.wikidata.org/w/index.php?title=Q3634140&oldid=2446690063#P625",
+        "scope": "WGS 84 · latitude, longitude",
+        "date": "2025-12-24",
+        "uncertainty": "Rounded to 0.01°. No boundary is implied."
+      }
+    ],
+    "relations": [
+      {
+        "target": "Q6647",
+        "predicate": "located in",
+        "url": "https://www.wikidata.org/w/index.php?title=Q3634140&oldid=2446690063#P276",
+        "scope": "Wikidata · P276",
+        "date": "2025-12-24",
+        "uncertainty": ""
+      }
+    ]
+  }
+]

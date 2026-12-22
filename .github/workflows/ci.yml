@@ -1,0 +1,50 @@
+name: Test and build
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    services:
+      postgres:
+        image: postgis/postgis:17-3.5
+        env:
+          POSTGRES_PASSWORD: ephemeral-test-only
+          POSTGRES_DB: commons
+          POSTGRES_USER: commons
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U commons -h 127.0.0.1" --health-interval 5s --health-timeout 5s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements-dev.txt
+      - run: |
+          ruff format --check .
+          ruff check .
+          mypy catalog ingestion tests
+          node --check public/site.js
+          node --check public/atlas.js
+          node --check pages/filters.js
+          python pages/build.py
+          python pages/check_site.py
+          python manage.py makemigrations --check --dry-run
+          python -m ingestion.wikidata audit
+          python manage.py collectstatic --noinput
+          python manage.py test
+      - name: Spatial database integration
+        env:
+          POSTGRES_HOST: 127.0.0.1
+          POSTGRES_PASSWORD: ephemeral-test-only
+        run: python manage.py test
+      - name: Container build and browser checks
+        run: |
+          python ops/configure.py
+          docker compose up --build -d
+          curl --retry 15 --retry-connrefused --retry-delay 2 -fsS http://127.0.0.1:8000/ -o /dev/null
+          python -m playwright install --with-deps chromium
+          npm install --no-save --ignore-scripts axe-core@4.14.1
+          python -m tests.browser

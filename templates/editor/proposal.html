@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% load commons %}
+{% block title %}{{ item.heading }} · {{ block.super }}{% endblock %}
+{% block content %}
+<section class="wrap section stack">
+  <a href="{% if reviewer %}{% url 'review' %}{% else %}{% url 'contribute' %}{% endif %}">{% t "Back to proposals" "प्रस्तावमा फर्कनुहोस्" %}</a>
+  <p class="eyebrow">{{ item.state }} · {{ item.created_at|date:"Y-m-d H:i" }}</p>
+  <h1>{{ item.heading }}</h1>
+  <p class="muted">{{ item.pk }}</p>
+  {% if error %}<p class="notice" role="alert">{{ error }}</p>{% endif %}
+  <div class="split">
+    <section class="panel stack">
+      <h2>{% t "Submission" "प्रस्ताव" %}</h2>
+      {% if item.entity_id and open_record %}
+        <a href="{{ item.entity.get_absolute_url }}">{% label item.entity %}</a>
+      {% elif not open_record %}
+        <p>{% t "A linked record is unavailable or restricted." "सम्बन्धित अभिलेख उपलब्ध छैन वा प्रतिबन्धित छ।" %}</p>
+      {% endif %}
+      {% if item.action == "relate" and open_record %}<a href="/entity/{{ item.payload.target }}/">{% t "View linked record" "सम्बन्धित अभिलेख हेर्नुहोस्" %}</a>{% endif %}
+      {% if show_image %}<img src="{% url 'contribution_image' item.pk %}" alt="{{ item.payload.title }}" width="300">{% endif %}
+      {% for label,value in details %}
+        <div><strong>{{ label }}</strong><p>{{ value }}</p></div>
+      {% endfor %}
+      {% if item.consent_version %}<p>{% t "Consent attested" "सहमति पुष्टि" %} · {{ item.consent_version }}</p>{% endif %}
+    </section>
+    <section class="panel stack">
+      <h2>{% t "Private discussion" "निजी छलफल" %}</h2>
+      {% for event in item.events.all %}
+        <div>
+          <p class="muted">
+            {% if event.event == 'submitted' %}{% t "Submitted" "पेश गरियो" %}
+            {% elif event.event == 'steward_hold' %}{% t "Steward suspended access" "संरक्षकले पहुँच रोके" %}
+            {% elif event.event == 'comment' %}{% if event.actor_id == item.author_id %}{% t "Contributor" "योगदानकर्ता" %}{% else %}{% t "Reviewer" "समीक्षक" %}{% endif %}
+            {% else %}{{ item.state }}{% endif %}
+            · {{ event.created_at|date:"Y-m-d H:i" }}
+          </p>
+          {% if event.note %}<p>{{ event.note }}</p>{% endif %}
+        </div>
+      {% endfor %}
+      {% if item.status == "pending" %}
+        {% if reviewer %}
+          <p class="notice">
+            {% if item.action == 'restrict' or item.action == 'remove' %}
+              {% t "Approval hides the whole record. Declining never lifts a steward hold." "स्वीकृतिले पूरै अभिलेख लुकाउँछ। अस्वीकार गर्दा संरक्षकले रोकेको पहुँच खुल्दैन।" %}
+            {% elif item.action == 'report' %}
+              {% t "Approval acknowledges the report. Use a separate sourced proposal for corrections." "स्वीकृतिले सूचना पुष्टि गर्छ। सच्याउन स्रोतसहित छुट्टै प्रस्ताव दिनुहोस्।" %}
+            {% else %}
+              {% t "Check evidence, rights, community authority and consent before publishing. Decline if sensitive or uncertain." "प्रकाशनअघि प्रमाण, अधिकार, सामुदायिक अख्तियारी र सहमति जाँच्नुहोस्। संवेदनशील वा अनिश्चित भए अस्वीकार गर्नुहोस्।" %}
+            {% endif %}
+          </p>
+        {% endif %}
+        <form method="post" class="stack">
+          {% csrf_token %}
+          <label for="note">{% t "Comment or decision reason · visible to both parties" "टिप्पणी वा निर्णयको कारण · दुवै पक्षले देख्ने" %}</label>
+          <textarea name="note" id="note" rows="4" maxlength="1500" required></textarea>
+          <div class="actions">
+            <button type="submit" class="button secondary" name="operation" value="comment">{% t "Comment" "टिप्पणी" %}</button>
+            {% if reviewer %}
+              <button type="submit" class="button" name="operation" value="approve">{% t "Approve" "स्वीकृत गर्नुहोस्" %}</button>
+              <button type="submit" class="button secondary" name="operation" value="decline">{% t "Decline" "अस्वीकार गर्नुहोस्" %}</button>
+            {% else %}
+              <button type="submit" class="button secondary" name="operation" value="withdraw">{% t "Withdraw" "फिर्ता लिनुहोस्" %}</button>
+            {% endif %}
+          </div>
+        </form>
+      {% endif %}
+    </section>
+  </div>
+</section>
+{% endblock %}

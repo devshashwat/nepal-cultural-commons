@@ -1,0 +1,8 @@
+{% load commons %}
+<a href="{{ e.get_absolute_url }}" class="entry">
+{% if e.pictures %}<img loading="lazy" src="{{ e.pictures.0.file }}" alt="">{% endif %}
+<div>
+<span class="eyebrow">{% kind_label e.kind %}</span>
+<h3>{% label e %}{% if e.name_ne and e.name_ne != e.name %} <small> · {% t e.name_ne e.name %}</small>{% endif %}</h3>
+<p>{% desc e as summary %}{{ summary|truncatechars:160 }}</p>
+</div>{% icon 'arrow-right' %}</a>

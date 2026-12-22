@@ -1,0 +1,13 @@
+{% extends 'base.html' %}{% load commons %}
+{% block title %}{% t 'Research library' 'अनुसन्धान पुस्तकालय' %} · Nepal Cultural Commons{% endblock %}
+{% block content %}<section class="section wrap">
+<div class="eyebrow adorned">{% t 'Reading room' 'अध्ययन कक्ष' %}</div><h1>{% t 'Research library' 'अनुसन्धान पुस्तकालय' %}</h1>
+<p>{% t 'A reading list from journals published in Nepal. Each link opens the publisher’s article record. Check the individual article for access and reuse terms.' 'नेपालका जर्नलका चयनित लेखहरू। प्रकाशकको पृष्ठमा पहुँच र पुनःप्रयोगका सर्तहरू हेर्नुहोस्।' %}</p>
+<div class="grid">
+<article class="panel stack"><span class="eyebrow">Poudel · 2022</span><h2>{% t 'Instruments in Nepali sculpture' 'नेपाली मूर्तिकलामा वाद्ययन्त्र' %}</h2><p>Journal of Fine Arts Campus</p><a href="https://www.nepjol.info/index.php/jfac/article/view/51734">{% t 'Article at NepJOL' 'नेपजोलमा लेख' %} {% icon 'arrow-up-right' %}</a></article>
+<article class="panel stack"><span class="eyebrow">Sharma · 2024</span><h2>{% t 'Review of Music, Myth and Melody' 'म्युजिक, मिथ एन्ड मेलोडीको समीक्षा' %}</h2><p>Journal of Fine Arts Campus</p><a href="https://www.nepjol.info/index.php/jfac/article/view/76082">{% t 'Article at NepJOL' 'नेपजोलमा लेख' %} {% icon 'arrow-up-right' %}</a></article>
+<article class="panel stack"><span class="eyebrow">Belbase · 2026</span><h2>{% t 'Tharu culture and markets in mid-western Nepal' 'मध्यपश्चिम नेपालमा थारू संस्कृति र बजार' %}</h2><p>Dhaulagiri Journal of Sociology and Anthropology</p><a href="https://www.nepjol.info/index.php/DSAJ/article/view/84342">{% t 'Article at NepJOL' 'नेपजोलमा लेख' %} {% icon 'arrow-up-right' %}</a></article>
+</div>
+<div class="section-heading spaced"><h2>{% t 'Publications & institutions' 'प्रकाशन र संस्था' %}</h2><a class="jump" href="/sources/">{% t 'Source directory' 'स्रोत सूची' %}{% icon 'arrow-right' %}</a></div>
+{% for e in records %}{% include 'entry.html' %}{% endfor %}
+</section>{% endblock %}

@@ -1,0 +1,7 @@
+{% load commons %}
+<div class="tiles">{% for item in themes %}
+<a class="tile {{ item.kind }}" href="/categories/{{ item.kind }}/">
+{% if item.photo %}<img src="{{ item.photo.file }}" alt="" title="{{ item.photo.credit }} · {{ item.photo.license }}">{% endif %}
+<div>{% icon item.icon %}<h3>{{ item.label }}</h3>{% if show_counts %}<small>{{ item.count }} {% t 'records' 'अभिलेख' %}</small>{% endif %}</div>
+</a>{% endfor %}</div>
+<p class="tile-credits"><a href="/media/">{% t 'Image credits and licenses' 'चित्रको श्रेय र इजाजतपत्र' %}</a></p>

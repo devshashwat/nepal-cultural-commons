@@ -1,0 +1,37 @@
+{% extends 'base.html' %}{% load commons %}
+{% block content %}
+<section class="hero" aria-label="{% t 'Discover Nepal' 'नेपाल चिनौँ' %}">
+{% for photo,name in slides %}
+<figure class="slide scene-{{ photo.pk }}" {% if not forloop.first %}hidden{% endif %}>
+<img src="{{ photo.file }}" alt="{% title photo %}" {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
+<figcaption><a href="/media/{{ photo.pk }}/" title="{{ photo.credit }} · {{ photo.license }}">{% icon 'map-pin' %} {{ name }} {% icon 'info' %}</a></figcaption>
+</figure>{% endfor %}
+<div class="wrap hero-content">
+<div class="eyebrow adorned">{% t 'A living digital archive' 'एक जीवन्त डिजिटल अभिलेख' %}</div>
+<h1>{% t 'Discover Nepal’s' 'नेपालको' %}<br><em>{% t 'cultural heritage' 'सांस्कृतिक सम्पदा' %}</em></h1>
+<p>{% t 'Explore the people, places, languages and traditions that shape Nepal’s cultural landscape.' 'नेपालको सांस्कृतिक पहिचान बनाउने समुदाय, स्थान, भाषा र परम्पराहरू अन्वेषण गर्नुहोस्।' %}</p>
+<form action="/search/" class="hero-search" role="search">
+{% icon 'search' %}<input type="search" maxlength="180" name="q" aria-label="{% t 'Search the archive' 'अभिलेख खोज' %}" placeholder="{% t 'Search cultures, places, languages…' 'संस्कृति, स्थान, भाषा खोज्नुहोस्…' %}">
+<button aria-label="{% t 'Search' 'खोज्नुहोस्' %}">{% icon 'arrow-right' %}</button></form>
+{% if suggestions %}<div class="trending"><span>{% t 'Try' 'खोज्नुहोस्' %}</span>{% for e in suggestions %}<a href="/search/?q={{ e.name|urlencode }}">{% label e %}</a>{% endfor %}</div>{% endif %}
+</div>
+<div class="slide-nav" hidden>
+<button data-direction="-1" aria-label="{% t 'Previous image' 'अघिल्लो चित्र' %}">{% icon 'chevron-left' %}</button>
+<button data-direction="1" aria-label="{% t 'Next image' 'अर्को चित्र' %}">{% icon 'chevron-right' %}</button>
+</div>
+</section>
+<section class="wrap themes">
+<div class="section-heading"><h2>{% t 'Explore by category' 'विधाअनुसार अन्वेषण' %}</h2>
+<a class="jump" href="/categories/">{% t 'View all categories' 'सबै विधा' %} {% icon 'arrow-right' %}</a></div>
+{% include 'tiles.html' %}
+</section>
+<section class="wrap home-more">
+{% if art %}<a class="feature" href="/media/{{ art.pk }}/"><img loading="lazy" src="{{ art.file }}" alt="{% title art %}"><div>
+<div class="eyebrow">{% t 'From the archive' 'अभिलेखबाट' %}</div><h2>{% title art %}</h2>
+<p>{{ art.creator }}</p><span class="jump">{% t 'View photograph' 'तस्बिर हेर्नुहोस्' %} {% icon 'arrow-right' %}</span></div></a>{% endif %}
+<div class="routes">
+<a href="/atlas/">{% icon 'map' %}<span>{% t 'Cultural atlas' 'सांस्कृतिक नक्सा' %}</span>{% icon 'arrow-up-right' %}</a>
+<a href="/graph/">{% icon 'network' %}<span>{% t 'Knowledge graph' 'ज्ञान सञ्जाल' %}</span>{% icon 'arrow-up-right' %}</a>
+<a href="/library/">{% icon 'book-open' %}<span>{% t 'Research library' 'अनुसन्धान पुस्तकालय' %}</span>{% icon 'arrow-up-right' %}</a></div>
+</section>
+{% endblock %}

@@ -1,0 +1,55 @@
+name: nepal-cultural-commons
+x-app: &app
+  build: .
+  image: nepal-cultural-commons:local
+  environment: &settings
+    POSTGRES_HOST: db
+    POSTGRES_USER: ncc_web
+    POSTGRES_PASSWORD: ${WEB_DB_PASSWORD:?generate WEB_DB_PASSWORD}
+    SECRET_KEY: ${SECRET_KEY:?generate SECRET_KEY}
+    ALLOWED_HOSTS: ${ALLOWED_HOSTS:-localhost,127.0.0.1}
+    CSRF_TRUSTED_ORIGINS: ${CSRF_TRUSTED_ORIGINS:-}
+    HTTPS: ${HTTPS:-0}
+    TRUST_HTTPS_PROXY: ${TRUST_HTTPS_PROXY:-0}
+services:
+  db:
+    image: postgis/postgis:17-3.5
+    environment:
+      POSTGRES_USER: commons
+      POSTGRES_DB: commons
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?generate POSTGRES_PASSWORD}
+      WEB_DB_PASSWORD: ${WEB_DB_PASSWORD:?generate WEB_DB_PASSWORD}
+    volumes:
+      - postgres:/var/lib/postgresql/data
+      - ./ops/roles.sh:/docker-entrypoint-initdb.d/20-roles.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U commons -d commons"]
+      interval: 3s
+      timeout: 5s
+      retries: 30
+    restart: unless-stopped
+  setup:
+    <<: *app
+    environment:
+      <<: *settings
+      POSTGRES_USER: commons
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?generate POSTGRES_PASSWORD}
+    depends_on:
+      db:
+        condition: service_healthy
+    command: ["sh","-ec","python manage.py migrate --noinput && python manage.py seed"]
+  web:
+    <<: *app
+    depends_on:
+      setup:
+        condition: service_completed_successfully
+    ports: ["127.0.0.1:${WEB_PORT:-8000}:8000"]
+    volumes: ["media:/app/.private/media"]
+    read_only: true
+    tmpfs: ["/tmp:size=96m,mode=1777"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+volumes:
+  postgres:
+  media:

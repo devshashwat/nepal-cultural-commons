@@ -1,0 +1,5 @@
+{% load commons %}<div class="evidence muted">
+{% if fact.scope %}{{ fact.scope }} · {% endif %}{% if fact.date %}{{ fact.date }} · {% endif %}{{ fact.verification }}
+<a href="{{ fact.url }}">{% t 'Evidence' 'प्रमाण' %}{% icon 'arrow-up-right' %}</a>
+{% for cite in fact.citations.all %}<a href="{{ cite.url }}">{{ cite.locator|default:forloop.counter }} {% icon 'arrow-up-right' %}</a>{% endfor %}
+{% if fact.uncertainty %}<p class="notice">{{ fact.uncertainty }}</p>{% endif %}</div>

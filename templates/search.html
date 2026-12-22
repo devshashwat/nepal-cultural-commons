@@ -1,0 +1,24 @@
+{% extends 'base.html' %}{% load commons %}
+{% block title %}{% if section %}{% kind_label section %}{% else %}{% t 'Search' 'खोज' %}{% endif %} · Nepal Cultural Commons{% endblock %}
+{% block content %}
+<section class="wrap section">
+<a class="eyebrow jump" href="/categories/">{% icon 'layers' %}{% t 'All categories' 'सबै विधा' %}</a>
+<h1>{% if section %}{% kind_label section %}{% else %}{% t 'Search the Commons' 'ज्ञानकोशमा खोज्नुहोस्' %}{% endif %}</h1>
+<div class="split">
+<form action="/search/" class="stack panel filters" role="search">
+<label>{% t 'Search terms' 'खोज शब्द' %}<input type="search" name="q" value="{{ filters.q }}" maxlength="180" placeholder="{% t 'Name, topic or ID' 'नाम, विषय वा सङ्केत' %}"></label>
+<label>{% t 'Category' 'विधा' %}<select name="kind"><option value="">{% t 'All categories' 'सबै विधा' %}</option>{% for c in categories %}<option value="{{ c.kind }}" {% if c.kind == filters.kind %}selected{% endif %}>{{ c.label }}</option>{% endfor %}</select></label>
+<label>{% t 'Province' 'प्रदेश' %}<select name="province"><option value="">{% t 'All provinces' 'सबै प्रदेश' %}</option>{% for k in provinces %}<option {% if k == filters.province %}selected{% endif %}>{{ k }}</option>{% endfor %}</select></label>
+<label>{% t 'Source' 'स्रोत' %}<select name="source"><option value="">{% t 'All sources' 'सबै स्रोत' %}</option>{% for s in sources %}<option value="{{ s.pk }}" {% if s.pk == filters.source %}selected{% endif %}>{{ s.name }}</option>{% endfor %}</select></label>
+<div class="dates"><label>{% t 'From (CE)' 'देखि (ई.)' %}<input name="from" type="number" min="-9999" max="9999" value="{{ filters.from }}"></label>
+<label>{% t 'To (CE)' 'सम्म (ई.)' %}<input name="to" type="number" min="-9999" max="9999" value="{{ filters.to }}"></label></div>
+<div class="actions"><button class="button">{% icon 'search' %}{% t 'Search' 'खोज' %}</button><a href="/search/">{% t 'Reset' 'हटाउनुहोस्' %}</a></div>
+</form>
+<div><div class="section-heading"><h2>{{ page.paginator.count }} {% t 'records' 'अभिलेख' %}</h2>
+{% if filters.q %}<a href="/api/answer/?{{ filters.urlencode }}" class="jump" id="excerpts" aria-controls="passages" aria-expanded="false">{% t 'Cited excerpts' 'स्रोतसहितका अंश' %} {% icon 'arrow-up-right' %}</a>{% endif %}</div>
+<section class="panel stack" id="passages" hidden aria-live="polite"></section>
+{% for e in page %}{% include 'entry.html' %}{% empty %}<p class="panel">{% t 'No public records match. Try a shorter name, another script or fewer filters.' 'अभिलेख भेटिएन। छोटो नाम वा अर्को लिपि प्रयोग गर्नुहोस्।' %}</p>{% endfor %}
+{% include 'pagination.html' %}</div>
+</div>
+</section>
+{% endblock %}

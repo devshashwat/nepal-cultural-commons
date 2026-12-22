@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% load commons %}
+{% block title %}{% t "Request received" "अनुरोध प्राप्त भयो" %} · {{ block.super }}{% endblock %}
+{% block content %}
+<section class="wrap section stack">
+  <p class="eyebrow">{% t "Community desk" "सामुदायिक कक्ष" %}</p>
+  <h1>{% t "Request received" "अनुरोध प्राप्त भयो" %}</h1>
+  <p>{% t "The review team can now see this private request. Keep the reference for any follow-up." "समीक्षा टोलीले अब यो गोप्य अनुरोध हेर्न सक्छ। थप संवादका लागि सन्दर्भ नम्बर राख्नुहोस्।" %}</p>
+  <p>{{ item.pk }}</p>
+  <a href="/">{% t "Back to the Commons" "ज्ञानकोशमा फर्कनुहोस्" %}</a>
+</section>
+{% endblock %}

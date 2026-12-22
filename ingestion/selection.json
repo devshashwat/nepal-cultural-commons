@@ -1,0 +1,979 @@
+[
+  {
+    "id": "Q837",
+    "label": "Nepal",
+    "kind": "place",
+    "aliases": [
+      "Federal Democratic Republic of Nepal",
+      "सङ्घीय लोकतान्त्रिक गणतन्त्र नेपाल"
+    ]
+  },
+  {
+    "id": "Q970717",
+    "label": "Kathmandu Valley",
+    "kind": "place",
+    "plot": true,
+    "aliases": [
+      "Nepal Valley",
+      "नेपाल उपत्यका"
+    ]
+  },
+  {
+    "id": "Q3037",
+    "label": "Kathmandu",
+    "kind": "place",
+    "plot": true,
+    "level": "municipality",
+    "aliases": [
+      "Kathmandu Metropolitan City",
+      "Khatmandu",
+      "Katmandu",
+      "Kantipur",
+      "काठमाण्डू",
+      "काठमाण्डौं"
+    ]
+  },
+  {
+    "id": "Q6647",
+    "label": "Lalitpur",
+    "kind": "place",
+    "plot": true,
+    "level": "municipality",
+    "aliases": [
+      "Patan",
+      "Pāṭana",
+      "Yala",
+      "Lalitpur Metropolitan City"
+    ],
+    "ne_description": true
+  },
+  {
+    "id": "Q843138",
+    "label": "Bhaktapur",
+    "kind": "place",
+    "plot": true,
+    "level": "municipality",
+    "aliases": [
+      "Bhadgaon",
+      "Khwopa",
+      "Bhatgaon",
+      "भादगाउँ"
+    ],
+    "ne_description": true
+  },
+  {
+    "id": "Q378649",
+    "label": "Janakpurdham",
+    "kind": "place",
+    "plot": true,
+    "level": "municipality",
+    "aliases": [
+      "Janakpur",
+      "Janak Pur",
+      "Janakpur Dham",
+      "जनकपुरधाम"
+    ]
+  },
+  {
+    "id": "Q6640",
+    "label": "Pokhara",
+    "kind": "place",
+    "plot": true,
+    "level": "municipality",
+    "ne_description": true
+  },
+  {
+    "id": "Q1517030",
+    "label": "Kirtipur",
+    "kind": "place",
+    "plot": true,
+    "level": "municipality",
+    "aliases": [
+      "Kipoo",
+      "कीर्तिपुर",
+      "किपु"
+    ],
+    "ne_description": true
+  },
+  {
+    "id": "Q262223",
+    "label": "Gorkha",
+    "kind": "place",
+    "plot": true,
+    "level": "municipality",
+    "ne_description": true
+  },
+  {
+    "id": "Q806327",
+    "label": "Bandipur",
+    "kind": "place",
+    "plot": true,
+    "level": "municipality",
+    "aliases": [
+      "बन्दीपुर"
+    ]
+  },
+  {
+    "id": "Q1499762",
+    "label": "Tansen",
+    "kind": "place",
+    "plot": true,
+    "level": "municipality",
+    "aliases": [
+      "Tānsen",
+      "तानसिङ"
+    ],
+    "ne_description": true
+  },
+  {
+    "id": "Q8254",
+    "label": "Dharan",
+    "kind": "place",
+    "plot": true,
+    "level": "municipality",
+    "ne_description": true
+  },
+  {
+    "id": "Q950072",
+    "label": "Ilam Municipality",
+    "kind": "place",
+    "plot": true,
+    "level": "municipality",
+    "aliases": [
+      "Ilam"
+    ],
+    "ne_description": true
+  },
+  {
+    "id": "Q1446993",
+    "label": "Dhangadhi",
+    "kind": "place",
+    "plot": true,
+    "level": "municipality",
+    "ne_description": true
+  },
+  {
+    "id": "Q865146",
+    "label": "Birendranagar",
+    "kind": "place",
+    "plot": true,
+    "level": "municipality",
+    "ne_description": true
+  },
+  {
+    "id": "Q8247",
+    "label": "Biratnagar",
+    "kind": "place",
+    "plot": true,
+    "level": "municipality",
+    "aliases": [
+      "बिराटनगर"
+    ],
+    "ne_description": true
+  },
+  {
+    "id": "Q797472",
+    "label": "Kathmandu District",
+    "kind": "place",
+    "level": "district",
+    "ne_description": true
+  },
+  {
+    "id": "Q28451",
+    "label": "Bhaktapur District",
+    "kind": "place",
+    "level": "district",
+    "ne_description": true
+  },
+  {
+    "id": "Q1108338",
+    "label": "Lalitpur District",
+    "kind": "place",
+    "level": "district",
+    "ne_description": true
+  },
+  {
+    "id": "Q28438",
+    "label": "Rupandehi District",
+    "kind": "place",
+    "level": "district",
+    "ne_description": true
+  },
+  {
+    "id": "Q29036",
+    "label": "Dhanusha District",
+    "kind": "place",
+    "level": "district",
+    "ne_description": true
+  },
+  {
+    "id": "Q28436",
+    "label": "Kaski District",
+    "kind": "place",
+    "level": "district",
+    "ne_description": true
+  },
+  {
+    "id": "Q28476",
+    "label": "Gorkha District",
+    "kind": "place",
+    "level": "district",
+    "ne_description": true
+  },
+  {
+    "id": "Q28446",
+    "label": "Tanahun District",
+    "kind": "place",
+    "level": "district",
+    "ne_description": true
+  },
+  {
+    "id": "Q28440",
+    "label": "Palpa District",
+    "kind": "place",
+    "level": "district",
+    "ne_description": true
+  },
+  {
+    "id": "Q28157",
+    "label": "Sunsari District",
+    "kind": "place",
+    "level": "district",
+    "ne_description": true
+  },
+  {
+    "id": "Q28589",
+    "label": "Surkhet District",
+    "kind": "place",
+    "level": "district",
+    "ne_description": true
+  },
+  {
+    "id": "Q29016",
+    "label": "Ilam District",
+    "kind": "place",
+    "level": "district",
+    "ne_description": true
+  },
+  {
+    "id": "Q28153",
+    "label": "Kailali District",
+    "kind": "place",
+    "level": "district",
+    "ne_description": true
+  },
+  {
+    "id": "Q28083",
+    "label": "Morang District",
+    "kind": "place",
+    "level": "district",
+    "ne_description": true
+  },
+  {
+    "id": "Q25104008",
+    "label": "Koshi Province",
+    "kind": "place",
+    "level": "province",
+    "date": "P571",
+    "ne_description": true
+  },
+  {
+    "id": "Q25104009",
+    "label": "Madhesh Province",
+    "kind": "place",
+    "level": "province",
+    "date": "P571",
+    "ne_description": true
+  },
+  {
+    "id": "Q25104015",
+    "label": "Bagmati Province",
+    "kind": "place",
+    "level": "province",
+    "date": "P571",
+    "ne_description": true
+  },
+  {
+    "id": "Q25104016",
+    "label": "Gandaki Province",
+    "kind": "place",
+    "level": "province",
+    "date": "P571",
+    "ne_description": true
+  },
+  {
+    "id": "Q25104014",
+    "label": "Lumbini Province",
+    "kind": "place",
+    "level": "province",
+    "date": "P571",
+    "ne_description": true
+  },
+  {
+    "id": "Q25104017",
+    "label": "Karnali Province",
+    "kind": "place",
+    "level": "province",
+    "date": "P571",
+    "ne_description": true
+  },
+  {
+    "id": "Q25104019",
+    "label": "Sudurpashchim Province",
+    "kind": "place",
+    "level": "province",
+    "date": "P571",
+    "aliases": [
+      "Far-Western Province",
+      "Sudur Paschim"
+    ],
+    "ne_description": true
+  },
+  {
+    "id": "Q7144236",
+    "label": "Patan Durbar Square",
+    "kind": "heritage",
+    "plot": true,
+    "aliases": [
+      "पाटन दरवार परिसर",
+      "पाटन दरबार संरक्षित स्मारकक्षेत्र"
+    ]
+  },
+  {
+    "id": "Q6122177",
+    "label": "Basantapur Durbar Square",
+    "kind": "heritage",
+    "plot": true,
+    "display": "Kathmandu Durbar Square",
+    "aliases": [
+      "Hanuman Dhoka Durbar Square"
+    ]
+  },
+  {
+    "id": "Q4900869",
+    "label": "Bhaktapur Durbar Square",
+    "kind": "heritage",
+    "plot": true
+  },
+  {
+    "id": "Q9213",
+    "label": "Lumbini",
+    "kind": "heritage",
+    "plot": true,
+    "ne_description": true
+  },
+  {
+    "id": "Q1513892",
+    "label": "Nyatapola Temple",
+    "kind": "heritage",
+    "plot": true,
+    "aliases": [
+      "Nyatapola"
+    ]
+  },
+  {
+    "id": "Q889902",
+    "label": "Boudhanath",
+    "kind": "heritage",
+    "plot": true,
+    "aliases": [
+      "Boudha",
+      "Bauddhanāth",
+      "Bauddhanath"
+    ]
+  },
+  {
+    "id": "Q12946982",
+    "label": "Swayambhunath",
+    "kind": "heritage",
+    "plot": true,
+    "aliases": [
+      "Swoyambhu",
+      "स्वयम्भूनाथ मन्दिर",
+      "स्वयंभू",
+      "स्वयम्भू"
+    ],
+    "ne_description": true,
+    "excerpt": "holy place and tourist center in Kathmandu, Nepal"
+  },
+  {
+    "id": "Q380384",
+    "label": "Pashupatinath Temple",
+    "kind": "heritage",
+    "plot": true,
+    "aliases": [
+      "Pashupatinath",
+      "पशुपतिनाथ मन्दिर"
+    ],
+    "ne_description": true
+  },
+  {
+    "id": "Q1062150",
+    "label": "Changu Narayan Temple",
+    "kind": "heritage",
+    "plot": true
+  },
+  {
+    "id": "Q3161830",
+    "label": "Janaki Mandir",
+    "kind": "heritage",
+    "plot": true,
+    "aliases": [
+      "Temple of Sita",
+      "Sita Mandir"
+    ],
+    "excerpt": "Hindu temple dedicated to Goddess Sita"
+  },
+  {
+    "id": "Q7016535",
+    "label": "Newa architecture",
+    "kind": "practice",
+    "mentions": [
+      {
+        "predicate": "associated with",
+        "target": "Q837",
+        "language": "en",
+        "match": "Nepal"
+      }
+    ]
+  },
+  {
+    "id": "Q2364784",
+    "label": "Nepali literature",
+    "kind": "practice"
+  },
+  {
+    "id": "Q3634589",
+    "label": "Dhaka topi",
+    "kind": "object",
+    "aliases": [
+      "Nepali topi"
+    ],
+    "ne_description": true
+  },
+  {
+    "id": "Q2510589",
+    "label": "Bhanubhakta Acharya",
+    "kind": "person",
+    "aliases": [
+      "भानुभक्त",
+      "आदिकवि भानुभक्त आचार्य"
+    ],
+    "ne_description": true,
+    "excerpt": "poet of Nepali Language"
+  },
+  {
+    "id": "Q3328735",
+    "label": "music of Nepal",
+    "kind": "music",
+    "aliases": [
+      "Nepalese music",
+      "Nepal music",
+      "music in Nepal"
+    ]
+  },
+  {
+    "id": "Q7016547",
+    "label": "Newar music",
+    "kind": "music",
+    "aliases": [
+      "Newa music",
+      "Newari music",
+      "नेवार संगित"
+    ],
+    "ne_description": true,
+    "mentions": [
+      {
+        "predicate": "associated with",
+        "target": "Q524007",
+        "language": "en",
+        "match": "Newar people"
+      }
+    ]
+  },
+  {
+    "id": "Q6726202",
+    "label": "madal",
+    "kind": "music",
+    "aliases": [
+      "maadal",
+      "māḍal",
+      "mā̃dal",
+      "magaḥkhĩ"
+    ]
+  },
+  {
+    "id": "Q7423131",
+    "label": "Nepalese sarangi",
+    "kind": "music",
+    "aliases": [
+      "sarangi"
+    ]
+  },
+  {
+    "id": "Q7130187",
+    "label": "Pancai baja",
+    "kind": "music",
+    "display": "Panchai baja",
+    "aliases": [
+      "पञ्चे बाजा",
+      "पञ्चेबाजा"
+    ],
+    "ne_description": true
+  },
+  {
+    "id": "Q440856",
+    "label": "dhimay",
+    "kind": "music",
+    "aliases": [
+      "dhimaya",
+      "dhime",
+      "धिमे"
+    ]
+  },
+  {
+    "id": "Q6191226",
+    "label": "Jhyali",
+    "kind": "music"
+  },
+  {
+    "id": "Q34379",
+    "label": "musical instrument",
+    "kind": "music",
+    "excerpt": "device created or adapted to make musical sounds"
+  },
+  {
+    "id": "Q11404",
+    "label": "drum",
+    "kind": "music"
+  },
+  {
+    "id": "Q212892",
+    "label": "Membranophone",
+    "kind": "music"
+  },
+  {
+    "id": "Q1051772",
+    "label": "chordophone",
+    "kind": "music"
+  },
+  {
+    "id": "Q524007",
+    "label": "Newar people",
+    "kind": "community",
+    "aliases": [
+      "Newa people"
+    ],
+    "excerpt": "ethnic group of Nepal"
+  },
+  {
+    "id": "Q1277626",
+    "label": "Tharu people",
+    "kind": "community",
+    "aliases": [
+      "थारु",
+      "थारू"
+    ],
+    "ne_description": true
+  },
+  {
+    "id": "Q1341218",
+    "label": "Gurung people",
+    "kind": "community",
+    "aliases": [
+      "Tamu",
+      "गुरूङ",
+      "गुरुङ"
+    ],
+    "excerpt": "an ethnic group"
+  },
+  {
+    "id": "Q1144444",
+    "label": "Tamang people",
+    "kind": "community",
+    "aliases": [
+      "Tamang",
+      "तामाङ"
+    ],
+    "excerpt": "ethnic group"
+  },
+  {
+    "id": "Q200513",
+    "label": "Sherpa",
+    "kind": "community",
+    "display": "Sherpa people",
+    "aliases": [
+      "शेर्पा"
+    ],
+    "excerpt": "ethnic group"
+  },
+  {
+    "id": "Q33823",
+    "label": "Nepali",
+    "kind": "language",
+    "aliases": [
+      "Nepalese",
+      "Nepali language",
+      "Gorkhali"
+    ],
+    "ne_description": true
+  },
+  {
+    "id": "Q33979",
+    "label": "Newar",
+    "kind": "language",
+    "display": "Nepal Bhasa",
+    "aliases": [
+      "Newāh Bhāy",
+      "Nepal Bhasa language",
+      "Newar language",
+      "Newah Bhaye",
+      "Newari",
+      "Newari language",
+      "नेवारी भाषा",
+      "नेपाल भाषा",
+      "नेवा भाय्"
+    ],
+    "ne_description": true
+  },
+  {
+    "id": "Q36109",
+    "label": "Maithili",
+    "kind": "language",
+    "aliases": [
+      "Maithili language",
+      "मैथिली"
+    ],
+    "ne_description": true
+  },
+  {
+    "id": "Q33268",
+    "label": "Bhojpuri",
+    "kind": "language",
+    "aliases": [
+      "Bhojpuri language",
+      "भोजपुरी"
+    ],
+    "ne_description": true
+  },
+  {
+    "id": "Q56477",
+    "label": "Limbu",
+    "kind": "language",
+    "aliases": [
+      "Limbu language",
+      "लिम्बु भाषा"
+    ],
+    "ne_description": true
+  },
+  {
+    "id": "Q2449073",
+    "label": "Tamang",
+    "kind": "language",
+    "aliases": [
+      "Tamang language"
+    ],
+    "excerpt": "dialect cluster"
+  },
+  {
+    "id": "Q2392342",
+    "label": "Gurung",
+    "kind": "language",
+    "aliases": [
+      "गुरुङ भाषा"
+    ]
+  },
+  {
+    "id": "Q36612",
+    "label": "Sherpa",
+    "kind": "language",
+    "aliases": [
+      "Sherpa language"
+    ]
+  },
+  {
+    "id": "Q34035",
+    "label": "Tharu",
+    "kind": "language",
+    "aliases": [
+      "Tharuic languages",
+      "Tharu languages",
+      "थारु भाषा"
+    ]
+  },
+  {
+    "id": "Q38592",
+    "label": "Devanagari",
+    "kind": "language",
+    "aliases": [
+      "Deva Nagari Lipi",
+      "Nagari",
+      "Devanagari script",
+      "Devnagari",
+      "देवनागरी लिपी"
+    ],
+    "ne_description": true,
+    "excerpt": "writing system"
+  },
+  {
+    "id": "Q2385276",
+    "label": "Ranjana",
+    "kind": "language",
+    "display": "Ranjana script",
+    "aliases": [
+      "Rañjanā script",
+      "Ranjana alphabet",
+      "रंजना लिपि"
+    ],
+    "excerpt": "language script"
+  },
+  {
+    "id": "Q933796",
+    "label": "Limbu script",
+    "kind": "language",
+    "ne_description": true,
+    "excerpt": "language script"
+  },
+  {
+    "id": "Q10379695",
+    "label": "Dashain",
+    "kind": "festival",
+    "aliases": [
+      "Dashai",
+      "Bada Dashai",
+      "Dasai",
+      "Daśãi",
+      "Bijayā Daśamī",
+      "बडादशैँ"
+    ]
+  },
+  {
+    "id": "Q15128500",
+    "label": "Tihar",
+    "kind": "festival",
+    "aliases": [
+      "Deepawali",
+      "Dipavali",
+      "दीपावली",
+      "यमपञ्चक"
+    ]
+  },
+  {
+    "id": "Q301339",
+    "label": "Indra Jatra",
+    "kind": "festival",
+    "aliases": [
+      "Yenyā Punhi"
+    ],
+    "ne_description": true,
+    "mentions": [
+      {
+        "predicate": "observed in",
+        "target": "Q970717",
+        "language": "ne",
+        "match": "काठमाडौँ उपत्यका"
+      }
+    ]
+  },
+  {
+    "id": "Q40887536",
+    "label": "Sā Pāru",
+    "kind": "festival",
+    "display": "Gai Jatra",
+    "aliases": [
+      "Sa: Paru",
+      "गाइजात्रा",
+      "गाईजात्रा"
+    ],
+    "mentions": [
+      {
+        "predicate": "observed in",
+        "target": "Q837",
+        "language": "en",
+        "match": "Nepal"
+      }
+    ]
+  },
+  {
+    "id": "Q10259",
+    "label": "Holii",
+    "kind": "festival",
+    "display": "Holi",
+    "aliases": [
+      "Fagu Purnima",
+      "Festival of Colours",
+      "फागुपुर्णिमा"
+    ]
+  },
+  {
+    "id": "Q2671645",
+    "label": "Chhath Parwa",
+    "kind": "festival",
+    "aliases": [
+      "Chhath",
+      "छठ पर्व",
+      "छठपर्व"
+    ],
+    "ne_description": true,
+    "excerpt": "Indo-Nepalese Hindu festival"
+  },
+  {
+    "id": "Q1347838",
+    "label": "Losar",
+    "kind": "festival",
+    "aliases": [
+      "ह्लोसार"
+    ],
+    "mentions": [
+      {
+        "predicate": "observed by members of",
+        "target": "Q200513",
+        "language": "ne",
+        "match": "शेर्पा"
+      },
+      {
+        "predicate": "observed by members of",
+        "target": "Q1341218",
+        "language": "ne",
+        "match": "गुरुङ"
+      },
+      {
+        "predicate": "observed by members of",
+        "target": "Q1144444",
+        "language": "ne",
+        "match": "तामाङ"
+      }
+    ]
+  },
+  {
+    "id": "Q20704257",
+    "label": "Biska Jatra",
+    "kind": "festival",
+    "aliases": [
+      "Bisket Jatra",
+      "Viskeṭa Jātrā"
+    ]
+  },
+  {
+    "id": "Q16257775",
+    "label": "Maghe Sankranti",
+    "kind": "festival",
+    "aliases": [
+      "Maghi Parwa"
+    ],
+    "mentions": [
+      {
+        "predicate": "associated with",
+        "target": "Q837",
+        "language": "en",
+        "match": "Nepalese"
+      }
+    ]
+  },
+  {
+    "id": "Q19830062",
+    "label": "April 2015 Nepal earthquake",
+    "kind": "event",
+    "date": "P580",
+    "aliases": [
+      "Gorkha earthquake",
+      "2015 Nepal earthquake"
+    ]
+  },
+  {
+    "id": "Q3492593",
+    "label": "1934 Bihar earthquake",
+    "kind": "event",
+    "date": "P585",
+    "aliases": [
+      "1934 Bihar-Nepal earthquake"
+    ]
+  },
+  {
+    "id": "Q2996861",
+    "label": "2006 democracy movement in Nepal",
+    "kind": "event",
+    "date": "P585",
+    "aliases": [
+      "जनआन्दोलन २०६२-६३",
+      "जनआन्दोलन-२",
+      "लोकतान्त्रिक आन्दोलन"
+    ]
+  },
+  {
+    "id": "Q588239",
+    "label": "Tribhuvan University",
+    "kind": "institution",
+    "date": "P571",
+    "plot": true,
+    "ne_description": true
+  },
+  {
+    "id": "Q17013603",
+    "label": "Patan Museum",
+    "kind": "institution",
+    "plot": true,
+    "mentions": [
+      {
+        "predicate": "located in",
+        "target": "Q6647",
+        "language": "en",
+        "match": "Lalitpur"
+      }
+    ]
+  },
+  {
+    "id": "Q2157355",
+    "label": "National Museum of Nepal",
+    "kind": "institution",
+    "date": "P571",
+    "ne_description": true
+  },
+  {
+    "id": "Q6994322",
+    "label": "Nepal Academy",
+    "kind": "institution"
+  },
+  {
+    "id": "Q5164217",
+    "label": "Constitution of Nepal",
+    "kind": "publication",
+    "ne_description": true
+  },
+  {
+    "id": "Q3521460",
+    "label": "The Kathmandu Post",
+    "kind": "publication",
+    "date": "P571"
+  },
+  {
+    "id": "Q5586573",
+    "label": "Gorkhapatra",
+    "kind": "publication",
+    "date": "P571",
+    "ne_description": true
+  },
+  {
+    "id": "Q2407339",
+    "label": "Himal Southasian",
+    "kind": "publication",
+    "date": "P571"
+  },
+  {
+    "id": "Q619789",
+    "label": "Nepal National Library",
+    "kind": "archive",
+    "date": "P571",
+    "aliases": [
+      "National Library of Nepal",
+      "नेपाल राष्ट्रिय पुस्तकालय"
+    ]
+  },
+  {
+    "id": "Q3634140",
+    "label": "Madan Puraskar Pustakalaya",
+    "kind": "archive",
+    "date": "P571",
+    "plot": true
+  }
+]

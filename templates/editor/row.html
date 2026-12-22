@@ -1,0 +1,4 @@
+<div class="actions">
+  <a href="{% url 'proposal' item.pk %}">{{ item.heading }} · {{ item.pk|stringformat:"s"|slice:":8" }}</a>
+  <span class="muted">{{ item.state }} · {{ item.created_at|date:"Y-m-d H:i" }}</span>
+</div>

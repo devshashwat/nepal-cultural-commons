@@ -1,0 +1,12 @@
+{% extends 'base.html' %}{% load commons %}
+{% block title %}{% t 'Media archive' 'मिडिया अभिलेख' %} · Nepal Cultural Commons{% endblock %}
+{% block content %}
+<section class="wrap section">
+<div class="eyebrow adorned">{% t 'Collections' 'सङ्ग्रह' %}</div>
+<h1>{% t 'Media archive' 'मिडिया अभिलेख' %}</h1>
+<p>{% t 'Select an item to see the original source, creator, credit and reuse terms.' 'मूल स्रोत, सर्जक, श्रेय र पुनःप्रयोगका सर्तहरूका लागि सामग्री छान्नुहोस्।' %}</p>
+<form role="search" class="hero-search" method="get">{% icon 'search' %}<input type="search" name="q" value="{{ request.GET.q }}" aria-label="{% t 'Search media' 'मिडिया खोज' %}" placeholder="{% t 'Title, creator or subject' 'शीर्षक, सर्जक वा विषय' %}"><button aria-label="{% t 'Search' 'खोज' %}">{% icon 'arrow-right' %}</button></form>
+<div class="actions"><a href="/media/">{% t 'All media' 'सबै मिडिया' %}</a><a href="?kind=image">{% t 'Images' 'चित्रहरू' %}</a><a href="?kind=audio">{% t 'Audio' 'ध्वनि' %}</a></div>
+<div class="grid">{% for photo in page %}{% include 'media-card.html' %}{% empty %}<a href="/media/">{% t 'No matches. Browse all items.' 'नतिजा भेटिएन। सबै हेर्नुहोस्।' %}</a>{% endfor %}</div>
+{% include 'pagination.html' %}
+</section>{% endblock %}

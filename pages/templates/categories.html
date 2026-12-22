@@ -1,0 +1,11 @@
+{% extends 'base.html' %}{% load commons %}
+{% block title %}{% t 'Categories' 'विधाहरू' %} · Nepal Cultural Commons{% endblock %}
+{% block content %}
+<section class="wrap section">
+<div class="eyebrow adorned">{% t 'The collection' 'सङ्ग्रह' %}</div>
+<h1>{% t 'Explore by category' 'विधाअनुसार अन्वेषण' %}</h1>
+<p>{% t 'Browse the public records in each collection or follow connections across them.' 'हरेक सङ्ग्रहका सार्वजनिक अभिलेख र तिनका सम्बन्धहरू हेर्नुहोस्।' %}</p>
+{% include 'tiles.html' with show_counts=True %}
+
+</section>
+{% endblock %}

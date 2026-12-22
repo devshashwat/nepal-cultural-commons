@@ -1,0 +1,11 @@
+{% extends 'base.html' %}{% load commons %}
+{% block title %}{% t 'Timeline' 'समयरेखा' %} · Nepal Cultural Commons{% endblock %}
+{% block content %}<section class="wrap section">
+<div class="eyebrow adorned">{% t 'Dated records' 'मिति भएका अभिलेख' %}</div>
+<h1>{% t 'Historical timeline' 'ऐतिहासिक समयरेखा' %}</h1>
+<p>{% t 'Dates refer to events, publication launches or the establishment of institutions and administrative units. Select a record to check its source.' 'मितिले घटना, प्रकाशनको सुरुवात वा संस्था र प्रशासनिक एकाइको स्थापना जनाउँछ। स्रोत हेर्न अभिलेख छान्नुहोस्।' %}</p>
+<form class="time-form actions"><label>{% t 'From (CE)' 'देखि (ई.)' %}<input name="from" type="number" value="{{ request.GET.from }}"></label><label>{% t 'To (CE)' 'सम्म (ई.)' %}<input name="to" type="number" value="{{ request.GET.to }}"></label><button class="button">{% t 'Filter' 'छान्नुहोस्' %}</button><a href="/timeline/">{% t 'Reset' 'हटाउनुहोस्' %}</a></form>
+{% regroup rows by year as periods %}
+{% for interval in periods %}<div class="period"><h2>{{ interval.grouper }}</h2><div>{% for e in interval.list %}{% include 'entry.html' %}{% endfor %}</div></div>
+{% empty %}<p>{% t 'No records in this interval.' 'यस अवधिका अभिलेख भेटिएनन्।' %}</p>{% endfor %}</section>
+{% endblock %}

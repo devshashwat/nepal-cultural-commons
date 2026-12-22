@@ -1,0 +1,46 @@
+{% extends 'base.html' %}{% load commons %}
+{% block title %}{% label row %} · Nepal Cultural Commons{% endblock %}
+{% block content %}
+<article class="section wrap record">
+<a class="jump" href="/categories/{{ row.kind }}/">{% icon 'arrow-left' %} {% kind_label row.kind %}</a>
+<div class="record-heading">
+<div class="stack">
+<span class="eyebrow">{{ row.pk }} {% if row.year %} · {{ row.year }}{% endif %}</span>
+<h1>{% label row %}</h1>
+{% if row.name_ne %}<h2 lang="{% t 'ne' 'en' %}">{% t row.name_ne row.name %}</h2>{% endif %}
+<p class="lead" lang="en">{{ row.description }} {% if row.description_url != row.url %}<a href="{{ row.description_url }}">Source {% icon "arrow-up-right" %}</a>{% endif %}</p>
+{% if row.description_ne %}<p lang="ne" class="lead">{{ row.description_ne }} {% if row.description_ne_url != row.url %}<a href="{{ row.description_ne_url }}">स्रोत {% icon "arrow-up-right" %}</a>{% endif %}</p>{% endif %}
+<div><a href="{{ row.url }}">{{ row.source.name }} {% icon 'arrow-up-right' %}</a> · {{ row.license }}
+{% if row.verified_at %}<p class="muted">{% t 'Source checked' 'स्रोत जाँच' %} {{ row.verified_at|date:"Y-m-d" }}</p>{% endif %}</div>
+<div class="actions"><a class="button" href="/graph/{{ row.pk }}/">{% icon 'network' %} {% t 'Explore connections' 'सम्बन्ध हेर्नुहोस्' %}</a>
+</div>
+</div>
+{% with photo=media.0 %}{% if photo and photo.kind == 'image' %}
+<figure><a href="/media/{{ photo.pk }}/"><img src="{{ photo.file }}" alt="{% title photo %}"></a>
+<figcaption class="muted">{{ photo.credit }} · <a href="{{ photo.license_url }}">{{ photo.license }}</a> · <a href="{{ photo.url }}">{% t 'Original' 'मूल' %}</a></figcaption></figure>{% endif %}{% endwith %}
+</div>
+<div class="split">
+<aside class="stack panel">
+<h2>{% t 'Record details' 'अभिलेख विवरण' %}</h2>
+{% if row.community_credit %}<p>{{ row.community_credit }}</p>{% endif %}
+{% if row.tk_label %}<a href="{{ row.tk_label }}">{% t 'Traditional Knowledge label' 'परम्परागत ज्ञानको लेबल' %}</a>{% endif %}
+{% if row.province %}<p>{{ row.municipality }} {{ row.district }} · {{ row.province }}</p>{% endif %}
+{% if row.lat != None %}<a href="/atlas/?q={{ row.name|urlencode }}">{% icon 'map-pin' %} {% t 'View on atlas' 'नक्सामा हेर्नुहोस्' %}</a>{% endif %}
+{% if row.names.all %}<div><h3>{% t 'Other names' 'अन्य नाम' %}</h3>{% for n in row.names.all %}<p>{{ n.value }} {% if n.language != 'und' %}<small>({{ n.language }})</small>{% endif %} {% if n.url %}<a href="{{ n.url }}" aria-label="{% t 'Source for' 'स्रोत' %} {{ n.value }}">{% icon 'arrow-up-right' %}</a>{% endif %}</p>{% endfor %}</div>{% endif %}
+<a href="/downloads/records/{{ row.pk }}.json" download>{% t 'Structured data' 'संरचित तथ्याङ्क' %} {% icon 'arrow-up-right' %}</a>
+
+
+</aside>
+<div class="stack">
+<section><h2>{% t 'Statements & evidence' 'कथन र प्रमाण' %}</h2>
+<p class="muted">{% t 'Each statement reflects its cited source. Views may vary across communities and periods.' 'कथनले उद्धृत स्रोतको दृष्टिकोण देखाउँछ। समुदाय र समयअनुसार मत फरक हुन सक्छ।' %}</p>
+{% for fact in claims %}<div class="fact"><strong>{{ fact.predicate }}</strong><p>{{ fact.value }}</p>{% include 'evidence.html' %}</div>{% endfor %}
+</section>
+<section><h2>{% t 'Related records' 'सम्बन्धित अभिलेख' %}</h2>
+{% for fact in links %}<div class="fact">{% if fact.subject_id == row.pk %}{{ fact.predicate }} → <a href="{{ fact.target.get_absolute_url }}">{% label fact.target %}</a>{% else %}<a href="{{ fact.subject.get_absolute_url }}">{% label fact.subject %}</a> → {{ fact.predicate }} → {% label row %}{% endif %}{% include 'evidence.html' %}</div>{% endfor %}
+</section>
+{% if media %}<h2>{% t 'Media' 'मिडिया' %}</h2><div class="grid">{% for photo in media %}{% include 'media-card.html' %}{% endfor %}</div>{% endif %}
+<details class="panel"><summary>{% t 'Public revision history' 'सार्वजनिक परिवर्तन इतिहास' %}</summary>
+{% for v in history %}<p>{{ v.created_at|date:"Y-m-d" }} · {{ v.summary }} {% if v.url %}<a href="{{ v.url }}">{% t 'Source' 'स्रोत' %}</a>{% endif %}</p>{% endfor %}</details>
+</div></div></article>
+{% endblock %}

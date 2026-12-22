@@ -1,0 +1,242 @@
+{
+  "entities": {
+    "Q6726202": {
+      "id": "Q6726202",
+      "ns": 0,
+      "type": "item",
+      "lastrevid": 2525931532,
+      "modified": "2026-08-02T00:31:04Z",
+      "labels": {
+        "en": {
+          "language": "en",
+          "value": "madal"
+        },
+        "ne": {
+          "language": "ne",
+          "value": "मादल"
+        }
+      },
+      "aliases": {
+        "en": [
+          {
+            "language": "en",
+            "value": "maadal"
+          },
+          {
+            "language": "en",
+            "value": "māḍal"
+          },
+          {
+            "language": "en",
+            "value": "mā̃dal"
+          },
+          {
+            "language": "en",
+            "value": "magaḥkhĩ"
+          }
+        ]
+      },
+      "descriptions": {
+        "en": {
+          "language": "en",
+          "value": "folk instrument from Nepal and India"
+        }
+      },
+      "sitelinks": {},
+      "claims": {
+        "P495": [
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P495",
+              "hash": "f49844dcaee82db28eb3dbdcbf5b9da5ca39854f",
+              "datavalue": {
+                "value": {
+                  "entity-type": "item",
+                  "numeric-id": 837,
+                  "id": "Q837"
+                },
+                "type": "wikibase-entityid"
+              },
+              "datatype": "wikibase-item"
+            },
+            "type": "statement",
+            "id": "Q6726202$d63a8b53-458f-dda1-4105-ad603d9863e8",
+            "rank": "normal"
+          }
+        ]
+      }
+    },
+    "Q837": {
+      "id": "Q837",
+      "ns": 0,
+      "type": "item",
+      "lastrevid": 2585176894,
+      "modified": "2026-12-20T20:56:30Z",
+      "labels": {
+        "en": {
+          "language": "en",
+          "value": "Nepal"
+        },
+        "ne": {
+          "language": "ne",
+          "value": "नेपाल"
+        }
+      },
+      "aliases": {
+        "en": [
+          {
+            "language": "en",
+            "value": "Federal Democratic Republic of Nepal"
+          },
+          {
+            "language": "en",
+            "value": "Nipal"
+          },
+          {
+            "language": "en",
+            "value": "Nekbal"
+          },
+          {
+            "language": "en",
+            "value": "Nehpal"
+          },
+          {
+            "language": "en",
+            "value": "Palpou"
+          },
+          {
+            "language": "en",
+            "value": "Naipala"
+          },
+          {
+            "language": "en",
+            "value": "Naipála"
+          },
+          {
+            "language": "en",
+            "value": "Pa-lo-pou"
+          },
+          {
+            "language": "en",
+            "value": "Pa-le-pou"
+          },
+          {
+            "language": "en",
+            "value": "Pa-eul-pou"
+          },
+          {
+            "language": "en",
+            "value": "Paï-pou"
+          },
+          {
+            "language": "en",
+            "value": "Pai-pou"
+          },
+          {
+            "language": "en",
+            "value": "Balpo"
+          },
+          {
+            "language": "en",
+            "value": "Balbo"
+          },
+          {
+            "language": "en",
+            "value": "Bal-bo"
+          },
+          {
+            "language": "en",
+            "value": "Bal-po'i yul"
+          },
+          {
+            "language": "en",
+            "value": "Bal-yul"
+          },
+          {
+            "language": "en",
+            "value": "Naipál"
+          },
+          {
+            "language": "en",
+            "value": "Necbal"
+          },
+          {
+            "language": "en",
+            "value": "Nei-pal"
+          },
+          {
+            "language": "en",
+            "value": "Népaal"
+          },
+          {
+            "language": "en",
+            "value": "Nepall"
+          },
+          {
+            "language": "en",
+            "value": "Nepaul"
+          },
+          {
+            "language": "en",
+            "value": "Ne-pel"
+          },
+          {
+            "language": "en",
+            "value": "Nercerri"
+          },
+          {
+            "language": "en",
+            "value": "Niepal"
+          },
+          {
+            "language": "en",
+            "value": "Ni-po-lo"
+          },
+          {
+            "language": "en",
+            "value": "Ni-po-louo"
+          },
+          {
+            "language": "en",
+            "value": "Palpa"
+          },
+          {
+            "language": "en",
+            "value": "Balpo-yul"
+          },
+          {
+            "language": "en",
+            "value": "Nekpal"
+          },
+          {
+            "language": "en",
+            "value": "Nepál"
+          },
+          {
+            "language": "en",
+            "value": "Népál"
+          }
+        ],
+        "ne": [
+          {
+            "language": "ne",
+            "value": "सङ्घीय लोकतान्त्रिक गणतन्त्र नेपाल"
+          }
+        ]
+      },
+      "descriptions": {
+        "en": {
+          "language": "en",
+          "value": "country in South Asia"
+        },
+        "ne": {
+          "language": "ne",
+          "value": "दक्षिण एसियामा रहेको एक देश"
+        }
+      },
+      "sitelinks": {},
+      "claims": {}
+    }
+  }
+}

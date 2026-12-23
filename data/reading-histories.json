@@ -1,0 +1,543 @@
+[
+  {
+    "id": "gurung",
+    "title": "Gurung",
+    "ne": "गुरुङ",
+    "aliases": [
+      "Tamu",
+      "तमू",
+      "तमु",
+      "Tamuwan",
+      "Tamu Hyul"
+    ],
+    "region": "Gandaki hills and high valleys",
+    "intro": "An oral history follows herders from Mustang into the Gandaki hills. Later journeys carried songs between villages and across borders.",
+    "origins": "Gurung people also call themselves Tamu. Tamuwan, or Tamu Hyul, names a homeland that includes the high valleys of Manang and Mustang and the hills of Lamjung, Kaski and neighbouring districts. [1]\n\nOne oral account describes two stages of settlement. Ancestors arriving from the north lived in the high country around Mustang, where they hunted and kept animals. Later generations moved towards the hills between the Trishuli and Kali Gandaki as farming became more important. The account preserves a sequence of journeys without giving a secure date for the first settlement. [1]",
+    "timeline": [
+      {
+        "date": "18th century",
+        "text": "Gurung soldiers served in the Gorkha army. The national foundation connects some Gurung settlements in eastern Nepal with the expansion of Prithvi Narayan Shah’s kingdom.",
+        "sources": [
+          1
+        ]
+      },
+      {
+        "date": "1914–1918 and 1939–1945",
+        "text": "Performers later told John Hitchcock how Gurung and Magar soldiers in the British Indian Army taught each other songs from Krishna Charitra during the two world wars.",
+        "sources": [
+          2
+        ]
+      },
+      {
+        "date": "1997–2002",
+        "text": "During Nepal’s Ninth Plan, educators prepared primary course books in Gurung and used them in informal classes.",
+        "sources": [
+          3
+        ]
+      },
+      {
+        "date": "2021",
+        "text": "The census placed more than half of Nepal’s Gurung population in the traditional homeland. Other families lived in eastern settlements and in cities including Kathmandu and Butwal.",
+        "sources": [
+          1
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "National Foundation for Development of Indigenous Nationalities · गुरुङ",
+        "url": "https://nfdin.gov.np/pages/gurung/"
+      },
+      {
+        "label": "Anna Stirr, Music and Dances from Central Nepal (2026), p. 12 and note 13",
+        "url": "books/subi-shah/?scan=25"
+      },
+      {
+        "label": "Kamal Maden, Ramjee Kongren and Tanka Maya Limbu, Documentation of Indigenous Knowledge (2009), p. 14",
+        "url": "books/kirat/?scan=23"
+      }
+    ]
+  },
+  {
+    "id": "magar",
+    "title": "Magar",
+    "ne": "मगर",
+    "aliases": [
+      "मगरात",
+      "Magarat",
+      "Kham Magar",
+      "Kaike Magar",
+      "Magar Dhut"
+    ],
+    "region": "Rapti and Gandaki hills, Dolpa",
+    "intro": "The Kali Gandaki helps locate two historic Magar regions. A third strand of the story leads north to Dolpa.",
+    "origins": "Accounts of Magar beginnings differ. One tradition calls ancestors from the direction of the Himalaya during clan worship. The Nepal Magar Association places the community’s beginnings within present-day Nepal. The direction of a ritual invocation alone cannot establish a migration route. [1]\n\nRegional histories give a more detailed picture. The national foundation links Palpa and neighbouring districts to Bara Magarat, and Rolpa and Rukum to Athara Magarat. It also identifies Kaike Magar communities in Dolpa. These distinctions matter when reading a study of a single village. [1][2]",
+    "timeline": [
+      {
+        "date": "Early history of Tansen",
+        "text": "Nepal’s submission to UNESCO traces Tansen’s early history to Bara Magarat, twelve territories under Magar rulers. The hillside town later attracted Newar merchants and craftspeople.",
+        "sources": [
+          3
+        ]
+      },
+      {
+        "date": "1914–1918 and 1939–1945",
+        "text": "Magar and Gurung soldiers exchanged Krishna Charitra songs during wartime service, according to performers interviewed by John Hitchcock.",
+        "sources": [
+          4
+        ]
+      },
+      {
+        "date": "1981",
+        "text": "In a study of women in Thabang, Augusta Molnar distinguished local Kham speakers from Magar people who spoke what she called Magarkura.",
+        "sources": [
+          2
+        ]
+      },
+      {
+        "date": "2021 census",
+        "text": "A table in the national report on religion lists Magar Kham and Magar Dhut separately. The table groups people by religion and cannot give a complete count of Magar speakers.",
+        "sources": [
+          5
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "National Foundation for Development of Indigenous Nationalities · मगर",
+        "url": "https://nfdin.gov.np/pages/magar/"
+      },
+      {
+        "label": "Augusta Molnar, The Kham Magar Women of Thabang (1981), p. 11",
+        "url": "books/kham-magar/?scan=50"
+      },
+      {
+        "label": "Nepal’s UNESCO tentative list · Tansen",
+        "url": "https://whc.unesco.org/en/tentativelists/5262/"
+      },
+      {
+        "label": "Anna Stirr, Music and Dances from Central Nepal (2026), p. 12 and note 13",
+        "url": "books/subi-shah/?scan=25"
+      },
+      {
+        "label": "Janak Rai and Uddhav Sigdel, Religions in Nepal (2025), table 5.14, p. 74",
+        "url": "books/religions-census/?scan=113"
+      }
+    ]
+  },
+  {
+    "id": "limbu",
+    "title": "Limbu",
+    "ne": "लिम्बु",
+    "aliases": [
+      "Yakthung",
+      "Yakthungba",
+      "Yakthungma",
+      "याक्थुङ",
+      "Limbuwan",
+      "लिम्बुवान"
+    ],
+    "region": "Limbuwan, eastern Nepal",
+    "intro": "The names Yakthung and Limbu appear in different settings, from family conversations to royal documents about land.",
+    "origins": "Yakthung Laje is a name for the homeland also known as Limbuwan or Pallo Kirat. Accounts in the Mundhum, an oral tradition, describe it through rivers and neighbouring lands. Taplejung, Panchthar and Tehrathum are among its centres in eastern Nepal. [1]\n\nNawa Raj Subba remembers hearing Yakthung within the community and encountering Limbu and Kirat more often in writing. Researchers record Yakthungba for a man and Yakthungma for a woman. They disagree about how the names arose. Oral accounts can preserve a family’s links to particular places even where the order of generations remains uncertain. [2][3][4]",
+    "timeline": [
+      {
+        "date": "Before Gorkha rule",
+        "text": "A history of the “ten lands” describes local chiefs governing territories including Phedap, Athrai and Panchthar.",
+        "sources": [
+          3
+        ]
+      },
+      {
+        "date": "1774",
+        "text": "Prithvi Narayan Shah used the name Limbu in royal records during the incorporation of the eastern territories. A royal seal gave local leaders authority to administer land.",
+        "sources": [
+          5,
+          3
+        ]
+      },
+      {
+        "date": "1975",
+        "text": "Researchers reported that kipat, a form of land tenure tied to kinship, still operated in Limbuwan alongside the state’s raikar system.",
+        "sources": [
+          6
+        ]
+      },
+      {
+        "date": "2023",
+        "text": "Subba published his study of the Phyang Samba lineage. He described the work of Phedangba and Samba ritual specialists and examined how far oral accounts could take a genealogist.",
+        "sources": [
+          4
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "National Foundation for Development of Indigenous Nationalities · लिम्बु",
+        "url": "https://nfdin.gov.np/pages/limbu/"
+      },
+      {
+        "label": "Nawa Raj Subba, Kirat Limbu Culture (2023), §1.12, p. 102",
+        "url": "books/kirat-limbu/?scan=120"
+      },
+      {
+        "label": "Maden, Kongren and Limbu, Documentation of Indigenous Knowledge (2009), p. 51",
+        "url": "books/kirat/?scan=60"
+      },
+      {
+        "label": "Nawa Raj Subba, Kirat Limbu Culture (2023), p. 392",
+        "url": "books/kirat-limbu/?scan=410"
+      },
+      {
+        "label": "Maden, Kongren and Limbu, Documentation of Indigenous Knowledge (2009), p. 50",
+        "url": "books/kirat/?scan=59"
+      },
+      {
+        "label": "Maden, Kongren and Limbu, Documentation of Indigenous Knowledge (2009), p. 52",
+        "url": "books/kirat/?scan=61"
+      }
+    ]
+  },
+  {
+    "id": "newar",
+    "title": "Newar",
+    "ne": "नेवार",
+    "aliases": [
+      "Newa",
+      "नेवाः",
+      "Newah",
+      "Nepal Bhasa",
+      "नेपाल भाषा"
+    ],
+    "region": "Kathmandu Valley",
+    "intro": "Bhaktapur’s changing names, Patan’s chariot stops and Kathmandu’s neighbourhood associations offer three ways into Newar history.",
+    "origins": "The Kathmandu Valley was once itself widely known as Nepal. Robert Levy and Kedar Raj Rajopadhyaya trace Newar life through the valley’s settlements and kingdoms. The valley remained a centre of Newar life as traders and their families established homes in other towns. [1]\n\nIn Bhaktapur, the names of the city offer clues to earlier settlement. Linguist Kamal Malla connects the Newar name Khopa with an older place name referring to a river and a field. Chronicles describing a royal foundation also have to account for the settlements already there. A king’s building programme gives us only one chapter of the city’s history. [2]",
+    "timeline": [
+      {
+        "date": "1134",
+        "text": "The name Bhaktagrama appears in the record. Earlier names for the settlement survive in chronicles and inscriptions.",
+        "sources": [
+          2
+        ]
+      },
+      {
+        "date": "Early 16th century",
+        "text": "Bhaktapur’s histories place the introduction of the Nine Durgas dance cycle in this period.",
+        "sources": [
+          3
+        ]
+      },
+      {
+        "date": "1768–1769",
+        "text": "Prithvi Narayan Shah and his allies conquered the valley’s Newar kingdoms, bringing them into the expanding Gorkha state.",
+        "sources": [
+          1
+        ]
+      },
+      {
+        "date": "1880",
+        "text": "Henry Oldfield’s published account of Patan describes three stops on the chariot route. Each brought together a different group for a feast before a meal for everyone.",
+        "sources": [
+          4
+        ]
+      },
+      {
+        "date": "1997",
+        "text": "Juhee Suwal described how members of a funeral association in Kathmandu took turns notifying families and arranging for people to carry the bier.",
+        "sources": [
+          5
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Robert I. Levy with Kedar Raj Rajopadhyaya, Mesocosm (1990), p. 34",
+        "url": "https://publishing.cdlib.org/ucpressebooks/public/book/mesocosm-hinduism-and-the-organization-of-a-traditional-newar-city-in-nepal.html#JD_Page_34"
+      },
+      {
+        "label": "Levy with Rajopadhyaya, Mesocosm, p. 40",
+        "url": "https://publishing.cdlib.org/ucpressebooks/public/book/mesocosm-hinduism-and-the-organization-of-a-traditional-newar-city-in-nepal.html#JD_Page_40"
+      },
+      {
+        "label": "Levy with Rajopadhyaya, Mesocosm, p. 46",
+        "url": "https://publishing.cdlib.org/ucpressebooks/public/book/mesocosm-hinduism-and-the-organization-of-a-traditional-newar-city-in-nepal.html#JD_Page_46"
+      },
+      {
+        "label": "Henry Ambrose Oldfield, Sketches from Nipal, vol. II (1880), p. 333",
+        "url": "books/oldfield-2/?scan=363"
+      },
+      {
+        "label": "Juhee Suwal, Journal of Newar Studies 1 (1997), p. 6",
+        "url": "books/newah-01/?scan=11"
+      }
+    ]
+  },
+  {
+    "id": "tamang",
+    "title": "Tamang",
+    "ne": "तामाङ",
+    "aliases": [
+      "तामाङ",
+      "Tamsaling",
+      "ताम्सालिङ",
+      "Tamang Selo"
+    ],
+    "region": "Hills around the Kathmandu Valley",
+    "intro": "The Trishuli River runs through Tamang language history. Schools in Rasuwa offer a closer look at how children learned in their own language.",
+    "origins": "Tamsaling names a broad area of Tamang settlement in the hills around the Kathmandu Valley, including parts of Dhading, Rasuwa, Nuwakot, Makwanpur and Kavrepalanchok. The Trishuli River provides a rough dividing line between western and eastern varieties of Tamang. [1]\n\nOne oral tradition tells of riders who crossed the Himalaya during the expansion of the Tibetan ruler Songtsen Gampo’s kingdom and stayed in the hills. The national foundation records several competing accounts of Tamang beginnings. The story of the riders gives one explanation of the name, but it cannot date the arrival of all Tamang families. [1]",
+    "timeline": [
+      {
+        "date": "1991",
+        "text": "In Nepal’s census, about 86 percent of Tamang respondents identified as Buddhist. A single census category leaves out the distinct roles of lamas and bombo ritual specialists in community life.",
+        "sources": [
+          1
+        ]
+      },
+      {
+        "date": "1997–2002",
+        "text": "Educators prepared primary course books in Tamang during Nepal’s Ninth Plan. Teachers used the books in informal classes.",
+        "sources": [
+          2
+        ]
+      },
+      {
+        "date": "2009",
+        "text": "Two schools in Rasuwa used Tamang in a multilingual education pilot. Uma Pradhan identifies the schools in a note drawing on UNESCO’s list.",
+        "sources": [
+          3
+        ]
+      },
+      {
+        "date": "2021",
+        "text": "The census counted about three quarters of Nepal’s Tamang population in Bagmati Province, which includes the hill districts around the valley.",
+        "sources": [
+          1
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "National Foundation for Development of Indigenous Nationalities · तामाङ",
+        "url": "https://nfdin.gov.np/pages/tamang/"
+      },
+      {
+        "label": "Kamal Maden, Ramjee Kongren and Tanka Maya Limbu, Documentation of Indigenous Knowledge (2009), p. 14",
+        "url": "books/kirat/?scan=23"
+      },
+      {
+        "label": "Uma Pradhan, The Politics of Language Contact in the Himalaya (2019), p. 82, note 5",
+        "url": "books/language-contact/?scan=97"
+      }
+    ]
+  },
+  {
+    "id": "tharu",
+    "title": "Tharu",
+    "ne": "थारू",
+    "aliases": [
+      "थारु",
+      "Dangaura Tharu",
+      "Chitwania Tharu",
+      "Tharuhat"
+    ],
+    "region": "Terai plains and inner valleys",
+    "intro": "In the Terai, Tharu histories take different forms in the forests of Chitwan, the homes of Sukhrwar and the classrooms of a multilingual school.",
+    "origins": "Tharu communities have deep roots in the Terai and the valleys inland from the plains. Local histories and languages differ across this broad region. The national foundation names Dangaura, Chitwania and Morangiya among the regional groups. [1]\n\nOne account locates the community’s beginnings in Kapilvastu. Another draws attention to Dang and stories of the ruler Dangisharan. The Tharu Kalyankarini Sabha stresses the long presence of Tharu people in Nepal. Similarities between the words Tharu and Thar have sometimes inspired accounts of a journey from the desert, but the names alone give no evidence for that journey. [1]",
+    "timeline": [
+      {
+        "date": "1973",
+        "text": "Nepal established Chitwan National Park in a region where Tharu communities had long relied on forest resources. Park rules changed the terms on which residents could use the forest.",
+        "sources": [
+          2
+        ]
+      },
+      {
+        "date": "1981",
+        "text": "Drone Rajaure’s study of Sukhrwar recorded how households built a two-sided thatched roof. Taller poles along the centre of the house supported its ridge.",
+        "sources": [
+          3
+        ]
+      },
+      {
+        "date": "1997–2002",
+        "text": "A review of Nepal’s Ninth Plan lists primary school books in Tharu without specifying which variety the writers used.",
+        "sources": [
+          4
+        ]
+      },
+      {
+        "date": "2019",
+        "text": "Uma Pradhan’s account of Jana Kalyan Higher Secondary School supplies a local example. Teachers used Dangaura Tharu in grades one to three and the school prepared books in Tharu, Awadhi and Nepali.",
+        "sources": [
+          5
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "National Foundation for Development of Indigenous Nationalities · थारू",
+        "url": "https://nfdin.gov.np/pages/tharu/"
+      },
+      {
+        "label": "UNESCO World Heritage Centre · Chitwan National Park",
+        "url": "https://whc.unesco.org/en/list/284/"
+      },
+      {
+        "label": "Drone Rajaure, The Tharu Women of Sukhrwar (1981), p. 12",
+        "url": "books/tharu/?scan=49"
+      },
+      {
+        "label": "Kamal Maden, Ramjee Kongren and Tanka Maya Limbu, Documentation of Indigenous Knowledge (2009), p. 14",
+        "url": "books/kirat/?scan=23"
+      },
+      {
+        "label": "Uma Pradhan, The Politics of Language Contact in the Himalaya (2019), chapter 3, p. 79",
+        "url": "books/language-contact/?scan=94"
+      }
+    ]
+  },
+  {
+    "id": "sherpa",
+    "title": "Sherpa",
+    "ne": "शेर्पा",
+    "aliases": [
+      "शेर्पा",
+      "Khumbu",
+      "Solu-Khumbu"
+    ],
+    "region": "Solu and Khumbu, eastern Himalaya",
+    "intro": "Clan histories, a tax count and the movement of salt and grain reveal how families made a living in Khumbu long before the first ascent of Everest.",
+    "origins": "Sherpa clan histories and oral traditions tell of ancestors who travelled from eastern Tibet into what is now Nepal. Researchers have placed this journey around the 16th century. The date comes from a reconstruction of remembered generations. Other families crossed the mountains in later centuries. [1][2]\n\nThe upper Dudh Koshi and Sun Koshi valleys form part of a much wider geography of Sherpa settlement. Residents used mountain routes to trade salt and grain, and Namche became a place to store supplies between journeys. [3][4]",
+    "timeline": [
+      {
+        "date": "1836",
+        "text": "Tax records counted at least 169 households in Khumbu. Stanley Stevens points out that families without taxable land could be missing from that count.",
+        "sources": [
+          2
+        ]
+      },
+      {
+        "date": "1952",
+        "text": "H. W. Tilman published an account of meeting three Sherpa men carrying salt to Phedi. They delivered their loads and returned that evening to join his expedition.",
+        "sources": [
+          5
+        ]
+      },
+      {
+        "date": "29 May 1953",
+        "text": "Tenzing Norgay and Edmund Hillary made the first confirmed ascent of Everest. Norgay had already taken part in six expeditions to the mountain.",
+        "sources": [
+          6
+        ]
+      },
+      {
+        "date": "1976",
+        "text": "Nepal established Sagarmatha National Park around villages and routes used by Sherpa residents. The park had to protect a landscape that was also home to farming and trading households.",
+        "sources": [
+          7
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Stanley F. Stevens, Claiming the High Ground (1993), introduction, note 8",
+        "url": "https://publishing.cdlib.org/ucpressebooks/public/book/claiming-the-high-ground-sherpas-subsistence-and-environmental-change-in-the-highest-himalaya.html#nsd0e97"
+      },
+      {
+        "label": "Stevens, Claiming the High Ground, p. 41",
+        "url": "https://publishing.cdlib.org/ucpressebooks/public/book/claiming-the-high-ground-sherpas-subsistence-and-environmental-change-in-the-highest-himalaya.html#JD_Page_41"
+      },
+      {
+        "label": "National Foundation for Development of Indigenous Nationalities · शेर्पा",
+        "url": "https://nfdin.gov.np/pages/sherpa/"
+      },
+      {
+        "label": "Charles Stonor, The Sherpa and the Snowman (1955), p. 83",
+        "url": "books/sherpa/?scan=113"
+      },
+      {
+        "label": "H. W. Tilman, Nepal Himalaya (1952), p. 219",
+        "url": "books/himalaya/?scan=258"
+      },
+      {
+        "label": "Encyclopaedia Britannica · Tenzing Norgay",
+        "url": "https://www.britannica.com/biography/Tenzing-Norgay"
+      },
+      {
+        "label": "UNESCO World Heritage Centre · Sagarmatha National Park",
+        "url": "https://whc.unesco.org/en/list/120/"
+      }
+    ]
+  },
+  {
+    "id": "rai",
+    "title": "Rai",
+    "ne": "राई",
+    "aliases": [
+      "Khambu",
+      "Khambuwan",
+      "Majh Kirat",
+      "खम्बुवान",
+      "Kirat Rai"
+    ],
+    "region": "Dudh Koshi to Arun river basins",
+    "intro": "Rai was once a title for local leaders. Today it connects communities whose languages include Bantawa, Chamling, Thulung and Puma.",
+    "origins": "Accounts of Rai beginnings differ, but many locate a homeland in Majh Kirat, also called Khambuwan. Its heartland lies across the river basins from the Dudh Koshi to the Arun, including parts of Khotang, Bhojpur, Okhaldhunga and Solukhumbu. [1]\n\nDuring the expansion of Gorkha, officials used Rai as a title for headmen who dealt with the state on behalf of local people. That administrative history explains one use of the word. The languages and histories of the communities that use the name today reach beyond the history of the office. [2][3]",
+    "timeline": [
+      {
+        "date": "Gorkha expansion",
+        "text": "Headmen in Majh Kirat received the title Rai. In neighbouring Pallo Kirat, officials usually used the title Subba for a comparable role.",
+        "sources": [
+          2
+        ]
+      },
+      {
+        "date": "1997–2002",
+        "text": "The primary course books prepared under Nepal’s Ninth Plan included separate materials in Bantawa Rai and Kulung Rai.",
+        "sources": [
+          4
+        ]
+      },
+      {
+        "date": "2003",
+        "text": "The Thulung edition of Bear Encounter credits Sharada Rai and Tara Rai with helping translate the story and test its spelling in villages.",
+        "sources": [
+          5
+        ]
+      },
+      {
+        "date": "2009",
+        "text": "Birgit Jänen mapped the main areas where people spoke Puma and Chintang. Speakers of Bantawa and Chamling also lived in the wider area around the Puma settlements.",
+        "sources": [
+          6
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "National Foundation for Development of Indigenous Nationalities · राई",
+        "url": "https://nfdin.gov.np/pages/rai/"
+      },
+      {
+        "label": "Maden, Kongren and Limbu, Documentation of Indigenous Knowledge (2009), p. 56",
+        "url": "books/kirat/?scan=65"
+      },
+      {
+        "label": "Mark Turin, Linguistic Diversity and the Preservation of Endangered Languages (2007), p. 28",
+        "url": "books/language-diversity/?scan=37"
+      },
+      {
+        "label": "Kamal Maden, Ramjee Kongren and Tanka Maya Limbu, Documentation of Indigenous Knowledge (2009), p. 14",
+        "url": "books/kirat/?scan=23"
+      },
+      {
+        "label": "H. J. Jung, credits for Bear Encounter in Thulung (2003)",
+        "url": "books/pipal-bear-encounter-thulung/?scan=2"
+      },
+      {
+        "label": "Birgit Jänen, Ditransitives in Puma (2009), p. 6, figure 1",
+        "url": "books/puma/?scan=16"
+      }
+    ]
+  }
+]

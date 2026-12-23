@@ -1,0 +1,2003 @@
+{
+  "source": {
+    "label": "National Statistics Office · 2021 Table 1, province and district worksheet (XLSX)",
+    "url": "https://censusresults.nsonepal.gov.np/files/caste/Cast_Ethinicity_NPHC_2021.xlsx"
+  },
+  "provinces": [
+    "Koshi",
+    "Madhesh",
+    "Bagmati",
+    "Gandaki",
+    "Lumbini",
+    "Karnali",
+    "Sudurpashchim"
+  ],
+  "counts": {
+    "Kshetri": [
+      744076,
+      98002,
+      1064756,
+      323959,
+      729358,
+      711889,
+      1124955
+    ],
+    "Brahman - Hill": [
+      573167,
+      80387,
+      1091480,
+      492640,
+      577110,
+      135617,
+      341972
+    ],
+    "Magar": [
+      196618,
+      65142,
+      312409,
+      464310,
+      746154,
+      176068,
+      52797
+    ],
+    "Tharu": [
+      209519,
+      301038,
+      110284,
+      47619,
+      732069,
+      8773,
+      397822
+    ],
+    "Tamang": [
+      228838,
+      122194,
+      1216517,
+      50349,
+      7839,
+      4348,
+      9781
+    ],
+    "Bishwokarma": [
+      167038,
+      28344,
+      168161,
+      229857,
+      311282,
+      273962,
+      291366
+    ],
+    "Musalman": [
+      202386,
+      792776,
+      32886,
+      18347,
+      365137,
+      3203,
+      3942
+    ],
+    "Newa: (Newar)": [
+      178405,
+      37356,
+      952460,
+      101450,
+      62599,
+      4544,
+      4549
+    ],
+    "Yadav": [
+      70289,
+      926508,
+      19627,
+      1466,
+      209481,
+      213,
+      997
+    ],
+    "Rai": [
+      506422,
+      10210,
+      112364,
+      7599,
+      2628,
+      534,
+      917
+    ],
+    "Pariyar": [
+      91927,
+      9677,
+      94520,
+      101521,
+      98573,
+      68465,
+      101249
+    ],
+    "Gurung": [
+      63370,
+      3049,
+      140782,
+      272270,
+      47494,
+      12546,
+      4279
+    ],
+    "Thakuri": [
+      8271,
+      10006,
+      50461,
+      41880,
+      75375,
+      177179,
+      131298
+    ],
+    "Mijar": [
+      48757,
+      5971,
+      84610,
+      112991,
+      76223,
+      47884,
+      75793
+    ],
+    "Teli": [
+      45833,
+      324705,
+      11186,
+      962,
+      48191,
+      98,
+      372
+    ],
+    "Yakthung/Limbu": [
+      387515,
+      528,
+      23893,
+      1493,
+      642,
+      221,
+      412
+    ],
+    "Chamar/Harijan/Ram": [
+      14011,
+      269396,
+      1968,
+      null,
+      107581,
+      null,
+      299
+    ],
+    "Koiri/Kushwaha": [
+      42150,
+      276155,
+      5052,
+      485,
+      31700,
+      52,
+      113
+    ],
+    "Kurmi": [
+      5271,
+      180581,
+      2566,
+      497,
+      88727,
+      49,
+      95
+    ],
+    "Musahar": [
+      74911,
+      179153,
+      3234,
+      1028,
+      6603,
+      35,
+      10
+    ],
+    "Dhanuk": [
+      31052,
+      217096,
+      2703,
+      181,
+      264,
+      32,
+      777
+    ],
+    "Dusadh/Pasawan/Pasi": [
+      14424,
+      176190,
+      1684,
+      233,
+      58319,
+      51,
+      76
+    ],
+    "Brahman - Tarai": [
+      23718,
+      101093,
+      23246,
+      5451,
+      62094,
+      320,
+      1852
+    ],
+    "Mallaha": [
+      24237,
+      141638,
+      1798,
+      417,
+      38637,
+      189,
+      90
+    ],
+    "Sanyasi/Dasnami": [
+      34437,
+      19714,
+      40573,
+      13640,
+      45184,
+      21882,
+      23419
+    ],
+    "Kewat": [
+      26749,
+      92346,
+      787,
+      207,
+      64121,
+      29,
+      59
+    ],
+    "Kanu": [
+      931,
+      139088,
+      3715,
+      465,
+      8607,
+      34,
+      28
+    ],
+    "Hajam/Thakur": [
+      15447,
+      88804,
+      7238,
+      901,
+      23407,
+      250,
+      440
+    ],
+    "Kalwar": [
+      7777,
+      101860,
+      8399,
+      1004,
+      15795,
+      17,
+      62
+    ],
+    "Rajbansi": [
+      127985,
+      1016,
+      1878,
+      277,
+      901,
+      99,
+      408
+    ],
+    "Sherpa": [
+      70348,
+      243,
+      58119,
+      1253,
+      431,
+      116,
+      127
+    ],
+    "Kumal": [
+      6920,
+      5486,
+      22213,
+      40497,
+      49971,
+      2301,
+      2314
+    ],
+    "Tatma/Tatwa": [
+      6666,
+      117507,
+      1082,
+      176,
+      478,
+      38,
+      71
+    ],
+    "Khatwe": [
+      10736,
+      112521,
+      482,
+      111,
+      162,
+      19,
+      31
+    ],
+    "Gharti/Bhujel": [
+      37703,
+      6685,
+      34704,
+      28751,
+      9737,
+      1694,
+      971
+    ],
+    "Majhi": [
+      29850,
+      29599,
+      41671,
+      4188,
+      2960,
+      1700,
+      1384
+    ],
+    "Nuniya": [
+      13726,
+      72976,
+      717,
+      199,
+      19789,
+      23,
+      1293
+    ],
+    "Sundi": [
+      12173,
+      89896,
+      4353,
+      93,
+      748,
+      null,
+      108
+    ],
+    "Dhobi": [
+      2665,
+      62577,
+      1119,
+      194,
+      34340,
+      18,
+      176
+    ],
+    "Lohar": [
+      3821,
+      66626,
+      2098,
+      null,
+      15849,
+      null,
+      12286
+    ],
+    "Bin": [
+      3528,
+      89482,
+      804,
+      313,
+      2811,
+      null,
+      33
+    ],
+    "Kumhar": [
+      5104,
+      72454,
+      759,
+      null,
+      17407,
+      null,
+      null
+    ],
+    "Sonar": [
+      7286,
+      62183,
+      5602,
+      2151,
+      10943,
+      1749,
+      3466
+    ],
+    "Chepang/Praja": [
+      98,
+      362,
+      77914,
+      5617,
+      349,
+      null,
+      16
+    ],
+    "Ranatharu": [
+      51,
+      158,
+      354,
+      137,
+      183,
+      126,
+      82299
+    ],
+    "Danuwar": [
+      16900,
+      33125,
+      32562,
+      103,
+      67,
+      14,
+      13
+    ],
+    "Sunuwar": [
+      21649,
+      2661,
+      34527,
+      5233,
+      9689,
+      3399,
+      1752
+    ],
+    "Haluwai": [
+      21265,
+      45444,
+      1537,
+      143,
+      3261,
+      46,
+      100
+    ],
+    "Baraee": [
+      3125,
+      47099,
+      1060,
+      192,
+      16481,
+      null,
+      46
+    ],
+    "Bantar/Sardar": [
+      39662,
+      21686,
+      339,
+      null,
+      null,
+      null,
+      null
+    ],
+    "Kahar": [
+      1653,
+      12015,
+      323,
+      145,
+      45723,
+      null,
+      20
+    ],
+    "Santhal": [
+      56477,
+      145,
+      429,
+      107,
+      125,
+      11,
+      16
+    ],
+    "Baniyan": [
+      6022,
+      16991,
+      2261,
+      414,
+      27641,
+      21,
+      305
+    ],
+    "Kathabaniyan": [
+      3956,
+      33029,
+      2151,
+      560,
+      12442,
+      141,
+      187
+    ],
+    "Badhaee/Badhee": [
+      6977,
+      30211,
+      934,
+      122,
+      14076,
+      28,
+      89
+    ],
+    "Oraon/Kudukh": [
+      36004,
+      6953,
+      251,
+      21,
+      3349,
+      17,
+      245
+    ],
+    "Rajput": [
+      4567,
+      33455,
+      2300,
+      174,
+      5956,
+      null,
+      122
+    ],
+    "Amat": [
+      13900,
+      31999,
+      352,
+      97,
+      120,
+      null,
+      null
+    ],
+    "Gangai": [
+      41226,
+      50,
+      113,
+      null,
+      20,
+      29,
+      null
+    ],
+    "Lodh": [
+      20,
+      76,
+      69,
+      53,
+      39605,
+      null,
+      44
+    ],
+    "Gaderi/Bhediyar": [
+      3758,
+      16714,
+      211,
+      null,
+      14741,
+      43,
+      21
+    ],
+    "Ghale": [
+      2233,
+      368,
+      21632,
+      10722,
+      254,
+      193,
+      32
+    ],
+    "Marwadi": [
+      14050,
+      7408,
+      9679,
+      171,
+      2206,
+      null,
+      285
+    ],
+    "Kayastha": [
+      5510,
+      21109,
+      3145,
+      147,
+      3371,
+      null,
+      215
+    ],
+    "Kulung": [
+      32180,
+      null,
+      1107,
+      88,
+      null,
+      null,
+      null
+    ],
+    "Thami": [
+      2359,
+      537,
+      29407,
+      82,
+      37,
+      286,
+      35
+    ],
+    "Bhumihar": [
+      288,
+      30769,
+      911,
+      42,
+      146,
+      null,
+      41
+    ],
+    "Rajbhar": [
+      3510,
+      4689,
+      87,
+      39,
+      20903,
+      null,
+      10
+    ],
+    "Rauniyar": [
+      4520,
+      20431,
+      1900,
+      184,
+      223,
+      null,
+      null
+    ],
+    "Dhimal": [
+      24435,
+      105,
+      928,
+      82,
+      61,
+      25,
+      null
+    ],
+    "Khawas": [
+      18924,
+      232,
+      619,
+      1268,
+      1457,
+      26,
+      25
+    ],
+    "Tajpuriya": [
+      20605,
+      26,
+      337,
+      null,
+      10,
+      null,
+      null
+    ],
+    "Kori": [
+      424,
+      1102,
+      249,
+      69,
+      18623,
+      144,
+      59
+    ],
+    "Dom": [
+      4775,
+      14060,
+      375,
+      null,
+      691,
+      null,
+      null
+    ],
+    "Mali": [
+      1162,
+      13974,
+      431,
+      100,
+      3548,
+      52,
+      338
+    ],
+    "Darai": [
+      99,
+      72,
+      10311,
+      7581,
+      577,
+      31,
+      24
+    ],
+    "Yakkha": [
+      16451,
+      90,
+      682,
+      39,
+      182,
+      null,
+      10
+    ],
+    "Bhote": [
+      4786,
+      72,
+      2632,
+      741,
+      72,
+      6055,
+      1460
+    ],
+    "Bantawa": [
+      14985,
+      null,
+      647,
+      47,
+      28,
+      null,
+      null
+    ],
+    "Rajdhob": [
+      1037,
+      13674,
+      341,
+      47,
+      200,
+      63,
+      29
+    ],
+    "Dhunia": [
+      512,
+      7698,
+      154,
+      21,
+      6616,
+      13,
+      19
+    ],
+    "Pahari": [
+      303,
+      803,
+      13504,
+      96,
+      74,
+      30,
+      205
+    ],
+    "Bangali": [
+      12060,
+      542,
+      766,
+      60,
+      335,
+      null,
+      34
+    ],
+    "Gondh/Gond": [
+      153,
+      7837,
+      72,
+      null,
+      4204,
+      null,
+      null
+    ],
+    "Chamling": [
+      10802,
+      36,
+      1286,
+      16,
+      null,
+      11,
+      19
+    ],
+    "Chhantyal/Chhantel": [
+      27,
+      18,
+      1359,
+      8502,
+      1791,
+      239,
+      27
+    ],
+    "Thakali": [
+      108,
+      62,
+      3369,
+      5851,
+      1989,
+      247,
+      115
+    ],
+    "Badi": [
+      206,
+      219,
+      490,
+      143,
+      3068,
+      4764,
+      2580
+    ],
+    "Bote": [
+      274,
+      538,
+      3652,
+      4496,
+      1903,
+      170,
+      225
+    ],
+    "Pun": [
+      null,
+      null,
+      992,
+      8217,
+      547,
+      62,
+      null
+    ],
+    "Hyolmo/Yholmopa": [
+      1281,
+      null,
+      7989,
+      511,
+      null,
+      24,
+      null
+    ],
+    "Khatik": [
+      20,
+      null,
+      null,
+      null,
+      9121,
+      null,
+      null
+    ],
+    "Yamphu": [
+      8899,
+      46,
+      166,
+      null,
+      null,
+      null,
+      null
+    ],
+    "Kewarat": [
+      8794,
+      null,
+      15,
+      null,
+      null,
+      null,
+      null
+    ],
+    "Baram / Baramu": [
+      34,
+      37,
+      1303,
+      6452,
+      29,
+      null,
+      null
+    ],
+    "Dev": [
+      3726,
+      2995,
+      598,
+      14,
+      35,
+      12,
+      38
+    ],
+    "Nachhiring": [
+      7010,
+      null,
+      256,
+      11,
+      11,
+      null,
+      null
+    ],
+    "Gaine": [
+      268,
+      67,
+      905,
+      1446,
+      3415,
+      831,
+      39
+    ],
+    "Bahing": [
+      6021,
+      39,
+      471,
+      null,
+      10,
+      null,
+      null
+    ],
+    "Thulung": [
+      5717,
+      23,
+      474,
+      16,
+      null,
+      null,
+      null
+    ],
+    "Jirel": [
+      48,
+      18,
+      5858,
+      71,
+      17,
+      17,
+      null
+    ],
+    "Khaling": [
+      5346,
+      null,
+      519,
+      null,
+      12,
+      null,
+      null
+    ],
+    "Aathpahariya": [
+      5641,
+      113,
+      83,
+      null,
+      29,
+      null,
+      null
+    ],
+    "Dolpo": [
+      null,
+      null,
+      452,
+      148,
+      null,
+      5205,
+      null
+    ],
+    "Sarbaria": [
+      4602,
+      1142,
+      36,
+      null,
+      null,
+      null,
+      null
+    ],
+    "Mewahang": [
+      5597,
+      null,
+      126,
+      null,
+      null,
+      null,
+      null
+    ],
+    "Byasi/Sauka": [
+      13,
+      48,
+      329,
+      null,
+      109,
+      3890,
+      1322
+    ],
+    "Dura": [
+      97,
+      11,
+      1252,
+      4135,
+      31,
+      35,
+      20
+    ],
+    "Meche": [
+      4997,
+      65,
+      52,
+      null,
+      68,
+      null,
+      null
+    ],
+    "Raji": [
+      22,
+      null,
+      24,
+      null,
+      1049,
+      1502,
+      2521
+    ],
+    "Sampang": [
+      4612,
+      null,
+      210,
+      null,
+      null,
+      null,
+      null
+    ],
+    "Chai/Khulaut": [
+      133,
+      4651,
+      10,
+      null,
+      null,
+      null,
+      null
+    ],
+    "Chumba/Nubri": [
+      18,
+      17,
+      281,
+      4096,
+      null,
+      null,
+      null
+    ],
+    "Dhankar/ Dharikar": [
+      null,
+      2089,
+      null,
+      null,
+      1988,
+      null,
+      null
+    ],
+    "Munda": [
+      3529,
+      20,
+      34,
+      null,
+      null,
+      null,
+      null
+    ],
+    "Lepcha": [
+      3302,
+      null,
+      214,
+      18,
+      30,
+      null,
+      null
+    ],
+    "Patharkatt/ Kushwadiya": [
+      82,
+      239,
+      71,
+      12,
+      2936,
+      null,
+      null
+    ],
+    "Hayu": [
+      84,
+      225,
+      2745,
+      10,
+      null,
+      null,
+      null
+    ],
+    "Beldar": [
+      null,
+      2273,
+      null,
+      null,
+      761,
+      null,
+      null
+    ],
+    "Halkhor": [
+      171,
+      2658,
+      null,
+      null,
+      84,
+      null,
+      null
+    ],
+    "Natuwa": [
+      null,
+      1985,
+      11,
+      null,
+      891,
+      null,
+      null
+    ],
+    "Loharung": [
+      2320,
+      23,
+      103,
+      63,
+      56,
+      25,
+      null
+    ],
+    "Kamar": [
+      1087,
+      297,
+      524,
+      419,
+      183,
+      19,
+      null
+    ],
+    "Dhandi": [
+      37,
+      null,
+      69,
+      26,
+      2193,
+      null,
+      null
+    ],
+    "Done": [
+      223,
+      null,
+      1902,
+      null,
+      null,
+      null,
+      null
+    ],
+    "Mugal/Mugum": [
+      null,
+      null,
+      282,
+      null,
+      53,
+      1789,
+      null
+    ],
+    "Punjabi/Sikh": [
+      146,
+      122,
+      408,
+      46,
+      1102,
+      null,
+      13
+    ],
+    "Karmarong": [
+      null,
+      11,
+      187,
+      null,
+      null,
+      1465,
+      null
+    ],
+    "Chidimar": [
+      182,
+      18,
+      25,
+      null,
+      1390,
+      null,
+      null
+    ],
+    "Kisan": [
+      1358,
+      null,
+      52,
+      null,
+      63,
+      null,
+      null
+    ],
+    "Lhopa": [
+      10,
+      13,
+      55,
+      1311,
+      null,
+      null,
+      null
+    ],
+    "Kalar": [
+      54,
+      555,
+      135,
+      41,
+      122,
+      16,
+      null
+    ],
+    "Phree": [
+      850,
+      null,
+      48,
+      null,
+      15,
+      null,
+      null
+    ],
+    "Koche": [
+      714,
+      null,
+      43,
+      44,
+      27,
+      null,
+      null
+    ],
+    "Topkegola": [
+      621,
+      null,
+      16,
+      null,
+      null,
+      null,
+      null
+    ],
+    "Raute": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      147,
+      419
+    ],
+    "Walung": [
+      278,
+      null,
+      191,
+      null,
+      null,
+      null,
+      null
+    ],
+    "Lhomi": [
+      140,
+      11,
+      192,
+      null,
+      null,
+      null,
+      null
+    ],
+    "Surel": [
+      null,
+      null,
+      153,
+      135,
+      24,
+      null,
+      null
+    ],
+    "Kusunda": [
+      null,
+      null,
+      72,
+      44,
+      104,
+      null,
+      null
+    ],
+    "Bankariya": [
+      null,
+      null,
+      73,
+      56,
+      45,
+      null,
+      null
+    ],
+    "Nurang": [
+      null,
+      null,
+      null,
+      null,
+      22,
+      null,
+      null
+    ]
+  },
+  "districts": {
+    "Kshetri": {
+      "Kathmandu": 424172,
+      "Kailali": 215577,
+      "Dang": 179876
+    },
+    "Brahman - Hill": {
+      "Kathmandu": 448319,
+      "Jhapa": 232053,
+      "Chitawan": 198340
+    },
+    "Magar": {
+      "Palpa": 129940,
+      "Rupandehi": 121793,
+      "Nawalparasi (Bardaghat Susta East)": 103949
+    },
+    "Tharu": {
+      "Kailali": 325670,
+      "Bardiya": 232990,
+      "Dang": 178381
+    },
+    "Tamang": {
+      "Kathmandu": 245776,
+      "Makwanpur": 218005,
+      "Kavrepalanchok": 122930
+    },
+    "Bishwokarma": {
+      "Kailali": 79297,
+      "Surkhet": 75229,
+      "Kaski": 54431
+    },
+    "Musalman": {
+      "Rautahat": 182206,
+      "Kapilbastu": 118839,
+      "Sunsari": 112336
+    },
+    "Newa: (Newar)": {
+      "Kathmandu": 391262,
+      "Lalitpur": 163140,
+      "Bhaktapur": 153857
+    },
+    "Yadav": {
+      "Siraha": 181593,
+      "Dhanusa": 153193,
+      "Sarlahi": 138610
+    },
+    "Rai": {
+      "Khotang": 71842,
+      "Sunsari": 61661,
+      "Ilam": 58113
+    },
+    "Pariyar": {
+      "Kailali": 25724,
+      "Kathmandu": 23861,
+      "Kaski": 23603
+    },
+    "Gurung": {
+      "Kaski": 92143,
+      "Gorkha": 52221,
+      "Kathmandu": 51893
+    },
+    "Thakuri": {
+      "Kailali": 41453,
+      "Kalikot": 35560,
+      "Dailekh": 34775
+    },
+    "Mijar": {
+      "Kaski": 21589,
+      "Gorkha": 20243,
+      "Dhading": 16015
+    },
+    "Teli": {
+      "Saptari": 52829,
+      "Sarlahi": 48670,
+      "Dhanusa": 47563
+    },
+    "Yakthung/Limbu": {
+      "Panchthar": 74775,
+      "Jhapa": 73020,
+      "Taplejung": 51372
+    },
+    "Chamar/Harijan/Ram": {
+      "Siraha": 42446,
+      "Rupandehi": 37819,
+      "Bara": 35120
+    },
+    "Koiri/Kushwaha": {
+      "Sarlahi": 71235,
+      "Siraha": 44685,
+      "Dhanusa": 43050
+    },
+    "Kurmi": {
+      "Parsa": 58108,
+      "Rautahat": 48192,
+      "Kapilbastu": 42440
+    },
+    "Musahar": {
+      "Siraha": 47550,
+      "Saptari": 46581,
+      "Morang": 35462
+    },
+    "Dhanuk": {
+      "Saptari": 50977,
+      "Mahottari": 45251,
+      "Dhanusa": 42434
+    },
+    "Dusadh/Pasawan/Pasi": {
+      "Sarlahi": 33671,
+      "Kapilbastu": 28495,
+      "Bara": 25210
+    },
+    "Brahman - Tarai": {
+      "Dhanusa": 20794,
+      "Rupandehi": 17799,
+      "Kapilbastu": 17604
+    },
+    "Mallaha": {
+      "Sarlahi": 25924,
+      "Rupandehi": 25696,
+      "Rautahat": 24680
+    },
+    "Sanyasi/Dasnami": {
+      "Dang": 12759,
+      "Kathmandu": 11096,
+      "Jhapa": 10782
+    },
+    "Kewat": {
+      "Dhanusa": 53654,
+      "Rupandehi": 29633,
+      "Morang": 21864
+    },
+    "Kanu": {
+      "Parsa": 40838,
+      "Rautahat": 38500,
+      "Bara": 37211
+    },
+    "Hajam/Thakur": {
+      "Dhanusa": 14543,
+      "Sarlahi": 13315,
+      "Siraha": 11506
+    },
+    "Kalwar": {
+      "Rautahat": 23595,
+      "Bara": 20194,
+      "Sarlahi": 19034
+    },
+    "Rajbansi": {
+      "Jhapa": 82421,
+      "Morang": 43130,
+      "Sunsari": 1973
+    },
+    "Sherpa": {
+      "Kathmandu": 31697,
+      "Solukhumbu": 17878,
+      "Taplejung": 14443
+    },
+    "Kumal": {
+      "Nawalparasi (Bardaghat Susta East)": 14308,
+      "Chitawan": 11405,
+      "Dang": 10126
+    },
+    "Tatma/Tatwa": {
+      "Dhanusa": 31968,
+      "Rautahat": 21367,
+      "Siraha": 17698
+    },
+    "Khatwe": {
+      "Saptari": 44799,
+      "Dhanusa": 21828,
+      "Mahottari": 19625
+    },
+    "Gharti/Bhujel": {
+      "Tanahu": 7565,
+      "Jhapa": 7421,
+      "Kaski": 7043
+    },
+    "Majhi": {
+      "Sindhuli": 10873,
+      "Sarlahi": 9251,
+      "Jhapa": 8700
+    },
+    "Nuniya": {
+      "Mahottari": 15829,
+      "Rautahat": 13448,
+      "Parsa": 11376
+    },
+    "Sundi": {
+      "Dhanusa": 37620,
+      "Siraha": 21739,
+      "Mahottari": 16170
+    },
+    "Dhobi": {
+      "Rautahat": 16662,
+      "Rupandehi": 13028,
+      "Sarlahi": 10270
+    },
+    "Lohar": {
+      "Rautahat": 15232,
+      "Sarlahi": 13275,
+      "Kanchanpur": 12286
+    },
+    "Bin": {
+      "Dhanusa": 26798,
+      "Bara": 13690,
+      "Rautahat": 12742
+    },
+    "Kumhar": {
+      "Rautahat": 15687,
+      "Bara": 13745,
+      "Sarlahi": 11526
+    },
+    "Sonar": {
+      "Parsa": 10592,
+      "Sarlahi": 10177,
+      "Dhanusa": 9496
+    },
+    "Chepang/Praja": {
+      "Chitawan": 35637,
+      "Makwanpur": 23650,
+      "Dhading": 17160
+    },
+    "Ranatharu": {
+      "Kanchanpur": 60277,
+      "Kailali": 21816,
+      "Kathmandu": 264
+    },
+    "Danuwar": {
+      "Sindhuli": 18953,
+      "Siraha": 12162,
+      "Udayapur": 10388
+    },
+    "Sunuwar": {
+      "Sindhuli": 8542,
+      "Kathmandu": 8534,
+      "Ramechhap": 7363
+    },
+    "Haluwai": {
+      "Siraha": 13710,
+      "Dhanusa": 12064,
+      "Saptari": 10364
+    },
+    "Baraee": {
+      "Parsa": 12692,
+      "Rupandehi": 7582,
+      "Kapilbastu": 7134
+    },
+    "Bantar/Sardar": {
+      "Morang": 26277,
+      "Saptari": 16264,
+      "Sunsari": 12718
+    },
+    "Kahar": {
+      "Rupandehi": 18852,
+      "Kapilbastu": 16344,
+      "Nawalparasi (Bardaghat Susta West)": 7271
+    },
+    "Santhal": {
+      "Jhapa": 34622,
+      "Morang": 21571,
+      "Sunsari": 223
+    },
+    "Baniyan": {
+      "Kapilbastu": 9646,
+      "Rupandehi": 7395,
+      "Banke": 6605
+    },
+    "Kathabaniyan": {
+      "Saptari": 8697,
+      "Sarlahi": 7471,
+      "Rautahat": 4534
+    },
+    "Badhaee/Badhee": {
+      "Siraha": 8346,
+      "Dhanusa": 7824,
+      "Saptari": 7597
+    },
+    "Oraon/Kudukh": {
+      "Sunsari": 25713,
+      "Morang": 7650,
+      "Parsa": 3077
+    },
+    "Rajput": {
+      "Parsa": 6922,
+      "Sarlahi": 5584,
+      "Rautahat": 5172
+    },
+    "Amat": {
+      "Saptari": 12553,
+      "Dhanusa": 9400,
+      "Morang": 9278
+    },
+    "Gangai": {
+      "Morang": 30446,
+      "Jhapa": 10656,
+      "Sunsari": 100
+    },
+    "Lodh": {
+      "Rupandehi": 31154,
+      "Bardiya": 4562,
+      "Kapilbastu": 3025
+    },
+    "Gaderi/Bhediyar": {
+      "Dhanusa": 6119,
+      "Rupandehi": 5893,
+      "Kapilbastu": 4449
+    },
+    "Ghale": {
+      "Dhading": 7355,
+      "Gorkha": 6156,
+      "Kathmandu": 4263
+    },
+    "Marwadi": {
+      "Kathmandu": 7875,
+      "Morang": 7388,
+      "Parsa": 4080
+    },
+    "Kayastha": {
+      "Dhanusa": 5595,
+      "Parsa": 4655,
+      "Morang": 3662
+    },
+    "Kulung": {
+      "Solukhumbu": 10814,
+      "Sankhuwasabha": 10606,
+      "Bhojpur": 3470
+    },
+    "Thami": {
+      "Dolakha": 18075,
+      "Sindhupalchok": 5484,
+      "Ramechhap": 2373
+    },
+    "Bhumihar": {
+      "Mahottari": 17308,
+      "Dhanusa": 6543,
+      "Sarlahi": 4307
+    },
+    "Rajbhar": {
+      "Nawalparasi (Bardaghat Susta West)": 8094,
+      "Rupandehi": 7720,
+      "Kapilbastu": 4962
+    },
+    "Rauniyar": {
+      "Sarlahi": 6123,
+      "Saptari": 3672,
+      "Parsa": 3123
+    },
+    "Dhimal": {
+      "Morang": 13493,
+      "Jhapa": 10460,
+      "Kathmandu": 598
+    },
+    "Khawas": {
+      "Morang": 13926,
+      "Sunsari": 2308,
+      "Jhapa": 1535
+    },
+    "Tajpuriya": {
+      "Jhapa": 13376,
+      "Morang": 7145,
+      "Kathmandu": 232
+    },
+    "Kori": {
+      "Kapilbastu": 12809,
+      "Banke": 5291,
+      "Dhanusa": 309
+    },
+    "Dom": {
+      "Dhanusa": 2309,
+      "Saptari": 2203,
+      "Parsa": 2139
+    },
+    "Mali": {
+      "Rautahat": 2665,
+      "Dhanusa": 2034,
+      "Mahottari": 1928
+    },
+    "Darai": {
+      "Chitawan": 8850,
+      "Tanahu": 4396,
+      "Nawalparasi (Bardaghat Susta East)": 2170
+    },
+    "Yakkha": {
+      "Sankhuwasabha": 5752,
+      "Dhankuta": 4344,
+      "Sunsari": 1730
+    },
+    "Bhote": {
+      "Humla": 4674,
+      "Sankhuwasabha": 3997,
+      "Kathmandu": 2334
+    },
+    "Bantawa": {
+      "Sunsari": 4295,
+      "Ilam": 3417,
+      "Morang": 2219
+    },
+    "Rajdhob": {
+      "Saptari": 13423,
+      "Sunsari": 492,
+      "Morang": 246
+    },
+    "Dhunia": {
+      "Kapilbastu": 3124,
+      "Dhanusa": 2445,
+      "Rupandehi": 2385
+    },
+    "Pahari": {
+      "Lalitpur": 4303,
+      "Kavrepalanchok": 3290,
+      "Sindhupalchok": 2146
+    },
+    "Bangali": {
+      "Sunsari": 4654,
+      "Jhapa": 3703,
+      "Morang": 3623
+    },
+    "Gondh/Gond": {
+      "Parsa": 5469,
+      "Bara": 2352,
+      "Banke": 1990
+    },
+    "Chamling": {
+      "Sunsari": 2730,
+      "Udayapur": 2002,
+      "Morang": 1646
+    },
+    "Chhantyal/Chhantel": {
+      "Baglung": 3361,
+      "Myagdi": 2941,
+      "Kaski": 1812
+    },
+    "Thakali": {
+      "Kathmandu": 2669,
+      "Kaski": 2204,
+      "Mustang": 1968
+    },
+    "Badi": {
+      "Surkhet": 1912,
+      "Kailali": 1452,
+      "Dang": 1090
+    },
+    "Bote": {
+      "Chitawan": 3144,
+      "Nawalparasi (Bardaghat Susta East)": 2406,
+      "Tanahu": 1569
+    },
+    "Pun": {
+      "Myagdi": 3765,
+      "Kaski": 3172,
+      "Chitawan": 932
+    },
+    "Hyolmo/Yholmopa": {
+      "Sindhupalchok": 3940,
+      "Kathmandu": 3261,
+      "Ilam": 1240
+    },
+    "Khatik": {
+      "Banke": 6187,
+      "Kapilbastu": 1617,
+      "Bardiya": 993
+    },
+    "Yamphu": {
+      "Sankhuwasabha": 5114,
+      "Morang": 1286,
+      "Ilam": 1140
+    },
+    "Kewarat": {
+      "Morang": 8693,
+      "Jhapa": 77,
+      "Sunsari": 24
+    },
+    "Baram / Baramu": {
+      "Gorkha": 6244,
+      "Kathmandu": 483,
+      "Dhading": 323
+    },
+    "Dev": {
+      "Saptari": 2914,
+      "Morang": 1760,
+      "Sunsari": 1639
+    },
+    "Nachhiring": {
+      "Solukhumbu": 2785,
+      "Khotang": 1336,
+      "Bhojpur": 1074
+    },
+    "Gaine": {
+      "Dang": 797,
+      "Kaski": 622,
+      "Chitawan": 507
+    },
+    "Bahing": {
+      "Okhaldhunga": 3485,
+      "Solukhumbu": 972,
+      "Sunsari": 578
+    },
+    "Thulung": {
+      "Solukhumbu": 993,
+      "Sankhuwasabha": 875,
+      "Ilam": 873
+    },
+    "Jirel": {
+      "Dolakha": 4494,
+      "Kathmandu": 729,
+      "Sindhupalchok": 259
+    },
+    "Khaling": {
+      "Solukhumbu": 2555,
+      "Sankhuwasabha": 1214,
+      "Ilam": 438
+    },
+    "Aathpahariya": {
+      "Dhankuta": 5365,
+      "Morang": 111,
+      "Sunsari": 65
+    },
+    "Dolpo": {
+      "Dolpa": 5133,
+      "Kathmandu": 447,
+      "Mustang": 142
+    },
+    "Sarbaria": {
+      "Sunsari": 2375,
+      "Morang": 1892,
+      "Dhanusa": 513
+    },
+    "Mewahang": {
+      "Sankhuwasabha": 2786,
+      "Ilam": 1481,
+      "Bhojpur": 677
+    },
+    "Byasi/Sauka": {
+      "Humla": 3864,
+      "Darchula": 1264,
+      "Kathmandu": 295
+    },
+    "Dura": {
+      "Lamjung": 2751,
+      "Tanahu": 821,
+      "Chitawan": 760
+    },
+    "Meche": {
+      "Jhapa": 4864,
+      "Sunsari": 79,
+      "Bara": 39
+    },
+    "Raji": {
+      "Kailali": 2375,
+      "Surkhet": 1486,
+      "Bardiya": 964
+    },
+    "Sampang": {
+      "Ilam": 1426,
+      "Sunsari": 1033,
+      "Morang": 837
+    },
+    "Chai/Khulaut": {
+      "Parsa": 3930,
+      "Bara": 637,
+      "Sunsari": 85
+    },
+    "Chumba/Nubri": {
+      "Gorkha": 4095,
+      "Kathmandu": 267,
+      "Sunsari": 10
+    },
+    "Dhankar/ Dharikar": {
+      "Nawalparasi (Bardaghat Susta West)": 890,
+      "Saptari": 881,
+      "Rupandehi": 821
+    },
+    "Munda": {
+      "Morang": 1916,
+      "Jhapa": 871,
+      "Sunsari": 674
+    },
+    "Lepcha": {
+      "Ilam": 2983,
+      "Jhapa": 253,
+      "Kathmandu": 124
+    },
+    "Patharkatt/ Kushwadiya": {
+      "Banke": 703,
+      "Kapilbastu": 664,
+      "Bardiya": 634
+    },
+    "Hayu": {
+      "Sindhuli": 1771,
+      "Ramechhap": 719,
+      "Sarlahi": 160
+    },
+    "Beldar": {
+      "Dhanusa": 2124,
+      "Rupandehi": 537,
+      "Nawalparasi (Bardaghat Susta West)": 190
+    },
+    "Halkhor": {
+      "Dhanusa": 726,
+      "Siraha": 476,
+      "Saptari": 376
+    },
+    "Natuwa": {
+      "Parsa": 485,
+      "Sarlahi": 477,
+      "Bara": 432
+    },
+    "Loharung": {
+      "Sankhuwasabha": 1757,
+      "Morang": 229,
+      "Sunsari": 147
+    },
+    "Kamar": {
+      "Jhapa": 406,
+      "Sunsari": 368,
+      "Morang": 257
+    },
+    "Dhandi": {
+      "Rupandehi": 1307,
+      "Kapilbastu": 711,
+      "Nawalparasi (Bardaghat Susta West)": 159
+    },
+    "Done": {
+      "Kavrepalanchok": 1217,
+      "Sindhupalchok": 685,
+      "Udayapur": 213
+    },
+    "Mugal/Mugum": {
+      "Mugu": 1643,
+      "Kathmandu": 282,
+      "Jumla": 146
+    },
+    "Punjabi/Sikh": {
+      "Banke": 880,
+      "Kathmandu": 326,
+      "Parsa": 104
+    },
+    "Karmarong": {
+      "Mugu": 1441,
+      "Kathmandu": 187,
+      "Jumla": 17
+    },
+    "Chidimar": {
+      "Banke": 1314,
+      "Sunsari": 162,
+      "Bardiya": 61
+    },
+    "Kisan": {
+      "Jhapa": 1221,
+      "Sunsari": 69,
+      "Morang": 58
+    },
+    "Lhopa": {
+      "Mustang": 1227,
+      "Kathmandu": 51,
+      "Tanahu": 50
+    },
+    "Kalar": {
+      "Mahottari": 183,
+      "Siraha": 177,
+      "Kathmandu": 71
+    },
+    "Phree": {
+      "Terhathum": 727,
+      "Morang": 79,
+      "Ramechhap": 38
+    },
+    "Koche": {
+      "Jhapa": 582,
+      "Morang": 120,
+      "Kathmandu": 24
+    },
+    "Topkegola": {
+      "Taplejung": 620,
+      "Kathmandu": 15
+    },
+    "Raute": {
+      "Dadeldhura": 419,
+      "Salyan": 147
+    },
+    "Walung": {
+      "Taplejung": 188,
+      "Kathmandu": 185,
+      "Sunsari": 21
+    },
+    "Lhomi": {
+      "Kathmandu": 161,
+      "Sankhuwasabha": 137,
+      "Lalitpur": 28
+    },
+    "Surel": {
+      "Dolakha": 143,
+      "Nawalparasi (Bardaghat Susta East)": 83,
+      "Tanahu": 43
+    },
+    "Kusunda": {
+      "Kathmandu": 47,
+      "Dang": 44,
+      "Pyuthan": 31
+    },
+    "Bankariya": {
+      "Chitawan": 71,
+      "Rolpa": 35,
+      "Nawalparasi (Bardaghat Susta East)": 30
+    },
+    "Nurang": {
+      "Banke": 15
+    }
+  }
+}

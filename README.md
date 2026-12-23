@@ -2,6 +2,17 @@
 
 [Nepal Archive](https://devshashwat.github.io/nepal-cultural-commons/) is an independent, open-source collection about the peoples, languages, history and cultural life of Nepal. Search 475 records in English or Nepali, save entries, copy citations or [download the catalogue](https://devshashwat.github.io/nepal-cultural-commons/#about).
 
+## [Communities of Nepal](https://devshashwat.github.io/nepal-cultural-commons/communities/)
+
+Search 153 profiles by English or Nepali name. The directory includes all 142 named caste and ethnicity categories published in Nepal’s 2021 census and 11 additional profiles. The latter include [Khas Arya](https://devshashwat.github.io/nepal-cultural-commons/communities/?group=khas-arya), [the historical Khas kingdom](https://devshashwat.github.io/nepal-cultural-commons/communities/?group=khas) and [Dalit histories](https://devshashwat.github.io/nepal-cultural-commons/communities/?group=dalit). These additional entries have no separately assigned census count.
+
+The directory includes 82 timelines, settlement notes, documentary photographs from the archive and links to the sources. Coverage varies. Some histories begin with a published census or a local study. Oral accounts can preserve relationships and places without establishing an exact date. The histories are editorial summaries awaiting specialist and community review.
+
+- [Census records](data/census.json) preserve the published labels, including historical terminology. The 1991, 2001 and 2011 columns cover only rows that could be matched. The sources and limitations are in the data file and each census panel.
+- [Residence](data/residence.json) gives published counts for seven provinces and the three largest reported district counts for each category from the National Statistics Office’s 2021 Table 1. Missing province rows are null. These figures describe where people lived at enumeration.
+- [Settlement histories](data/settlements.json) summarize Nepali accounts from the National Foundation for Development of Indigenous Nationalities. [Enumeration notes](data/enumeration.json) cite Dilli Ram Dahal in the 2014 Population Monograph of Nepal, vol. II.
+- In the history files under `data/`, references are numbered from 1 within each article. Preserve the original names, identify the speaker or author of a tradition, and give a page or scan for new dated evidence. The release checks validate citation indices, scan links, census matches, totals and photograph credits.
+
 ## Find and save entries
 
 - Search in English or Nepali. Try **थारू पुस्तक** for books about the Tharu community, use quotation marks around **“Bear Encounter”** to keep the words together, or paste a DOI link or museum accession number. Matching topics show how many results each contains. Remove one filter with its × button.

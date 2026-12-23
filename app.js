@@ -10,7 +10,7 @@ import {
   currentRoute,
   routeURL,
   scanURL,
-} from './library.js?v=resume1'
+} from './library.js?v=communities1'
 import { getArchive, normalize, searchRecords, topics } from './catalog.js?v=search1'
 
 const $ = (s) => document.querySelector(s)
@@ -368,6 +368,7 @@ function communityReadings() {
       <p>Page numbers follow the cited edition. Scan numbers count every image, including covers. Opening a citation leaves your reading place unchanged. You can suggest a correction with a source and page through GitHub.</p>
     </details>
   </div>
+  <a class="readingMore" href="#communities">All community histories ${icon('arrow-right', 16)}</a>
   <nav class="readingChoices" aria-label="Community readings">${communities
     .map(
       (r) =>
@@ -416,6 +417,12 @@ function homepage() {
   main.innerHTML = `<section id="welcome">
  <div class="shelfTitle"><h2>Explore collections</h2><a href="#all">View all entries ${icon('arrow-right', 18)}</a></div>
  <div class="portals">${tiles}</div>
+ <a class="peopleFeature" href="#communities">
+   <span><small>Community histories</small><strong>Peoples of Nepal</strong>
+   <span>Explore origin accounts, photographs and census records across 142 categories.</span>
+   <b>Browse communities ${icon('arrow-right', 17)}</b></span>
+   <img alt="" src="assets/photos/ghandruk.webp" loading="lazy">
+ </a>
  ${readingPromo()}
  <div class="shelfTitle features"><h2>Archive highlights</h2><div class="arrows"><button aria-label="Previous highlights" id="prev">${icon('arrow-left')}</button><button aria-label="Next highlights" id="next">${icon('arrow-right')}</button></div></div>
  <div class="tiles shelf">${spotlight.map(card).join('')}</div>
@@ -507,6 +514,7 @@ function controls(back) {
  <div class="actions"><button id="filter" aria-label="Filters" aria-haspopup="dialog">${icon('filters', 18)} <span>Filters</span></button>
  ${page === 'history' ? '' : `<div class="layout"><button data-view="tiles" title="Grid view" aria-label="Grid view">${icon('tiles', 18)}</button><button data-view="list" title="List view" aria-label="List view">${icon('list', 20)}</button></div>`}
  </div></div>
+ ${page === 'culture' ? '<a class="readingMore" href="#communities">Browse community histories →</a> ' : ''}
  ${['books', 'culture'].includes(page) ? `<a href="#readings" class="readingMore">${icon('book-open', 17)} Community readings ${icon('arrow-right', 16)}</a>` : ''}
  ${page === 'books' ? `<div class="shelfNote"><p><b>${db().filter((r) => r.reader).length} titles open here</b>, including ${db().filter((r) => r.kind === 'Community book').length} community books and ${db().filter((r) => r.kind === 'Journal issue').length} journal issues.</p><button data-share="books" aria-label="Share library">${icon('share-2', 17)} Share library</button></div>
  <details id="resumeShelf" open hidden><summary>Continue reading <small></small></summary><div></div></details>` : page === 'research' ? seriesLinks() : ''}
@@ -518,7 +526,7 @@ function controls(back) {
  ${page === 'books' ? `<label class="check"><input id="onsite" type="checkbox"> Read on this site</label>` : ''}</div>`
  }
  ${page === 'research' ? '' : `<div id="categories" aria-label="Topics">${chips.map(([id, title, symbol]) => `<button data-category="${escape(id)}" data-label="${escape(title)}">${symbol ? icon(symbol, 18) : ''}${escape(title)}<small></small></button>`).join('')}</div>`}
- <div id="applied"></div><div id="results"></div><div id="more"></div>`
+ <div id="applied"></div><div id="communityMatches"></div><div id="results"></div><div id="more"></div>`
   if (!explore) {
     $('#local').value = back?.search || ''
     $('#local').oninput = resetLimit
@@ -648,6 +656,21 @@ function showResults() {
         `<button data-remove="${key}" aria-label="Remove ${escape(label)}"><span>${escape(label)}</span>${icon('x', 15)}</button>`
       ).join('')}${applied.length > 1 ? '<button data-reset>Clear all</button>' : ''}</div>`
   if (page === 'saved') savedCitations(rows)
+  const suggestions = $('#communityMatches')
+  suggestions.replaceChildren()
+  const update = Symbol()
+  suggestions.pending = update
+  if (raw && ['all', 'explore', 'culture'].includes(page) && ['all', 'community'].includes(current)) {
+    const term = raw
+    import('./communities.js?v=1').then(async ({ directory, findGroups }) => {
+      const data = await directory(archive)
+      if (!suggestions.isConnected || suggestions.pending !== update) return
+      const matches = findGroups(data.groups, term)
+      if (!matches.length) return
+      suggestions.innerHTML = `<div class="historyMatches"><a href="#communities">Community histories</a>
+        ${matches.slice(0, 4).map((g) => `<a href="#communities/${g.id}">${escape(g.title)} ${icon('arrow-up-right', 14)}</a>`).join('')}</div>`
+    }).catch(() => {}) // Keep catalogue search available offline.
+  }
   const empty = page === 'saved' && !saved.size
   const timeline = page === 'history'
   $('#results').className = rows.length ? (timeline ? 'timeline' : view) : 'empty'
@@ -658,7 +681,7 @@ function showResults() {
         .join('')
     : empty
       ? `${icon('bookmark', 32)}<h2>No saved entries yet</h2><p>Use the bookmark on any entry to keep it here.</p><a href="#explore">Explore the archive →</a>`
-      : `<h2>No matching entries</h2><p>Try a different spelling or a broader topic.</p><button data-reset>Clear search and filters</button>`
+      : `<h2>No matching catalogue entries</h2><p>Try a different spelling or a broader topic.</p><button data-reset>Clear search and filters</button>`
   $('#more').innerHTML =
     !timeline && rows.length > limit
       ? `<button id="load">Load more ${icon('chevron-down', 17)}</button><small>Showing ${limit} of ${rows.length}</small>`
@@ -824,6 +847,7 @@ function showEntry(r) {
  ${r.region ? `<p class="location">${icon('map-pin', 16)} ${escape(r.region)}</p>` : ''}
  <p>${escape(r.description)}</p>
  ${r.descriptionNe ? `<p lang="ne">${escape(r.descriptionNe)}</p>` : ''}
+ ${r.category === 'community' ? `<a class="readingMore" href="#communities/${r.title.toLowerCase().replaceAll(' ', '-')}">History and records ${icon('arrow-right', 17)}</a>` : ''}
  ${profileReadings(r)}
  ${r.audio ? sound(r.audio) : ''}
  ${r.doi ? `<p class="read"> ${link('Open article on the journal website', 'https://doi.org/' + r.doi)}</p>` : ''}
@@ -905,7 +929,7 @@ function about() {
  <div class="essay">
  <h2>Reading the collection</h2>
  <p>Start with <a href="#books">books</a>, <a href="#artifacts">museum collections</a>, the <a href="#history">timeline</a>, a <a href="#entry/Q1277626">community</a>, listen to the <a href="#sounds">sound library</a> or follow a place on the <a href="#atlas">map</a>. Try a word in English or Nepali, such as <a href="#entry/Q6726202">मादल</a>. Entries link to sources and to related records.</p>
- <p>The collection includes ${archive.records.filter((r) => r.category === 'community').length} community profiles, ${archive.records.filter((r) => r.category === 'language').length} language and script guides, and ${archive.records.filter((r) => r.doi).length} scholarly citations. Many topics and perspectives are still missing. These editorial introductions await community and specialist review. A location refers to the example discussed. It does not define the boundaries of a community or the reach of a language.</p>
+ <p>The <a href="#communities">community directory</a> covers all 142 named census categories and additional histories. The main catalogue includes ${archive.records.filter((r) => r.category === 'community').length} cultural profiles, ${archive.records.filter((r) => r.category === 'language').length} language and script guides, and ${archive.records.filter((r) => r.doi).length} scholarly citations. Many topics and perspectives are still missing. These editorial introductions await community and specialist review. A location refers to the example discussed. It does not define the boundaries of a community or the reach of a language.</p>
  <h2>Reading privacy</h2>
  <p>This site has no accounts or analytics. Your browser stores saved titles and reading positions on this device. Other people using this browser profile can see them. GitHub Pages serves the site. When you open an externally hosted edition, its host receives your IP address and the request for that edition. Sharing links take you to a separate service.</p>
  <p><button id="forgetReading">Clear saved entries and reading progress</button></p>
@@ -1014,7 +1038,7 @@ function pageTitle() {
   if (page === 'readings') return 'Community readings · Nepal Archive'
   const title =
     libraryNames[page]?.[1] ||
-    { atlas: 'Cultural map', sounds: 'Sound library', about: 'About', sources: 'Source directory' }[
+    { communities: 'Communities of Nepal', atlas: 'Cultural map', sounds: 'Sound library', about: 'About', sources: 'Source directory' }[
       page
     ]
   return title
@@ -1040,7 +1064,9 @@ async function route() {
   const path = currentRoute().slice(1)
   const entryPath = path === 'entry' || path.startsWith('entry/')
   const item = entryPath ? record(path.slice(6)) : undefined
-  const target = entryPath && !item ? 'explore' : path.startsWith('readings/') ? 'readings' : path
+  const target = entryPath && !item ? 'explore'
+    : path.startsWith('communities/') ? 'communities'
+    : path.startsWith('readings/') ? 'readings' : path
   const scanParam = new URLSearchParams(location.search).get('scan')
   const scan =
     !location.hash &&
@@ -1074,7 +1100,7 @@ async function route() {
     entry.close()
     focusFrom?.focus?.({ preventScroll: true })
     document.title = pageTitle()
-    if (page === (target || 'explore') && page !== 'readings') {
+    if (page === (target || 'explore') && page !== 'readings' && page !== 'communities') {
       syncTime()
       return
     }
@@ -1083,7 +1109,7 @@ async function route() {
   atlasCleanup = null
   page = item
     ? basePage(item)
-    : [...Object.keys(libraryNames), 'atlas', 'sounds', 'about', 'sources', 'readings'].includes(
+    : [...Object.keys(libraryNames), 'atlas', 'sounds', 'about', 'sources', 'readings', 'communities'].includes(
           target,
         )
       ? target
@@ -1109,6 +1135,19 @@ async function route() {
     if (!$('#panorama').hasAttribute('src')) $('#panorama').src = 'data/media/stupa.webp'
     if (back?.shelf) $('.shelf').scrollLeft = back.shelf
     if (query.value || current !== 'all' || !stateIsDefault()) homeSearch()
+  } else if (page === 'communities') {
+    main.innerHTML = '<p class="loading" role="status">Opening community histories…</p>'
+    try {
+      const { renderCommunities, directory } = await import('./communities.js?v=1')
+      const data = await directory(archive)
+      if (currentRoute().slice(1) !== path) return
+      renderCommunities(main, path.split('/')[1], data, { escape, icon, inspectImage, credit, routeURL, toast })
+      document.title = main.querySelector('h1').textContent + ' · Nepal Archive'
+    } catch (error) {
+      console.error(error)
+      if (page === 'communities')
+        main.innerHTML = '<div class="empty"><h2>Community histories could not load</h2><a href="communities/">Try again</a></div>'
+    }
   } else if (page === 'atlas') {
     main.innerHTML = '<p class="loading">Loading the map…</p>'
     const { renderAtlas } = await import('./atlas.js?v=search1')
@@ -1202,7 +1241,7 @@ document.addEventListener('click', (e) => {
     clearFilters()
     window.scrollTo(0, 0)
   }
-  if (a && a.getAttribute('href') === '#' + page && !entry.open && !e.metaKey && !e.ctrlKey) {
+  if (a && a.getAttribute('href') === '#' + page && currentRoute() === '#' + page && !entry.open && !e.metaKey && !e.ctrlKey) {
     e.preventDefault()
     window.scrollTo(0, 0)
     return
@@ -1294,7 +1333,8 @@ document.addEventListener('keydown', (e) => {
     e.target.tagName !== 'INPUT'
   ) {
     e.preventDefault()
-    if ($('#local')) $('#local').focus()
+    if ($('#peopleQuery')) $('#peopleQuery').focus()
+    else if ($('#local')) $('#local').focus()
     else {
       if (page !== 'explore') {
         saveBrowse()
@@ -1330,7 +1370,7 @@ $('.examples').onclick = (e) => {
 $$('[data-icon]').forEach(
   (el) => (el.outerHTML = icon(el.dataset.icon, el.dataset.icon === 'search' ? 22 : 20)),
 )
-const mobileIcons = ['layers', 'book-open', 'landmark', 'history', 'map']
+const mobileIcons = ['layers', 'book-open', 'landmark', 'history', 'users', 'map']
 $$('#nav > a').forEach((a, i) =>
   a.insertAdjacentHTML(
     'afterbegin',

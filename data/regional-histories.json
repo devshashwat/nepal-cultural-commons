@@ -1,0 +1,647 @@
+[
+  {
+    "id": "baraee",
+    "title": "Baraee",
+    "region": "Parsa and the western Tarai",
+    "ne": "बरई",
+    "aliases": [],
+    "intro": "Barae and Baraee are both useful spellings when following the community through census returns.",
+    "origins": "The earlier international table uses Barae. A decade later the national table used Baraee. In the occupational profile for 2011, skilled agricultural, forestry and fishing work accounted for 52.81% of the workers included in the study, while crafts and related trades accounted for 17.80%. [1] [2] [3]",
+    "timeline": [
+      {
+        "date": "2011",
+        "text": "Of 80,597 people recorded, 79,360 lived in the Tarai belt, with smaller counts in the hills and mountains.",
+        "sources": [
+          2
+        ]
+      },
+      {
+        "date": "2021",
+        "text": "Parsa recorded 12,692 residents, Rupandehi 7,582 and Kapilbastu 7,134. The national total was below its 2011 level. These figures alone cannot explain the change.",
+        "sources": [
+          4,
+          5
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Population Monograph of Nepal (2014), vol. II · Annex 4.23, pp. 187–189. Occupation figures cover people aged 10 or older economically active for more than six months.",
+        "url": "https://nepal.unfpa.org/sites/default/files/pub-pdf/Population%20Monograph%20V02.pdf#page=222"
+      },
+      {
+        "label": "Central Bureau of Statistics, 2011 National Report, vol. 1, table 20",
+        "url": "https://unstats.un.org/unsD/demographic/sources/census/wphc/Nepal/Nepal-Census-2011-Vol1.pdf"
+      },
+      {
+        "label": "UN Statistics Division, 2001 census, table 26, enumerated population",
+        "url": "https://data.un.org/Data.aspx?d=POP&f=tableCode%3A26%3BcountryCode%3A524%3BrefYear%3A2001"
+      },
+      {
+        "label": "National Statistics Office, 2021 national report, section 2.1 and Annex 1, pp. 37–40",
+        "url": "https://censusresults.nsonepal.gov.np/files/result-folder/Caste%20Ethnicity_report_NPHC_2021.pdf"
+      },
+      {
+        "label": "National Statistics Office · 2021 district returns, Table 1 (XLSX)",
+        "url": "https://censusresults.nsonepal.gov.np/files/caste/Cast_Ethinicity_NPHC_2021.xlsx"
+      }
+    ]
+  },
+  {
+    "id": "bin",
+    "title": "Bin",
+    "region": "Dhanusha, Bara and Rautahat",
+    "ne": "बिन",
+    "aliases": [],
+    "intro": "Eastern and central Tarai districts figure prominently in records of Bin settlement.",
+    "origins": "The 2011 volume recorded Bin separately from Mallaha and Kewat. Keeping the three lines distinct helps readers trace this particular name. Among the Bin workers included in the 2011 study, 48.89% worked in skilled agriculture, forestry or fishing. The occupational data cannot identify which of the three activities a person pursued. [1] [2]",
+    "timeline": [
+      {
+        "date": "2011",
+        "text": "Of 75,195 people in the Bin row, 72,352 lived in places classified as rural at the time.",
+        "sources": [
+          2
+        ]
+      },
+      {
+        "date": "2021",
+        "text": "Dhanusha recorded 26,798 Bin residents, nearly twice as many as Bara’s 13,690. Rautahat recorded a further 12,742.",
+        "sources": [
+          4,
+          5
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Population Monograph of Nepal (2014), vol. II · Annex 4.23, pp. 187–189. Occupation figures cover people aged 10 or older economically active for more than six months.",
+        "url": "https://nepal.unfpa.org/sites/default/files/pub-pdf/Population%20Monograph%20V02.pdf#page=222"
+      },
+      {
+        "label": "Central Bureau of Statistics, 2011 National Report, vol. 1, table 20",
+        "url": "https://unstats.un.org/unsD/demographic/sources/census/wphc/Nepal/Nepal-Census-2011-Vol1.pdf"
+      },
+      {
+        "label": "UN Statistics Division, 2001 census, table 26, enumerated population",
+        "url": "https://data.un.org/Data.aspx?d=POP&f=tableCode%3A26%3BcountryCode%3A524%3BrefYear%3A2001"
+      },
+      {
+        "label": "National Statistics Office, 2021 national report, section 2.1 and Annex 1, pp. 37–40",
+        "url": "https://censusresults.nsonepal.gov.np/files/result-folder/Caste%20Ethnicity_report_NPHC_2021.pdf"
+      },
+      {
+        "label": "National Statistics Office · 2021 district returns, Table 1 (XLSX)",
+        "url": "https://censusresults.nsonepal.gov.np/files/caste/Cast_Ethinicity_NPHC_2021.xlsx"
+      }
+    ]
+  },
+  {
+    "id": "dhunia",
+    "title": "Dhunia",
+    "region": "Kapilbastu and Dhanusha",
+    "ne": "धुनीया",
+    "aliases": [],
+    "intro": "The Dhunia count changed particularly sharply between 2001 and 2011.",
+    "origins": "The available tables move from 1,231 enumerated residents in 2001 to 14,846 in 2011. Neither table documents a migration that could account for this difference. The 2011 study gives a more concrete view of work, with crafts and related trades accounting for 17.78% of workers in the study. [1] [2] [3]",
+    "timeline": [
+      {
+        "date": "2011",
+        "text": "The census placed 14,755 of the 14,846 Dhunia residents in the Tarai ecological belt.",
+        "sources": [
+          2
+        ]
+      },
+      {
+        "date": "2021",
+        "text": "The national total reached 15,033. District counts included 3,124 in Kapilbastu, 2,445 in Dhanusha and 2,385 in Rupandehi.",
+        "sources": [
+          4,
+          5
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Population Monograph of Nepal (2014), vol. II · Annex 4.23, pp. 187–189. Occupation figures cover people aged 10 or older economically active for more than six months.",
+        "url": "https://nepal.unfpa.org/sites/default/files/pub-pdf/Population%20Monograph%20V02.pdf#page=222"
+      },
+      {
+        "label": "Central Bureau of Statistics, 2011 National Report, vol. 1, table 20",
+        "url": "https://unstats.un.org/unsD/demographic/sources/census/wphc/Nepal/Nepal-Census-2011-Vol1.pdf"
+      },
+      {
+        "label": "UN Statistics Division, 2001 census, table 26, enumerated population",
+        "url": "https://data.un.org/Data.aspx?d=POP&f=tableCode%3A26%3BcountryCode%3A524%3BrefYear%3A2001"
+      },
+      {
+        "label": "National Statistics Office, 2021 national report, section 2.1 and Annex 1, pp. 37–40",
+        "url": "https://censusresults.nsonepal.gov.np/files/result-folder/Caste%20Ethnicity_report_NPHC_2021.pdf"
+      },
+      {
+        "label": "National Statistics Office · 2021 district returns, Table 1 (XLSX)",
+        "url": "https://censusresults.nsonepal.gov.np/files/caste/Cast_Ethinicity_NPHC_2021.xlsx"
+      }
+    ]
+  },
+  {
+    "id": "gaderi-bhediyar",
+    "title": "Gaderi/Bhediyar",
+    "region": "Dhanusha, Rupandehi and Kapilbastu",
+    "ne": "गडेरी/भेडियार",
+    "aliases": [],
+    "intro": "Two names change places in the published records over twenty years.",
+    "origins": "The 2001 table places Bhediya first. The 2011 census places Gaderi first and spells the second name Bhedihar. These changes matter for anyone searching printed indexes. In the 2011 study, skilled agriculture, forestry and fishing together accounted for 67.65% of the workers counted in this category. [1] [2] [3]",
+    "timeline": [
+      {
+        "date": "2011",
+        "text": "The combined row listed 26,375 residents. Of these, 24,915 lived in areas classified as rural.",
+        "sources": [
+          2
+        ]
+      },
+      {
+        "date": "2021",
+        "text": "Dhanusha recorded 6,119 residents under Gaderi/Bhediyar, Rupandehi 5,893 and Kapilbastu 4,449. The joint heading cannot give separate totals for each name.",
+        "sources": [
+          4,
+          5
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Population Monograph of Nepal (2014), vol. II · Annex 4.23, pp. 187–189. Occupation figures cover people aged 10 or older economically active for more than six months.",
+        "url": "https://nepal.unfpa.org/sites/default/files/pub-pdf/Population%20Monograph%20V02.pdf#page=222"
+      },
+      {
+        "label": "Central Bureau of Statistics, 2011 National Report, vol. 1, table 20",
+        "url": "https://unstats.un.org/unsD/demographic/sources/census/wphc/Nepal/Nepal-Census-2011-Vol1.pdf"
+      },
+      {
+        "label": "UN Statistics Division, 2001 census, table 26, enumerated population",
+        "url": "https://data.un.org/Data.aspx?d=POP&f=tableCode%3A26%3BcountryCode%3A524%3BrefYear%3A2001"
+      },
+      {
+        "label": "National Statistics Office, 2021 national report, section 2.1 and Annex 1, pp. 37–40",
+        "url": "https://censusresults.nsonepal.gov.np/files/result-folder/Caste%20Ethnicity_report_NPHC_2021.pdf"
+      },
+      {
+        "label": "National Statistics Office · 2021 district returns, Table 1 (XLSX)",
+        "url": "https://censusresults.nsonepal.gov.np/files/caste/Cast_Ethinicity_NPHC_2021.xlsx"
+      }
+    ]
+  },
+  {
+    "id": "kamar",
+    "title": "Kamar",
+    "region": "Eastern Tarai and hills",
+    "ne": "कमर",
+    "aliases": [],
+    "intro": "The census records Kamar households in both the Tarai and the hills.",
+    "origins": "The Kamar returns are unusually difficult to compare. The enumerated count in 2001 was much larger than the 2011 figure. The latter survey provides evidence for several kinds of livelihoods, with 26.87% of workers in crafts and related trades and 35.50% in skilled agriculture, forestry and fishing. [1] [2] [3]",
+    "timeline": [
+      {
+        "date": "2011",
+        "text": "The count included 1,213 people in the Tarai, 573 in the hills and one in the mountain belt.",
+        "sources": [
+          2
+        ]
+      },
+      {
+        "date": "2021",
+        "text": "The three largest reported district counts were in the east, with 406 in Jhapa, 368 in Sunsari and 257 in Morang.",
+        "sources": [
+          4,
+          5
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Population Monograph of Nepal (2014), vol. II · Annex 4.23, pp. 187–189. Occupation figures cover people aged 10 or older economically active for more than six months.",
+        "url": "https://nepal.unfpa.org/sites/default/files/pub-pdf/Population%20Monograph%20V02.pdf#page=222"
+      },
+      {
+        "label": "Central Bureau of Statistics, 2011 National Report, vol. 1, table 20",
+        "url": "https://unstats.un.org/unsD/demographic/sources/census/wphc/Nepal/Nepal-Census-2011-Vol1.pdf"
+      },
+      {
+        "label": "UN Statistics Division, 2001 census, table 26, enumerated population",
+        "url": "https://data.un.org/Data.aspx?d=POP&f=tableCode%3A26%3BcountryCode%3A524%3BrefYear%3A2001"
+      },
+      {
+        "label": "National Statistics Office, 2021 national report, section 2.1 and Annex 1, pp. 37–40",
+        "url": "https://censusresults.nsonepal.gov.np/files/result-folder/Caste%20Ethnicity_report_NPHC_2021.pdf"
+      },
+      {
+        "label": "National Statistics Office · 2021 district returns, Table 1 (XLSX)",
+        "url": "https://censusresults.nsonepal.gov.np/files/caste/Cast_Ethinicity_NPHC_2021.xlsx"
+      }
+    ]
+  },
+  {
+    "id": "kanu",
+    "title": "Kanu",
+    "region": "Parsa, Rautahat and Bara",
+    "ne": "कानु",
+    "aliases": [],
+    "intro": "Three neighboring districts accounted for most Kanu residents counted in 2021.",
+    "origins": "The succession of censuses provides a record of residence across the plains. The 2011 occupational study also documents several sources of income. Skilled agriculture, forestry and fishing accounted for 44.25% of workers in the study, while 10.49% were in crafts and related trades. [1] [2]",
+    "timeline": [
+      {
+        "date": "2011",
+        "text": "Of 125,184 people recorded as Kanu, the census counted 122,440 in the Tarai ecological belt.",
+        "sources": [
+          2
+        ]
+      },
+      {
+        "date": "2021",
+        "text": "The count in Parsa was 40,838, followed by Rautahat with 38,500 and Bara with 37,211. Together these districts accounted for more than three quarters of the national total.",
+        "sources": [
+          4,
+          5
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Population Monograph of Nepal (2014), vol. II · Annex 4.23, pp. 187–189. Occupation figures cover people aged 10 or older economically active for more than six months.",
+        "url": "https://nepal.unfpa.org/sites/default/files/pub-pdf/Population%20Monograph%20V02.pdf#page=222"
+      },
+      {
+        "label": "Central Bureau of Statistics, 2011 National Report, vol. 1, table 20",
+        "url": "https://unstats.un.org/unsD/demographic/sources/census/wphc/Nepal/Nepal-Census-2011-Vol1.pdf"
+      },
+      {
+        "label": "UN Statistics Division, 2001 census, table 26, enumerated population",
+        "url": "https://data.un.org/Data.aspx?d=POP&f=tableCode%3A26%3BcountryCode%3A524%3BrefYear%3A2001"
+      },
+      {
+        "label": "National Statistics Office, 2021 national report, section 2.1 and Annex 1, pp. 37–40",
+        "url": "https://censusresults.nsonepal.gov.np/files/result-folder/Caste%20Ethnicity_report_NPHC_2021.pdf"
+      },
+      {
+        "label": "National Statistics Office · 2021 district returns, Table 1 (XLSX)",
+        "url": "https://censusresults.nsonepal.gov.np/files/caste/Cast_Ethinicity_NPHC_2021.xlsx"
+      }
+    ]
+  },
+  {
+    "id": "kathabaniyan",
+    "title": "Kathabaniyan",
+    "region": "Saptari and Sarlahi",
+    "ne": "कथबनियाँ",
+    "aliases": [],
+    "intro": "Changes in the naming of census categories complicate a comparison across two censuses.",
+    "origins": "The 2011 monograph uses Kathbaniyan in its occupational table. Skilled agriculture, forestry and fishing accounted for 27.77% of the workers represented there. The later national report gives Baniyan a separate line. It does not trace the same individuals from one census category to the other. [1] [4]",
+    "timeline": [
+      {
+        "date": "2011",
+        "text": "The census recorded 138,637 people under Kathabaniyan, including 43,389 in urban areas as then defined.",
+        "sources": [
+          2
+        ]
+      },
+      {
+        "date": "2021",
+        "text": "The Kathabaniyan line recorded 52,466 people nationally, including 8,697 in Saptari and 7,471 in Sarlahi. The distinct Baniyan total is excluded here.",
+        "sources": [
+          4,
+          5
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Population Monograph of Nepal (2014), vol. II · Annex 4.23, pp. 187–189. Occupation figures cover people aged 10 or older economically active for more than six months.",
+        "url": "https://nepal.unfpa.org/sites/default/files/pub-pdf/Population%20Monograph%20V02.pdf#page=222"
+      },
+      {
+        "label": "Central Bureau of Statistics, 2011 National Report, vol. 1, table 20",
+        "url": "https://unstats.un.org/unsD/demographic/sources/census/wphc/Nepal/Nepal-Census-2011-Vol1.pdf"
+      },
+      {
+        "label": "UN Statistics Division, 2001 census, table 26, enumerated population",
+        "url": "https://data.un.org/Data.aspx?d=POP&f=tableCode%3A26%3BcountryCode%3A524%3BrefYear%3A2001"
+      },
+      {
+        "label": "National Statistics Office, 2021 national report, section 2.1 and Annex 1, pp. 37–40",
+        "url": "https://censusresults.nsonepal.gov.np/files/result-folder/Caste%20Ethnicity_report_NPHC_2021.pdf"
+      },
+      {
+        "label": "National Statistics Office · 2021 district returns, Table 1 (XLSX)",
+        "url": "https://censusresults.nsonepal.gov.np/files/caste/Cast_Ethinicity_NPHC_2021.xlsx"
+      }
+    ]
+  },
+  {
+    "id": "lodh",
+    "title": "Lodh",
+    "region": "Rupandehi and the western Tarai",
+    "ne": "लोध",
+    "aliases": [],
+    "intro": "Rupandehi alone accounted for more than three quarters of the Lodh count in 2021.",
+    "origins": "The published returns point to a long-standing concentration in the plains during the period covered. In the 2011 occupational study, 75.43% of workers identified as Lodh were in skilled agriculture, forestry or fishing. The figure describes that period and population, leaving earlier settlement history open. [1] [2]",
+    "timeline": [
+      {
+        "date": "2011",
+        "text": "The national census recorded 32,269 Lodh residents in the Tarai out of 32,837 nationwide.",
+        "sources": [
+          2
+        ]
+      },
+      {
+        "date": "2021",
+        "text": "Rupandehi recorded 31,154 residents under this name. Bardiya and Kapilbastu recorded 4,562 and 3,025 respectively.",
+        "sources": [
+          4,
+          5
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Population Monograph of Nepal (2014), vol. II · Annex 4.23, pp. 187–189. Occupation figures cover people aged 10 or older economically active for more than six months.",
+        "url": "https://nepal.unfpa.org/sites/default/files/pub-pdf/Population%20Monograph%20V02.pdf#page=222"
+      },
+      {
+        "label": "Central Bureau of Statistics, 2011 National Report, vol. 1, table 20",
+        "url": "https://unstats.un.org/unsD/demographic/sources/census/wphc/Nepal/Nepal-Census-2011-Vol1.pdf"
+      },
+      {
+        "label": "UN Statistics Division, 2001 census, table 26, enumerated population",
+        "url": "https://data.un.org/Data.aspx?d=POP&f=tableCode%3A26%3BcountryCode%3A524%3BrefYear%3A2001"
+      },
+      {
+        "label": "National Statistics Office, 2021 national report, section 2.1 and Annex 1, pp. 37–40",
+        "url": "https://censusresults.nsonepal.gov.np/files/result-folder/Caste%20Ethnicity_report_NPHC_2021.pdf"
+      },
+      {
+        "label": "National Statistics Office · 2021 district returns, Table 1 (XLSX)",
+        "url": "https://censusresults.nsonepal.gov.np/files/caste/Cast_Ethinicity_NPHC_2021.xlsx"
+      }
+    ]
+  },
+  {
+    "id": "mali",
+    "title": "Mali",
+    "region": "Madhesh",
+    "ne": "माली",
+    "aliases": [],
+    "intro": "The national counts grew over three censuses while recording the same community name.",
+    "origins": "Mali appears consistently in the three published tables. The common spelling makes it easier to locate the returns but cannot establish that every family used the name in the same way. The occupational study for 2011 recorded 52.68% of the workers included under skilled agriculture, forestry or fishing. [1] [2] [3] [4]",
+    "timeline": [
+      {
+        "date": "2011",
+        "text": "Of the 14,995 Mali residents in the national line, 13,212 lived in areas then classified as rural.",
+        "sources": [
+          2
+        ]
+      },
+      {
+        "date": "2021",
+        "text": "The largest district counts included 2,665 in Rautahat, 2,034 in Dhanusha and 1,928 in Mahottari.",
+        "sources": [
+          4,
+          5
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Population Monograph of Nepal (2014), vol. II · Annex 4.23, pp. 187–189. Occupation figures cover people aged 10 or older economically active for more than six months.",
+        "url": "https://nepal.unfpa.org/sites/default/files/pub-pdf/Population%20Monograph%20V02.pdf#page=222"
+      },
+      {
+        "label": "Central Bureau of Statistics, 2011 National Report, vol. 1, table 20",
+        "url": "https://unstats.un.org/unsD/demographic/sources/census/wphc/Nepal/Nepal-Census-2011-Vol1.pdf"
+      },
+      {
+        "label": "UN Statistics Division, 2001 census, table 26, enumerated population",
+        "url": "https://data.un.org/Data.aspx?d=POP&f=tableCode%3A26%3BcountryCode%3A524%3BrefYear%3A2001"
+      },
+      {
+        "label": "National Statistics Office, 2021 national report, section 2.1 and Annex 1, pp. 37–40",
+        "url": "https://censusresults.nsonepal.gov.np/files/result-folder/Caste%20Ethnicity_report_NPHC_2021.pdf"
+      },
+      {
+        "label": "National Statistics Office · 2021 district returns, Table 1 (XLSX)",
+        "url": "https://censusresults.nsonepal.gov.np/files/caste/Cast_Ethinicity_NPHC_2021.xlsx"
+      }
+    ]
+  },
+  {
+    "id": "nuniya",
+    "title": "Nuniya",
+    "region": "Mahottari, Rautahat and Parsa",
+    "ne": "नुनीया",
+    "aliases": [],
+    "intro": "The 2001 table lists Nunia. Later national tables use Nuniya.",
+    "origins": "The two spellings lead to records of settlement across the Tarai. The detailed 2011 occupational breakdown places 44.84% of workers in the study in skilled agriculture, forestry and fishing, and 10.91% in crafts and related trades. Occupational categories describe a particular survey period and leave earlier ancestry unresolved. [1] [2] [3]",
+    "timeline": [
+      {
+        "date": "2011",
+        "text": "Of 70,540 Nuniya residents, 69,922 lived in the Tarai belt.",
+        "sources": [
+          2
+        ]
+      },
+      {
+        "date": "2021",
+        "text": "Mahottari recorded 15,829 Nuniya residents. Rautahat recorded 13,448 and Parsa 11,376.",
+        "sources": [
+          4,
+          5
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Population Monograph of Nepal (2014), vol. II · Annex 4.23, pp. 187–189. Occupation figures cover people aged 10 or older economically active for more than six months.",
+        "url": "https://nepal.unfpa.org/sites/default/files/pub-pdf/Population%20Monograph%20V02.pdf#page=222"
+      },
+      {
+        "label": "Central Bureau of Statistics, 2011 National Report, vol. 1, table 20",
+        "url": "https://unstats.un.org/unsD/demographic/sources/census/wphc/Nepal/Nepal-Census-2011-Vol1.pdf"
+      },
+      {
+        "label": "UN Statistics Division, 2001 census, table 26, enumerated population",
+        "url": "https://data.un.org/Data.aspx?d=POP&f=tableCode%3A26%3BcountryCode%3A524%3BrefYear%3A2001"
+      },
+      {
+        "label": "National Statistics Office, 2021 national report, section 2.1 and Annex 1, pp. 37–40",
+        "url": "https://censusresults.nsonepal.gov.np/files/result-folder/Caste%20Ethnicity_report_NPHC_2021.pdf"
+      },
+      {
+        "label": "National Statistics Office · 2021 district returns, Table 1 (XLSX)",
+        "url": "https://censusresults.nsonepal.gov.np/files/caste/Cast_Ethinicity_NPHC_2021.xlsx"
+      }
+    ]
+  },
+  {
+    "id": "rajbhar",
+    "title": "Rajbhar",
+    "region": "Western Tarai",
+    "ne": "राजभर",
+    "aliases": [],
+    "intro": "The middle of three census returns shows a strikingly smaller count.",
+    "origins": "The enumerated Rajbhar count in 2001 was 24,263. In 2011 the national figure fell below ten thousand before rising again. The tables offer no basis for assigning all of that change to migration. In 2011 skilled agriculture, forestry and fishing accounted for 52.95% of workers included in the occupational study. [1] [2] [3] [4]",
+    "timeline": [
+      {
+        "date": "2011",
+        "text": "Of 9,542 people recorded in this category, 9,462 lived in the Tarai belt.",
+        "sources": [
+          2
+        ]
+      },
+      {
+        "date": "2021",
+        "text": "The western part of Nawalparasi recorded 8,094 people, Rupandehi 7,720 and Kapilbastu 4,962.",
+        "sources": [
+          4,
+          5
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Population Monograph of Nepal (2014), vol. II · Annex 4.23, pp. 187–189. Occupation figures cover people aged 10 or older economically active for more than six months.",
+        "url": "https://nepal.unfpa.org/sites/default/files/pub-pdf/Population%20Monograph%20V02.pdf#page=222"
+      },
+      {
+        "label": "Central Bureau of Statistics, 2011 National Report, vol. 1, table 20",
+        "url": "https://unstats.un.org/unsD/demographic/sources/census/wphc/Nepal/Nepal-Census-2011-Vol1.pdf"
+      },
+      {
+        "label": "UN Statistics Division, 2001 census, table 26, enumerated population",
+        "url": "https://data.un.org/Data.aspx?d=POP&f=tableCode%3A26%3BcountryCode%3A524%3BrefYear%3A2001"
+      },
+      {
+        "label": "National Statistics Office, 2021 national report, section 2.1 and Annex 1, pp. 37–40",
+        "url": "https://censusresults.nsonepal.gov.np/files/result-folder/Caste%20Ethnicity_report_NPHC_2021.pdf"
+      },
+      {
+        "label": "National Statistics Office · 2021 district returns, Table 1 (XLSX)",
+        "url": "https://censusresults.nsonepal.gov.np/files/caste/Cast_Ethinicity_NPHC_2021.xlsx"
+      }
+    ]
+  },
+  {
+    "id": "khatik",
+    "title": "Khatik",
+    "region": "Banke and the western Tarai",
+    "ne": "खटिक",
+    "aliases": [],
+    "intro": "Banke recorded more than two thirds of the national Khatik count.",
+    "origins": "In its population study, the National Statistics Office includes Khatik in its Madhesh/Tarai Dalit grouping. National reporting gives this community a distinct line in 2021. The earlier published census cannot show which labels households previously used. [1] [2] [3]",
+    "timeline": [
+      {
+        "date": "2011",
+        "text": "The census had no separate row for Khatik. This limits historical comparisons.",
+        "sources": [
+          1
+        ]
+      },
+      {
+        "date": "2021",
+        "text": "Banke recorded 6,187 Khatik residents, Kapilbastu 1,617 and Bardiya 993. These are records of residence in the western Tarai.",
+        "sources": [
+          3
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "National Statistics Office, 2021 national report, section 2.1 and Annex 1, pp. 37–40",
+        "url": "https://censusresults.nsonepal.gov.np/files/result-folder/Caste%20Ethnicity_report_NPHC_2021.pdf"
+      },
+      {
+        "label": "National Statistics Office, Population Composition of Nepal, table 3.19 and Annex 9",
+        "url": "https://censusresults.nsonepal.gov.np/files/result-folder/Final%20Population%20Composition.pdf"
+      },
+      {
+        "label": "National Statistics Office · 2021 district returns, Table 1 (XLSX)",
+        "url": "https://censusresults.nsonepal.gov.np/files/caste/Cast_Ethinicity_NPHC_2021.xlsx"
+      }
+    ]
+  },
+  {
+    "id": "chai-khulaut",
+    "title": "Chai/Khulaut",
+    "region": "Parsa and Bara",
+    "ne": "चाइ/खुलौट",
+    "aliases": [],
+    "intro": "The 2021 tables join two names in one of the most geographically concentrated new categories.",
+    "origins": "The study of population composition groups Chai/Khulaut among Madhesh/Tarai castes. Because the national tables join these names, the number for one name alone cannot be recovered from the published total. [1] [2] [3]",
+    "timeline": [
+      {
+        "date": "2011",
+        "text": "The census had no separate row for Chai/Khulaut. This limits historical comparisons.",
+        "sources": [
+          1
+        ]
+      },
+      {
+        "date": "2021",
+        "text": "Parsa counted 3,930 people and Bara another 637. Together they accounted for about 95% of the people enumerated under this heading.",
+        "sources": [
+          3
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "National Statistics Office, 2021 national report, section 2.1 and Annex 1, pp. 37–40",
+        "url": "https://censusresults.nsonepal.gov.np/files/result-folder/Caste%20Ethnicity_report_NPHC_2021.pdf"
+      },
+      {
+        "label": "National Statistics Office, Population Composition of Nepal, table 3.19 and Annex 9",
+        "url": "https://censusresults.nsonepal.gov.np/files/result-folder/Final%20Population%20Composition.pdf"
+      },
+      {
+        "label": "National Statistics Office · 2021 district returns, Table 1 (XLSX)",
+        "url": "https://censusresults.nsonepal.gov.np/files/caste/Cast_Ethinicity_NPHC_2021.xlsx"
+      }
+    ]
+  },
+  {
+    "id": "beldar",
+    "title": "Beldar",
+    "region": "Dhanusha and Rupandehi",
+    "ne": "बेलदार",
+    "aliases": [],
+    "intro": "The first separate national return shows two areas of settlement several districts apart.",
+    "origins": "The National Statistics Office’s population study places Beldar among the Madhesh/Tarai caste categories. The largest district count is in Dhanusha, while a second cluster appears farther west around Rupandehi. These data give no date for movement between the two areas. [1] [2] [3]",
+    "timeline": [
+      {
+        "date": "2011",
+        "text": "The census had no separate row for Beldar. This limits historical comparisons.",
+        "sources": [
+          1
+        ]
+      },
+      {
+        "date": "2021",
+        "text": "The count included 2,124 residents in Dhanusha, 537 in Rupandehi and 190 in western Nawalparasi.",
+        "sources": [
+          3
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "National Statistics Office, 2021 national report, section 2.1 and Annex 1, pp. 37–40",
+        "url": "https://censusresults.nsonepal.gov.np/files/result-folder/Caste%20Ethnicity_report_NPHC_2021.pdf"
+      },
+      {
+        "label": "National Statistics Office, Population Composition of Nepal, table 3.19 and Annex 9",
+        "url": "https://censusresults.nsonepal.gov.np/files/result-folder/Final%20Population%20Composition.pdf"
+      },
+      {
+        "label": "National Statistics Office · 2021 district returns, Table 1 (XLSX)",
+        "url": "https://censusresults.nsonepal.gov.np/files/caste/Cast_Ethinicity_NPHC_2021.xlsx"
+      }
+    ]
+  }
+]

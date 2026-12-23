@@ -1,0 +1,2142 @@
+{
+  "sources": [
+    {
+      "label": "National Statistics Office, 2021 national report, section 2.1 and Annex 1, pp. 37–40",
+      "url": "https://censusresults.nsonepal.gov.np/files/result-folder/Caste%20Ethnicity_report_NPHC_2021.pdf"
+    },
+    {
+      "label": "National Statistics Office, Nepali caste and ethnicity labels",
+      "url": "https://censusresults.nsonepal.gov.np/np/cast-ethnicity"
+    },
+    {
+      "label": "Central Bureau of Statistics, Population Monograph of Nepal, vol. II (2014), tables 1.4–1.5",
+      "url": "https://nepal.unfpa.org/sites/default/files/pub-pdf/PopulationMonographVolume2.pdf"
+    },
+    {
+      "label": "Central Bureau of Statistics, 2011 National Report, vol. 1, table 20",
+      "url": "https://unstats.un.org/unsD/demographic/sources/census/wphc/Nepal/Nepal-Census-2011-Vol1.pdf"
+    },
+    {
+      "label": "UN Statistics Division, 2001 census, table 26, enumerated population",
+      "url": "https://data.un.org/Data.aspx?d=POP&f=tableCode%3A26%3BcountryCode%3A524%3BrefYear%3A2001"
+    },
+    {
+      "label": "National Statistics Office, Population Composition of Nepal, table 3.19 and Annex 9",
+      "url": "https://censusresults.nsonepal.gov.np/files/result-folder/Final%20Population%20Composition.pdf"
+    },
+    {
+      "label": "National Foundation for Development of Indigenous Nationalities, झांगड and the 2021 count",
+      "url": "https://nfdin.gov.np/pages/zhangad/"
+    }
+  ],
+  "note": "The 142 named census categories account for 29,016,847 people. The national total of 29,164,578 also includes 137,407 recorded as “Foreigner”, 5,888 as “Others” and 4,436 as “Not stated”. Census labels may differ from the names people use for themselves. Earlier labels follow the cited tables. Categories and coverage changed. The 2001 figures count enumerated residents only, and the 2014 monograph flags possible misclassification for Nurang, Kisan and Chidimar. Its ten 1991 rows sum to two more than its printed subtotal. Missing years indicate unverified matches or unavailable counts.",
+  "groups": [
+    {
+      "name": "Kshetri",
+      "ne": "क्षेत्री",
+      "population": 4796995,
+      "history": [
+        {
+          "year": 1991,
+          "name": "Chhetri",
+          "population": 2968082
+        },
+        {
+          "year": 2001,
+          "name": "Chhetri",
+          "population": 3593496
+        },
+        {
+          "year": 2011,
+          "name": "Chhetree",
+          "population": 4398053
+        }
+      ]
+    },
+    {
+      "name": "Brahman - Hill",
+      "ne": "ब्राह्मण - पहाड",
+      "population": 3292373,
+      "history": [
+        {
+          "year": 1991,
+          "name": "Brahman-Hill",
+          "population": 2388456
+        },
+        {
+          "year": 2001,
+          "name": "Brahman (hill)",
+          "population": 2896477
+        },
+        {
+          "year": 2011,
+          "name": "Brahman - Hill",
+          "population": 3226903
+        }
+      ]
+    },
+    {
+      "name": "Magar",
+      "ne": "मगर",
+      "population": 2013498,
+      "history": [
+        {
+          "year": 1991,
+          "name": "Magar",
+          "population": 1339308
+        },
+        {
+          "year": 2001,
+          "name": "Magar",
+          "population": 1622421
+        },
+        {
+          "year": 2011,
+          "name": "Magar",
+          "population": 1887733
+        }
+      ]
+    },
+    {
+      "name": "Tharu",
+      "ne": "थारु",
+      "population": 1807124,
+      "history": [
+        {
+          "year": 1991,
+          "name": "Tharu",
+          "population": 1194224
+        },
+        {
+          "year": 2001,
+          "name": "Tharu",
+          "population": 1533879
+        },
+        {
+          "year": 2011,
+          "name": "Tharu",
+          "population": 1737470
+        }
+      ]
+    },
+    {
+      "name": "Tamang",
+      "ne": "तामाङ",
+      "population": 1639866,
+      "history": [
+        {
+          "year": 1991,
+          "name": "Tamang",
+          "population": 1081252
+        },
+        {
+          "year": 2001,
+          "name": "Tamang",
+          "population": 1282304
+        },
+        {
+          "year": 2011,
+          "name": "Tamang",
+          "population": 1539830
+        }
+      ]
+    },
+    {
+      "name": "Bishwokarma",
+      "ne": "विश्वकर्मा",
+      "population": 1470010,
+      "history": [
+        {
+          "year": 1991,
+          "name": "Kami",
+          "population": 963656
+        },
+        {
+          "year": 2001,
+          "name": "Kami",
+          "population": 895954
+        },
+        {
+          "year": 2011,
+          "name": "Kami",
+          "population": 1258554
+        }
+      ]
+    },
+    {
+      "name": "Musalman",
+      "ne": "मुसलमान",
+      "population": 1418677,
+      "history": [
+        {
+          "year": 1991,
+          "name": "Musalman",
+          "population": 653055
+        },
+        {
+          "year": 2001,
+          "name": "Moslem",
+          "population": 971056
+        },
+        {
+          "year": 2011,
+          "name": "Musalman",
+          "population": 1164255
+        }
+      ]
+    },
+    {
+      "name": "Newa: (Newar)",
+      "ne": "नेवाः (नेवार)",
+      "population": 1341363,
+      "history": [
+        {
+          "year": 1991,
+          "name": "Newar",
+          "population": 1041090
+        },
+        {
+          "year": 2001,
+          "name": "Newari",
+          "population": 1245232
+        },
+        {
+          "year": 2011,
+          "name": "Newar",
+          "population": 1321933
+        }
+      ]
+    },
+    {
+      "name": "Yadav",
+      "ne": "यादव",
+      "population": 1228581,
+      "history": [
+        {
+          "year": 1991,
+          "name": "Yadav",
+          "population": 765137
+        },
+        {
+          "year": 2001,
+          "name": "Yadav",
+          "population": 895423
+        },
+        {
+          "year": 2011,
+          "name": "Yadav",
+          "population": 1054458
+        }
+      ]
+    },
+    {
+      "name": "Rai",
+      "ne": "राई",
+      "population": 640674,
+      "history": [
+        {
+          "year": 1991,
+          "name": "Rai",
+          "population": 525557
+        },
+        {
+          "year": 2001,
+          "name": "Raikirati",
+          "population": 635151
+        },
+        {
+          "year": 2011,
+          "name": "Rai",
+          "population": 620004
+        }
+      ]
+    },
+    {
+      "name": "Pariyar",
+      "ne": "परियार",
+      "population": 565932,
+      "history": [
+        {
+          "year": 2001,
+          "name": "Damai",
+          "population": 390305
+        },
+        {
+          "year": 2011,
+          "name": "Damai/Dholi",
+          "population": 472862
+        }
+      ]
+    },
+    {
+      "name": "Gurung",
+      "ne": "गुरुङ",
+      "population": 543790,
+      "history": [
+        {
+          "year": 2001,
+          "name": "Gurung",
+          "population": 543571
+        },
+        {
+          "year": 2011,
+          "name": "Gurung",
+          "population": 522641
+        }
+      ]
+    },
+    {
+      "name": "Thakuri",
+      "ne": "ठकुरी",
+      "population": 494470,
+      "history": [
+        {
+          "year": 2001,
+          "name": "Thakkuri",
+          "population": 334120
+        },
+        {
+          "year": 2011,
+          "name": "Thakuri",
+          "population": 425623
+        }
+      ]
+    },
+    {
+      "name": "Mijar",
+      "ne": "मिजार",
+      "population": 452229,
+      "history": [
+        {
+          "year": 2001,
+          "name": "Sarki",
+          "population": 318989
+        },
+        {
+          "year": 2011,
+          "name": "Sarki",
+          "population": 374816
+        }
+      ]
+    },
+    {
+      "name": "Teli",
+      "ne": "तेली",
+      "population": 431347,
+      "history": [
+        {
+          "year": 2001,
+          "name": "Teli",
+          "population": 304536
+        },
+        {
+          "year": 2011,
+          "name": "Teli",
+          "population": 369688
+        }
+      ]
+    },
+    {
+      "name": "Yakthung/Limbu",
+      "ne": "याक्थुङ/लिम्बु",
+      "population": 414704,
+      "history": [
+        {
+          "year": 2001,
+          "name": "Limbu",
+          "population": 359379
+        },
+        {
+          "year": 2011,
+          "name": "Limbu",
+          "population": 387300
+        }
+      ]
+    },
+    {
+      "name": "Chamar/Harijan/Ram",
+      "ne": "चमार/हरिजन/राम",
+      "population": 393255,
+      "history": [
+        {
+          "year": 2001,
+          "name": "Chamar",
+          "population": 269661
+        },
+        {
+          "year": 2011,
+          "name": "Chamar/ Harijan/ Ram",
+          "population": 335893
+        }
+      ]
+    },
+    {
+      "name": "Koiri/Kushwaha",
+      "ne": "कोइरी/कुसवाहा",
+      "population": 355707,
+      "history": [
+        {
+          "year": 2001,
+          "name": "Koiri",
+          "population": 251274
+        },
+        {
+          "year": 2011,
+          "name": "Koiri/Kushwaha",
+          "population": 306393
+        }
+      ]
+    },
+    {
+      "name": "Kurmi",
+      "ne": "कुर्मी",
+      "population": 277786,
+      "history": [
+        {
+          "year": 2001,
+          "name": "Kurmi",
+          "population": 212842
+        },
+        {
+          "year": 2011,
+          "name": "Kurmi",
+          "population": 231129
+        }
+      ]
+    },
+    {
+      "name": "Musahar",
+      "ne": "मुसहर",
+      "population": 264974,
+      "history": [
+        {
+          "year": 2001,
+          "name": "Musahar",
+          "population": 172434
+        },
+        {
+          "year": 2011,
+          "name": "Musahar",
+          "population": 234490
+        }
+      ]
+    },
+    {
+      "name": "Dhanuk",
+      "ne": "धानुक",
+      "population": 252105,
+      "history": [
+        {
+          "year": 2001,
+          "name": "Dhanuk",
+          "population": 188150
+        },
+        {
+          "year": 2011,
+          "name": "Dhanuk",
+          "population": 219808
+        }
+      ]
+    },
+    {
+      "name": "Dusadh/Pasawan/Pasi",
+      "ne": "दुसाध/पासवान/पासी",
+      "population": 250977,
+      "history": [
+        {
+          "year": 2001,
+          "name": "Dhusadh",
+          "population": 158525
+        },
+        {
+          "year": 2011,
+          "name": "Dusadh/ Pasawan/ Pasi",
+          "population": 208910
+        }
+      ]
+    },
+    {
+      "name": "Brahman - Tarai",
+      "ne": "ब्राह्मण-तराई",
+      "population": 217774,
+      "history": [
+        {
+          "year": 2001,
+          "name": "Brahman (Terai)",
+          "population": 134496
+        },
+        {
+          "year": 2011,
+          "name": "Brahman - Tarai",
+          "population": 134106
+        }
+      ]
+    },
+    {
+      "name": "Mallaha",
+      "ne": "मल्लाह",
+      "population": 207006,
+      "history": [
+        {
+          "year": 2001,
+          "name": "Mallah",
+          "population": 115986
+        },
+        {
+          "year": 2011,
+          "name": "Mallaha",
+          "population": 173261
+        }
+      ]
+    },
+    {
+      "name": "Sanyasi/Dasnami",
+      "ne": "सन्यासी/दसनामी",
+      "population": 198849,
+      "history": [
+        {
+          "year": 2001,
+          "name": "Sanyasi",
+          "population": 199127
+        },
+        {
+          "year": 2011,
+          "name": "Sanyasi/Dasnami",
+          "population": 227822
+        }
+      ]
+    },
+    {
+      "name": "Kewat",
+      "ne": "केवट",
+      "population": 184298,
+      "history": [
+        {
+          "year": 2001,
+          "name": "Kewat",
+          "population": 136953
+        },
+        {
+          "year": 2011,
+          "name": "Kewat",
+          "population": 153772
+        }
+      ]
+    },
+    {
+      "name": "Kanu",
+      "ne": "कानु",
+      "population": 152868,
+      "history": [
+        {
+          "year": 2001,
+          "name": "Kanu",
+          "population": 95826
+        },
+        {
+          "year": 2011,
+          "name": "Kanu",
+          "population": 125184
+        }
+      ]
+    },
+    {
+      "name": "Hajam/Thakur",
+      "ne": "हजाम/ठाकुर",
+      "population": 136487,
+      "history": [
+        {
+          "year": 2001,
+          "name": "Hajam/Thakur",
+          "population": 98169
+        },
+        {
+          "year": 2011,
+          "name": "Hajam/Thakur",
+          "population": 117758
+        }
+      ]
+    },
+    {
+      "name": "Kalwar",
+      "ne": "कलवार",
+      "population": 134914,
+      "history": [
+        {
+          "year": 2001,
+          "name": "Kalwar",
+          "population": 115606
+        },
+        {
+          "year": 2011,
+          "name": "Kalwar",
+          "population": 128232
+        }
+      ]
+    },
+    {
+      "name": "Rajbansi",
+      "ne": "राजबंशी",
+      "population": 132564,
+      "history": [
+        {
+          "year": 2001,
+          "name": "Rajbansi",
+          "population": 95812
+        },
+        {
+          "year": 2011,
+          "name": "Rajbansi",
+          "population": 115242
+        }
+      ]
+    },
+    {
+      "name": "Sherpa",
+      "ne": "शेर्पा",
+      "population": 130637,
+      "history": [
+        {
+          "year": 2001,
+          "name": "Sherpa",
+          "population": 154622
+        },
+        {
+          "year": 2011,
+          "name": "Sherpa",
+          "population": 112946
+        }
+      ]
+    },
+    {
+      "name": "Kumal",
+      "ne": "कुमाल",
+      "population": 129702,
+      "history": [
+        {
+          "year": 2001,
+          "name": "Kumal",
+          "population": 99389
+        },
+        {
+          "year": 2011,
+          "name": "Kumal",
+          "population": 121196
+        }
+      ]
+    },
+    {
+      "name": "Tatma/Tatwa",
+      "ne": "तत्मा/तत्वा",
+      "population": 126018,
+      "history": [
+        {
+          "year": 2001,
+          "name": "Tatma",
+          "population": 76512
+        },
+        {
+          "year": 2011,
+          "name": "Tatma/Tatwa",
+          "population": 104865
+        }
+      ]
+    },
+    {
+      "name": "Khatwe",
+      "ne": "खत्वे",
+      "population": 124062,
+      "history": [
+        {
+          "year": 2001,
+          "name": "Khatway",
+          "population": 74972
+        },
+        {
+          "year": 2011,
+          "name": "Khatwe",
+          "population": 100921
+        }
+      ]
+    },
+    {
+      "name": "Gharti/Bhujel",
+      "ne": "घर्ती/भुजेल",
+      "population": 120245,
+      "history": [
+        {
+          "year": 2001,
+          "name": "Ghart/bhujel",
+          "population": 117568
+        },
+        {
+          "year": 2011,
+          "name": "Gharti/Bhujel",
+          "population": 118650
+        }
+      ]
+    },
+    {
+      "name": "Majhi",
+      "ne": "माझी",
+      "population": 111352,
+      "history": [
+        {
+          "year": 2001,
+          "name": "Majhi",
+          "population": 72614
+        },
+        {
+          "year": 2011,
+          "name": "Majhi",
+          "population": 83727
+        }
+      ]
+    },
+    {
+      "name": "Nuniya",
+      "ne": "नुनीया",
+      "population": 108723,
+      "history": [
+        {
+          "year": 2001,
+          "name": "Nunia",
+          "population": 66873
+        },
+        {
+          "year": 2011,
+          "name": "Nuniya",
+          "population": 70540
+        }
+      ]
+    },
+    {
+      "name": "Sundi",
+      "ne": "सुँडी",
+      "population": 107380,
+      "history": [
+        {
+          "year": 2001,
+          "name": "Sudhi",
+          "population": 89846
+        },
+        {
+          "year": 2011,
+          "name": "Sudhi",
+          "population": 93115
+        }
+      ]
+    },
+    {
+      "name": "Dhobi",
+      "ne": "धोवी",
+      "population": 101089,
+      "history": [
+        {
+          "year": 2001,
+          "name": "Dhobi",
+          "population": 73413
+        },
+        {
+          "year": 2011,
+          "name": "Dhobi",
+          "population": 109079
+        }
+      ]
+    },
+    {
+      "name": "Lohar",
+      "ne": "लोहार",
+      "population": 100680,
+      "history": [
+        {
+          "year": 2001,
+          "name": "Lohar",
+          "population": 82637
+        },
+        {
+          "year": 2011,
+          "name": "Lohar",
+          "population": 101421
+        }
+      ]
+    },
+    {
+      "name": "Bin",
+      "ne": "बिन",
+      "population": 96974,
+      "history": [
+        {
+          "year": 2011,
+          "name": "Bin",
+          "population": 75195
+        }
+      ]
+    },
+    {
+      "name": "Kumhar",
+      "ne": "कुम्हार",
+      "population": 95724,
+      "history": [
+        {
+          "year": 2001,
+          "name": "Kumhar",
+          "population": 54413
+        },
+        {
+          "year": 2011,
+          "name": "Kumhar",
+          "population": 62399
+        }
+      ]
+    },
+    {
+      "name": "Sonar",
+      "ne": "सोनार",
+      "population": 93380,
+      "history": [
+        {
+          "year": 2001,
+          "name": "Sonar",
+          "population": 145088
+        },
+        {
+          "year": 2011,
+          "name": "Sonar",
+          "population": 64335
+        }
+      ]
+    },
+    {
+      "name": "Chepang/Praja",
+      "ne": "चेपाङ/प्रजा",
+      "population": 84364,
+      "history": [
+        {
+          "year": 2001,
+          "name": "Chepang",
+          "population": 52237
+        },
+        {
+          "year": 2011,
+          "name": "Chepang /Praja",
+          "population": 68399
+        }
+      ]
+    },
+    {
+      "name": "Ranatharu",
+      "ne": "रानाथारु",
+      "population": 83308,
+      "history": []
+    },
+    {
+      "name": "Danuwar",
+      "ne": "दनुवार",
+      "population": 82784,
+      "history": [
+        {
+          "year": 2001,
+          "name": "Danuwar",
+          "population": 53229
+        },
+        {
+          "year": 2011,
+          "name": "Danuwar",
+          "population": 84115
+        }
+      ]
+    },
+    {
+      "name": "Sunuwar",
+      "ne": "सुनुवार",
+      "population": 78910,
+      "history": [
+        {
+          "year": 2001,
+          "name": "Sunuwari",
+          "population": 95254
+        },
+        {
+          "year": 2011,
+          "name": "Sunuwar",
+          "population": 55712
+        }
+      ]
+    },
+    {
+      "name": "Haluwai",
+      "ne": "हलुवाई",
+      "population": 71796,
+      "history": [
+        {
+          "year": 2001,
+          "name": "Haluwai",
+          "population": 50583
+        },
+        {
+          "year": 2011,
+          "name": "Halwai",
+          "population": 83869
+        }
+      ]
+    },
+    {
+      "name": "Baraee",
+      "ne": "बरई",
+      "population": 68011,
+      "history": [
+        {
+          "year": 2001,
+          "name": "Barae",
+          "population": 35434
+        },
+        {
+          "year": 2011,
+          "name": "Baraee",
+          "population": 80597
+        }
+      ]
+    },
+    {
+      "name": "Bantar/Sardar",
+      "ne": "बाँतर/सरदार",
+      "population": 61687,
+      "history": [
+        {
+          "year": 2001,
+          "name": "Bantar",
+          "population": 35839
+        },
+        {
+          "year": 2011,
+          "name": "Bantar/Sardar",
+          "population": 55104
+        }
+      ]
+    },
+    {
+      "name": "Kahar",
+      "ne": "कहर",
+      "population": 59882,
+      "history": [
+        {
+          "year": 2001,
+          "name": "Kahar",
+          "population": 34531
+        },
+        {
+          "year": 2011,
+          "name": "Kahar",
+          "population": 53159
+        }
+      ]
+    },
+    {
+      "name": "Santhal",
+      "ne": "सन्थाल",
+      "population": 57310,
+      "history": [
+        {
+          "year": 2001,
+          "name": "Santha/satar",
+          "population": 42698
+        },
+        {
+          "year": 2011,
+          "name": "Satar/ Santhal",
+          "population": 51735
+        }
+      ]
+    },
+    {
+      "name": "Baniyan",
+      "ne": "बनियाँ",
+      "population": 53655,
+      "history": []
+    },
+    {
+      "name": "Kathabaniyan",
+      "ne": "कथबनियाँ",
+      "population": 52466,
+      "history": [
+        {
+          "year": 2011,
+          "name": "Kathabaniyan",
+          "population": 138637
+        }
+      ]
+    },
+    {
+      "name": "Badhaee/Badhee",
+      "ne": "बडही/बढई",
+      "population": 52437,
+      "history": [
+        {
+          "year": 2001,
+          "name": "Badhae",
+          "population": 45975
+        },
+        {
+          "year": 2011,
+          "name": "Badhaee",
+          "population": 28932
+        }
+      ]
+    },
+    {
+      "name": "Oraon/Kudukh",
+      "ne": "उराउँ/कुडुख",
+      "population": 46840,
+      "history": [
+        {
+          "year": 2001,
+          "name": "Dhagar/Jhagar",
+          "population": 41764
+        },
+        {
+          "year": 2011,
+          "name": "Jhangad/ Dhagar",
+          "population": 37424
+        }
+      ]
+    },
+    {
+      "name": "Rajput",
+      "ne": "राजपूत",
+      "population": 46577,
+      "history": [
+        {
+          "year": 2001,
+          "name": "Rajput",
+          "population": 48454
+        },
+        {
+          "year": 2011,
+          "name": "Rajput",
+          "population": 41972
+        }
+      ]
+    },
+    {
+      "name": "Amat",
+      "ne": "अमात",
+      "population": 46471,
+      "history": [
+        {
+          "year": 2011,
+          "name": "Amat",
+          "population": 3830
+        }
+      ]
+    },
+    {
+      "name": "Gangai",
+      "ne": "गनगाई",
+      "population": 41446,
+      "history": [
+        {
+          "year": 2001,
+          "name": "Gangain",
+          "population": 31318
+        },
+        {
+          "year": 2011,
+          "name": "Gangai",
+          "population": 36988
+        }
+      ]
+    },
+    {
+      "name": "Lodh",
+      "ne": "लोध",
+      "population": 39872,
+      "history": [
+        {
+          "year": 2011,
+          "name": "Lodh",
+          "population": 32837
+        }
+      ]
+    },
+    {
+      "name": "Gaderi/Bhediyar",
+      "ne": "गडेरी/भेडियार",
+      "population": 35497,
+      "history": [
+        {
+          "year": 2001,
+          "name": "Bhediya/Gaderi",
+          "population": 17729
+        },
+        {
+          "year": 2011,
+          "name": "Gaderi/Bhedihar",
+          "population": 26375
+        }
+      ]
+    },
+    {
+      "name": "Ghale",
+      "ne": "घले",
+      "population": 35434,
+      "history": [
+        {
+          "year": 2011,
+          "name": "Ghale",
+          "population": 22881
+        }
+      ]
+    },
+    {
+      "name": "Marwadi",
+      "ne": "मारवाडी",
+      "population": 33803,
+      "history": [
+        {
+          "year": 2001,
+          "name": "Marwadi",
+          "population": 43971
+        },
+        {
+          "year": 2011,
+          "name": "Marwadi",
+          "population": 51443
+        }
+      ]
+    },
+    {
+      "name": "Kayastha",
+      "ne": "कायस्थ",
+      "population": 33502,
+      "history": [
+        {
+          "year": 2001,
+          "name": "Kayastha",
+          "population": 46071
+        },
+        {
+          "year": 2011,
+          "name": "Kayastha",
+          "population": 44304
+        }
+      ]
+    },
+    {
+      "name": "Kulung",
+      "ne": "कुलुङ",
+      "population": 33388,
+      "history": [
+        {
+          "year": 2011,
+          "name": "Kulung",
+          "population": 28613
+        }
+      ]
+    },
+    {
+      "name": "Thami",
+      "ne": "थामी",
+      "population": 32743,
+      "history": [
+        {
+          "year": 2001,
+          "name": "Thami",
+          "population": 22999
+        },
+        {
+          "year": 2011,
+          "name": "Thami",
+          "population": 28671
+        }
+      ]
+    },
+    {
+      "name": "Bhumihar",
+      "ne": "भूमिहार",
+      "population": 32199,
+      "history": []
+    },
+    {
+      "name": "Rajbhar",
+      "ne": "राजभर",
+      "population": 29240,
+      "history": [
+        {
+          "year": 2001,
+          "name": "Rajbhar",
+          "population": 24263
+        },
+        {
+          "year": 2011,
+          "name": "Rajbhar",
+          "population": 9542
+        }
+      ]
+    },
+    {
+      "name": "Rauniyar",
+      "ne": "रौनियार",
+      "population": 27258,
+      "history": []
+    },
+    {
+      "name": "Dhimal",
+      "ne": "धिमाल",
+      "population": 25643,
+      "history": [
+        {
+          "year": 2011,
+          "name": "Dhimal",
+          "population": 26298
+        }
+      ]
+    },
+    {
+      "name": "Khawas",
+      "ne": "खवास",
+      "population": 22551,
+      "history": [
+        {
+          "year": 2011,
+          "name": "Khawas",
+          "population": 18513
+        }
+      ]
+    },
+    {
+      "name": "Tajpuriya",
+      "ne": "ताजपुरिया",
+      "population": 20989,
+      "history": [
+        {
+          "year": 2001,
+          "name": "Tajpuriya",
+          "population": 13250
+        },
+        {
+          "year": 2011,
+          "name": "Tajpuriya",
+          "population": 19213
+        }
+      ]
+    },
+    {
+      "name": "Kori",
+      "ne": "कोरी",
+      "population": 20670,
+      "history": [
+        {
+          "year": 2011,
+          "name": "Kori",
+          "population": 12276
+        }
+      ]
+    },
+    {
+      "name": "Dom",
+      "ne": "डोम",
+      "population": 19901,
+      "history": [
+        {
+          "year": 2001,
+          "name": "Dom",
+          "population": 8931
+        },
+        {
+          "year": 2011,
+          "name": "Dom",
+          "population": 13268
+        }
+      ]
+    },
+    {
+      "name": "Mali",
+      "ne": "माली",
+      "population": 19605,
+      "history": [
+        {
+          "year": 2001,
+          "name": "Mali",
+          "population": 11390
+        },
+        {
+          "year": 2011,
+          "name": "Mali",
+          "population": 14995
+        }
+      ]
+    },
+    {
+      "name": "Darai",
+      "ne": "दरई",
+      "population": 18695,
+      "history": [
+        {
+          "year": 2001,
+          "name": "Darai",
+          "population": 14859
+        },
+        {
+          "year": 2011,
+          "name": "Darai",
+          "population": 16789
+        }
+      ]
+    },
+    {
+      "name": "Yakkha",
+      "ne": "याक्खा",
+      "population": 17460,
+      "history": [
+        {
+          "year": 2001,
+          "name": "Yakkha",
+          "population": 17003
+        },
+        {
+          "year": 2011,
+          "name": "Yakkha",
+          "population": 24336
+        }
+      ]
+    },
+    {
+      "name": "Bhote",
+      "ne": "भोटे",
+      "population": 15818,
+      "history": [
+        {
+          "year": 2011,
+          "name": "Bhote",
+          "population": 13397
+        }
+      ]
+    },
+    {
+      "name": "Bantawa",
+      "ne": "बान्तवा",
+      "population": 15719,
+      "history": [
+        {
+          "year": 2011,
+          "name": "Bantaba",
+          "population": 4604
+        }
+      ]
+    },
+    {
+      "name": "Rajdhob",
+      "ne": "राजधोव",
+      "population": 15391,
+      "history": [
+        {
+          "year": 2011,
+          "name": "Rajdhob",
+          "population": 13422
+        }
+      ]
+    },
+    {
+      "name": "Dhunia",
+      "ne": "धुनीया",
+      "population": 15033,
+      "history": [
+        {
+          "year": 2001,
+          "name": "Dhunia",
+          "population": 1231
+        },
+        {
+          "year": 2011,
+          "name": "Dhunia",
+          "population": 14846
+        }
+      ]
+    },
+    {
+      "name": "Pahari",
+      "ne": "पहरी",
+      "population": 15015,
+      "history": [
+        {
+          "year": 2001,
+          "name": "Pahari",
+          "population": 11505
+        },
+        {
+          "year": 2011,
+          "name": "Pahari",
+          "population": 13615
+        }
+      ]
+    },
+    {
+      "name": "Bangali",
+      "ne": "बंगाली",
+      "population": 13800,
+      "history": [
+        {
+          "year": 2001,
+          "name": "Bengali",
+          "population": 9860
+        },
+        {
+          "year": 2011,
+          "name": "Bangali",
+          "population": 26582
+        }
+      ]
+    },
+    {
+      "name": "Gondh/Gond",
+      "ne": "गोंढ/गोंड",
+      "population": 12267,
+      "history": []
+    },
+    {
+      "name": "Chamling",
+      "ne": "चाम्लिङ",
+      "population": 12178,
+      "history": [
+        {
+          "year": 2011,
+          "name": "Chamling",
+          "population": 6668
+        }
+      ]
+    },
+    {
+      "name": "Chhantyal/Chhantel",
+      "ne": "छन्त्याल/छन्तेल",
+      "population": 11963,
+      "history": [
+        {
+          "year": 2001,
+          "name": "Chhantel",
+          "population": 9814
+        },
+        {
+          "year": 2011,
+          "name": "Chhantyal/Chhantel",
+          "population": 11810
+        }
+      ]
+    },
+    {
+      "name": "Thakali",
+      "ne": "थकाली",
+      "population": 11741,
+      "history": [
+        {
+          "year": 2001,
+          "name": "Thakali",
+          "population": 12973
+        },
+        {
+          "year": 2011,
+          "name": "Thakali",
+          "population": 13215
+        }
+      ]
+    },
+    {
+      "name": "Badi",
+      "ne": "बादी",
+      "population": 11470,
+      "history": [
+        {
+          "year": 2001,
+          "name": "Badi",
+          "population": 4442
+        },
+        {
+          "year": 2011,
+          "name": "Badi",
+          "population": 38603
+        }
+      ]
+    },
+    {
+      "name": "Bote",
+      "ne": "बोटे",
+      "population": 11258,
+      "history": [
+        {
+          "year": 2001,
+          "name": "Bote",
+          "population": 7969
+        },
+        {
+          "year": 2011,
+          "name": "Bote",
+          "population": 10397
+        }
+      ]
+    },
+    {
+      "name": "Pun",
+      "ne": "पुन",
+      "population": 9827,
+      "history": []
+    },
+    {
+      "name": "Hyolmo/Yholmopa",
+      "ne": "ह्योल्मो/योल्मोपा",
+      "population": 9819,
+      "history": [
+        {
+          "year": 2001,
+          "name": "Yehlmo",
+          "population": 579
+        },
+        {
+          "year": 2011,
+          "name": "Hyolmo",
+          "population": 10752
+        }
+      ]
+    },
+    {
+      "name": "Khatik",
+      "ne": "खटिक",
+      "population": 9152,
+      "history": []
+    },
+    {
+      "name": "Yamphu",
+      "ne": "याम्फु",
+      "population": 9111,
+      "history": [
+        {
+          "year": 2011,
+          "name": "Yamphu",
+          "population": 6933
+        }
+      ]
+    },
+    {
+      "name": "Kewarat",
+      "ne": "केवरत",
+      "population": 8809,
+      "history": []
+    },
+    {
+      "name": "Baram / Baramu",
+      "ne": "बराम/बरामु",
+      "population": 7859,
+      "history": [
+        {
+          "year": 2001,
+          "name": "Brahmu/Baramu",
+          "population": 7383
+        },
+        {
+          "year": 2011,
+          "name": "Brahmu/ Baramo",
+          "population": 8140
+        }
+      ]
+    },
+    {
+      "name": "Dev",
+      "ne": "देव",
+      "population": 7418,
+      "history": [
+        {
+          "year": 2011,
+          "name": "Dev",
+          "population": 2147
+        }
+      ]
+    },
+    {
+      "name": "Nachhiring",
+      "ne": "नाछिरिङ",
+      "population": 7300,
+      "history": [
+        {
+          "year": 2011,
+          "name": "Nachhiring",
+          "population": 7154
+        }
+      ]
+    },
+    {
+      "name": "Gaine",
+      "ne": "गाइने",
+      "population": 6971,
+      "history": [
+        {
+          "year": 2001,
+          "name": "Gaine",
+          "population": 5887
+        },
+        {
+          "year": 2011,
+          "name": "Gaine",
+          "population": 6791
+        }
+      ]
+    },
+    {
+      "name": "Bahing",
+      "ne": "बाहिङ",
+      "population": 6547,
+      "history": [
+        {
+          "year": 2011,
+          "name": "Bahing",
+          "population": 3096
+        }
+      ]
+    },
+    {
+      "name": "Thulung",
+      "ne": "थुलुङ",
+      "population": 6239,
+      "history": [
+        {
+          "year": 2011,
+          "name": "Thulung",
+          "population": 3535
+        }
+      ]
+    },
+    {
+      "name": "Jirel",
+      "ne": "जिरेल",
+      "population": 6031,
+      "history": [
+        {
+          "year": 2001,
+          "name": "Jirel",
+          "population": 5316
+        },
+        {
+          "year": 2011,
+          "name": "Jirel",
+          "population": 5774
+        }
+      ]
+    },
+    {
+      "name": "Khaling",
+      "ne": "खालिङ",
+      "population": 5889,
+      "history": [
+        {
+          "year": 2011,
+          "name": "Khaling",
+          "population": 1571
+        }
+      ]
+    },
+    {
+      "name": "Aathpahariya",
+      "ne": "आठपहरिया",
+      "population": 5878,
+      "history": [
+        {
+          "year": 2011,
+          "name": "Aathpariya",
+          "population": 5977
+        }
+      ]
+    },
+    {
+      "name": "Dolpo",
+      "ne": "डोल्पो",
+      "population": 5818,
+      "history": [
+        {
+          "year": 2011,
+          "name": "Dolpo",
+          "population": 4107
+        }
+      ]
+    },
+    {
+      "name": "Sarbaria",
+      "ne": "सरवरिया",
+      "population": 5793,
+      "history": [
+        {
+          "year": 2011,
+          "name": "Sarbaria",
+          "population": 4906
+        }
+      ]
+    },
+    {
+      "name": "Mewahang",
+      "ne": "मेवाहाङ",
+      "population": 5727,
+      "history": [
+        {
+          "year": 2011,
+          "name": "Mewahang Bala",
+          "population": 3100
+        }
+      ]
+    },
+    {
+      "name": "Byasi/Sauka",
+      "ne": "व्याँसी/सौका",
+      "population": 5718,
+      "history": [
+        {
+          "year": 2011,
+          "name": "Byasi/Sauka",
+          "population": 3895
+        }
+      ]
+    },
+    {
+      "name": "Dura",
+      "ne": "दुरा",
+      "population": 5581,
+      "history": [
+        {
+          "year": 2001,
+          "name": "Dura",
+          "population": 5169
+        },
+        {
+          "year": 2011,
+          "name": "Dura",
+          "population": 5394
+        }
+      ]
+    },
+    {
+      "name": "Meche",
+      "ne": "मेचे",
+      "population": 5193,
+      "history": [
+        {
+          "year": 2001,
+          "name": "Meche",
+          "population": 3763
+        },
+        {
+          "year": 2011,
+          "name": "Meche",
+          "population": 4867
+        }
+      ]
+    },
+    {
+      "name": "Raji",
+      "ne": "राजी",
+      "population": 5125,
+      "history": [
+        {
+          "year": 2001,
+          "name": "Raji",
+          "population": 2399
+        },
+        {
+          "year": 2011,
+          "name": "Raji",
+          "population": 4235
+        }
+      ]
+    },
+    {
+      "name": "Sampang",
+      "ne": "साम्पाङ",
+      "population": 4841,
+      "history": [
+        {
+          "year": 2011,
+          "name": "Samgpang",
+          "population": 1681
+        }
+      ]
+    },
+    {
+      "name": "Chai/Khulaut",
+      "ne": "चाइ/खुलौट",
+      "population": 4805,
+      "history": []
+    },
+    {
+      "name": "Chumba/Nubri",
+      "ne": "चुम्बा/नुब्री",
+      "population": 4414,
+      "history": []
+    },
+    {
+      "name": "Dhankar/ Dharikar",
+      "ne": "धन्कार/धरिकार",
+      "population": 4090,
+      "history": [
+        {
+          "year": 2011,
+          "name": "Dhankar/ Dharikar",
+          "population": 2681
+        }
+      ]
+    },
+    {
+      "name": "Munda",
+      "ne": "मुण्डा",
+      "population": 3589,
+      "history": [
+        {
+          "year": 2001,
+          "name": "Munda",
+          "population": 660
+        },
+        {
+          "year": 2011,
+          "name": "Munda",
+          "population": 2350
+        }
+      ]
+    },
+    {
+      "name": "Lepcha",
+      "ne": "लेप्चा",
+      "population": 3578,
+      "history": [
+        {
+          "year": 2001,
+          "name": "Lepcha",
+          "population": 3660
+        },
+        {
+          "year": 2011,
+          "name": "Lepcha",
+          "population": 3445
+        }
+      ]
+    },
+    {
+      "name": "Patharkatt/ Kushwadiya",
+      "ne": "पथरकट/कुशवाडिया",
+      "population": 3343,
+      "history": [
+        {
+          "year": 2001,
+          "name": "Patharkata/Kuswadiya",
+          "population": 552
+        },
+        {
+          "year": 2011,
+          "name": "Pattharkatta/ Kushwadiya",
+          "population": 3182
+        }
+      ]
+    },
+    {
+      "name": "Hayu",
+      "ne": "हायु",
+      "population": 3069,
+      "history": [
+        {
+          "year": 2001,
+          "name": "Hayu",
+          "population": 1821
+        },
+        {
+          "year": 2011,
+          "name": "Hayu",
+          "population": 2925
+        }
+      ]
+    },
+    {
+      "name": "Beldar",
+      "ne": "बेलदार",
+      "population": 3037,
+      "history": []
+    },
+    {
+      "name": "Halkhor",
+      "ne": "हलखोर",
+      "population": 2929,
+      "history": [
+        {
+          "year": 2001,
+          "name": "Halkhor",
+          "population": 3621
+        },
+        {
+          "year": 2011,
+          "name": "Halkhor",
+          "population": 4003
+        }
+      ]
+    },
+    {
+      "name": "Natuwa",
+      "ne": "नटुवा",
+      "population": 2896,
+      "history": [
+        {
+          "year": 2011,
+          "name": "Natuwa",
+          "population": 3062
+        }
+      ]
+    },
+    {
+      "name": "Loharung",
+      "ne": "लोहोरूङ",
+      "population": 2598,
+      "history": [
+        {
+          "year": 2011,
+          "name": "Loharung",
+          "population": 1153
+        }
+      ]
+    },
+    {
+      "name": "Kamar",
+      "ne": "कमर",
+      "population": 2532,
+      "history": [
+        {
+          "year": 2001,
+          "name": "Kamar",
+          "population": 8761
+        },
+        {
+          "year": 2011,
+          "name": "Kamar",
+          "population": 1787
+        }
+      ]
+    },
+    {
+      "name": "Dhandi",
+      "ne": "ढाँडी",
+      "population": 2339,
+      "history": [
+        {
+          "year": 2011,
+          "name": "Dhandi",
+          "population": 1982
+        }
+      ]
+    },
+    {
+      "name": "Done",
+      "ne": "डोने",
+      "population": 2125,
+      "history": []
+    },
+    {
+      "name": "Mugal/Mugum",
+      "ne": "मुगाल/मुगुम",
+      "population": 2124,
+      "history": []
+    },
+    {
+      "name": "Punjabi/Sikh",
+      "ne": "पंजाबी/सिख",
+      "population": 1846,
+      "history": [
+        {
+          "year": 2011,
+          "name": "Punjabi/Sikh",
+          "population": 7176
+        }
+      ]
+    },
+    {
+      "name": "Karmarong",
+      "ne": "कर्मारोङ",
+      "population": 1663,
+      "history": []
+    },
+    {
+      "name": "Chidimar",
+      "ne": "चिडिमार",
+      "population": 1615,
+      "history": [
+        {
+          "year": 2001,
+          "name": "Chidmiar",
+          "population": 12296
+        },
+        {
+          "year": 2011,
+          "name": "Chidimar",
+          "population": 1254
+        }
+      ]
+    },
+    {
+      "name": "Kisan",
+      "ne": "किसान",
+      "population": 1479,
+      "history": [
+        {
+          "year": 2001,
+          "name": "Kisan",
+          "population": 2876
+        },
+        {
+          "year": 2011,
+          "name": "Kisan",
+          "population": 1739
+        }
+      ]
+    },
+    {
+      "name": "Lhopa",
+      "ne": "ल्होपा",
+      "population": 1390,
+      "history": [
+        {
+          "year": 2011,
+          "name": "Lhopa",
+          "population": 2624
+        }
+      ]
+    },
+    {
+      "name": "Kalar",
+      "ne": "कलार",
+      "population": 931,
+      "history": [
+        {
+          "year": 2011,
+          "name": "Kalar",
+          "population": 1077
+        }
+      ]
+    },
+    {
+      "name": "Phree",
+      "ne": "फ्री",
+      "population": 921,
+      "history": []
+    },
+    {
+      "name": "Koche",
+      "ne": "कोचे",
+      "population": 847,
+      "history": [
+        {
+          "year": 2001,
+          "name": "Koche",
+          "population": 1429
+        },
+        {
+          "year": 2011,
+          "name": "Koche",
+          "population": 1635
+        }
+      ]
+    },
+    {
+      "name": "Topkegola",
+      "ne": "तोप्केगोला",
+      "population": 642,
+      "history": [
+        {
+          "year": 2011,
+          "name": "Topkegola",
+          "population": 1523
+        }
+      ]
+    },
+    {
+      "name": "Raute",
+      "ne": "राउटे",
+      "population": 566,
+      "history": [
+        {
+          "year": 2001,
+          "name": "Raute",
+          "population": 658
+        },
+        {
+          "year": 2011,
+          "name": "Raute",
+          "population": 618
+        }
+      ]
+    },
+    {
+      "name": "Walung",
+      "ne": "वालुङ",
+      "population": 481,
+      "history": [
+        {
+          "year": 2001,
+          "name": "Walung",
+          "population": 1148
+        },
+        {
+          "year": 2011,
+          "name": "Walung",
+          "population": 1249
+        }
+      ]
+    },
+    {
+      "name": "Lhomi",
+      "ne": "ल्होमी",
+      "population": 355,
+      "history": [
+        {
+          "year": 2011,
+          "name": "Lhomi",
+          "population": 1614
+        }
+      ]
+    },
+    {
+      "name": "Surel",
+      "ne": "सुरेल",
+      "population": 318,
+      "history": []
+    },
+    {
+      "name": "Kusunda",
+      "ne": "कुसुण्डा",
+      "population": 253,
+      "history": [
+        {
+          "year": 2001,
+          "name": "Kusunda",
+          "population": 164
+        },
+        {
+          "year": 2011,
+          "name": "Kusunda",
+          "population": 273
+        }
+      ]
+    },
+    {
+      "name": "Bankariya",
+      "ne": "बनकारिया",
+      "population": 180,
+      "history": []
+    },
+    {
+      "name": "Nurang",
+      "ne": "नुराङ",
+      "population": 36,
+      "history": [
+        {
+          "year": 2001,
+          "name": "Nurang",
+          "population": 17522
+        },
+        {
+          "year": 2011,
+          "name": "Nurang",
+          "population": 278
+        }
+      ]
+    }
+  ]
+}

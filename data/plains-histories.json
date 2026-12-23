@@ -1,0 +1,448 @@
+[
+  {
+    "id": "kurmi",
+    "title": "Kurmi",
+    "ne": "कुर्मी",
+    "aliases": [
+      "Parsa",
+      "Rautahat",
+      "Kapilvastu"
+    ],
+    "region": "Madhesh and Lumbini",
+    "intro": "District counts trace Kurmi communities from Parsa and Rautahat west to Kapilvastu.",
+    "origins": "The 2011 district tables put Kurmi among the four largest census groups in both Parsa and Rautahat. In Parsa, 50,559 residents gave that response, or 8.4% of the district. Rautahat recorded 39,028. [1]\n\nThe same name appears in an unexpected place in Francis Hamilton’s 1819 book. He writes “Kurmi” in a list of Newar groups, then “Karmi” in his description. That passage offers no evidence linking the people he described to Kurmi communities in the Tarai. [3]",
+    "timeline": [
+      {
+        "date": "1819",
+        "text": "Hamilton publishes the two spellings in his account of the Newars.",
+        "sources": [
+          3
+        ]
+      },
+      {
+        "date": "2011 census",
+        "text": "The census records 231,129 Kurmi across Nepal.",
+        "sources": [
+          1
+        ]
+      },
+      {
+        "date": "2021 census",
+        "text": "Parsa records 58,108 Kurmi residents, Rautahat 48,192 and Kapilvastu 42,440.",
+        "sources": [
+          2
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Central Bureau of Statistics, Population Monograph of Nepal, vol. II (2014), annexes 1.1 and 1.2, pp. 33–34 for the district tables",
+        "url": "https://nepal.unfpa.org/sites/default/files/pub-pdf/PopulationMonographVolume2.pdf"
+      },
+      {
+        "label": "National Statistics Office, 2021 census, table 1, province and district counts (XLSX)",
+        "url": "https://censusresults.nsonepal.gov.np/files/caste/Cast_Ethinicity_NPHC_2021.xlsx"
+      },
+      {
+        "label": "Francis Hamilton, An Account of the Kingdom of Nepal (1819), chapter 1, discussion of the Newars",
+        "url": "https://www.gutenberg.org/ebooks/30364"
+      }
+    ]
+  },
+  {
+    "id": "kewat",
+    "title": "Kewat",
+    "ne": "केवट",
+    "aliases": [
+      "Dhanusha",
+      "Dhanusa",
+      "Rupandehi"
+    ],
+    "region": "Madhesh and Lumbini",
+    "intro": "In 2011, nearly three in ten people counted as Kewat in Nepal lived in Dhanusha district.",
+    "origins": "Dhanusha offers two perspectives on the same census return. Its 45,974 Kewat residents represented 6.1% of the district’s population and nearly 30% of the 153,772 Kewat recorded nationwide. The census spells the district “Dhanusa”. [1]\n\nThe next census also recorded sizeable Kewat communities in Rupandehi in the west and Morang in the east. Those locations document residence in 2021, without establishing a route or date of settlement. [2]",
+    "timeline": [
+      {
+        "date": "2011 census",
+        "text": "Kewat was the third largest category by population in Dhanusha’s district table.",
+        "sources": [
+          1
+        ]
+      },
+      {
+        "date": "2021 census",
+        "text": "The district tables report 53,654 in Dhanusha, 29,633 in Rupandehi and 21,864 in Morang.",
+        "sources": [
+          2
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Central Bureau of Statistics, Population Monograph of Nepal, vol. II (2014), annexes 1.1 and 1.2, p. 32 for Dhanusa",
+        "url": "https://nepal.unfpa.org/sites/default/files/pub-pdf/PopulationMonographVolume2.pdf"
+      },
+      {
+        "label": "National Statistics Office, 2021 census, table 1, province and district counts (XLSX)",
+        "url": "https://censusresults.nsonepal.gov.np/files/caste/Cast_Ethinicity_NPHC_2021.xlsx"
+      }
+    ]
+  },
+  {
+    "id": "mallaha",
+    "title": "Mallaha",
+    "ne": "मल्लाह",
+    "aliases": [
+      "Mallah",
+      "Sarlahi",
+      "Rupandehi"
+    ],
+    "region": "Tarai",
+    "intro": "What can an occupational table tell us about the history of Mallaha work?",
+    "origins": "In 2011 Nepal’s census grouped skilled work in farming, forestry and fishing together. Of the Mallaha people in its occupational table, 53.66% fell into that combined category. The table also records crafts, trade, services and other work. It leaves the number who fished for a living unresolved. [1]\n\nIn 2021 Sarlahi and Rupandehi reported remarkably similar numbers of Mallaha residents, even though the districts lie in different provinces. [2]",
+    "timeline": [
+      {
+        "date": "2011 census",
+        "text": "The occupational table covers people aged ten or older who were usually active for more than six months of the previous year.",
+        "sources": [
+          1
+        ]
+      },
+      {
+        "date": "2021 census",
+        "text": "Sarlahi records 25,924 Mallaha residents and Rupandehi 25,696, a difference of 228.",
+        "sources": [
+          2
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Central Bureau of Statistics, Population Monograph of Nepal, vol. II (2014), annex 4.23, p. 187",
+        "url": "https://nepal.unfpa.org/sites/default/files/pub-pdf/PopulationMonographVolume2.pdf"
+      },
+      {
+        "label": "National Statistics Office, 2021 census, table 1, province and district counts (XLSX)",
+        "url": "https://censusresults.nsonepal.gov.np/files/caste/Cast_Ethinicity_NPHC_2021.xlsx"
+      }
+    ]
+  },
+  {
+    "id": "koiri-kushwaha",
+    "title": "Koiri and Kushwaha",
+    "ne": "कोइरी/कुसवाहा",
+    "aliases": [
+      "Koiri",
+      "Kushwaha",
+      "Koeri",
+      "Kushhawa"
+    ],
+    "region": "Madhesh",
+    "intro": "Three spellings appear in a single volume on the 2011 census.",
+    "origins": "Dilli Ram Dahal writes “Koeri” in his discussion of the Tarai. His district tables use “Koiri/Kushhawa”, while the literacy table uses “Koiri/Kushwaha”. Reading across these spellings brings the Sarlahi and Mahottari entries into view. [1]\n\nThe 2021 table retains a shared heading. It gives a combined figure and leaves open which name individual respondents preferred. [2]",
+    "timeline": [
+      {
+        "date": "2011 census",
+        "text": "Sarlahi records 61,019 under the joint heading, the second largest group in its district table. Mahottari records 36,171.",
+        "sources": [
+          1
+        ]
+      },
+      {
+        "date": "2021 census",
+        "text": "The combined count reaches 71,235 in Sarlahi and 40,381 in Mahottari.",
+        "sources": [
+          2
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Central Bureau of Statistics, Population Monograph of Nepal, vol. II (2014), section 1.2.2 and annexes 1.2 and 1.3",
+        "url": "https://nepal.unfpa.org/sites/default/files/pub-pdf/PopulationMonographVolume2.pdf"
+      },
+      {
+        "label": "National Statistics Office, 2021 census, table 1, province and district counts (XLSX)",
+        "url": "https://censusresults.nsonepal.gov.np/files/caste/Cast_Ethinicity_NPHC_2021.xlsx"
+      }
+    ]
+  },
+  {
+    "id": "brahman-tarai",
+    "title": "Tarai Brahman",
+    "ne": "ब्राह्मण-तराई",
+    "aliases": [
+      "Brahman - Tarai",
+      "Maithil Brahman",
+      "Madhesi Brahman",
+      "Terai Brahmin"
+    ],
+    "region": "Mithila and the Tarai",
+    "intro": "An early account of Mithila records competing traditions about who established Brahman customs.",
+    "origins": "Francis Hamilton heard accounts of a dynasty at Gar Samaran in 1802. In 1810 he sent a Brahman to gather more traditions. Hamilton’s chapter on Mithila preserves disagreements over royal authority, the chronology of the dynasty and the customs of local Brahmans. [3]\n\nTwo centuries later, Dilli Ram Dahal discusses Maithil Brahmans in a study of the Tarai. The census uses the broader regional heading “Brahman - Tarai”. A tradition collected in one part of Mithila cannot stand for the histories of every family counted under that heading. [1]",
+    "timeline": [
+      {
+        "date": "1802–1810",
+        "text": "Hamilton gathers accounts of Gar Samaran and commissions a second inquiry into local traditions.",
+        "sources": [
+          3
+        ]
+      },
+      {
+        "date": "2011 census",
+        "text": "The census reports 134,106 people under Brahman - Tarai, separately from Brahman - Hill.",
+        "sources": [
+          1
+        ]
+      },
+      {
+        "date": "2021 census",
+        "text": "Dhanusha records 20,794 people in this category and Rupandehi 17,799.",
+        "sources": [
+          2
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Central Bureau of Statistics, Population Monograph of Nepal, vol. II (2014), section 1.2.2 and annex 1.1",
+        "url": "https://nepal.unfpa.org/sites/default/files/pub-pdf/PopulationMonographVolume2.pdf"
+      },
+      {
+        "label": "National Statistics Office, 2021 census, table 1, province and district counts (XLSX)",
+        "url": "https://censusresults.nsonepal.gov.np/files/caste/Cast_Ethinicity_NPHC_2021.xlsx"
+      },
+      {
+        "label": "Francis Hamilton, An Account of the Kingdom of Nepal (1819), chapter 1, Mithila and Gar Samaran",
+        "url": "https://www.gutenberg.org/ebooks/30364"
+      }
+    ]
+  },
+  {
+    "id": "rajput",
+    "title": "Rajput",
+    "ne": "राजपूत",
+    "aliases": [
+      "Chandel Rajput",
+      "Piuthana"
+    ],
+    "region": "Tarai",
+    "intro": "Rajput appears in records of royal succession as well as modern household returns.",
+    "origins": "In an 1819 account, Francis Hamilton reports that the chief of Piuthana claimed Chandel Rajput descent. The author was recording a particular ruler’s claim to ancestry. It cannot establish a common lineage for today’s Rajput families. [3]\n\nDilli Ram Dahal discusses Rajput alongside Brahman and Kayastha in his account of the Tarai. His census tables distinguish Rajput from Chhetri, an important distinction when looking up a family name in historical sources. [1]",
+    "timeline": [
+      {
+        "date": "1819",
+        "text": "Hamilton publishes the account of the Piuthana chief and his claim to Chandel ancestry.",
+        "sources": [
+          3
+        ]
+      },
+      {
+        "date": "2011 census",
+        "text": "Nepal reports 41,972 people in the Rajput category.",
+        "sources": [
+          1
+        ]
+      },
+      {
+        "date": "2021 census",
+        "text": "The census records 6,922 Rajput residents in Parsa, 5,584 in Sarlahi and 5,172 in Rautahat.",
+        "sources": [
+          2
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Central Bureau of Statistics, Population Monograph of Nepal, vol. II (2014), section 1.2.2 and annex 1.1",
+        "url": "https://nepal.unfpa.org/sites/default/files/pub-pdf/PopulationMonographVolume2.pdf"
+      },
+      {
+        "label": "National Statistics Office, 2021 census, table 1, province and district counts (XLSX)",
+        "url": "https://censusresults.nsonepal.gov.np/files/caste/Cast_Ethinicity_NPHC_2021.xlsx"
+      },
+      {
+        "label": "Francis Hamilton, An Account of the Kingdom of Nepal (1819), section IV, Piuthana",
+        "url": "https://www.gutenberg.org/ebooks/30364"
+      }
+    ]
+  },
+  {
+    "id": "kayastha",
+    "title": "Kayastha",
+    "ne": "कायस्थ",
+    "aliases": [
+      "Narayan Das",
+      "Janardan",
+      "Lohanga"
+    ],
+    "region": "Eastern Nepal and the Tarai",
+    "intro": "Narayan Das, a Kayastha scribe, gave Francis Hamilton a family account of service in a royal court.",
+    "origins": "Hamilton names Narayan Das among his informants. According to the account, Janardan, an ancestor of the scribe, accompanied the ruler Lohanga. Members of the family later held the office of Neb, a deputy who handled written business. [3]\n\nHamilton disputed part of the scribe’s account of who held a more senior office. Both the family story and the author’s disagreement survive in the same book. This episode concerns one family and one court. [3]",
+    "timeline": [
+      {
+        "date": "1819",
+        "text": "Hamilton acknowledges Narayan Das in his introduction and revisits the family’s testimony in his account of the Sen territories.",
+        "sources": [
+          3
+        ]
+      },
+      {
+        "date": "2001–2011",
+        "text": "The census monograph compares 46,071 Kayastha in 2001 with 44,304 in 2011.",
+        "sources": [
+          1
+        ]
+      },
+      {
+        "date": "2021 census",
+        "text": "Dhanusha records 5,595 Kayastha residents, Parsa 4,655 and Morang 3,662.",
+        "sources": [
+          2
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Central Bureau of Statistics, Population Monograph of Nepal, vol. II (2014), table 4.3, p. 120",
+        "url": "https://nepal.unfpa.org/sites/default/files/pub-pdf/PopulationMonographVolume2.pdf"
+      },
+      {
+        "label": "National Statistics Office, 2021 census, table 1, province and district counts (XLSX)",
+        "url": "https://censusresults.nsonepal.gov.np/files/caste/Cast_Ethinicity_NPHC_2021.xlsx"
+      },
+      {
+        "label": "Francis Hamilton, An Account of the Kingdom of Nepal (1819), introduction and section II, the Sen territories",
+        "url": "https://www.gutenberg.org/ebooks/30364"
+      }
+    ]
+  },
+  {
+    "id": "bhumihar",
+    "title": "Bhumihar",
+    "ne": "भूमिहार",
+    "aliases": [
+      "Mahottari",
+      "Dhanusha"
+    ],
+    "region": "Madhesh",
+    "intro": "Mahottari alone accounted for more than half of Nepal’s Bhumihar census count in 2021.",
+    "origins": "The 2011 national table had a heading for Brahman - Tarai and no separate line for Bhumihar. In naming Bhumihar among seventeen additions in 2021, the National Statistics Office documented a change in reporting. The tables cannot tell us which answers the same families gave ten years earlier. [1] [3]\n\nOf the 32,199 people counted as Bhumihar, 17,308 lived in Mahottari. Dhanusha and Sarlahi together accounted for another 10,850. [2]",
+    "timeline": [
+      {
+        "date": "2011 census",
+        "text": "The national list in the census monograph has no separate Bhumihar count.",
+        "sources": [
+          1
+        ]
+      },
+      {
+        "date": "2021 census",
+        "text": "The new category appears in the national and district tables. Madhesh Province records 30,769 Bhumihar residents.",
+        "sources": [
+          2,
+          3
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Central Bureau of Statistics, Population Monograph of Nepal, vol. II (2014), annex 1.1",
+        "url": "https://nepal.unfpa.org/sites/default/files/pub-pdf/PopulationMonographVolume2.pdf"
+      },
+      {
+        "label": "National Statistics Office, 2021 census, table 1, province and district counts (XLSX)",
+        "url": "https://censusresults.nsonepal.gov.np/files/caste/Cast_Ethinicity_NPHC_2021.xlsx"
+      },
+      {
+        "label": "National Statistics Office, 2021 national report on caste and ethnicity, section 2.1 and Annex 1",
+        "url": "https://censusresults.nsonepal.gov.np/files/result-folder/Caste%20Ethnicity_report_NPHC_2021.pdf"
+      }
+    ]
+  },
+  {
+    "id": "baniyan",
+    "title": "Baniyan",
+    "ne": "बनियाँ",
+    "aliases": [
+      "Kapilvastu",
+      "Rupandehi"
+    ],
+    "region": "Lumbini and Madhesh",
+    "intro": "Baniyan and Kathabaniyan have separate lines in the 2021 census.",
+    "origins": "The 2011 monograph lists Kathbaniya among the groups of the Tarai. In 2021 the census published two distinct counts under the headings Baniyan and Kathabaniyan. The national report identifies Baniyan as a new category. [1] [3]\n\nThe district tables also tell different stories. Kapilvastu recorded 9,646 people as Baniyan and 4,121 as Kathabaniyan. In Saptari, the Kathabaniyan count alone reached 8,697. Similar spelling makes the two records easy to confuse. [2]",
+    "timeline": [
+      {
+        "date": "2011 census",
+        "text": "The monograph records 138,637 people under Kathbaniya.",
+        "sources": [
+          1
+        ]
+      },
+      {
+        "date": "2021 census",
+        "text": "The national table lists 53,655 under Baniyan and 52,466 under Kathabaniyan. The latter figure cannot explain where newly counted Baniyan respondents appeared in earlier returns.",
+        "sources": [
+          3
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Central Bureau of Statistics, Population Monograph of Nepal, vol. II (2014), annex 1.1",
+        "url": "https://nepal.unfpa.org/sites/default/files/pub-pdf/PopulationMonographVolume2.pdf"
+      },
+      {
+        "label": "National Statistics Office, 2021 census, table 1, province and district counts (XLSX)",
+        "url": "https://censusresults.nsonepal.gov.np/files/caste/Cast_Ethinicity_NPHC_2021.xlsx"
+      },
+      {
+        "label": "National Statistics Office, 2021 national report on caste and ethnicity, section 2.1 and Annex 1",
+        "url": "https://censusresults.nsonepal.gov.np/files/result-folder/Caste%20Ethnicity_report_NPHC_2021.pdf"
+      }
+    ]
+  },
+  {
+    "id": "rauniyar",
+    "title": "Rauniyar",
+    "ne": "रौनियार",
+    "aliases": [
+      "Sarlahi",
+      "Saptari"
+    ],
+    "region": "Madhesh and Koshi",
+    "intro": "The 2021 census records Rauniyar residents across the eastern and central plains.",
+    "origins": "The 2011 list of caste and ethnic groups offers no separate Rauniyar figure. The National Statistics Office included the name among seventeen additions to its 2021 tables after reviewing responses with stakeholders and specialists. That date tells us when a separate count became available. The review gives no date for the community’s beginnings. [1] [3]\n\nSarlahi recorded 6,123 Rauniyar residents and Saptari 3,672. Beyond Madhesh Province, the census counted 1,806 in Sunsari district in Koshi. [2]",
+    "timeline": [
+      {
+        "date": "2011 census",
+        "text": "The published table provides no separate total for Rauniyar.",
+        "sources": [
+          1
+        ]
+      },
+      {
+        "date": "2021 census",
+        "text": "Of 27,258 Rauniyar residents nationwide, 20,431 lived in Madhesh and 4,520 in Koshi.",
+        "sources": [
+          2,
+          3
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Central Bureau of Statistics, Population Monograph of Nepal, vol. II (2014), annex 1.1",
+        "url": "https://nepal.unfpa.org/sites/default/files/pub-pdf/PopulationMonographVolume2.pdf"
+      },
+      {
+        "label": "National Statistics Office, 2021 census, table 1, province and district counts (XLSX)",
+        "url": "https://censusresults.nsonepal.gov.np/files/caste/Cast_Ethinicity_NPHC_2021.xlsx"
+      },
+      {
+        "label": "National Statistics Office, 2021 national report on caste and ethnicity, section 2.1 and Annex 1",
+        "url": "https://censusresults.nsonepal.gov.np/files/result-folder/Caste%20Ethnicity_report_NPHC_2021.pdf"
+      }
+    ]
+  }
+]

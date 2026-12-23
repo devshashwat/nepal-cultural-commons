@@ -1,0 +1,733 @@
+[
+  {
+    "id": "dalit",
+    "title": "Dalit communities in Nepal",
+    "ne": "दलित समुदाय",
+    "aliases": [
+      "Hill Dalit",
+      "Madhesi Dalit",
+      "Dalit rights",
+      "राष्ट्रिय दलित आयोग"
+    ],
+    "region": "Nepal",
+    "intro": "Dalit communities have pursued recognition, representation and protection from caste discrimination across Nepal.",
+    "origins": "Dalit brings together many communities with different languages, histories and preferred names. An administrative list and a census answer different questions. The Dalit Commission identifies communities for recognition, while census officials publish counts using responses and their classification system. Dilli Ram Dahal documents disagreements about both names and boundaries. [1] [2]\n\nArticle 40 of the Constitution calls for a just distribution of benefits among Dalit women and men and among communities across the country. Its attention to these differences matters when interpreting national figures. [3]",
+    "timeline": [
+      {
+        "date": "1991–2011",
+        "text": "Across three censuses, the number of named caste and ethnic categories in Nepal rose from 60 to 100 to 125. Dahal links changes in documentation to the political opening after 1990.",
+        "sources": [
+          1
+        ]
+      },
+      {
+        "date": "2003 and later review",
+        "text": "Dahal reports that the Dalit Commission listed 22 groups in 2003 and a technical committee subsequently added seven. Census labels did not always follow those recommendations.",
+        "sources": [
+          1
+        ]
+      },
+      {
+        "date": "2015",
+        "text": "Article 24 prohibits untouchability and discrimination in private and public places. Article 40 addresses representation, education, traditional knowledge, housing and land. Articles 255 and 256 establish the National Dalit Commission and set out its research and policy duties.",
+        "sources": [
+          3
+        ]
+      },
+      {
+        "date": "2021 census",
+        "text": "The comparison table places Bishwokarma alongside the older Kami heading, Pariyar alongside Damai/Dholi, and Mijar alongside Sarki. A search across decades needs both sets of terms.",
+        "sources": [
+          2
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Dilli Ram Dahal · Population Monograph of Nepal (2014), vol. II, pp. 2–5, 8–11 and annexes 1.1–1.2, pp. 27–33",
+        "url": "https://nepal.unfpa.org/sites/default/files/pub-pdf/Population%20Monograph%20V02.pdf#page=38"
+      },
+      {
+        "label": "National Statistics Office · National Report on Caste/ethnicity, Language & Religion, 2021 census, p. 31 and annex 1, pp. 37–40",
+        "url": "https://censusresults.nsonepal.gov.np/files/result-folder/Caste%20Ethnicity_report_NPHC_2021.pdf#page=46"
+      },
+      {
+        "label": "Constitution of Nepal (2015) · Arts. 24, 40, 84, 255–256 and 264, Constitute Project translation",
+        "url": "https://www.constituteproject.org/constitution/Nepal_2015"
+      }
+    ]
+  },
+  {
+    "id": "bishwokarma",
+    "title": "Bishwokarma",
+    "ne": "विश्वकर्मा",
+    "aliases": [
+      "Bishwakarma",
+      "Vishwakarma",
+      "Kami",
+      "कामी"
+    ],
+    "region": "Nepal, including Gorkha",
+    "intro": "A history of metalworking in Gorkha and a change in the name used in national tables.",
+    "origins": "Baburam Acharya describes Kami miners and makers of metal utensils in early Gorkha. His account places metalwork alongside weaving, leatherwork and trade. These references describe specific forms of skilled work in one principality. [1]\n\nThe national commission’s classification, as reported by Dahal, brought several names under Viswakarma. The census office continued to print Kami in 2011. A later official comparison connects the two headings. [2] [3]",
+    "timeline": [
+      {
+        "date": "Early 17th century",
+        "text": "In an account of Rama Shah’s Gorkha, Acharya describes mining and the manufacture of utensils. He also notes the arrival of Newar metalworkers, a reminder that several communities helped shape the local economy.",
+        "sources": [
+          1
+        ]
+      },
+      {
+        "date": "2001–2011",
+        "text": "The recorded Kami population rose from 895,954 to 1,258,554. Dahal suggests that changes in whether people gave a specific community name contributed to the difference.",
+        "sources": [
+          2
+        ]
+      },
+      {
+        "date": "2021 census",
+        "text": "The census counted 1,470,010 people under Bishwokarma, 5.04 percent of the population. Its comparison table directs readers to Kami for the earlier count.",
+        "sources": [
+          3
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Baburam Acharya · Early Gorkha, Regmi Research Series 8 (1976), pp. 119–120",
+        "url": "https://archivenepal.s3.amazonaws.com/digitalhimalaya/collections/journals/regmi/pdf/Regmi_08.pdf#page=128"
+      },
+      {
+        "label": "Dilli Ram Dahal · Population Monograph of Nepal (2014), vol. II, pp. 2–5, 8–11 and annexes 1.1–1.2, pp. 27–33",
+        "url": "https://nepal.unfpa.org/sites/default/files/pub-pdf/Population%20Monograph%20V02.pdf#page=38"
+      },
+      {
+        "label": "National Statistics Office · National Report on Caste/ethnicity, Language & Religion, 2021 census, p. 31 and annex 1, pp. 37–40",
+        "url": "https://censusresults.nsonepal.gov.np/files/result-folder/Caste%20Ethnicity_report_NPHC_2021.pdf#page=46"
+      }
+    ]
+  },
+  {
+    "id": "pariyar",
+    "title": "Pariyar",
+    "ne": "परियार",
+    "aliases": [
+      "Damai",
+      "Dholi",
+      "दमाई",
+      "ढोली"
+    ],
+    "region": "Nepal",
+    "intro": "Musical traditions and public records preserve different names associated with Pariyar families.",
+    "origins": "Damai musicians are among the performers of panche baja, the ensemble of five instrument types associated with ceremonies including weddings. Music is one strand of a wider social history. The National Dalit Commission’s naming scheme linked Pariyar with several names including Damai, Darji, Dholi and Hudke. [1] [2]",
+    "timeline": [
+      {
+        "date": "2011 census",
+        "text": "The combined Damai/Dholi heading recorded 472,862 people. The census counted 292,066 in the hills, 139,697 in the Tarai and 41,099 in the mountain belt.",
+        "sources": [
+          3
+        ]
+      },
+      {
+        "date": "2014",
+        "text": "Dahal described a difference between the official census label and the commission’s proposed category. He identified Pariyar as a clan name also being used for a wider group.",
+        "sources": [
+          2
+        ]
+      },
+      {
+        "date": "2015",
+        "text": "Article 40 recognized Dalit communities’ right to use, conserve and develop their skills and knowledge. It also addressed access to technical and professional education.",
+        "sources": [
+          5
+        ]
+      },
+      {
+        "date": "2021 census",
+        "text": "Pariyar became the heading used in the national comparison table, alongside Damai/Dholi for 2011. The new count was 565,932.",
+        "sources": [
+          4
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Panchai baja · Overview of the ceremonial ensemble, Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Panchai_baja"
+      },
+      {
+        "label": "Dilli Ram Dahal · Population Monograph of Nepal (2014), vol. II, pp. 2–5, 8–11 and annexes 1.1–1.2, pp. 27–33",
+        "url": "https://nepal.unfpa.org/sites/default/files/pub-pdf/Population%20Monograph%20V02.pdf#page=38"
+      },
+      {
+        "label": "Central Bureau of Statistics · National Population and Housing Census 2011, vol. 1, table 20, pp. 144–146",
+        "url": "https://unstats.un.org/unsD/demographic/sources/census/wphc/Nepal/Nepal-Census-2011-Vol1.pdf#page=150"
+      },
+      {
+        "label": "National Statistics Office · National Report on Caste/ethnicity, Language & Religion, 2021 census, p. 31 and annex 1, pp. 37–40",
+        "url": "https://censusresults.nsonepal.gov.np/files/result-folder/Caste%20Ethnicity_report_NPHC_2021.pdf#page=46"
+      },
+      {
+        "label": "Constitution of Nepal (2015) · Arts. 24, 40, 84, 255–256 and 264, Constitute Project translation",
+        "url": "https://www.constituteproject.org/constitution/Nepal_2015"
+      }
+    ]
+  },
+  {
+    "id": "mijar",
+    "title": "Mijar",
+    "ne": "मिजार",
+    "aliases": [
+      "Sarki",
+      "सार्की",
+      "Charmakar"
+    ],
+    "region": "Nepal, including Gorkha",
+    "intro": "A passage on Gorkha’s leatherworkers helps connect an older occupational record with the census names Sarki and Mijar.",
+    "origins": "Acharya’s account of Gorkha describes Sarki families making leather goods among the artisans of a growing hill state. The text records their contribution to a regional economy. It cannot establish one occupation or migration history for every Mijar family. [1]\n\nDahal records Mijar, Charmakar and Bhul alongside Sarki in the commission’s list. The 2021 census comparison offers a direct way to follow the change in the published heading. [2] [3]",
+    "timeline": [
+      {
+        "date": "16th–17th centuries",
+        "text": "Acharya places Sarki settlement in Gorkha during the reign of Drabya Shah and afterwards. His discussion of craft production also mentions cloth manufacture and metal utensils.",
+        "sources": [
+          1
+        ]
+      },
+      {
+        "date": "2011 census",
+        "text": "Of 374,816 people recorded as Sarki, the census counted 270,045 in the hill belt and 65,794 in the Tarai. A further 38,977 lived in the mountain belt.",
+        "sources": [
+          4
+        ]
+      },
+      {
+        "date": "2021 census",
+        "text": "Table 10 lists 452,229 people under Mijar and pairs that row with Sarki in 2011. The figures describe people, irrespective of the work they do.",
+        "sources": [
+          3
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Baburam Acharya · Early Gorkha, Regmi Research Series 8 (1976), pp. 119–120",
+        "url": "https://archivenepal.s3.amazonaws.com/digitalhimalaya/collections/journals/regmi/pdf/Regmi_08.pdf#page=128"
+      },
+      {
+        "label": "Dilli Ram Dahal · Population Monograph of Nepal (2014), vol. II, pp. 2–5, 8–11 and annexes 1.1–1.2, pp. 27–33",
+        "url": "https://nepal.unfpa.org/sites/default/files/pub-pdf/Population%20Monograph%20V02.pdf#page=38"
+      },
+      {
+        "label": "National Statistics Office · National Report on Caste/ethnicity, Language & Religion, 2021 census, p. 31 and annex 1, pp. 37–40",
+        "url": "https://censusresults.nsonepal.gov.np/files/result-folder/Caste%20Ethnicity_report_NPHC_2021.pdf#page=46"
+      },
+      {
+        "label": "Central Bureau of Statistics · National Population and Housing Census 2011, vol. 1, table 20, pp. 144–146",
+        "url": "https://unstats.un.org/unsD/demographic/sources/census/wphc/Nepal/Nepal-Census-2011-Vol1.pdf#page=150"
+      }
+    ]
+  },
+  {
+    "id": "gandharba",
+    "title": "Gandharba (Gaine)",
+    "ne": "गन्धर्व",
+    "aliases": [
+      "Gaine",
+      "Gandharva",
+      "Gandarbha",
+      "गाइने"
+    ],
+    "region": "Nepal, including Kathmandu",
+    "intro": "A musician’s recollection of learning the sarangi puts a family story alongside official names.",
+    "origins": "Dahal records the National Dalit Commission’s association of Gandharva with Gaine. The census retained Gaine. Readers looking for musical histories will also encounter the spelling Gandharba. [1] [2]\n\nKiran Nepali’s account of learning the sarangi describes a family balancing a love of music with worries about earning a living. His father taught other students, yet the young musician had to find his own way into those lessons. [3]",
+    "timeline": [
+      {
+        "date": "2011 census",
+        "text": "The Gaine row included 6,791 people, with 4,217 in the hills and 2,554 in the Tarai. The remaining 20 were recorded in the mountain belt.",
+        "sources": [
+          4
+        ]
+      },
+      {
+        "date": "2015",
+        "text": "In an interview, Kiran Nepali recalled hearing the students his father trained. When he asked for a sarangi, his mother brought him one that had been lying under a bed.",
+        "sources": [
+          3
+        ]
+      },
+      {
+        "date": "2021 census",
+        "text": "The national report continued to use Gaine and counted 6,971 people. The table identifies a community, without counting who plays the sarangi.",
+        "sources": [
+          2
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Dilli Ram Dahal · Population Monograph of Nepal (2014), vol. II, pp. 2–5, 8–11 and annexes 1.1–1.2, pp. 27–33",
+        "url": "https://nepal.unfpa.org/sites/default/files/pub-pdf/Population%20Monograph%20V02.pdf#page=38"
+      },
+      {
+        "label": "National Statistics Office · National Report on Caste/ethnicity, Language & Religion, 2021 census, p. 31 and annex 1, pp. 37–40",
+        "url": "https://censusresults.nsonepal.gov.np/files/result-folder/Caste%20Ethnicity_report_NPHC_2021.pdf#page=46"
+      },
+      {
+        "label": "Kiran Nepali · Singing the sarangi’s songs, The Kathmandu Post, 15 September 2015",
+        "url": "https://kathmandupost.com/art-entertainment/2015/09/15/singing-the-sarangis-songs"
+      },
+      {
+        "label": "Central Bureau of Statistics · National Population and Housing Census 2011, vol. 1, table 20, pp. 144–146",
+        "url": "https://unstats.un.org/unsD/demographic/sources/census/wphc/Nepal/Nepal-Census-2011-Vol1.pdf#page=150"
+      }
+    ]
+  },
+  {
+    "id": "badi",
+    "title": "Badi",
+    "ne": "बादी",
+    "aliases": [
+      "Badi community",
+      "बादी समुदाय"
+    ],
+    "region": "Nepal",
+    "intro": "Sharp changes in Badi census totals illustrate the difficulty of reconstructing a community’s history from counts alone.",
+    "origins": "Dahal reports that some Badi families gave the surname Nepali during enumeration and were recorded under broader Dalit headings. He suggests that increasing recognition of specific identities influenced subsequent responses. His explanation concerns the 2001–2011 comparison and cannot be assumed to explain later changes. [1]",
+    "timeline": [
+      {
+        "date": "2001 census",
+        "text": "Dahal’s comparison records 4,893 people under Badi. A separate heading for people recorded only as Dalit made it difficult to recover all the individual community totals.",
+        "sources": [
+          1
+        ]
+      },
+      {
+        "date": "2011 census",
+        "text": "The reported total reached 38,603. The census counted 22,270 in the hills, 13,002 in the Tarai and 3,331 in the mountain belt.",
+        "sources": [
+          2
+        ]
+      },
+      {
+        "date": "2015",
+        "text": "Article 40 called for fair distribution of provisions among Dalit women and men and among Dalit communities living in different regions. Its provisions include housing for those without homes of their own, subject to law.",
+        "sources": [
+          3
+        ]
+      },
+      {
+        "date": "2021 census",
+        "text": "The Badi row recorded 11,470 people. Determining how much of this difference reflects reporting or classification would require evidence beyond the published totals.",
+        "sources": [
+          4
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Dilli Ram Dahal · Population Monograph of Nepal (2014), vol. II, pp. 2–5, 8–11 and annexes 1.1–1.2, pp. 27–33",
+        "url": "https://nepal.unfpa.org/sites/default/files/pub-pdf/Population%20Monograph%20V02.pdf#page=38"
+      },
+      {
+        "label": "Central Bureau of Statistics · National Population and Housing Census 2011, vol. 1, table 20, pp. 144–146",
+        "url": "https://unstats.un.org/unsD/demographic/sources/census/wphc/Nepal/Nepal-Census-2011-Vol1.pdf#page=150"
+      },
+      {
+        "label": "Constitution of Nepal (2015) · Arts. 24, 40, 84, 255–256 and 264, Constitute Project translation",
+        "url": "https://www.constituteproject.org/constitution/Nepal_2015"
+      },
+      {
+        "label": "National Statistics Office · National Report on Caste/ethnicity, Language & Religion, 2021 census, p. 31 and annex 1, pp. 37–40",
+        "url": "https://censusresults.nsonepal.gov.np/files/result-folder/Caste%20Ethnicity_report_NPHC_2021.pdf#page=46"
+      }
+    ]
+  },
+  {
+    "id": "musahar",
+    "title": "Musahar",
+    "ne": "मुसहर",
+    "aliases": [
+      "Mushahar",
+      "मुसहर समुदाय"
+    ],
+    "region": "Tarai, including Saptari and Siraha",
+    "intro": "District figures show two centres of Musahar settlement in eastern Madhesh. A study of access to education adds another dimension.",
+    "origins": "Dahal’s analysis places Musahar among the Madhesi Dalit communities. The geographical terms in the tables need care. The Tarai ecological belt stretches across Nepal’s southern plains, while Madhesh Province covers only part of that territory. Comparing the two areas as if they were the same can obscure communities elsewhere. [1] [2] [3]",
+    "timeline": [
+      {
+        "date": "2011 census",
+        "text": "The national table recorded 234,490 Musahar people, of whom 228,262 lived in the Tarai belt. The remaining records included 6,168 people in the hills and 60 in the mountains.",
+        "sources": [
+          2
+        ]
+      },
+      {
+        "date": "2014",
+        "text": "A study of the 2011 data found a literacy rate of 21.8 percent among Musahar people aged five and above, against a national rate of 65.9 percent. Those figures document an educational disparity at that time.",
+        "sources": [
+          4
+        ]
+      },
+      {
+        "date": "2015",
+        "text": "Article 40 provided a basis for free education with scholarships for Dalit students, from primary through higher education, subject to law. Assessing actual access requires evidence from schools and households.",
+        "sources": [
+          5
+        ]
+      },
+      {
+        "date": "2021 census",
+        "text": "Of 264,974 people counted nationwide, 179,153 were recorded in Madhesh Province. Siraha accounted for 47,550 and Saptari for 46,581.",
+        "sources": [
+          3,
+          6
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Dilli Ram Dahal · Population Monograph of Nepal (2014), vol. II, pp. 2–5, 8–11 and annexes 1.1–1.2, pp. 27–33",
+        "url": "https://nepal.unfpa.org/sites/default/files/pub-pdf/Population%20Monograph%20V02.pdf#page=38"
+      },
+      {
+        "label": "Central Bureau of Statistics · National Population and Housing Census 2011, vol. 1, table 20, pp. 144–146",
+        "url": "https://unstats.un.org/unsD/demographic/sources/census/wphc/Nepal/Nepal-Census-2011-Vol1.pdf#page=150"
+      },
+      {
+        "label": "National Statistics Office · 2021 census, Caste/ethnicity, Language & Religion, annex 1, Madhesh, pp. 70–86",
+        "url": "https://censusresults.nsonepal.gov.np/files/result-folder/Caste%20Ethnicity_report_NPHC_2021.pdf#page=79"
+      },
+      {
+        "label": "Population Monograph of Nepal (2014), vol. II, ch. 4, pp. 134–137, literacy and school attendance",
+        "url": "https://nepal.unfpa.org/sites/default/files/pub-pdf/Population%20Monograph%20V02.pdf#page=169"
+      },
+      {
+        "label": "Constitution of Nepal (2015) · Arts. 24, 40, 84, 255–256 and 264, Constitute Project translation",
+        "url": "https://www.constituteproject.org/constitution/Nepal_2015"
+      },
+      {
+        "label": "National Statistics Office · National Report on Caste/ethnicity, Language & Religion, 2021 census, p. 31 and annex 1, pp. 37–40",
+        "url": "https://censusresults.nsonepal.gov.np/files/result-folder/Caste%20Ethnicity_report_NPHC_2021.pdf#page=46"
+      }
+    ]
+  },
+  {
+    "id": "dom",
+    "title": "Dom",
+    "ne": "डोम",
+    "aliases": [
+      "Dom community",
+      "डोम समुदाय"
+    ],
+    "region": "Tarai, including Dhanusha, Saptari and Siraha",
+    "intro": "Across the southern plains, district records reveal communities that can be hard to see in a national percentage.",
+    "origins": "Dom is one of the Madhesi Dalit communities distinguished in Dahal’s analysis of the 2011 census. Its separate entry lets researchers compare local schooling and population records. The published totals supply no account of when the first Dom families settled in a given district. [1] [2]\n\nDahal describes basket making alongside the work of Dom municipal employees who maintained streets and sanitation in Tarai towns including Janakpur and Birgunj. His account gives some of the work behind the urban figures. It supplies no basis for assigning an occupation to an individual. [7]",
+    "timeline": [
+      {
+        "date": "2011 census",
+        "text": "The census counted 13,268 Dom people in Nepal, including 12,833 in the Tarai ecological belt and 411 in the hills. Twenty-four were recorded in the mountain belt.",
+        "sources": [
+          4
+        ]
+      },
+      {
+        "date": "2014",
+        "text": "The national population monograph found that 20.3 percent of Dom people aged five and above had been recorded as literate in 2011. Its separate study of school and college attendance concerned people aged five to 25.",
+        "sources": [
+          2
+        ]
+      },
+      {
+        "date": "2015",
+        "text": "Article 24 prohibited caste discrimination in private as well as public places. Article 40 addressed participation in state bodies, scholarships and access to professional education for Dalits.",
+        "sources": [
+          3
+        ]
+      },
+      {
+        "date": "2021 census",
+        "text": "National records counted 19,901 Dom people, including 14,060 in Madhesh Province. Local counts included 2,309 in Dhanusha, 2,203 in Saptari and 2,124 in Siraha.",
+        "sources": [
+          5,
+          6
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Dilli Ram Dahal · Population Monograph of Nepal (2014), vol. II, pp. 2–5, 8–11 and annexes 1.1–1.2, pp. 27–33",
+        "url": "https://nepal.unfpa.org/sites/default/files/pub-pdf/Population%20Monograph%20V02.pdf#page=38"
+      },
+      {
+        "label": "Population Monograph of Nepal (2014), vol. II, ch. 4, pp. 134–137, literacy and school attendance",
+        "url": "https://nepal.unfpa.org/sites/default/files/pub-pdf/Population%20Monograph%20V02.pdf#page=169"
+      },
+      {
+        "label": "Constitution of Nepal (2015) · Arts. 24, 40, 84, 255–256 and 264, Constitute Project translation",
+        "url": "https://www.constituteproject.org/constitution/Nepal_2015"
+      },
+      {
+        "label": "Central Bureau of Statistics · National Population and Housing Census 2011, vol. 1, table 20, pp. 144–146",
+        "url": "https://unstats.un.org/unsD/demographic/sources/census/wphc/Nepal/Nepal-Census-2011-Vol1.pdf#page=150"
+      },
+      {
+        "label": "National Statistics Office · National Report on Caste/ethnicity, Language & Religion, 2021 census, p. 31 and annex 1, pp. 37–40",
+        "url": "https://censusresults.nsonepal.gov.np/files/result-folder/Caste%20Ethnicity_report_NPHC_2021.pdf#page=46"
+      },
+      {
+        "label": "National Statistics Office · 2021 census, Caste/ethnicity, Language & Religion, annex 1, Madhesh, pp. 70–86",
+        "url": "https://censusresults.nsonepal.gov.np/files/result-folder/Caste%20Ethnicity_report_NPHC_2021.pdf#page=79"
+      },
+      {
+        "label": "Dilli Ram Dahal · Population Monograph of Nepal (2014), vol. II, section 1.5, rural and urban residence, p. 14",
+        "url": "https://nepal.unfpa.org/sites/default/files/pub-pdf/Population%20Monograph%20V02.pdf#page=49"
+      }
+    ]
+  },
+  {
+    "id": "chamar-harijan-ram",
+    "title": "Chamar, Harijan and Ram",
+    "ne": "चमार, हरिजन र राम",
+    "aliases": [
+      "Chamar/Harijan/Ram",
+      "चमार",
+      "हरिजन",
+      "राम"
+    ],
+    "region": "Tarai, including Siraha and Dhanusha",
+    "intro": "Three names share a row in two national censuses. The way the figures are published sets limits on what can be learned from them.",
+    "origins": "The census groups Chamar, Harijan and Ram together. Dahal’s analysis includes that row among the Madhesi Dalit communities. The published sum cannot tell us which name a particular family uses or how many people preferred each term. An individual’s preferred name should take precedence when describing that person. [1] [2] [3]",
+    "timeline": [
+      {
+        "date": "2011 census",
+        "text": "The joint row recorded 335,893 people nationally. Of these, 333,612 lived in the Tarai ecological belt, 2,199 in the hills and 82 in the mountains.",
+        "sources": [
+          1
+        ]
+      },
+      {
+        "date": "2015",
+        "text": "Article 24 expressly prohibited exclusion from the purchase of goods or access to services on grounds of caste or ethnicity. Article 256 assigned the National Dalit Commission research and policy duties concerning discrimination.",
+        "sources": [
+          5
+        ]
+      },
+      {
+        "date": "2021 census",
+        "text": "The same joint heading covers 393,255 people nationally. Madhesh Province accounted for 269,396, with 42,446 reported in Siraha district and 34,349 in Dhanusha.",
+        "sources": [
+          3,
+          4
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Central Bureau of Statistics · National Population and Housing Census 2011, vol. 1, table 20, pp. 144–146",
+        "url": "https://unstats.un.org/unsD/demographic/sources/census/wphc/Nepal/Nepal-Census-2011-Vol1.pdf#page=150"
+      },
+      {
+        "label": "Dilli Ram Dahal · Population Monograph of Nepal (2014), vol. II, pp. 2–5, 8–11 and annexes 1.1–1.2, pp. 27–33",
+        "url": "https://nepal.unfpa.org/sites/default/files/pub-pdf/Population%20Monograph%20V02.pdf#page=38"
+      },
+      {
+        "label": "National Statistics Office · National Report on Caste/ethnicity, Language & Religion, 2021 census, p. 31 and annex 1, pp. 37–40",
+        "url": "https://censusresults.nsonepal.gov.np/files/result-folder/Caste%20Ethnicity_report_NPHC_2021.pdf#page=46"
+      },
+      {
+        "label": "National Statistics Office · 2021 census, Caste/ethnicity, Language & Religion, annex 1, Madhesh, pp. 70–86",
+        "url": "https://censusresults.nsonepal.gov.np/files/result-folder/Caste%20Ethnicity_report_NPHC_2021.pdf#page=79"
+      },
+      {
+        "label": "Constitution of Nepal (2015) · Arts. 24, 40, 84, 255–256 and 264, Constitute Project translation",
+        "url": "https://www.constituteproject.org/constitution/Nepal_2015"
+      }
+    ]
+  },
+  {
+    "id": "dusadh-pasawan-pasi",
+    "title": "Dusadh, Pasawan and Pasi",
+    "ne": "दुसाध, पासवान र पासी",
+    "aliases": [
+      "Dusadh/Pasawan/Pasi",
+      "Paswan",
+      "दुसाध",
+      "पासवान",
+      "पासी"
+    ],
+    "region": "Tarai, including Sarlahi and Rautahat",
+    "intro": "A shared heading in the census connects records from many districts of the plains.",
+    "origins": "In the 2011 and 2021 national tables, Dusadh, Pasawan and Pasi are printed together. Dahal’s account of the Madhesi Dalit population uses the spelling Paswan. Keeping the variants visible helps readers find records across editions, while the joint totals leave each name’s individual history open. [1] [2] [3]",
+    "timeline": [
+      {
+        "date": "2011 census",
+        "text": "The national census counted 208,910 people under the combined heading. It recorded 207,691 in the Tarai ecological belt, 1,140 in the hills and 79 in the mountains.",
+        "sources": [
+          1
+        ]
+      },
+      {
+        "date": "2015",
+        "text": "For communities included under Dalit representation, the Constitution introduced provisions covering proportional participation in state bodies and representation on parties’ closed lists for the House of Representatives.",
+        "sources": [
+          4
+        ]
+      },
+      {
+        "date": "2021 census",
+        "text": "The combined count reached 250,977 people in Nepal. Madhesh Province recorded 176,190. Sarlahi accounted for 33,671, compared with 24,327 in Rautahat and 9,339 in Saptari.",
+        "sources": [
+          3,
+          5
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Central Bureau of Statistics · National Population and Housing Census 2011, vol. 1, table 20, pp. 144–146",
+        "url": "https://unstats.un.org/unsD/demographic/sources/census/wphc/Nepal/Nepal-Census-2011-Vol1.pdf#page=150"
+      },
+      {
+        "label": "Dilli Ram Dahal · Population Monograph of Nepal (2014), vol. II, pp. 2–5, 8–11 and annexes 1.1–1.2, pp. 27–33",
+        "url": "https://nepal.unfpa.org/sites/default/files/pub-pdf/Population%20Monograph%20V02.pdf#page=38"
+      },
+      {
+        "label": "National Statistics Office · National Report on Caste/ethnicity, Language & Religion, 2021 census, p. 31 and annex 1, pp. 37–40",
+        "url": "https://censusresults.nsonepal.gov.np/files/result-folder/Caste%20Ethnicity_report_NPHC_2021.pdf#page=46"
+      },
+      {
+        "label": "Constitution of Nepal (2015) · Arts. 24, 40, 84, 255–256 and 264, Constitute Project translation",
+        "url": "https://www.constituteproject.org/constitution/Nepal_2015"
+      },
+      {
+        "label": "National Statistics Office · 2021 census, Caste/ethnicity, Language & Religion, annex 1, Madhesh, pp. 70–86",
+        "url": "https://censusresults.nsonepal.gov.np/files/result-folder/Caste%20Ethnicity_report_NPHC_2021.pdf#page=79"
+      }
+    ]
+  },
+  {
+    "id": "musalman",
+    "title": "Musalman (Muslim communities)",
+    "ne": "मुसलमान",
+    "aliases": [
+      "Muslims of Nepal",
+      "Muslim",
+      "मुस्लिम",
+      "Churaute",
+      "चुरौटे"
+    ],
+    "region": "Tarai and western hills",
+    "intro": "Census reports trace changes in how Muslim communities of the plains and hills appear in national records.",
+    "origins": "Musalman appears in Nepal’s caste and ethnicity tables as a community heading. The census also reports religion separately. A reader studying Islam across Nepal must distinguish those two questions. Dahal’s history of census reporting draws particular attention to Churaute households of the western hills. [1] [2]",
+    "timeline": [
+      {
+        "date": "1991–2001",
+        "text": "Dahal’s comparison gives 653,055 people in the Musalman category in 1991 and 971,056 in 2001. His account of the latter census distinguishes Musalman and Churaute within his broader grouping.",
+        "sources": [
+          1
+        ]
+      },
+      {
+        "date": "2011 census",
+        "text": "The census recorded 1,164,255 people as Musalman. Dahal found no separate Churaute count and suggested that some people may have reported Musalman instead. The change in headings cannot establish that a community disappeared.",
+        "sources": [
+          1,
+          3
+        ]
+      },
+      {
+        "date": "2015",
+        "text": "Article 84 included Muslim representation in the proportional electoral provisions. Article 264 provided for a Muslim Commission with a chairperson and up to four other members.",
+        "sources": [
+          4
+        ]
+      },
+      {
+        "date": "2021 census",
+        "text": "The national caste and ethnicity table recorded 1,418,677 people under Musalman. Of these, 792,776 were in Madhesh Province, leaving a considerable population elsewhere in Nepal.",
+        "sources": [
+          2,
+          5
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Dilli Ram Dahal · Population Monograph of Nepal (2014), vol. II, pp. 2–5, 8–11 and annexes 1.1–1.2, pp. 27–33",
+        "url": "https://nepal.unfpa.org/sites/default/files/pub-pdf/Population%20Monograph%20V02.pdf#page=38"
+      },
+      {
+        "label": "National Statistics Office · National Report on Caste/ethnicity, Language & Religion, 2021 census, p. 31 and annex 1, pp. 37–40",
+        "url": "https://censusresults.nsonepal.gov.np/files/result-folder/Caste%20Ethnicity_report_NPHC_2021.pdf#page=46"
+      },
+      {
+        "label": "Central Bureau of Statistics · National Population and Housing Census 2011, vol. 1, table 20, pp. 144–146",
+        "url": "https://unstats.un.org/unsD/demographic/sources/census/wphc/Nepal/Nepal-Census-2011-Vol1.pdf#page=150"
+      },
+      {
+        "label": "Constitution of Nepal (2015) · Arts. 24, 40, 84, 255–256 and 264, Constitute Project translation",
+        "url": "https://www.constituteproject.org/constitution/Nepal_2015"
+      },
+      {
+        "label": "National Statistics Office · 2021 census, Caste/ethnicity, Language & Religion, annex 1, Madhesh, pp. 70–86",
+        "url": "https://censusresults.nsonepal.gov.np/files/result-folder/Caste%20Ethnicity_report_NPHC_2021.pdf#page=79"
+      }
+    ]
+  },
+  {
+    "id": "yadav",
+    "title": "Yadav",
+    "ne": "यादव",
+    "aliases": [
+      "Yadava",
+      "यादव समुदाय"
+    ],
+    "region": "Tarai, including Dhanusha, Mahottari and Sarlahi",
+    "intro": "Across three decades, the national tables and district summaries document Yadav communities in the plains.",
+    "origins": "Yadav is a distinct heading within the many communities of the Madhesh. In Dahal’s district comparisons for 2011, Yadav was the largest recorded group in Dhanusha, Mahottari and Sarlahi. In each case that meant a share well under half the district population. The same tables document the presence of many neighbours. [1]",
+    "timeline": [
+      {
+        "date": "1991–2001",
+        "text": "The national comparison records 765,137 Yadav people in 1991 and 895,423 in 2001. In the 2001 table they represented about four percent of Nepal’s population.",
+        "sources": [
+          1
+        ]
+      },
+      {
+        "date": "2011 census",
+        "text": "The census recorded 1,054,458 people as Yadav, including 1,041,061 in the Tarai ecological belt. In Dhanusha, Dahal lists 132,007 Yadav residents, or 17.5 percent of the district population.",
+        "sources": [
+          1,
+          2
+        ]
+      },
+      {
+        "date": "2021 census",
+        "text": "The national count reached 1,228,581, or 4.21 percent of Nepal’s population. The new province table recorded 926,508 Yadav people in Madhesh, the largest of its listed groups.",
+        "sources": [
+          3,
+          4
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Dilli Ram Dahal · Population Monograph of Nepal (2014), vol. II, pp. 2–5, 8–11 and annexes 1.1–1.2, pp. 27–33",
+        "url": "https://nepal.unfpa.org/sites/default/files/pub-pdf/Population%20Monograph%20V02.pdf#page=38"
+      },
+      {
+        "label": "Central Bureau of Statistics · National Population and Housing Census 2011, vol. 1, table 20, pp. 144–146",
+        "url": "https://unstats.un.org/unsD/demographic/sources/census/wphc/Nepal/Nepal-Census-2011-Vol1.pdf#page=150"
+      },
+      {
+        "label": "National Statistics Office · National Report on Caste/ethnicity, Language & Religion, 2021 census, p. 31 and annex 1, pp. 37–40",
+        "url": "https://censusresults.nsonepal.gov.np/files/result-folder/Caste%20Ethnicity_report_NPHC_2021.pdf#page=46"
+      },
+      {
+        "label": "National Statistics Office · 2021 census, Caste/ethnicity, Language & Religion, annex 1, Madhesh, pp. 70–86",
+        "url": "https://censusresults.nsonepal.gov.np/files/result-folder/Caste%20Ethnicity_report_NPHC_2021.pdf#page=79"
+      }
+    ]
+  }
+]

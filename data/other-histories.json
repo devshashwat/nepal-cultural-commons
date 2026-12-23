@@ -1,0 +1,636 @@
+[
+  {
+    "id": "tatma-tatwa",
+    "title": "Tatma / Tatwa",
+    "ne": "तत्मा/तत्वा",
+    "aliases": [
+      "Tatma",
+      "Tatwa",
+      "तत्मा",
+      "तत्वा"
+    ],
+    "region": "Madhesh, especially Dhanusha and Rautahat",
+    "intro": "Tatma appears alone in the 2001 tables. The next two censuses print Tatma and Tatwa together.",
+    "origins": "Social demographers studying the 2011 census included Tatma/Tatwa among Madhesi Dalit communities. Their occupational table opens a window on livelihoods. Among people aged ten or older who had been economically active for more than six months, 48.83 percent were in skilled agriculture, forestry or fishing and 9.68 percent in crafts and related trades. The remainder worked across a variety of other occupations or gave no occupation. [1]",
+    "timeline": [
+      {
+        "date": "2001",
+        "text": "The UN’s table for the Nepal census records 76,512 enumerated residents under Tatma. Readers searching this edition will find the shorter name.",
+        "sources": [
+          2
+        ]
+      },
+      {
+        "date": "2011",
+        "text": "The census listed Tatma/Tatwa together. Of 104,865 people in the national row, it recorded 104,257 in the Tarai belt and 608 in the hills and mountains combined.",
+        "sources": [
+          3
+        ]
+      },
+      {
+        "date": "2021",
+        "text": "The national count was 126,018. Madhesh Province accounted for 117,507 people, including 31,968 in Dhanusha and 21,367 in Rautahat. The joint heading gives no separate count for either name.",
+        "sources": [
+          4,
+          5
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Population Monograph of Nepal (2014), vol. II · Table 4.2, p. 117, and annex 4.23, occupation by community, pp. 187–189",
+        "url": "https://nepal.unfpa.org/sites/default/files/pub-pdf/Population%20Monograph%20V02.pdf#page=222"
+      },
+      {
+        "label": "UN Statistics Division · Nepal 2001 census, table 26, enumerated population, both sexes",
+        "url": "https://data.un.org/Data.aspx?d=POP&f=tableCode%3A26%3BcountryCode%3A524%3BrefYear%3A2001"
+      },
+      {
+        "label": "Central Bureau of Statistics · National Population and Housing Census 2011, vol. 1, table 20, pp. 144–146",
+        "url": "https://unstats.un.org/unsD/demographic/sources/census/wphc/Nepal/Nepal-Census-2011-Vol1.pdf#page=150"
+      },
+      {
+        "label": "National Statistics Office · National Report on Caste/ethnicity, Language & Religion, 2021 census, p. 31 and annex 1, pp. 37–40",
+        "url": "https://censusresults.nsonepal.gov.np/files/result-folder/Caste%20Ethnicity_report_NPHC_2021.pdf#page=46"
+      },
+      {
+        "label": "National Statistics Office · 2021 census, Caste/ethnicity, Language & Religion, annex 1, Madhesh, pp. 70–86",
+        "url": "https://censusresults.nsonepal.gov.np/files/result-folder/Caste%20Ethnicity_report_NPHC_2021.pdf#page=79"
+      }
+    ]
+  },
+  {
+    "id": "khatwe",
+    "title": "Khatwe",
+    "ne": "खत्वे",
+    "aliases": [
+      "Khatway",
+      "Khatwe community"
+    ],
+    "region": "Madhesh, especially Saptari",
+    "intro": "Close to four in ten of the Khatwe residents counted in Madhesh Province in 2021 lived in Saptari district.",
+    "origins": "The printed English name changes from Khatway in 2001 to Khatwe in 2011. A study of Madhesi Dalit communities records considerable variation in work. Of Khatwe residents aged ten or above active for more than six months in the preceding year, 45.82 percent worked in skilled agriculture, forestry or fishing. The researchers grouped another 36.63 percent under the broad census heading of elementary occupations. [1] [2] [3]",
+    "timeline": [
+      {
+        "date": "2001",
+        "text": "The earlier census tabulation lists 74,972 people under Khatway. This is a count of enumerated residents.",
+        "sources": [
+          1
+        ]
+      },
+      {
+        "date": "2011",
+        "text": "The census counted 100,921 people under Khatwe. Its then-current classification placed 97,245 in rural and 3,676 in urban areas.",
+        "sources": [
+          2
+        ]
+      },
+      {
+        "date": "2021",
+        "text": "The national total reached 124,062, of whom 112,521 were recorded in Madhesh. Saptari accounted for 44,799, Dhanusha for 21,828 and Mahottari for 19,625.",
+        "sources": [
+          4,
+          5
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "UN Statistics Division · Nepal 2001 census, table 26, enumerated population, both sexes",
+        "url": "https://data.un.org/Data.aspx?d=POP&f=tableCode%3A26%3BcountryCode%3A524%3BrefYear%3A2001"
+      },
+      {
+        "label": "Central Bureau of Statistics · National Population and Housing Census 2011, vol. 1, table 20, pp. 144–146",
+        "url": "https://unstats.un.org/unsD/demographic/sources/census/wphc/Nepal/Nepal-Census-2011-Vol1.pdf#page=150"
+      },
+      {
+        "label": "Population Monograph of Nepal (2014), vol. II · Table 4.2, p. 117, and annex 4.23, occupation by community, pp. 187–189",
+        "url": "https://nepal.unfpa.org/sites/default/files/pub-pdf/Population%20Monograph%20V02.pdf#page=222"
+      },
+      {
+        "label": "National Statistics Office · National Report on Caste/ethnicity, Language & Religion, 2021 census, p. 31 and annex 1, pp. 37–40",
+        "url": "https://censusresults.nsonepal.gov.np/files/result-folder/Caste%20Ethnicity_report_NPHC_2021.pdf#page=46"
+      },
+      {
+        "label": "National Statistics Office · 2021 census, Caste/ethnicity, Language & Religion, annex 1, Madhesh, pp. 70–86",
+        "url": "https://censusresults.nsonepal.gov.np/files/result-folder/Caste%20Ethnicity_report_NPHC_2021.pdf#page=79"
+      }
+    ]
+  },
+  {
+    "id": "bantar-sardar",
+    "title": "Bantar / Sardar",
+    "ne": "बाँतर/सरदार",
+    "aliases": [
+      "Bantar",
+      "Sardar",
+      "बाँतर",
+      "सरदार"
+    ],
+    "region": "Koshi and eastern Madhesh",
+    "intro": "The 2021 district tables locate large Bantar/Sardar communities in Morang, Sunsari and Saptari, across a provincial boundary.",
+    "origins": "Dahal places Bantar/Sardar among the Madhesi Dalit groups in his analysis of the 2011 population. In 2021 more people under this heading lived in Koshi Province than in Madhesh Province. The use of Madhesi as a social designation thus has a wider geography than the province bearing the related name. [1] [2] [3]",
+    "timeline": [
+      {
+        "date": "2001",
+        "text": "The national census table published by the United Nations used Bantar alone and recorded 35,839 people.",
+        "sources": [
+          4
+        ]
+      },
+      {
+        "date": "2011",
+        "text": "The combined heading Bantar/Sardar covered 55,104 people, of whom 50,355 lived in the former Eastern Development Region. That regional boundary predates the current provinces.",
+        "sources": [
+          5
+        ]
+      },
+      {
+        "date": "2021",
+        "text": "Of the 61,687 people counted nationally, 39,662 lived in Koshi and 21,686 in Madhesh. District counts included Morang with 26,277, Sunsari with 12,718 and Saptari with 16,264.",
+        "sources": [
+          2,
+          3,
+          6
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Dilli Ram Dahal · Population Monograph of Nepal (2014), vol. II, pp. 2–5, 8–11 and annexes 1.1–1.2, pp. 27–33",
+        "url": "https://nepal.unfpa.org/sites/default/files/pub-pdf/Population%20Monograph%20V02.pdf#page=38"
+      },
+      {
+        "label": "National Statistics Office · 2021 census, annex 1, Koshi, Morang and Sunsari, pp. 41, 62 and 65",
+        "url": "https://censusresults.nsonepal.gov.np/files/result-folder/Caste%20Ethnicity_report_NPHC_2021.pdf#page=50"
+      },
+      {
+        "label": "National Statistics Office · 2021 census, Caste/ethnicity, Language & Religion, annex 1, Madhesh, pp. 70–86",
+        "url": "https://censusresults.nsonepal.gov.np/files/result-folder/Caste%20Ethnicity_report_NPHC_2021.pdf#page=79"
+      },
+      {
+        "label": "UN Statistics Division · Nepal 2001 census, table 26, enumerated population, both sexes",
+        "url": "https://data.un.org/Data.aspx?d=POP&f=tableCode%3A26%3BcountryCode%3A524%3BrefYear%3A2001"
+      },
+      {
+        "label": "Central Bureau of Statistics · National Population and Housing Census 2011, vol. 1, table 20, pp. 144–146",
+        "url": "https://unstats.un.org/unsD/demographic/sources/census/wphc/Nepal/Nepal-Census-2011-Vol1.pdf#page=150"
+      },
+      {
+        "label": "National Statistics Office · National Report on Caste/ethnicity, Language & Religion, 2021 census, p. 31 and annex 1, pp. 37–40",
+        "url": "https://censusresults.nsonepal.gov.np/files/result-folder/Caste%20Ethnicity_report_NPHC_2021.pdf#page=46"
+      }
+    ]
+  },
+  {
+    "id": "halkhor",
+    "title": "Halkhor",
+    "ne": "हलखोर",
+    "aliases": [
+      "Halkhor community",
+      "Mehattar"
+    ],
+    "region": "Tarai towns, including Janakpur and Birgunj",
+    "intro": "The history of municipal sanitation work helps explain the unusually large urban share of Halkhor residents in older census tables.",
+    "origins": "Dilli Ram Dahal describes Halkhor workers maintaining streets and sanitation in towns including Janakpur and Birgunj. He also records the name Mehattar. His account of employment helps readers interpret the census geography, though a municipality’s labour history cannot define every household. A separate study in the same volume includes Halkhor among Madhesi Dalit communities. [1] [2]",
+    "timeline": [
+      {
+        "date": "2001",
+        "text": "The census table records 3,621 Halkhor residents. Dahal calculated that 69 percent of the recorded population lived in urban areas.",
+        "sources": [
+          1,
+          3
+        ]
+      },
+      {
+        "date": "2011",
+        "text": "The urban share rose to 74.1 percent under the definitions then used. Of 4,003 Halkhor residents, 2,965 lived in urban areas and 1,038 in rural areas.",
+        "sources": [
+          1,
+          4
+        ]
+      },
+      {
+        "date": "2015",
+        "text": "Article 24 banned discrimination on grounds including occupation, caste and community in public and private places. This protects workers regardless of their occupation.",
+        "sources": [
+          6
+        ]
+      },
+      {
+        "date": "2021",
+        "text": "The national total was 2,929. In Madhesh Province the count was 2,658, including 726 in Dhanusha. These tables do not explain why the national total changed.",
+        "sources": [
+          5,
+          7
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Dilli Ram Dahal · Population Monograph of Nepal (2014), vol. II, section 1.5, rural and urban residence, p. 14",
+        "url": "https://nepal.unfpa.org/sites/default/files/pub-pdf/Population%20Monograph%20V02.pdf#page=49"
+      },
+      {
+        "label": "Population Monograph of Nepal (2014), vol. II · Table 4.2, p. 117, and annex 4.23, occupation by community, pp. 187–189",
+        "url": "https://nepal.unfpa.org/sites/default/files/pub-pdf/Population%20Monograph%20V02.pdf#page=222"
+      },
+      {
+        "label": "UN Statistics Division · Nepal 2001 census, table 26, enumerated population, both sexes",
+        "url": "https://data.un.org/Data.aspx?d=POP&f=tableCode%3A26%3BcountryCode%3A524%3BrefYear%3A2001"
+      },
+      {
+        "label": "Central Bureau of Statistics · National Population and Housing Census 2011, vol. 1, table 20, pp. 144–146",
+        "url": "https://unstats.un.org/unsD/demographic/sources/census/wphc/Nepal/Nepal-Census-2011-Vol1.pdf#page=150"
+      },
+      {
+        "label": "National Statistics Office · National Report on Caste/ethnicity, Language & Religion, 2021 census, p. 31 and annex 1, pp. 37–40",
+        "url": "https://censusresults.nsonepal.gov.np/files/result-folder/Caste%20Ethnicity_report_NPHC_2021.pdf#page=46"
+      },
+      {
+        "label": "Constitution of Nepal (2015) · Arts. 24, 40, 84, 255–256 and 264, Constitute Project translation",
+        "url": "https://www.constituteproject.org/constitution/Nepal_2015"
+      },
+      {
+        "label": "National Statistics Office · 2021 census, Caste/ethnicity, Language & Religion, annex 1, Madhesh, pp. 70–86",
+        "url": "https://censusresults.nsonepal.gov.np/files/result-folder/Caste%20Ethnicity_report_NPHC_2021.pdf#page=79"
+      }
+    ]
+  },
+  {
+    "id": "hajam-thakur",
+    "title": "Hajam / Thakur",
+    "ne": "हजाम/ठाकुर",
+    "aliases": [
+      "Hajam",
+      "Thakur",
+      "हजाम",
+      "ठाकुर"
+    ],
+    "region": "Nepal, including Dhanusha and Sarlahi",
+    "intro": "A single published heading spans three censuses. A separate table shows a wide variety of livelihoods.",
+    "origins": "The 2011 publication uses Hajam/Thakur and Thakuri for two distinct rows. Confusing them in an English-language index would combine two separately counted populations. Among Hajam/Thakur residents aged ten and above active for more than six months, 42.52 percent worked in skilled agriculture, forestry or fishing and 32.09 percent in services and sales. The published categories do not identify individual trades within those sectors. [1] [2]",
+    "timeline": [
+      {
+        "date": "2001",
+        "text": "The census counted 98,169 people under the joint heading Hajam/Thakur. It reported one total for the two names.",
+        "sources": [
+          3
+        ]
+      },
+      {
+        "date": "2011",
+        "text": "Of 117,758 people recorded nationwide, 109,779 lived in the Tarai belt. The census also counted 7,638 in the hills and 341 in the mountains.",
+        "sources": [
+          1
+        ]
+      },
+      {
+        "date": "2021",
+        "text": "The national count was 136,487, with 88,804 in Madhesh Province. The district tables include 14,543 in Dhanusha and 13,315 in Sarlahi.",
+        "sources": [
+          4,
+          5
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Central Bureau of Statistics · National Population and Housing Census 2011, vol. 1, table 20, pp. 144–146",
+        "url": "https://unstats.un.org/unsD/demographic/sources/census/wphc/Nepal/Nepal-Census-2011-Vol1.pdf#page=150"
+      },
+      {
+        "label": "Population Monograph of Nepal (2014), vol. II · Table 4.2, p. 117, and annex 4.23, occupation by community, pp. 187–189",
+        "url": "https://nepal.unfpa.org/sites/default/files/pub-pdf/Population%20Monograph%20V02.pdf#page=222"
+      },
+      {
+        "label": "UN Statistics Division · Nepal 2001 census, table 26, enumerated population, both sexes",
+        "url": "https://data.un.org/Data.aspx?d=POP&f=tableCode%3A26%3BcountryCode%3A524%3BrefYear%3A2001"
+      },
+      {
+        "label": "National Statistics Office · National Report on Caste/ethnicity, Language & Religion, 2021 census, p. 31 and annex 1, pp. 37–40",
+        "url": "https://censusresults.nsonepal.gov.np/files/result-folder/Caste%20Ethnicity_report_NPHC_2021.pdf#page=46"
+      },
+      {
+        "label": "National Statistics Office · 2021 census, Caste/ethnicity, Language & Religion, annex 1, Madhesh, pp. 70–86",
+        "url": "https://censusresults.nsonepal.gov.np/files/result-folder/Caste%20Ethnicity_report_NPHC_2021.pdf#page=79"
+      }
+    ]
+  },
+  {
+    "id": "kumhar",
+    "title": "Kumhar",
+    "ne": "कुम्हार",
+    "aliases": [
+      "Kumhar community",
+      "Kumhars"
+    ],
+    "region": "Nepal, including the southern plains",
+    "intro": "A nineteenth-century account of potters at a river crossing offers an early glimpse of the name Kumhar in Nepal.",
+    "origins": "Henry Ambrose Oldfield describes a small settlement at Devi Ghat where fishermen and potters stayed through a season when most other people left. He names Manjhis and Kumhars in the passage. The British observer’s account concerns a particular crossing and its seasonal rhythms. It establishes no genealogical connection between those households and every family recorded as Kumhar today. [1]",
+    "timeline": [
+      {
+        "date": "1880",
+        "text": "Oldfield’s account appeared in print. The hamlet he describes included a rest house and cottages near a ferry, and he reports that a few fishermen and potters stayed from April to November.",
+        "sources": [
+          1
+        ]
+      },
+      {
+        "date": "2001",
+        "text": "The national table of enumerated residents recorded 54,413 people under Kumhar.",
+        "sources": [
+          2
+        ]
+      },
+      {
+        "date": "2011",
+        "text": "The census counted 62,399 people. Among those aged ten or above active for more than six months, 15.26 percent worked in crafts and related trades and 52.53 percent in skilled agriculture, forestry or fishing.",
+        "sources": [
+          3,
+          4
+        ]
+      },
+      {
+        "date": "2021",
+        "text": "Of 95,724 Kumhar residents recorded in Nepal, 72,454 lived in Madhesh Province. Rautahat alone accounted for 15,687.",
+        "sources": [
+          5,
+          6
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Henry Ambrose Oldfield · Sketches from Nipal, vol. I (1880), p. 34, Devi Ghat",
+        "url": "https://archive.org/details/b2935304x_0001/page/34/mode/2up"
+      },
+      {
+        "label": "UN Statistics Division · Nepal 2001 census, table 26, enumerated population, both sexes",
+        "url": "https://data.un.org/Data.aspx?d=POP&f=tableCode%3A26%3BcountryCode%3A524%3BrefYear%3A2001"
+      },
+      {
+        "label": "Central Bureau of Statistics · National Population and Housing Census 2011, vol. 1, table 20, pp. 144–146",
+        "url": "https://unstats.un.org/unsD/demographic/sources/census/wphc/Nepal/Nepal-Census-2011-Vol1.pdf#page=150"
+      },
+      {
+        "label": "Population Monograph of Nepal (2014), vol. II · Table 4.2, p. 117, and annex 4.23, occupation by community, pp. 187–189",
+        "url": "https://nepal.unfpa.org/sites/default/files/pub-pdf/Population%20Monograph%20V02.pdf#page=222"
+      },
+      {
+        "label": "National Statistics Office · National Report on Caste/ethnicity, Language & Religion, 2021 census, p. 31 and annex 1, pp. 37–40",
+        "url": "https://censusresults.nsonepal.gov.np/files/result-folder/Caste%20Ethnicity_report_NPHC_2021.pdf#page=46"
+      },
+      {
+        "label": "National Statistics Office · 2021 census, Caste/ethnicity, Language & Religion, annex 1, Madhesh, pp. 70–86",
+        "url": "https://censusresults.nsonepal.gov.np/files/result-folder/Caste%20Ethnicity_report_NPHC_2021.pdf#page=79"
+      }
+    ]
+  },
+  {
+    "id": "sonar",
+    "title": "Sonar",
+    "ne": "सोनार",
+    "aliases": [
+      "Sonar community"
+    ],
+    "region": "Tarai, including Sarlahi and Dhanusha",
+    "intro": "The Sonar total fell between the 2001 and 2011 tables and rose in 2021. Work records provide another perspective.",
+    "origins": "Dahal discusses Sonar in his account of the Tarai’s social composition. A separate occupational analysis found that among Sonar residents aged ten or above active for more than six months, 30.48 percent worked in skilled agriculture, forestry or fishing, 22.85 percent in services and sales, and 17.71 percent in crafts and related trades. A community heading alone reveals little about any one person’s employment. [1] [2]",
+    "timeline": [
+      {
+        "date": "2001",
+        "text": "The United Nations table of enumerated residents lists 145,088 people as Sonar. Its count is considerably larger than either of the next two published figures.",
+        "sources": [
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "date": "2011",
+        "text": "The national total was 64,335. The census recorded 61,410 people in the Tarai belt, 2,778 in the hills and 147 in the mountains. The table offers no explanation for the change from 2001.",
+        "sources": [
+          4
+        ]
+      },
+      {
+        "date": "2021",
+        "text": "The census reported 93,380 Sonar residents nationally, including 62,183 in Madhesh. Sarlahi recorded 10,177 and Dhanusha 9,496.",
+        "sources": [
+          5,
+          6
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Dilli Ram Dahal · Population Monograph of Nepal (2014), vol. II, pp. 2–5, 8–11 and annexes 1.1–1.2, pp. 27–33",
+        "url": "https://nepal.unfpa.org/sites/default/files/pub-pdf/Population%20Monograph%20V02.pdf#page=38"
+      },
+      {
+        "label": "Population Monograph of Nepal (2014), vol. II · Table 4.2, p. 117, and annex 4.23, occupation by community, pp. 187–189",
+        "url": "https://nepal.unfpa.org/sites/default/files/pub-pdf/Population%20Monograph%20V02.pdf#page=222"
+      },
+      {
+        "label": "UN Statistics Division · Nepal 2001 census, table 26, enumerated population, both sexes",
+        "url": "https://data.un.org/Data.aspx?d=POP&f=tableCode%3A26%3BcountryCode%3A524%3BrefYear%3A2001"
+      },
+      {
+        "label": "Central Bureau of Statistics · National Population and Housing Census 2011, vol. 1, table 20, pp. 144–146",
+        "url": "https://unstats.un.org/unsD/demographic/sources/census/wphc/Nepal/Nepal-Census-2011-Vol1.pdf#page=150"
+      },
+      {
+        "label": "National Statistics Office · National Report on Caste/ethnicity, Language & Religion, 2021 census, p. 31 and annex 1, pp. 37–40",
+        "url": "https://censusresults.nsonepal.gov.np/files/result-folder/Caste%20Ethnicity_report_NPHC_2021.pdf#page=46"
+      },
+      {
+        "label": "National Statistics Office · 2021 census, Caste/ethnicity, Language & Religion, annex 1, Madhesh, pp. 70–86",
+        "url": "https://censusresults.nsonepal.gov.np/files/result-folder/Caste%20Ethnicity_report_NPHC_2021.pdf#page=79"
+      }
+    ]
+  },
+  {
+    "id": "haluwai",
+    "title": "Haluwai",
+    "ne": "हलुवाई",
+    "aliases": [
+      "Halwai",
+      "हलवाई"
+    ],
+    "region": "Madhesh, including Siraha, Dhanusha and Saptari",
+    "intro": "Two English spellings recur in the record, even between publications drawing on the same census.",
+    "origins": "The 2011 national report uses Halwai, while the occupational annex published in 2014 uses Haluwai. Its figures put work in two broad sectors almost level. Among people aged ten or above active for more than six months, 33.17 percent worked in skilled agriculture, forestry or fishing, and 32.17 percent in services and sales. [1] [2]",
+    "timeline": [
+      {
+        "date": "2001",
+        "text": "The earlier national tabulation uses Haluwai and records 50,583 people.",
+        "sources": [
+          3
+        ]
+      },
+      {
+        "date": "2011",
+        "text": "The census listed 83,869 people as Halwai, including 23,721 in urban and 60,148 in rural areas under the classifications used at the time.",
+        "sources": [
+          1
+        ]
+      },
+      {
+        "date": "2021",
+        "text": "The national table returned to the spelling Haluwai and counted 71,796 people. Of the 45,444 in Madhesh Province, 13,710 lived in Siraha, 12,064 in Dhanusha and 10,364 in Saptari.",
+        "sources": [
+          4,
+          5
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Central Bureau of Statistics · National Population and Housing Census 2011, vol. 1, table 20, pp. 144–146",
+        "url": "https://unstats.un.org/unsD/demographic/sources/census/wphc/Nepal/Nepal-Census-2011-Vol1.pdf#page=150"
+      },
+      {
+        "label": "Population Monograph of Nepal (2014), vol. II · Table 4.2, p. 117, and annex 4.23, occupation by community, pp. 187–189",
+        "url": "https://nepal.unfpa.org/sites/default/files/pub-pdf/Population%20Monograph%20V02.pdf#page=222"
+      },
+      {
+        "label": "UN Statistics Division · Nepal 2001 census, table 26, enumerated population, both sexes",
+        "url": "https://data.un.org/Data.aspx?d=POP&f=tableCode%3A26%3BcountryCode%3A524%3BrefYear%3A2001"
+      },
+      {
+        "label": "National Statistics Office · National Report on Caste/ethnicity, Language & Religion, 2021 census, p. 31 and annex 1, pp. 37–40",
+        "url": "https://censusresults.nsonepal.gov.np/files/result-folder/Caste%20Ethnicity_report_NPHC_2021.pdf#page=46"
+      },
+      {
+        "label": "National Statistics Office · 2021 census, Caste/ethnicity, Language & Religion, annex 1, Madhesh, pp. 70–86",
+        "url": "https://censusresults.nsonepal.gov.np/files/result-folder/Caste%20Ethnicity_report_NPHC_2021.pdf#page=79"
+      }
+    ]
+  },
+  {
+    "id": "badhaee-badhee",
+    "title": "Badhaee / Badhee",
+    "ne": "बडही/बढई",
+    "aliases": [
+      "Badhae",
+      "Badhaee",
+      "Badhee",
+      "बडही",
+      "बढई"
+    ],
+    "region": "Nepal, including eastern Madhesh",
+    "intro": "Three editions of the census use three versions of the heading. The occupational annex helps distinguish the community record from a count of artisans.",
+    "origins": "In the study of work based on the 2011 census, 27.91 percent of Badhaee residents aged ten or older active for more than six months worked in crafts and related trades. Skilled agriculture, forestry and fishing together accounted for 45.53 percent. Neither figure identifies particular crafts or how skills passed between generations. [1]",
+    "timeline": [
+      {
+        "date": "2001",
+        "text": "The earlier census table lists Badhae and records 45,975 enumerated residents.",
+        "sources": [
+          2
+        ]
+      },
+      {
+        "date": "2011",
+        "text": "The national publication counted 28,932 people under Badhaee, with 28,247 in the Tarai belt. The change in the reported total cannot be attributed to migration from these data alone.",
+        "sources": [
+          3
+        ]
+      },
+      {
+        "date": "2021",
+        "text": "The combined Badhaee/Badhee heading covered 52,437 people. Of 30,211 in Madhesh Province, 8,346 were in Siraha, 7,824 in Dhanusha and 7,597 in Saptari.",
+        "sources": [
+          4,
+          5
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Population Monograph of Nepal (2014), vol. II · Table 4.2, p. 117, and annex 4.23, occupation by community, pp. 187–189",
+        "url": "https://nepal.unfpa.org/sites/default/files/pub-pdf/Population%20Monograph%20V02.pdf#page=222"
+      },
+      {
+        "label": "UN Statistics Division · Nepal 2001 census, table 26, enumerated population, both sexes",
+        "url": "https://data.un.org/Data.aspx?d=POP&f=tableCode%3A26%3BcountryCode%3A524%3BrefYear%3A2001"
+      },
+      {
+        "label": "Central Bureau of Statistics · National Population and Housing Census 2011, vol. 1, table 20, pp. 144–146",
+        "url": "https://unstats.un.org/unsD/demographic/sources/census/wphc/Nepal/Nepal-Census-2011-Vol1.pdf#page=150"
+      },
+      {
+        "label": "National Statistics Office · National Report on Caste/ethnicity, Language & Religion, 2021 census, p. 31 and annex 1, pp. 37–40",
+        "url": "https://censusresults.nsonepal.gov.np/files/result-folder/Caste%20Ethnicity_report_NPHC_2021.pdf#page=46"
+      },
+      {
+        "label": "National Statistics Office · 2021 census, Caste/ethnicity, Language & Religion, annex 1, Madhesh, pp. 70–86",
+        "url": "https://censusresults.nsonepal.gov.np/files/result-folder/Caste%20Ethnicity_report_NPHC_2021.pdf#page=79"
+      }
+    ]
+  },
+  {
+    "id": "kahar",
+    "title": "Kahar",
+    "ne": "कहर",
+    "aliases": [
+      "Kahar community"
+    ],
+    "region": "Lumbini and Madhesh",
+    "intro": "Rupandehi and Kapilbastu together accounted for more than half the national Kahar count in 2021.",
+    "origins": "The Kahar distribution demonstrates how the social history of the Tarai extends west of Madhesh Province. The 2021 report records many more Kahar residents in Lumbini than in Madhesh. An earlier analysis of work puts skilled agriculture, forestry and fishing at 58.70 percent among Kahar residents aged ten or older active for more than six months in 2011. [1] [2] [3]",
+    "timeline": [
+      {
+        "date": "2001",
+        "text": "The census tabulation recorded 34,531 people under Kahar. The same spelling appears in the next two censuses.",
+        "sources": [
+          4,
+          5,
+          6
+        ]
+      },
+      {
+        "date": "2011",
+        "text": "Of the 53,159 Kahar residents counted nationwide, 52,799 lived in the Tarai ecological belt. That area includes parts of several present-day provinces.",
+        "sources": [
+          5
+        ]
+      },
+      {
+        "date": "2021",
+        "text": "The national total reached 59,882. Lumbini recorded 45,723 and Madhesh 12,015. Within Lumbini the district counts included 18,852 in Rupandehi and 16,344 in Kapilbastu.",
+        "sources": [
+          1,
+          2,
+          6
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "National Statistics Office · 2021 census, annex 1, Lumbini, Rupandehi and Kapilbastu, pp. 142, 154 and 157",
+        "url": "https://censusresults.nsonepal.gov.np/files/result-folder/Caste%20Ethnicity_report_NPHC_2021.pdf#page=151"
+      },
+      {
+        "label": "National Statistics Office · 2021 census, Caste/ethnicity, Language & Religion, annex 1, Madhesh, pp. 70–86",
+        "url": "https://censusresults.nsonepal.gov.np/files/result-folder/Caste%20Ethnicity_report_NPHC_2021.pdf#page=79"
+      },
+      {
+        "label": "Population Monograph of Nepal (2014), vol. II · Table 4.2, p. 117, and annex 4.23, occupation by community, pp. 187–189",
+        "url": "https://nepal.unfpa.org/sites/default/files/pub-pdf/Population%20Monograph%20V02.pdf#page=222"
+      },
+      {
+        "label": "UN Statistics Division · Nepal 2001 census, table 26, enumerated population, both sexes",
+        "url": "https://data.un.org/Data.aspx?d=POP&f=tableCode%3A26%3BcountryCode%3A524%3BrefYear%3A2001"
+      },
+      {
+        "label": "Central Bureau of Statistics · National Population and Housing Census 2011, vol. 1, table 20, pp. 144–146",
+        "url": "https://unstats.un.org/unsD/demographic/sources/census/wphc/Nepal/Nepal-Census-2011-Vol1.pdf#page=150"
+      },
+      {
+        "label": "National Statistics Office · National Report on Caste/ethnicity, Language & Religion, 2021 census, p. 31 and annex 1, pp. 37–40",
+        "url": "https://censusresults.nsonepal.gov.np/files/result-folder/Caste%20Ethnicity_report_NPHC_2021.pdf#page=46"
+      }
+    ]
+  }
+]

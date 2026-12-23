@@ -1,0 +1,415 @@
+[
+  {
+    "id": "pun",
+    "title": "Pun",
+    "ne": "पुन",
+    "aliases": [
+      "पुन"
+    ],
+    "region": "Gandaki hills",
+    "intro": "Myagdi and Kaski together account for more than two thirds of the people recorded as Pun in Nepal.",
+    "origins": "The first separate national figures for Pun in the recent census series reveal a close connection with the Gandaki hills. Of 9,827 people recorded under that name, 8,217 lived in Gandaki Province. A second cluster appears farther south in Chitwan. These figures locate households in 2021, but leave the question of earlier settlement open. [1][2]",
+    "timeline": [
+      {
+        "date": "2011",
+        "text": "The published ethnic categories had no separate line for Pun. The returns cannot tell us how people who later used this name described themselves in 2011.",
+        "sources": [
+          1
+        ]
+      },
+      {
+        "date": "2021",
+        "text": "The new category made district comparisons possible. Myagdi recorded 3,765 Pun residents, Kaski 3,172 and Chitwan 932.",
+        "sources": [
+          1
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "National Statistics Office, 2021 census, §§2.1–2.2 and pp. 39, 120, 123 and 129–130",
+        "url": "https://censusresults.nsonepal.gov.np/files/result-folder/Caste%20Ethnicity_report_NPHC_2021.pdf"
+      },
+      {
+        "label": "National Statistics Office, Population Composition of Nepal, Annexes 9 and 10",
+        "url": "https://censusresults.nsonepal.gov.np/files/result-folder/Final%20Population%20Composition.pdf"
+      }
+    ]
+  },
+  {
+    "id": "karmarong",
+    "title": "Karmarong",
+    "ne": "कर्मारोङ",
+    "aliases": [
+      "Mugum Karmarong"
+    ],
+    "region": "Mugu, Karnali",
+    "intro": "The name Karmarong appears on maps of Mugu and in two distinct sets of census returns.",
+    "origins": "Mugum Karmarong is a rural municipality in Mugu with its administrative centre at Pulu. The name joins two terms that appear separately in national tables of community identity, Mugal/Mugum and Karmarong. Reading a place name as the identity of every resident would lose that distinction. [1][2]\n\nMugu has a particularly strong connection to the Karmarong language. In that district 2,456 people reported Karmarong as their mother tongue, while 1,441 reported Karmarong as their community. The two questions capture different ties to the name. [1]",
+    "timeline": [
+      {
+        "date": "10 March 2017",
+        "text": "Mugum Karmarong became a rural municipality with nine wards.",
+        "sources": [
+          2
+        ]
+      },
+      {
+        "date": "2021",
+        "text": "Nepal added separate Karmarong entries in the national tables for ethnicity and mother tongue. Nationwide, the respective counts were 1,663 and 2,619.",
+        "sources": [
+          1
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "National Statistics Office, 2021 census, §§2.1–2.2 and pp. 40, 169, 192 and 271",
+        "url": "https://censusresults.nsonepal.gov.np/files/result-folder/Caste%20Ethnicity_report_NPHC_2021.pdf"
+      },
+      {
+        "label": "Wikipedia · Mugum Karmarong Rural Municipality",
+        "url": "https://en.wikipedia.org/wiki/Mugum_Karmarong_Rural_Municipality"
+      }
+    ]
+  },
+  {
+    "id": "gondh-gond",
+    "title": "Gondh/Gond",
+    "ne": "गोंढ/गोंड",
+    "aliases": [
+      "Gondh",
+      "Gond",
+      "गोंड"
+    ],
+    "region": "Parsa and Bara, Banke and Bardiya",
+    "intro": "The Gond name connects a history of kingdoms in central India with communities in several parts of Nepal’s Terai.",
+    "origins": "Gond rulers established kingdoms in the central Indian region known as Gondwana. One of these, Garha, included parts of today’s Madhya Pradesh and Chhattisgarh. That regional history helps explain the reach of the Gond name. The sources here do not establish a single route from those kingdoms to Nepal. [2]\n\nIn Nepal, the combined spelling Gondh/Gond brings together populations in widely separated parts of the plains. The district tables show concentrations in Parsa and Bara in the central Terai and in Banke and Bardiya farther west. [1]",
+    "timeline": [
+      {
+        "date": "16th century",
+        "text": "Rani Durgavati of Garha resisted the forces of the Mughal emperor Akbar. Her story belongs to the history of the central Indian kingdom.",
+        "sources": [
+          2
+        ]
+      },
+      {
+        "date": "2021",
+        "text": "Nepal recorded 12,267 people under the new combined category. Parsa alone accounted for 5,469, while Banke and Bardiya together accounted for 3,850.",
+        "sources": [
+          1
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "National Statistics Office, 2021 census, §§2.1–2.2 and pp. 39, 89, 91, 162 and 164",
+        "url": "https://censusresults.nsonepal.gov.np/files/result-folder/Caste%20Ethnicity_report_NPHC_2021.pdf"
+      },
+      {
+        "label": "Wikipedia · Gondi people",
+        "url": "https://en.wikipedia.org/wiki/Gondi_people"
+      }
+    ]
+  },
+  {
+    "id": "done",
+    "title": "Done",
+    "ne": "डोने",
+    "aliases": [
+      "डोने"
+    ],
+    "region": "Kavrepalanchok, Sindhupalchok and Udayapur",
+    "intro": "In Udayapur, many more people named Done as their mother tongue than as their community.",
+    "origins": "Two neighbouring districts in Bagmati account for most of the people listed as Done. The census recorded 1,217 in Kavrepalanchok and 685 in Sindhupalchok. To follow the history of the language, the search also needs to take in Udayapur farther east. There, 1,137 people named Done as their mother tongue and 213 identified as Done in the ethnicity table. The published totals do not show how each person answered both questions. [1]",
+    "timeline": [
+      {
+        "date": "2011",
+        "text": "The national tables did not yet distinguish Done in either the list of ethnic groups or the list of mother tongues.",
+        "sources": [
+          1
+        ]
+      },
+      {
+        "date": "2021",
+        "text": "The new tables recorded 2,125 people under Done by community and 3,100 by mother tongue across Nepal.",
+        "sources": [
+          1,
+          2
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "National Statistics Office, 2021 census, §§2.1–2.2 and pp. 40, 69, 98, 113, 192 and 215",
+        "url": "https://censusresults.nsonepal.gov.np/files/result-folder/Caste%20Ethnicity_report_NPHC_2021.pdf"
+      },
+      {
+        "label": "National Statistics Office, Population Composition of Nepal, Annexes 9 and 10",
+        "url": "https://censusresults.nsonepal.gov.np/files/result-folder/Final%20Population%20Composition.pdf"
+      }
+    ]
+  },
+  {
+    "id": "kewarat",
+    "title": "Kewarat",
+    "ne": "केवरत",
+    "aliases": [
+      "केवरत"
+    ],
+    "region": "Morang, eastern Terai",
+    "intro": "The census lists Kewarat and Kewat separately, even within the same district.",
+    "origins": "Morang is central to the geography of Kewarat settlement in the census. Of 8,809 people recorded as Kewarat in Nepal, 8,693 lived there. The Morang table also lists 21,864 people under the similar name Kewat. The two entries need to be read separately when tracing family or community histories. [1]\n\nThe mother tongue table offers a second perspective. In Morang, 3,415 people named Kewarat as their first language. It would take household histories to explain which other languages people used and when they learned them. [1][2]",
+    "timeline": [
+      {
+        "date": "2011",
+        "text": "The national census did not publish a separate Kewarat category. Substituting the Kewat total would create a misleading comparison.",
+        "sources": [
+          1
+        ]
+      },
+      {
+        "date": "2021",
+        "text": "The national results distinguished Kewarat both as an ethnic identity and as a mother tongue. The latter count was 3,469.",
+        "sources": [
+          1,
+          2
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "National Statistics Office, 2021 census, §§2.1–2.2 and pp. 39, 62, 192 and 211",
+        "url": "https://censusresults.nsonepal.gov.np/files/result-folder/Caste%20Ethnicity_report_NPHC_2021.pdf"
+      },
+      {
+        "label": "National Statistics Office, Population Composition of Nepal, Annexes 9 and 10",
+        "url": "https://censusresults.nsonepal.gov.np/files/result-folder/Final%20Population%20Composition.pdf"
+      }
+    ]
+  },
+  {
+    "id": "koche",
+    "title": "Koche",
+    "ne": "कोचे",
+    "aliases": [
+      "कोचे"
+    ],
+    "region": "Jhapa and Morang",
+    "intro": "Three censuses trace the Koche name through the eastern plains.",
+    "origins": "Nepal’s 2011 report locates most Koche residents in the Terai. A decade later the district tables point more precisely to Jhapa and Morang. These records show a continuing presence in eastern Nepal but cannot tell us when individual families settled there. [1][2]\n\nKoche also appears as the name of a mother tongue. In Jhapa, 209 residents named Koche as their first language in 2021, compared with 582 people who identified as Koche. [1]",
+    "timeline": [
+      {
+        "date": "2001",
+        "text": "The national count recorded 1,429 people as Koche.",
+        "sources": [
+          3
+        ]
+      },
+      {
+        "date": "2011",
+        "text": "Of the 1,635 people recorded nationwide, 1,516 lived in the Terai.",
+        "sources": [
+          2
+        ]
+      },
+      {
+        "date": "2021",
+        "text": "Nepal recorded 847 people as Koche, including 582 in Jhapa and 120 in Morang. The tables alone cannot explain the fall in the national count.",
+        "sources": [
+          1
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "National Statistics Office, 2021 census, §§2.1–2.2 and pp. 40, 60, 64 and 209",
+        "url": "https://censusresults.nsonepal.gov.np/files/result-folder/Caste%20Ethnicity_report_NPHC_2021.pdf"
+      },
+      {
+        "label": "Central Bureau of Statistics, 2011 National Report, vol. 1, table 20",
+        "url": "https://unstats.un.org/unsD/demographic/sources/census/wphc/Nepal/Nepal-Census-2011-Vol1.pdf"
+      },
+      {
+        "label": "UN Statistics Division, 2001 census, table 26, enumerated population",
+        "url": "https://data.un.org/Data.aspx?d=POP&f=tableCode%3A26%3BcountryCode%3A524%3BrefYear%3A2001"
+      }
+    ]
+  },
+  {
+    "id": "kisan",
+    "title": "Kisan",
+    "ne": "किसान",
+    "aliases": [
+      "किसान"
+    ],
+    "region": "Jhapa, eastern Terai",
+    "intro": "A regional account traces Kisan settlement from Bihar. Jhapa remains a centre of Kisan life in Nepal.",
+    "origins": "In a comparison of communities in the eastern Terai, the national foundation traces Kisan journeys into Nepal from Bihar roughly two to three centuries ago. This broad estimate leaves open the timing and routes of individual households. [2]\n\nRecent counts also require care. Dilli Ram Dahal found that confusion between neighbouring groups affected the 2001 Kisan total. A fall in the published count can arise from changes in how enumerators record a name. [3]",
+    "timeline": [
+      {
+        "date": "2001–2011",
+        "text": "The census count went from 2,876 to 1,739. Dahal cites field studies that found the later figure more accurate.",
+        "sources": [
+          3
+        ]
+      },
+      {
+        "date": "2021",
+        "text": "Jhapa recorded 1,221 of Nepal’s 1,479 Kisan residents. In a separate question, 992 people in Jhapa named Kisan as their mother tongue.",
+        "sources": [
+          1
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "National Statistics Office, 2021 census, §§2.1–2.2 and pp. 40, 59 and 209",
+        "url": "https://censusresults.nsonepal.gov.np/files/result-folder/Caste%20Ethnicity_report_NPHC_2021.pdf"
+      },
+      {
+        "label": "National Foundation for Development of Indigenous Nationalities, Tajpuria profile, comparison of eastern Terai settlements",
+        "url": "https://nfdin.gov.np/pages/tajpuria/"
+      },
+      {
+        "label": "Dilli Ram Dahal, Population Monograph of Nepal, vol. II (2014), pp. 10–11",
+        "url": "https://nepal.unfpa.org/sites/default/files/pub-pdf/PopulationMonographVolume2.pdf"
+      }
+    ]
+  },
+  {
+    "id": "khawas",
+    "title": "Khawas",
+    "ne": "खवास",
+    "aliases": [
+      "खवास"
+    ],
+    "region": "Morang, Sunsari and Jhapa",
+    "intro": "The Khawas story in the census crosses a boundary between how researchers grouped communities and where families lived.",
+    "origins": "Dilli Ram Dahal’s review of newly distinguished communities placed Khawas in a table headed “Other cultural groups (Hills)”. The census for the same year recorded 16,903 of the 18,513 Khawas residents in the Terai. The heading reflects a classification choice. A reader looking for family histories would also want to follow the district records into the eastern plains. [2][3]",
+    "timeline": [
+      {
+        "date": "2011",
+        "text": "The national report listed Khawas separately. Of the people recorded under that name, 17,427 lived in rural areas.",
+        "sources": [
+          3
+        ]
+      },
+      {
+        "date": "2021",
+        "text": "The district records show 13,926 Khawas residents in Morang, 2,308 in Sunsari and 1,535 in Jhapa.",
+        "sources": [
+          1
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "National Statistics Office, 2021 census, §§2.1–2.2 and pp. 59, 62 and 66",
+        "url": "https://censusresults.nsonepal.gov.np/files/result-folder/Caste%20Ethnicity_report_NPHC_2021.pdf"
+      },
+      {
+        "label": "Dilli Ram Dahal, Population Monograph of Nepal, vol. II (2014), pp. 7–8",
+        "url": "https://nepal.unfpa.org/sites/default/files/pub-pdf/PopulationMonographVolume2.pdf"
+      },
+      {
+        "label": "Central Bureau of Statistics, 2011 National Report, vol. 1, table 20",
+        "url": "https://unstats.un.org/unsD/demographic/sources/census/wphc/Nepal/Nepal-Census-2011-Vol1.pdf"
+      }
+    ]
+  },
+  {
+    "id": "ghale",
+    "title": "Ghale",
+    "ne": "घले",
+    "aliases": [
+      "घले"
+    ],
+    "region": "Northern Gorkha and Dhading",
+    "intro": "The Ghale name links villages in northern Gorkha to a wider population across the central hills.",
+    "origins": "Accounts of Ghale speech name Barpak and Laprak among the southern varieties and Uiya and Jagat among the northern ones. Speakers from different villages can have difficulty understanding each other. This local history of language adds detail to a census category that groups those varieties together. [2][1]",
+    "timeline": [
+      {
+        "date": "2011",
+        "text": "The census distinguished Ghale as a separate community and recorded 22,881 people. Of these, 17,866 lived in the hill belt.",
+        "sources": [
+          3,
+          4
+        ]
+      },
+      {
+        "date": "2021",
+        "text": "Dhading recorded 7,355 Ghale residents and Gorkha recorded 6,156. In Gorkha, 5,570 residents named Ghale as their mother tongue.",
+        "sources": [
+          1
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "National Statistics Office, 2021 census, §§2.1–2.2 and pp. 100, 126, 191 and 247",
+        "url": "https://censusresults.nsonepal.gov.np/files/result-folder/Caste%20Ethnicity_report_NPHC_2021.pdf"
+      },
+      {
+        "label": "Wikipedia · Ghale language",
+        "url": "https://en.wikipedia.org/wiki/Ghale_language"
+      },
+      {
+        "label": "Dilli Ram Dahal, Population Monograph of Nepal, vol. II (2014), pp. 7–8",
+        "url": "https://nepal.unfpa.org/sites/default/files/pub-pdf/PopulationMonographVolume2.pdf"
+      },
+      {
+        "label": "Central Bureau of Statistics, 2011 National Report, vol. 1, table 20",
+        "url": "https://unstats.un.org/unsD/demographic/sources/census/wphc/Nepal/Nepal-Census-2011-Vol1.pdf"
+      }
+    ]
+  },
+  {
+    "id": "munda",
+    "title": "Munda",
+    "ne": "मुण्डा",
+    "aliases": [
+      "मुण्डा"
+    ],
+    "region": "Morang, Jhapa and Sunsari",
+    "intro": "The wider history of Munda land rights and the local history of households in the eastern Terai answer different questions.",
+    "origins": "In the Chota Nagpur region of India, Munda communities challenged landlords and colonial rules over rent and forest use. Birsa Munda became a leader of this movement. The regional history gives context for the Munda name across borders, but does not identify the routes taken by families in Nepal. [2]\n\nIn Nepal, accounts of Munda settlement point readers towards the eastern plains. Jhapa, Morang and Sunsari together accounted for 3,461 of the 3,589 Munda residents recorded in 2021. [1]",
+    "timeline": [
+      {
+        "date": "Late 19th century",
+        "text": "Birsa Munda called for resistance to rent payments and relief from forest dues in British India.",
+        "sources": [
+          2
+        ]
+      },
+      {
+        "date": "2001–2011",
+        "text": "Nepal’s census count rose from 660 to 2,350. Dilli Ram Dahal suggests that new allowances for marginalised groups influenced how people identified themselves to enumerators.",
+        "sources": [
+          3
+        ]
+      },
+      {
+        "date": "2021",
+        "text": "Morang counted 1,916 Munda residents. The mother tongue table used the combined label Munda/Mudiyari and recorded 1,598 responses there.",
+        "sources": [
+          1
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "National Statistics Office, 2021 census, §§2.1–2.2 and pp. 40, 60, 63, 66 and 211",
+        "url": "https://censusresults.nsonepal.gov.np/files/result-folder/Caste%20Ethnicity_report_NPHC_2021.pdf"
+      },
+      {
+        "label": "Wikipedia · Munda people",
+        "url": "https://en.wikipedia.org/wiki/Munda_people"
+      },
+      {
+        "label": "Dilli Ram Dahal, Population Monograph of Nepal, vol. II (2014), pp. 10–11",
+        "url": "https://nepal.unfpa.org/sites/default/files/pub-pdf/PopulationMonographVolume2.pdf"
+      }
+    ]
+  }
+]

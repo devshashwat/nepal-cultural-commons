@@ -1,0 +1,201 @@
+import { load, normalize } from './catalog.js?v=search1'
+import { externalLink } from './safety.js'
+
+const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, '')
+const number = (n) => n.toLocaleString('en-US')
+const bookPage = /^books\/([a-z0-9-]+)\/\?scan=([1-9]\d*)$/
+const stories = ['khas', 'reading', 'social', 'eastern', 'additional', 'plains', 'other', 'regional']
+const names = {
+  kshetri: 'chhetri', 'brahman-hill': 'bahun', 'newa-newar': 'newar',
+  'yakthung-limbu': 'limbu', 'sanyasi-dasnami': 'sannyasi-dasnami', gaine: 'gandharba',
+}
+const khas = ['khas-arya', 'khas', 'chhetri', 'bahun', 'thakuri', 'sannyasi-dasnami']
+const dalit = ['dalit', 'bishwokarma', 'pariyar', 'mijar', 'gandharba', 'badi', 'musahar', 'dom', 'tatma-tatwa', 'khatwe', 'bantar-sardar', 'halkhor']
+const featured = ['khas-arya', 'newar', 'tharu', 'gurung', 'sherpa', 'tamang', 'rai', 'maithil']
+const photos = {
+  'khas-arya': ['sinja'], khas: ['sinja'], lhopa: ['lo'], maithil: ['janakpur'],
+  gandharba: ['sarangi'], newar: ['newar','devi-nach','peacock-window','rice'],
+  gurung: ['gurung','ghandruk','tamu-lhosar'], sherpa: ['sherpa','thame','summit'],
+  tharu: ['tharu','ashtimki','mokha','tharu-food'],
+}
+const fold = (s) => normalize(s).replace(/[^\p{L}\p{N}\p{M}]+/gu, ' ').trim()
+let pending
+export function directory(archive) {
+  if (!pending) pending = build(archive).catch((error) => {
+    pending = null
+    throw error
+  })
+  return pending
+}
+
+async function build(archive) {
+  const [census, residence, settlements, enumeration, ...volumes] = await Promise.all(
+    ['census', 'residence', 'settlements', 'enumeration', ...stories.map((s) => s + '-histories')].map(load),
+  )
+  const groups = new Map()
+  const images = new Map(archive.records.flatMap((r) => r.images)
+    .concat(archive.images).map((m) => [m.file.split('/').pop().split('.')[0], m]))
+  for (const c of census.groups) {
+    const key = slug(c.name)
+    const note = settlements.find((s) => s.name === c.name)
+    const id = names[key] || (note ? slug(note.title) : key)
+    groups.set(id, { id, title: note?.title || c.name, ne: c.ne, c, note, context: enumeration[c.name] })
+  }
+  for (const note of settlements.filter((s) => !s.name)) {
+    const id = slug(note.title)
+    groups.set(id, { id, title: note.title, ne: note.ne, note })
+  }
+  for (const history of volumes.flat()) {
+    const { id } = history
+    for (const s of history.sources) if (!bookPage.test(s.url)) externalLink(s.url)
+    groups.set(id, { ...groups.get(id), ...history })
+  }
+  for (const record of archive.records.filter((r) => r.category === 'community')) {
+    const id = slug(record.title)
+    const g = groups.get(id) || { id, title: record.title, ne: record.ne }
+    groups.set(id, { ...g, record })
+  }
+  for (const g of groups.values()) {
+    g.images = photos[g.id]?.map((key) => images.get(key)) || g.record?.images || []
+    g.terms = fold([g.title, g.ne, g.c?.name, g.c?.ne, g.note?.ne, g.region, g.record?.region,
+      ...(g.aliases || []), ...(g.c?.history.map((h) => h.name) || []), ...(g.record?.tags || []),
+    ].join(' '))
+  }
+  return { groups: [...groups.values()].sort((a,b) => a.title.localeCompare(b.title,'en')),
+    byId: groups, census, residence }
+}
+
+export function findGroups(groups, query) {
+  const phrase = fold(query)
+  if (!phrase) return query.trim() ? [] : groups
+  const words = phrase.split(' ')
+  const rank = (g) => [g.title, g.ne, g.c?.name, g.c?.ne].some((x) => x && fold(x) === phrase)
+    ? 0 : g.terms.startsWith(phrase) ? 1 : 2
+  return groups.filter((g) => words.every((word) => g.terms.includes(word)))
+    .sort((a,b) => rank(a) - rank(b))
+}
+
+export function renderCommunities(main, id, data, ui) {
+  const { escape: e, icon, credit, inspectImage, routeURL, toast } = ui
+  const { groups, byId, census, residence } = data
+  const href = (g) => '#communities/' + g.id
+  const source = (s, text = s.label) => {
+    const scan = bookPage.exec(s.url)
+    const attrs = scan ? `data-edition="book-${scan[1]}" data-scan="${scan[2]}"`
+      : 'target="_blank" rel="noopener noreferrer"'
+    return `<a href="${e(scan ? s.url : externalLink(s.url).href)}" ${attrs} title="${e(s.label)}">${e(text)}</a>`
+  }
+  const refs = (items) => `<ol class="peopleSources">${items.map((s) => `<li>${source(s)}</li>`).join('')}</ol>`
+  const methodology = `<details class="scopeNote"><summary>How to read the census figures</summary>
+    <p>${e(census.note)}</p><p>In the 2014 Population Monograph, Dilli Ram Dahal counted 60 published categories in 1991, 100 in 2001 and 125 in 2011. The 2021 census added 17. The date a name enters a table tells us about enumeration. A community may have used the name for generations.</p>
+    ${refs([...census.sources, residence.source, {label:'Dilli Ram Dahal · Population Monograph of Nepal, vol. II, table 1.3, p. 9',url:'https://nepal.unfpa.org/sites/default/files/pub-pdf/Population%20Monograph%20V02.pdf#page=44'}])}</details>`
+  const photo = (m,i) => `<figure class="peoplePhoto">
+    <button data-photo="${i}" aria-label="Enlarge ${e(m.title)}"><img src="${e(m.file)}" alt="${e(m.description)}" ${i?'loading="lazy"':''}>${icon('focus')}</button>
+    <figcaption>${e(m.description)} ${credit(m)}</figcaption></figure>`
+  const entry = byId.get(id)
+  if (!entry) {
+    main.innerHTML = `<div class="peopleHead">
+      <div class="eyebrow"><span></span>Community histories</div>
+      <h1>Communities of Nepal</h1>
+      <p>Explore settlement stories, photographs and census records from 1991 to 2021.</p>
+      ${id ? '<p>We couldn’t find that profile. Try another name below.</p>' : ''}
+      </div>
+      <div class="peopleTools"><label class="smallsearch">${icon('search')}<input type="search" id="peopleQuery" aria-label="Find a community in English or Nepali" placeholder="Search names in English or Nepali…" autocomplete="off"></label>
+      <select aria-label="Filter communities" id="peopleFilter"><option value="all">All profiles</option><option value="timeline">Detailed timelines</option><option value="photo">With photographs</option><option value="census">2021 census</option><option value="other">Beyond census labels</option></select></div>
+      <div class="peopleSpot">${featured.map((key) => {
+        const g = byId.get(key)
+        const m = g.images[0]
+        return `<a href="${href(g)}">${m?`<img src="${e(m.file)}" alt="">`:''}
+          <span lang="ne">${e(g.ne)}</span><strong>${e(g.title)}</strong>${icon('arrow-up-right',18)}</a>`
+      }).join('')}</div>
+      <div class="peopleCount"><h2>Community directory</h2><span role="status"></span></div>
+      <p class="peopleIntro">All 142 census categories appear here alongside histories of communities and broader identities such as Khas Arya. Some profiles trace earlier settlements and oral traditions. Others begin with census records where evidence of origins is limited.</p>
+      <div class="peopleShortcuts"><a href="#communities/khas-arya">Khas Arya</a> · <a href="#communities/dalit">Dalit histories</a> · <a href="#communities/maithil">Maithil</a> · <a href="#readings">Community readings</a></div>
+      <div class="personList"></div>${methodology}`
+    const input = main.querySelector('#peopleQuery')
+    const filter = main.querySelector('#peopleFilter')
+    const list = main.querySelector('.personList')
+    const update = () => {
+      const view = filter.value
+      const visible = findGroups(groups,input.value).filter((g) =>
+        view === 'all' || (view === 'timeline' && g.timeline) || (view === 'photo' && g.images.length)
+        || (view === 'census' && g.c) || (view === 'other' && !g.c))
+      const searching = view !== 'all' || !!input.value.trim()
+      for (const section of main.querySelectorAll('.peopleSpot, .peopleShortcuts, .peopleIntro'))
+        section.hidden = searching
+      main.querySelector('[role=status]').textContent = visible.length + (visible.length === 1?' profile':' profiles')
+      list.innerHTML = visible.map((g) => `<a href="${href(g)}"><span><strong>${e(g.title)}</strong>
+        <span lang="ne">${e(g.ne)}</span>
+        <small>${g.timeline?'Timeline':g.note?'Settlement history':g.context?'Census history':g.record?'Community profile':'Census records'}${g.images.length?' · Photos':''}</small></span>${icon('arrow-right',17)}</a>`).join('') ||
+        '<p>No profiles match. <button type="button">Clear search and filters</button></p>'
+      list.querySelector('button')?.addEventListener('click', () => {
+        input.value = ''
+        filter.value = 'all'
+        update()
+        input.focus()
+      })
+      try {
+        history.replaceState({...history.state, people: { q:input.value, view }},'')
+      } catch { /* Browsers may throttle history writes. */ }
+    }
+    input.value = history.state?.people?.q || ''
+    filter.value = history.state?.people?.view || 'all'
+    input.oninput = filter.onchange = update
+    update()
+    return
+  }
+  const { c, record, note, context, images, timeline, sources, origins } = entry
+  const cite = (nums) => nums.map((n) => `<sup>${source(sources[n-1], '['+n+']')}</sup>`).join(' ')
+  const sections = origins?.split('\n\n').map((p) =>
+    `<p>${e(p).replace(/\[(\d+)\]/g, (_,n) => cite([+n]))}</p>`).join('')
+  const series = c && [...c.history,{...c,year:2021}]
+  const related = khas.includes(id) ? khas : dalit.includes(id) ? dalit : []
+  const background = ['khas-arya', 'khas', 'limbu', 'newar', 'magar', 'sherpa', 'tharu', 'tamang', 'gurung', 'rai', 'kulung'].includes(id)
+    ? 'Origins and identity' : 'Historical background'
+  const censusPanel = c ? `<section class="population"><h2>Census records</h2>
+    <p>Names and counts follow the cited tables.</p>
+    <table><thead><tr><th>Year</th><th>Recorded name</th><th>People</th></tr></thead>
+    <tbody>${series.map((r) => `<tr><th scope="row">${r.year}</th><td>${e(r.name)}</td><td>${number(r.population)}</td></tr>`).join('')}</tbody></table>
+    <p>${series.length === 1?'The 2021 census added this category to its published list. ':''}Names and reporting practices change. Gaps indicate unavailable or unmatched data.</p>
+    <h3>Residence in 2021</h3>
+    ${residence.counts[c.name].map((n,i) => `<div class="provinceBar"><span>${e(residence.provinces[i])}</span>
+    <meter min="0" max="${c.population}" value="${n || 0}" aria-label="${e(residence.provinces[i])}" ${n == null?'hidden':''}></meter><b>${n==null?'—':number(n)}</b></div>`).join('')}
+    <p>Each bar shows a province’s share of the national count. A dash means no separate count was published. Province totals may fall short of the national total. Residence does not establish ancestry.</p>
+    <details class="scopeNote"><summary>Largest reported district counts</summary>
+    <table><thead><tr><th>District</th><th>People in 2021</th></tr></thead>
+    <tbody>${Object.entries(residence.districts[c.name]).map(([place,n]) => `<tr><td>${e(place)}</td><td>${number(n)}</td></tr>`).join('')}</tbody></table>
+    <p>${source(residence.source)}</p></details>
+    ${methodology}</section>` : ''
+  const citations = sources ? `<section><h2>Sources</h2>${refs(sources)}</section>` : ''
+  main.innerHTML = `<div class="peopleBack"><a href="#communities">${icon('arrow-left',18)} All communities</a><button id="profileCopy">${icon('link-2',16)} Copy link</button></div>
+    <div class="profileHead"><div class="eyebrow">${e(entry.region || record?.region || 'Nepal')}</div>
+    <h1>${e(entry.title)}</h1><span lang="ne">${e(entry.ne)}</span>
+    ${entry.c && entry.c.name !== entry.title ? `<p class="officialName">2021 census · ${e(entry.c.name)} · <span lang="ne">${e(entry.c.ne)}</span></p>` : ''}
+    ${entry.intro?`<p>${e(entry.intro)}</p>`:''}</div>
+    ${related.length?`<div class="kinLinks">${related.filter((x)=>x!==id).map((x)=>`<a href="#communities/${x}">${e(byId.get(x).title)} ${icon('arrow-up-right',14)}</a>`).join('')}</div>`:''}
+    <div class="profileGrid">
+      <div class="profileText">
+      ${sections?`<section><h2>${background}</h2>${sections}</section>`:''}
+      ${note?`<section><h2>Settlement history</h2><p>${e(note.origins)}</p><small>${source({label:'National Foundation for Development of Indigenous Nationalities · '+note.ne,url:note.url})}</small></section>`:''}
+      ${timeline?`<section><h2>Historical timeline</h2><ol class="historyLine">${timeline.map((item)=>`<li><strong>${e(item.date)}</strong>
+        <p>${e(item.text)} ${cite(item.sources)}</p></li>`).join('')}</ol></section>`:''}
+      ${record?`<section><h2>From the archive</h2><p>${e(record.description)}</p><a href="#entry/${record.id}">View profile and sources ${icon('arrow-right',16)}</a>
+      ${record.readings?`<p><a href="#readings/${id}">Compare ${record.readings.length} community readings ${icon('arrow-right',16)}</a></p>`:''}</section>`:''}
+      ${context?`<section><h2>How the record changed</h2><p>${e(context.text)}</p><small>${source({label:'Dilli Ram Dahal · Population Monograph of Nepal, vol. II (2014), p. '+context.page,url:'https://nepal.unfpa.org/sites/default/files/pub-pdf/Population%20Monograph%20V02.pdf#page='+(35+context.page)})}</small></section>`:''}
+      ${citations}
+      </div>
+      <aside>${images.map(photo).join('')}${censusPanel}</aside>
+    </div>
+    <div class="peopleBack"><a href="#communities">${icon('arrow-left',18)} All communities</a>
+    ${source({label:'Suggest a correction',url:'https://github.com/devshashwat/nepal-cultural-commons/issues/new?title='+encodeURIComponent('Community history · '+entry.title)})}</div>`
+  if (images.length && matchMedia('(max-width:760px)').matches)
+    main.querySelector('.profileText').prepend(main.querySelector('.peoplePhoto'))
+  for (const b of main.querySelectorAll('[data-photo]')) b.onclick = () => inspectImage(images[+b.dataset.photo])
+  main.querySelector('#profileCopy').onclick = async () => {
+    const url = routeURL(href(entry))
+    try {
+      await navigator.clipboard.writeText(url)
+      toast('Community link copied')
+    } catch { window.prompt('Copy community link', url) }
+  }
+}

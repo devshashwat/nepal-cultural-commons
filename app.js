@@ -1,14 +1,17 @@
+import { citation, ris } from './citations.js'
 import { openTool, handleToolNavigation } from './dialogs.js?v=notes1'
-import { inspectImage } from './viewer.js?v=notes1'
+import { inspectImage } from './viewer.js?v=resume1'
 import {
   readVolume,
+  readingPosition,
+  refreshShelf,
   shareURL,
   shareDialog,
   currentRoute,
   routeURL,
   scanURL,
-} from './library.js?v=notes1'
-import { getArchive, normalize, topics } from './catalog.js?v=notes1'
+} from './library.js?v=resume1'
+import { getArchive, normalize, searchRecords, topics } from './catalog.js?v=search1'
 
 const $ = (s) => document.querySelector(s)
 const $$ = (s) => Array.from(document.querySelectorAll(s))
@@ -189,16 +192,7 @@ function sounds() {
   syncTime()
 }
 function readLabel(r) {
-  try {
-    const progress = JSON.parse(localStorage.getItem('nepal.read.' + r.id))
-    if (
-      (Number.isInteger(progress?.section) && progress.section > 0) ||
-      (Number.isFinite(progress?.fraction) && progress.fraction > 0 && progress.fraction <= 1) ||
-      (Number.isInteger(progress?.page) && progress.page > 1 && progress.page <= r.scan?.pages)
-    )
-      return 'Continue reading'
-  } catch {}
-  return 'Read here'
+  return readingPosition(r) ? 'Continue reading' : 'Read here'
 }
 function bookCover(r) {
   return `<img class="bookscan" loading="lazy" decoding="async" src="${escape(r.cover.file)}" alt="${escape(r.cover.type)} · ${escape(r.title)}">`
@@ -448,7 +442,7 @@ function homepage() {
           : dir > 0 && row.scrollLeft >= max - 4
             ? 0
             : row.scrollLeft + dir * step() * Math.max(1, Math.round(row.clientWidth / step())),
-      behavior: 'smooth',
+      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
     })
   }
   $('#prev').onclick = () => move(-1)
@@ -509,20 +503,21 @@ function controls(back) {
         .map(([id, [label, symbol]]) => [id, label, symbol])
   if (!chips.some(([id]) => id === current)) current = 'all'
   const host = explore ? $('#hits') : main
-  host.innerHTML = `<div class="titlebar"><div><${explore ? 'h2' : 'h1'} id="resultTitle">${title}</${explore ? 'h2' : 'h1'}> <span id="count" aria-live="polite"></span></div>
+  host.innerHTML = `<div class="titlebar"><div><${explore ? 'h2' : 'h1'} id="resultTitle" tabindex="-1">${title}</${explore ? 'h2' : 'h1'}> <span id="count" aria-live="polite"></span></div>
  <div class="actions"><button id="filter" aria-label="Filters" aria-haspopup="dialog">${icon('filters', 18)} <span>Filters</span></button>
  ${page === 'history' ? '' : `<div class="layout"><button data-view="tiles" title="Grid view" aria-label="Grid view">${icon('tiles', 18)}</button><button data-view="list" title="List view" aria-label="List view">${icon('list', 20)}</button></div>`}
  </div></div>
  ${['books', 'culture'].includes(page) ? `<a href="#readings" class="readingMore">${icon('book-open', 17)} Community readings ${icon('arrow-right', 16)}</a>` : ''}
- ${page === 'books' ? `<div class="shelfNote"><p><b>${db().filter((r) => r.reader).length} titles open here</b>, including ${db().filter((r) => r.kind === 'Community book').length} community books and ${db().filter((r) => r.kind === 'Journal issue').length} journal issues.</p><button data-share="books" aria-label="Share library">${icon('share-2', 17)} Share library</button></div>` : page === 'research' ? seriesLinks() : ''}
+ ${page === 'books' ? `<div class="shelfNote"><p><b>${db().filter((r) => r.reader).length} titles open here</b>, including ${db().filter((r) => r.kind === 'Community book').length} community books and ${db().filter((r) => r.kind === 'Journal issue').length} journal issues.</p><button data-share="books" aria-label="Share library">${icon('share-2', 17)} Share library</button></div>
+ <details id="resumeShelf" open hidden><summary>Continue reading <small></small></summary><div></div></details>` : page === 'research' ? seriesLinks() : ''}
  ${
    explore
      ? ''
-     : `${page === 'saved' ? '<p class="hint">Your reading list is stored in this browser.</p>' : page === 'history' ? '<p class="hint">Selected events from archaeology to the present. Dates before the Common Era are marked BCE.</p>' : ''}
+     : `${page === 'saved' ? '<p class="hint">Your reading list is stored in this browser. Exports include all matching entries.</p><div id="bibliography" hidden></div>' : page === 'history' ? '<p class="hint">Selected events from archaeology to the present. Dates before the Common Era are marked BCE.</p>' : ''}
  <div class="localbar"><label class="smallsearch">${icon('search')}<input type="search" aria-label="Search within this collection" id="local" placeholder="${placeholder}"></label>
  ${page === 'books' ? `<label class="check"><input id="onsite" type="checkbox"> Read on this site</label>` : ''}</div>`
  }
- ${page === 'research' ? '' : `<div id="categories" aria-label="Topics">${chips.map(([id, title, symbol]) => `<button data-category="${escape(id)}">${symbol ? icon(symbol, 18) : ''}${escape(title)}</button>`).join('')}</div>`}
+ ${page === 'research' ? '' : `<div id="categories" aria-label="Topics">${chips.map(([id, title, symbol]) => `<button data-category="${escape(id)}" data-label="${escape(title)}">${symbol ? icon(symbol, 18) : ''}${escape(title)}<small></small></button>`).join('')}</div>`}
  <div id="applied"></div><div id="results"></div><div id="more"></div>`
   if (!explore) {
     $('#local').value = back?.search || ''
@@ -531,6 +526,7 @@ function controls(back) {
       if (e.key === 'Enter') e.target.blur()
     }
   }
+  if (page === 'books') refreshShelf(db())
   if ($('#onsite')) $('#onsite').checked = !!back?.onsite
   if ($('#onsite')) $('#onsite').onchange = resetLimit
   $('#filter').onclick = openFilters
@@ -547,6 +543,10 @@ function revealTopic() {
   }
 }
 function resetLimit() {
+  if (page === 'explore' && !query.value.trim() && current === 'all' && stateIsDefault()) {
+    homeSearch()
+    return
+  }
   limit = 12
   showResults()
 }
@@ -565,7 +565,7 @@ function clearFilters() {
 }
 function homeSearch() {
   if (page !== 'explore' || !$('#welcome')) return
-  const show = !!query.value.trim()
+  const show = !!query.value.trim() || current !== 'all' || !stateIsDefault()
   if (show && !player.paused) stop()
   $('#hero').classList.toggle('searching', show)
   $('#welcome').hidden = show
@@ -588,15 +588,11 @@ function timelineEvent(r) {
 function showResults() {
   if (!$('#results')) return
   const raw = ($('#local') || query).value.trim()
-  const q = normalize(raw)
-  const words = q.split(' ')
   const { format, region, sort, extra, host } = options
   const key = facets[page]
   const selected = (r) => (key === 'period' ? period(r.year) : key ? r[key] : r.category)
-  const rows = db().filter(
+  const candidates = db().filter(
     (r) =>
-      (current === 'all' || selected(r) === current) &&
-      (!q || words.every((word) => r.search.includes(word))) &&
       (!region || r.region === region || r.province === region) &&
       (!extra || r.language === extra || r.museum === extra) &&
       (!host || readingHost(r) === host) &&
@@ -607,20 +603,13 @@ function showResults() {
         (format === 'guide' && r.guide) ||
         (format === 'paper' && r.doi)),
   )
+  const matches = searchRecords(candidates, raw, sort === 'featured' && page !== 'history')
+  const rows = current === 'all' ? matches : matches.filter((r) => selected(r) === current)
   if (sort === 'az') rows.sort((a, b) => a.title.localeCompare(b.title))
   else if (sort === 'za') rows.sort((a, b) => b.title.localeCompare(a.title))
   else if (sort === 'year') rows.sort((a, b) => (b.year ?? -Infinity) - (a.year ?? -Infinity))
   else if (sort === 'oldest' || page === 'history')
     rows.sort((a, b) => (a.year ?? Infinity) - (b.year ?? Infinity))
-  else if (q) {
-    const score = (r) =>
-      [r.title, r.ne].some((t) => t && normalize(t) === q)
-        ? 0
-        : [r.title, r.ne].some((t) => t && normalize(t).includes(q))
-          ? 1
-          : 2
-    rows.sort((a, b) => score(a) - score(b))
-  }
   $('#count').textContent =
     rows.length +
     (page === 'books'
@@ -630,25 +619,35 @@ function showResults() {
       : rows.length === 1
         ? ' entry'
         : ' entries')
-  $$('[data-category]').forEach((b) =>
-    b.setAttribute('aria-pressed', b.dataset.category === current),
-  )
+  // Count before applying the active topic, so readers can switch to another match.
+  const counts = new Map([['all', matches.length]])
+  for (const r of matches) counts.set(selected(r), (counts.get(selected(r)) || 0) + 1)
+  for (const b of $$('[data-category]')) {
+    const id = b.dataset.category
+    const count = counts.get(id) || 0
+    b.setAttribute('aria-pressed', id === current)
+    b.hidden = !!raw && !count && id !== current && id !== 'all'
+    b.querySelector('small').textContent = raw ? String(count) : ''
+  }
   $$('[data-view]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.view === view))
   $('#filter').classList.toggle('set', !stateIsDefault())
   const chip = $('#categories button[aria-pressed=true]')
-  const applied = [
-    raw ? '“' + raw + '”' : '',
-    current !== 'all' ? chip?.textContent : '',
-    $('#onsite')?.checked ? 'Read here' : '',
+  const applied = Object.entries({
+    search: raw && '“' + raw + '”',
+    topic: current !== 'all' && chip?.dataset.label,
+    onsite: $('#onsite')?.checked && 'Read here',
     region,
     extra,
-    host ? hosts[host] : '',
-    format === 'any' ? '' : formats[format],
-    sort === 'featured' ? '' : sorts[sort],
-  ].filter(Boolean)
+    host: host && hosts[host],
+    format: format !== 'any' && formats[format],
+    sort: sort !== 'featured' && sorts[sort],
+  }).filter(([, label]) => label)
   $('#applied').innerHTML = !applied.length
     ? ''
-    : `<div class="activeFilters"><span>${escape(applied.join(' · '))}</span> <button data-reset>Clear all ${icon('x', 15)}</button></div>`
+    : `<div class="activeFilters">${applied.map(([key, label]) =>
+        `<button data-remove="${key}" aria-label="Remove ${escape(label)}"><span>${escape(label)}</span>${icon('x', 15)}</button>`
+      ).join('')}${applied.length > 1 ? '<button data-reset>Clear all</button>' : ''}</div>`
+  if (page === 'saved') savedCitations(rows)
   const empty = page === 'saved' && !saved.size
   const timeline = page === 'history'
   $('#results').className = rows.length ? (timeline ? 'timeline' : view) : 'empty'
@@ -712,7 +711,7 @@ function openFilters() {
     ),
   )
   const categories = Object.fromEntries(
-    $$('[data-category]').map((b) => [b.dataset.category, b.textContent]),
+    $$('[data-category]').map((b) => [b.dataset.category, b.dataset.label]),
   )
   filters.innerHTML = `${closeButton}<form><h2 id="filtertitle">Filters</h2>
  ${Object.keys(categories).length ? select('category', { books: 'Genre', history: 'Period', artifacts: 'Object type' }[page] || 'Topic', categories) : ''}
@@ -776,13 +775,32 @@ function related(r) {
     )
     .join('')
 }
-function citation(r) {
-  const fullStop = (text) => (/[.?!]$/.test(text) ? text : text + '.')
-  if (r.category === 'artifact')
-    return `${fullStop(r.title)} ${fullStop(r.date)} ${fullStop(r.medium)} ${r.museum}, ${r.accession}. ${r.sources[0].url}`
-  if (r.category === 'book' || r.doi)
-    return `${r.authors.join(', ')} (${r.year}). ${fullStop(r.title)} ${fullStop(r.publisher || r.journal)} ${r.readUrl || r.sources[0].url}`
-  return `“${fullStop(r.title)}” Nepal Archive. Accessed ${new Date().toISOString().slice(0, 10)}. ${shareURL(r)}`
+function savedCitations(rows) {
+  const bar = $('#bibliography')
+  bar.hidden = !rows.length
+  if (bar.hidden) return
+  const label = rows.length === 1 ? '1 citation' : rows.length + ' citations'
+  bar.innerHTML = `<button id="copyList">${icon('file-text', 17)} Copy ${label}</button>
+    <button id="exportList" title="Import into Zotero or another reference manager">${icon('download', 17)} Download RIS</button>`
+  $('#copyList').onclick = async () => {
+    const text = rows.map((r) => citation(r, shareURL)).join('\n\n')
+    try {
+      await navigator.clipboard.writeText(text)
+      toast('Copied ' + label)
+    } catch {
+      // A single-line prompt strips line breaks. Offer a file instead.
+      download(text, 'txt', 'text/plain')
+    }
+  }
+  $('#exportList').onclick = () =>
+    download(rows.map((r) => ris(r, shareURL)).join('\r\n'), 'ris', 'application/x-research-info-systems')
+}
+function download(text, ext, type) {
+  const a = document.createElement('a')
+  a.href = URL.createObjectURL(new Blob([text], { type: type + ';charset=utf-8' }))
+  a.download = 'nepal-archive.' + ext
+  a.click()
+  setTimeout(() => URL.revokeObjectURL(a.href), 30000)
 }
 function showEntry(r) {
   if (!entry.open) focusFrom = document.activeElement
@@ -823,6 +841,7 @@ function showEntry(r) {
       $('#reader').addEventListener(
         'close',
         () => {
+          if (page === 'books') refreshShelf(db())
           const button = $('#read span')
           if (button && currentRoute() === '#entry/' + r.id) button.textContent = readLabel(r)
           $$('[data-key="' + r.id + '"] .here').forEach((el) => (el.textContent = readLabel(r)))
@@ -859,7 +878,7 @@ function showEntry(r) {
   document.title = r.title + ' · Nepal Archive'
   for (const [id, value, label] of [
     ['copy', shareURL(r), 'Link'],
-    ['cite', citation(r), 'Citation'],
+    ['cite', citation(r, shareURL), 'Citation'],
   ]) {
     const btn = entry.querySelector('#' + id)
     btn.onclick = async () => {
@@ -1089,10 +1108,10 @@ async function route() {
     homepage()
     if (!$('#panorama').hasAttribute('src')) $('#panorama').src = 'data/media/stupa.webp'
     if (back?.shelf) $('.shelf').scrollLeft = back.shelf
-    if (query.value) homeSearch()
+    if (query.value || current !== 'all' || !stateIsDefault()) homeSearch()
   } else if (page === 'atlas') {
     main.innerHTML = '<p class="loading">Loading the map…</p>'
-    const { renderAtlas } = await import('./atlas.js?v=notes1')
+    const { renderAtlas } = await import('./atlas.js?v=search1')
     if (page === 'atlas') atlasCleanup = renderAtlas(main, archive.records)
     else return
   } else if (page === 'sounds') sounds()
@@ -1196,6 +1215,24 @@ document.addEventListener('click', (e) => {
   }
   if (!button) return
   const d = button.dataset
+  if (d.remove) {
+    const key = d.remove
+    const field = $('#local') || query
+    if (key === 'search') {
+      field.value = ''
+      if (page === 'explore') homeSearch()
+      else resetLimit()
+      field.focus()
+      return
+    }
+    if (key === 'topic') current = 'all'
+    else if (key === 'onsite') $('#onsite').checked = false
+    else options[key] = defaults()[key]
+    resetLimit()
+    if (key === 'topic') revealTopic()
+    const focus = $('#applied button') || $('#filter') || query
+    focus.focus({ preventScroll: true })
+  }
   if (d.category) {
     current = d.category
     resetLimit()
@@ -1270,7 +1307,7 @@ document.addEventListener('keydown', (e) => {
 })
 $('#search').onsubmit = (e) => {
   e.preventDefault()
-  if (!query.value.trim()) {
+  if (!query.value.trim() && current === 'all' && stateIsDefault()) {
     location.hash = 'all'
     return
   }
@@ -1279,6 +1316,17 @@ $('#search').onsubmit = (e) => {
   window.scrollTo(0, 0)
 }
 query.oninput = homeSearch
+query.placeholder = 'Search in English or Nepali…'
+$('#search').insertAdjacentHTML('afterend', `
+  <div class="examples" role="group" aria-label="Example searches">
+    Try <button>Newar</button><button lang="ne">मादल</button><button>Woodcarving</button>
+  </div>`)
+$('.examples').onclick = (e) => {
+  if (!e.target.matches('button')) return
+  query.value = e.target.textContent
+  homeSearch()
+  $('#resultTitle')?.focus({ preventScroll: true })
+}
 $$('[data-icon]').forEach(
   (el) => (el.outerHTML = icon(el.dataset.icon, el.dataset.icon === 'search' ? 22 : 20)),
 )

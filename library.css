@@ -568,3 +568,64 @@ footer button:hover {
 .details-book .storyfoot {
   flex-wrap: wrap;
 }
+
+#resumeShelf {
+  margin: 12px 0 18px;
+  border-block: 1px solid var(--line);
+}
+#resumeShelf summary {
+  padding-block: 10px;
+  color: var(--red);
+  cursor: pointer;
+  font-weight: 600;
+}
+#resumeShelf > div {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  /* Show the next row peeking in when more titles are available. */
+  max-height: 222px;
+  overflow-y: auto;
+  margin-bottom: 10px;
+}
+#resumeShelf button {
+  height: 92px;
+  padding: 8px 12px;
+  gap: 14px;
+  justify-content: start;
+  border-radius: 8px;
+  background: #f3eee4;
+  text-align: left;
+}
+#resumeShelf button:focus-visible {
+  outline-offset: -3px;
+}
+#resumeShelf img {
+  width: 50px;
+  height: 72px;
+  object-fit: contain;
+}
+#resumeShelf strong {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  font: 550 19px/1.17 var(--serif);
+}
+#resumeShelf button small {
+  display: block;
+  margin-top: 5px;
+  color: var(--red);
+  font-weight: 550;
+}
+@media (max-width: 1000px) {
+  #resumeShelf > div {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 650px) {
+  #resumeShelf > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

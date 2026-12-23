@@ -328,7 +328,7 @@ export async function showScan(reader, r, icons, startScan) {
       clearTimeout(timer)
       status.hidden = true
       try {
-        if (!startScan) localStorage.setItem(key, JSON.stringify({ page: n, zoom }))
+        if (!startScan) localStorage.setItem(key, JSON.stringify({ page: n, zoom, updatedAt: Date.now() }))
       } catch {}
       const text = await p.getTextContent().catch(() => null)
       if (text && id === requestId) {

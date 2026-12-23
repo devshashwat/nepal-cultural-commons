@@ -1,3 +1,4 @@
+import { citation, ris } from './citations.js'
 import { checkPlate } from './safety.js'
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync, statSync } from 'node:fs'
@@ -56,7 +57,15 @@ for (const file of [
   'assets/photos/tharu.webp',
 ])
   assert.ok(originals.has(file), file)
+const entryLink = (r) => 'https://example.org/#entry/' + r.id
 for (const r of records) {
+  const text = citation(r, entryLink)
+  const exported = ris(r, entryLink)
+  assert.ok(text.includes(r.title), r.id)
+  assert.doesNotMatch(text + exported, /undefined|\[object Object\]/)
+  assert.match(exported, /^TY  - (BOOK|JOUR|ART|ELEC)\r\nTI  - .+\r\n/)
+  assert.match(exported, /\r\nUR  - https?:\/\/.+\r\nER  -\r\n$/)
+  if (r.doi) assert.ok(exported.includes('DO  - ' + r.doi + '\r\n'))
   if (r.category === 'book') {
     assert.match(r.readUrl, /^https?:\/\//)
     assert.ok(r.authors.length && r.publisher && r.language && r.access && r.genre, r.title)

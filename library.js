@@ -1,7 +1,7 @@
 import { checkBook } from './safety.js'
 import { openTool } from './dialogs.js?v=notes1'
-import { readBook } from './viewer.js?v=notes1'
-import { showScan } from './scan.js?v=notes1'
+import { readBook } from './viewer.js?v=resume1'
+import { showScan } from './scan.js?v=resume1'
 
 const base = new URL('./', import.meta.url)
 // Preserve old hash links and give the shelf and each edition crawlable URLs.
@@ -37,6 +37,60 @@ export function scanURL(r, n) {
     throw new RangeError('Unknown scan')
   return shareURL(r) + '?scan=' + n
 }
+// Read the same per-edition positions as the readers. Legacy saves have no timestamp.
+export function readingPosition(book) {
+  if (!book.scan && !book.text) return null
+  let saved
+  try {
+    saved = JSON.parse(localStorage.getItem('nepal.read.' + book.id))
+  } catch {
+    return null
+  }
+  if (!saved) return null
+  const { page, section, fraction, updatedAt } = saved
+  const time = Number.isSafeInteger(updatedAt) && updatedAt > 0 ? updatedAt : 0
+  if (book.scan && Number.isSafeInteger(page) && page > 1 && page <= book.scan.pages)
+    return { time, label: `Scan ${page} of ${book.scan.pages}` }
+  if (
+    book.text &&
+    Number.isSafeInteger(section) &&
+    section >= 0 &&
+    (section > 0 || (Number.isFinite(fraction) && fraction > 0 && fraction <= 1))
+  )
+    return { time, label: `Section ${section + 1}` }
+  return null
+}
+
+export function refreshShelf(books) {
+  const shelf = document.querySelector('#resumeShelf')
+  if (!shelf) return
+  const positions = books
+    .map((book) => ({ book, position: readingPosition(book) }))
+    .filter(({ position }) => position)
+    .sort((a, b) => b.position.time - a.position.time)
+  shelf.hidden = !positions.length
+  shelf.querySelector('small').textContent = `(${positions.length})`
+  const row = shelf.querySelector('div')
+  // Keep each button so closing a book can return focus to the same title.
+  const existing = new Map([...row.children].map((button) => [button.dataset.read, button]))
+  for (const { book, position } of positions) {
+    let button = existing.get(book.id)
+    if (!button) {
+      button = document.createElement('button')
+      button.dataset.read = book.id
+      button.innerHTML = '<img alt="" loading="lazy"><span><strong></strong><small></small></span>'
+      button.querySelector('img').src = book.cover.file
+      button.querySelector('strong').textContent = book.title
+    }
+    button.querySelector('small').textContent = position.label
+    button.title = book.title
+    row.append(button)
+    existing.delete(book.id)
+  }
+  for (const button of existing.values()) button.remove()
+  row.scrollTop = 0
+}
+
 export function readVolume(r, icon, startScan) {
   checkBook(r)
   if (r.text) return readBook(r)

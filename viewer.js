@@ -187,7 +187,7 @@ export async function readBook(r) {
   } catch {}
   const store = () => {
     try {
-      localStorage.setItem(key, JSON.stringify({ section, fraction, size, anchor }))
+      localStorage.setItem(key, JSON.stringify({ section, fraction, size, anchor, updatedAt: Date.now() }))
     } catch {}
   }
   const distance = () => Math.max(0, paper.scrollHeight - paper.clientHeight)

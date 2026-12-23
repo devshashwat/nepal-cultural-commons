@@ -1,0 +1,155 @@
+/* The primary navigation now includes Communities. */
+@media(min-width:921px) {
+  .bar { gap: 14px }
+  #nav { gap: clamp(15px, 1.9vw, 32px) }
+}
+@media(min-width:921px) and (max-width:1090px) {
+  .tools .git { display:none }
+  .bar .brand { font-size:23px }
+  #nav { gap:14px }
+}
+.peopleFeature {
+  margin-top:24px;
+  background:#302f21;
+  color:var(--paper);
+  display:grid;
+  align-items:stretch;
+  grid-template-columns: 54% 46%;
+  border-radius:13px;
+  overflow:hidden;
+}
+.peopleFeature>span { padding:clamp(24px,3vw,44px); display:grid; gap:10px }
+.peopleFeature small,.peopleSpot a span {
+  font-weight:650;
+  color:#f8d49b;
+}
+.peopleFeature small { text-transform:uppercase; font-size:12px; letter-spacing:.14em }
+.peopleFeature strong { font:510 clamp(30px,3vw,46px)/1.1 var(--serif); letter-spacing:-.03em }
+.peopleFeature b { margin-top:8px; color:#f8d49b; font-size:15px }
+.peopleFeature img { width:100%; height:100%; min-height:0; object-fit:cover; max-height:300px }
+.peopleFeature:hover { color:white; background:#423f2d }
+.peopleFeature:hover b, .communities a:hover, .historyMatches a:hover { text-decoration:underline; text-underline-offset:4px }
+.historyMatches,.kinLinks,.peopleBack,.peopleTools,.peopleCount {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:10px 20px;
+}
+.historyMatches,.kinLinks { padding:14px 0; border-block:1px solid var(--line); margin-bottom:25px }
+.historyMatches a,.kinLinks a,.peopleBack a,.peopleBack button { display:inline-flex; gap:7px; align-items:center; min-height:36px; font-weight:570; font-size:15px; color:var(--red) }
+.historyMatches a:first-child { color:var(--ink) }
+.peopleHead h1, .profileHead h1 {
+  font-size:clamp(40px,5vw,72px);
+  line-height:1.04;
+  letter-spacing:-.04em;
+  margin:16px 0 8px;
+  overflow-wrap:anywhere;
+}
+.peopleHead p,.profileHead p { max-width:64ch; color:#595449; font-size:clamp(16px,1.5vw,20px); line-height:1.55 }
+.peopleTools { margin:26px 0; gap:12px }
+.peopleTools .smallsearch { flex:1; height:52px; margin:0; padding:0 16px; max-width:640px }
+.peopleTools input,.peopleTools select { font-size:16px }
+.peopleTools select { width:auto; padding:0 13px; min-height:52px; background:#fffefa; border:1px solid var(--line); border-radius:9px; color:var(--ink) }
+.peopleSpot { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:16px; margin:0 0 36px }
+.peopleSpot a {
+  border-radius:10px; overflow:hidden; isolation:isolate; position:relative; display:flex; gap:4px;
+  flex-direction:column; justify-content:flex-end; aspect-ratio:1.57; padding:20px;
+  background:#73382a; color:white;
+}
+.peopleSpot a::before,.peopleSpot img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:-2 }
+.peopleSpot img { object-position:50% 38% }
+.peopleSpot a::before { content:''; background:linear-gradient(0deg,#140d08e6,#1e120681 40%,transparent 84%);z-index:-1 }
+.peopleSpot strong { font:500 clamp(22px,2vw,34px)/1.1 var(--serif) }
+.peopleSpot a span { font:500 17px Noto; color:white; text-shadow:0 1px 4px black }
+.peopleSpot svg { position:absolute; right:16px; top:16px; width:30px; height:30px; padding:5px; background:#20150c80; border-radius:50% }
+.peopleCount,.peopleBack { justify-content:space-between }
+.peopleCount h2,.profileGrid h2 { font-size:clamp(26px,2.5vw,38px); line-height:1.15;letter-spacing:-.03em }
+.peopleCount [role=status] { color:var(--red); font-weight:600; font-size:15px }
+.peopleIntro,.scopeNote p,.population p { color:var(--muted); line-height:1.6; margin:10px 0 18px; max-width:83ch }
+.personList { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); column-gap:34px; margin:22px 0 }
+.personList a { display:flex; justify-content:space-between; gap:14px; align-items:center; padding:20px 2px; border-top:1px solid var(--line); overflow-wrap:anywhere }
+.personList strong { font:550 23px/1.25 var(--serif); margin-right:10px }
+.personList [lang=ne] { font-size:16px }
+.personList small { color:var(--muted); display:block; margin-top:4px; font-size:14px }
+.personList svg,.personList button,.profileGrid a,.scopeNote summary,.scopeNote a { color:var(--red) }
+.profileHead { margin:26px 0 30px }
+.profileHead [lang=ne] { font:500 clamp(23px,2vw,32px) NotoSerif; color:var(--red) }
+.profileHead p { margin-top:16px }
+.peopleBack { border-bottom:1px solid var(--line); padding-bottom:12px }
+.peopleBack:last-child { border-top:1px solid var(--line); border-bottom:0; padding:18px 0 0 }
+.profileGrid { display:grid; grid-template-columns:minmax(0,1.42fr) minmax(0,1fr); gap:6%; overflow-wrap:anywhere }
+.profileGrid section,.peoplePhoto { margin:0 0 34px }
+.profileGrid h2 { margin:0 0 12px }
+.profileText p { line-height:1.75; margin:0 0 16px; font-size:clamp(16px,1.35vw,19px) }
+.profileGrid sup { line-height:0; font-size:13px }
+.peoplePhoto button { width:100%; position:relative }
+.peoplePhoto button svg { position:absolute;right:12px;bottom:12px;color:white;background:#282019ae;width:40px;height:40px;border-radius:50%;padding:8px }
+.peoplePhoto img { width:100%; border-radius:10px; max-height:540px; object-fit:contain; background:#f1ecdf }
+.peoplePhoto figcaption,.peoplePhoto .credit,.profileGrid small { font-size:14px; color:var(--muted); line-height:1.6; display:block; margin-top:8px }
+.historyLine { padding:0 0 0 22px; margin:20px 0 0 6px; border-left:1px solid #dcc8b7; list-style:none }
+.historyLine li { position:relative }
+.historyLine li:before { content:'';position:absolute;inset:7px auto auto -28px;width:11px;height:11px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px var(--paper) }
+.historyLine strong { display:block; color:var(--red); margin-bottom:6px }
+.scopeNote { border-top:1px solid var(--line); padding-top:16px; font-size:15px; margin-bottom:22px }
+.scopeNote summary { cursor:pointer;font-weight:600 }
+.peopleSources { padding-left:24px; line-height:1.6; font-size:15px; margin-block:12px; overflow-wrap:anywhere }
+.peopleSources li { margin:0 0 9px }
+.population { padding:clamp(16px,2vw,30px); border:1px solid var(--line); border-radius:12px; background:#f6f1e7 }
+.population table { width:100%; border-collapse:collapse; font-size:15px; font-variant-numeric:tabular-nums }
+.population td,.population th { border-bottom:1px solid #ddd7c9; padding:10px 5px; text-align:left }
+.population tr>:last-child { text-align:right }
+.population p,.population .peopleSources { font-size:14px }
+.population h3 { font-size:24px; margin-block:22px 10px }
+.population .scopeNote { margin:0 }
+.provinceBar { display:grid; grid-template-columns:1fr 1fr 85px; align-items:center; margin:11px 0; gap:10px; font-size:14px }
+.provinceBar b { grid-column:3; font-weight:550; font-variant-numeric:tabular-nums; text-align:right }
+.provinceBar meter { width:100%; height:14px }
+.provinceBar meter::-webkit-meter-bar { background:#e2dacc; border:none }
+.provinceBar meter::-webkit-meter-optimum-value { background:#a13926 }
+@media(max-width:970px){
+ .profileGrid { grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4% }
+ .personList { grid-template-columns:repeat(2,minmax(0,1fr)) }
+ .peopleSpot a { padding:14px;aspect-ratio:1.15 }
+}
+@media(max-width:760px) {
+ .profileGrid {display:flex;flex-direction:column}
+ .peopleSpot {grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px}
+ .peopleSpot a {aspect-ratio:1.32}
+ .peopleSpot a:nth-child(n+5) {display:none}
+ .peopleSpot svg {width:24px;height:24px;top:9px;right:9px}
+ .peopleTools {display:grid;grid-template-columns:minmax(0,1fr);gap:9px;margin:18px 0}
+ .peopleTools select {min-height:44px;width:100%}
+ .peopleTools input::placeholder {font-size:14px}
+ .peopleFeature {grid-template-columns:1fr}
+ .peopleFeature img {grid-row:1;max-height:144px}
+ .peopleFeature>span {padding:20px}
+ .peopleFeature {margin-top:15px}
+ .peopleIntro {font-size:14px}
+ .peopleHead h1,.profileHead h1 {font-size:38px}
+ .peopleBack {gap:6px}
+ .peopleBack a,.peopleBack button {font-size:14px}
+ .peopleCount {gap:4px 16px}
+ .peopleCount h2 {font-size:24px}
+ .peopleCount [role=status] {font-size:14px}
+ .profileHead {margin:20px 0 26px}
+ .peopleSources {padding-left:19px}
+}
+@media(max-width:580px) {
+ .personList {grid-template-columns:minmax(0,1fr)}
+ .personList a {padding-block:15px}
+ .population table,.provinceBar {font-size:13px}
+ .provinceBar {grid-template-columns:95px 1fr 70px;gap:6px}
+}
+
+.communities .eyebrow { color:var(--red); margin-bottom:14px }
+.peopleShortcuts { color:var(--muted); line-height:2 }
+.peopleShortcuts a { color:var(--red); font-weight:580; font-size:15px }
+.peopleSpot a:first-child img {object-position:center 65%}
+.personList a:hover { text-decoration:none }
+.personList a:hover strong { text-decoration:underline }
+@media(max-width:760px) {
+  .profileText .peoplePhoto img {max-height:320px}
+  .profileText .peoplePhoto {margin-bottom:22px}
+  .peopleHead .eyebrow {font-size:10px}
+}
+.profileHead .officialName,.profileHead .officialName [lang=ne] { font: 15px/1.6 var(--sans);color:var(--muted) }

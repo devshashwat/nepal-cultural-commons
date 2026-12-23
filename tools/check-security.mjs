@@ -68,6 +68,7 @@ console.log(files.size, 'vendor files, document policy, links and reader boundar
 for (const step of [
   ['check.mjs'],
   ['tools/check-search.mjs'],
+  ['tools/check-communities.mjs'],
   ['tools/share-pages.mjs', '--check'],
   ['tools/pin-scans.mjs', '--check'],
 ]) {

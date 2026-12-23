@@ -61,7 +61,9 @@ function page(path, title, description, art, alt, book) {
   if (path) {
     const prefix = book ? '../../' : '../'
     const fallback =
-      path === 'readings/'
+      path === 'communities/'
+        ? '<h2>Communities of Nepal</h2><a href="data/census.json">Census tables</a> · <a href="data/khas-histories.json">Khas Arya histories</a> · <a href="data/reading-histories.json">Community timelines</a> · <a href="data/settlements.json">Settlement histories</a>'
+        : path === 'readings/'
         ? `<h2>Community readings</h2>${readings
             .map(
               (n) =>
@@ -111,6 +113,13 @@ page(
   'Nepal Archive reading room with four historical volumes by Percy Brown, A. H. Savage Landor, Henry Ambrose Oldfield and Sylvain Lévi.',
 )
 page(
+  'communities/',
+  'Communities of Nepal · Nepal Archive',
+  'Explore ethnic and caste histories, including Khas Arya, through photographs, timelines and census records in English and Nepali.',
+  'archive',
+  'Boudhanath Stupa in Kathmandu at sunset. Photograph by Bijay Chaurasia Photography.',
+)
+page(
   'readings/',
   'Community readings · Nepal Archive',
   'Explore eight communities in Nepal through books, field studies and stories. Compare accounts and follow each citation to the scanned page.',
@@ -131,4 +140,4 @@ for (const b of books) {
     b,
   )
 }
-console.log(check ? 'Checked' : 'Wrote', books.length + 3, 'social preview pages.')
+console.log(check ? 'Checked' : 'Wrote', books.length + 4, 'social preview pages.')

@@ -1,0 +1,646 @@
+[
+  {
+    "id": "kulung",
+    "title": "Kulung",
+    "ne": "कुलुङ",
+    "aliases": [
+      "Kulung Rai"
+    ],
+    "region": "Solukhumbu and Sankhuwasabha",
+    "intro": "A Kulung account of three brothers uses river valleys to describe the ties between communities.",
+    "origins": "In one story, Khambuho, Menho and Meratup part company. Each leads a group into the river valleys of eastern Nepal. The Sun Koshi, Dudh Koshi and Arun mark the geography of this telling. The story links families across valleys without putting a date on their separation. [1]",
+    "timeline": [
+      {
+        "date": "1979",
+        "text": "Charles McDougal recorded the account of the three brothers. A later study of Kirat knowledge cites his account when discussing the name Khambu.",
+        "sources": [
+          1
+        ]
+      },
+      {
+        "date": "1997–2002",
+        "text": "Kulung Rai was among the languages used to prepare primary books for informal classes during Nepal’s Ninth Plan.",
+        "sources": [
+          2
+        ]
+      },
+      {
+        "date": "2021",
+        "text": "The census recorded 10,814 Kulung residents in Solukhumbu and 10,606 in neighbouring Sankhuwasabha.",
+        "sources": [
+          3
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Maden, Kongren and Limbu, Documentation of Indigenous Knowledge (2009), p. 55, citing McDougal (1979)",
+        "url": "books/kirat/?scan=64"
+      },
+      {
+        "label": "Kamal Maden, Ramjee Kongren and Tanka Maya Limbu, Documentation of Indigenous Knowledge (2009), p. 14",
+        "url": "books/kirat/?scan=23"
+      },
+      {
+        "label": "National Statistics Office, 2021 population by caste and ethnicity, Annex 1, pp. 46–47",
+        "url": "https://censusresults.nsonepal.gov.np/files/result-folder/Caste%20Ethnicity_report_NPHC_2021.pdf"
+      }
+    ]
+  },
+  {
+    "id": "bantawa",
+    "title": "Bantawa",
+    "ne": "बान्तवा",
+    "aliases": [
+      "Bantawa Rai",
+      "Bantaba",
+      "Bantawa Yüng"
+    ],
+    "region": "Bhojpur and the eastern hills",
+    "intro": "The history of Bantawa in schools is part of a wider story of multilingual life in eastern Nepal.",
+    "origins": "Bantawa is one of the Kiranti languages of eastern Nepal. Speakers live across a wide area including Bhojpur, Dhankuta and Ilam. In parts of this region, people encounter several Kiranti languages close to home. Birgit Jänen describes Bantawa and Chamling speakers in the wider area around Puma settlements. [1][2]",
+    "timeline": [
+      {
+        "date": "1997–2002",
+        "text": "Teachers used Bantawa Rai primary books in informal classes. The same education programme produced separate materials in Kulung Rai.",
+        "sources": [
+          3
+        ]
+      },
+      {
+        "date": "2009",
+        "text": "In Sindrang, Bhojpur, researchers documented 52 plant species used for food and livelihoods by Bantawa residents. Their account records the local name Ngamsi for a large climbing plant.",
+        "sources": [
+          5
+        ]
+      },
+      {
+        "date": "2009",
+        "text": "Jänen published a map showing the areas where people spoke Puma and Chintang and described their multilingual surroundings.",
+        "sources": [
+          2
+        ]
+      },
+      {
+        "date": "2021",
+        "text": "The census counted 3,417 people as Bantawa in Ilam and 4,295 in Sunsari. These figures describe ethnic identification rather than language use.",
+        "sources": [
+          4
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Wikipedia · Bantawa language",
+        "url": "https://en.wikipedia.org/wiki/Bantawa_language"
+      },
+      {
+        "label": "Birgit Jänen, Ditransitives in Puma (2009), p. 6, figure 1",
+        "url": "books/puma/?scan=16"
+      },
+      {
+        "label": "Kamal Maden, Ramjee Kongren and Tanka Maya Limbu, Documentation of Indigenous Knowledge (2009), p. 14",
+        "url": "books/kirat/?scan=23"
+      },
+      {
+        "label": "National Statistics Office, 2021 population by caste and ethnicity, Annex 1, pp. 56 and 65",
+        "url": "https://censusresults.nsonepal.gov.np/files/result-folder/Caste%20Ethnicity_report_NPHC_2021.pdf"
+      },
+      {
+        "label": "Maden, Kongren and Limbu, Documentation of Indigenous Knowledge (2009), p. 71",
+        "url": "books/kirat/?scan=80"
+      }
+    ]
+  },
+  {
+    "id": "chamling",
+    "title": "Chamling",
+    "ne": "चाम्लिङ",
+    "aliases": [
+      "Camling",
+      "Chamling Rai",
+      "Rodong"
+    ],
+    "region": "Eastern hills and Udayapur",
+    "intro": "One oral tradition connects Chamling and Sampang clans through a shared ancestor.",
+    "origins": "In a Kulung narrative, Meratup is one of three brothers whose followers settle in different river valleys. This telling traces some Chamling and Sampang clans to him. The story expresses a relationship across communities. It leaves room for other families to tell different histories. [1]\n\nLanguage studies also use the spelling Camling. Chamling speakers live alongside speakers of several other Kiranti languages, including Bantawa and Puma. [2][3]",
+    "timeline": [
+      {
+        "date": "1979",
+        "text": "McDougal’s published account preserved a version of the story of Meratup and his brothers, later cited by Maden and colleagues.",
+        "sources": [
+          1
+        ]
+      },
+      {
+        "date": "2009",
+        "text": "In her study of Puma, Birgit Jänen described Chamling speakers in the wider area around the main Puma settlements.",
+        "sources": [
+          3
+        ]
+      },
+      {
+        "date": "2021",
+        "text": "The census recorded 2,730 Chamling residents in Sunsari and 2,002 in Udayapur.",
+        "sources": [
+          4
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Maden, Kongren and Limbu, Documentation of Indigenous Knowledge (2009), p. 55, citing McDougal (1979)",
+        "url": "books/kirat/?scan=64"
+      },
+      {
+        "label": "Wikipedia · Chamling language",
+        "url": "https://en.wikipedia.org/wiki/Chamling_language"
+      },
+      {
+        "label": "Birgit Jänen, Ditransitives in Puma (2009), p. 6, figure 1",
+        "url": "books/puma/?scan=16"
+      },
+      {
+        "label": "National Statistics Office, 2021 population by caste and ethnicity, Annex 1, pp. 66 and 68",
+        "url": "https://censusresults.nsonepal.gov.np/files/result-folder/Caste%20Ethnicity_report_NPHC_2021.pdf"
+      }
+    ]
+  },
+  {
+    "id": "yamphu",
+    "title": "Yamphu",
+    "ne": "याम्फु",
+    "aliases": [
+      "Yamphu Rai",
+      "याम्फू"
+    ],
+    "region": "Upper Arun valley",
+    "intro": "Village names along the upper Arun help locate Yamphu language history.",
+    "origins": "Hedangna, Num and Seduwa in Sankhuwasabha are among the settlements associated with Yamphu speakers. Accounts also locate speakers farther south in Ilam. Some linguists use both Southern Yamphu and Southern Lorung for a closely related variety. The overlap in language names leaves open how individual families describe their ancestry. [1][2]",
+    "timeline": [
+      {
+        "date": "1998",
+        "text": "Roland Rutgers published Yamphu, bringing together a grammar, texts and a lexicon.",
+        "sources": [
+          1
+        ]
+      },
+      {
+        "date": "2011",
+        "text": "Yamphu was already a separate ethnic category in the census. Kirat Rai Yayokkha also includes Yamphu in its wider account of Rai linguistic groups.",
+        "sources": [
+          3,
+          4
+        ]
+      },
+      {
+        "date": "2021",
+        "text": "The census recorded 5,114 Yamphu residents in Sankhuwasabha and 1,140 in Ilam.",
+        "sources": [
+          3
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Wikipedia · Yamphu language",
+        "url": "https://en.wikipedia.org/wiki/Yamphu_language"
+      },
+      {
+        "label": "Wikipedia · Lohorung language",
+        "url": "https://en.wikipedia.org/wiki/Lohorung_language"
+      },
+      {
+        "label": "National Statistics Office, 2021 population by caste and ethnicity, §2.1 and Annex 1, pp. 46 and 57",
+        "url": "https://censusresults.nsonepal.gov.np/files/result-folder/Caste%20Ethnicity_report_NPHC_2021.pdf"
+      },
+      {
+        "label": "National Foundation for Development of Indigenous Nationalities · राई",
+        "url": "https://nfdin.gov.np/pages/rai/"
+      }
+    ]
+  },
+  {
+    "id": "nachhiring",
+    "title": "Nachhiring",
+    "ne": "नाछिरिङ",
+    "aliases": [
+      "Nachiring",
+      "Nachering",
+      "Nachhiring Rai"
+    ],
+    "region": "Khotang and Solukhumbu",
+    "intro": "The slopes around the Lidim Khola and nearby valleys preserve a record of Nachhiring speech.",
+    "origins": "Nachiring and Nachering are two spellings found in linguistic accounts. In northeastern Khotang, descriptions of the language name settlements including Bangdel, Rakha and Bakachol. Speakers also lived across the district boundary in Solukhumbu. Accounts of families using Nepali in daily life help explain why a count of fluent speakers can differ sharply from a count of people identifying as Nachhiring. [1][2]",
+    "timeline": [
+      {
+        "date": "2011",
+        "text": "The census treated Nachhiring as a separate ethnic category. The national foundation also lists Nachhiring among the linguistic groups recognised by Kirat Rai Yayokkha.",
+        "sources": [
+          2,
+          3
+        ]
+      },
+      {
+        "date": "2018",
+        "text": "Selin Grollmann’s field report described a marked break in language transmission. The fluent speakers she reported were all over fifty.",
+        "sources": [
+          1
+        ]
+      },
+      {
+        "date": "2021",
+        "text": "The national census recorded 2,785 people identifying as Nachhiring in Solukhumbu and 1,336 in Khotang.",
+        "sources": [
+          2
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Wikipedia · Nachhiring language",
+        "url": "https://en.wikipedia.org/wiki/Nachhiring_language"
+      },
+      {
+        "label": "National Statistics Office, 2021 population by caste and ethnicity, §2.1 and Annex 1, pp. 47 and 50",
+        "url": "https://censusresults.nsonepal.gov.np/files/result-folder/Caste%20Ethnicity_report_NPHC_2021.pdf"
+      },
+      {
+        "label": "National Foundation for Development of Indigenous Nationalities · राई",
+        "url": "https://nfdin.gov.np/pages/rai/"
+      }
+    ]
+  },
+  {
+    "id": "bahing",
+    "title": "Bahing",
+    "ne": "बाहिङ",
+    "aliases": [
+      "Bahing Rai"
+    ],
+    "region": "Okhaldhunga and southern Solukhumbu",
+    "intro": "Accounts of Bahing speech distinguish the villages around Rumjatar from those farther south in Okhaldhunga.",
+    "origins": "Bahing speakers have lived on both sides of the boundary between Okhaldhunga and Solukhumbu. Language surveys associate the Rumdali variety with settlements including Rumjatar and Bigutar. They place the Tolocha variety around Ketuke, Moli and neighbouring villages. These names preserve local distinctions within a wider Bahing identity. [1]",
+    "timeline": [
+      {
+        "date": "1857–1858",
+        "text": "Brian Houghton Hodgson described the many forms a Bahing verb could take. His descriptions give later researchers a point of comparison for changes in the language.",
+        "sources": [
+          1
+        ]
+      },
+      {
+        "date": "2011",
+        "text": "Bahing appeared in the national census as a distinct ethnic category. Kirat Rai Yayokkha also includes Bahing in its listing of Rai linguistic groups.",
+        "sources": [
+          2,
+          3
+        ]
+      },
+      {
+        "date": "2021",
+        "text": "The census counted 3,485 Bahing residents in Okhaldhunga and 972 in Solukhumbu.",
+        "sources": [
+          2
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Wikipedia · Bahing language",
+        "url": "https://en.wikipedia.org/wiki/Bahing_language"
+      },
+      {
+        "label": "National Statistics Office, 2021 population by caste and ethnicity, §2.1 and Annex 1, pp. 47–48",
+        "url": "https://censusresults.nsonepal.gov.np/files/result-folder/Caste%20Ethnicity_report_NPHC_2021.pdf"
+      },
+      {
+        "label": "National Foundation for Development of Indigenous Nationalities · राई",
+        "url": "https://nfdin.gov.np/pages/rai/"
+      }
+    ]
+  },
+  {
+    "id": "thulung",
+    "title": "Thulung",
+    "ne": "थुलुङ",
+    "aliases": [
+      "Thulung Rai",
+      "Thulung lwa"
+    ],
+    "region": "Solukhumbu and eastern Nepal",
+    "intro": "The credits of a storybook preserve the names of people who tested Thulung spelling in villages.",
+    "origins": "Thulung lwa is a name for a Kiranti language closely related to Bahing. Thulung communities live in eastern Nepal and the language also has speakers in Sikkim. The history of written Thulung includes decisions made by translators and village readers about how the words they spoke should look on a page. [1][2]",
+    "timeline": [
+      {
+        "date": "2002",
+        "text": "Aimée Lahaussois completed a study of Thulung Rai grammar at the University of California, Berkeley.",
+        "sources": [
+          1
+        ]
+      },
+      {
+        "date": "2003",
+        "text": "In the Thulung edition of Bear Encounter, H. J. Jung thanked Sharada Rai and Tara Rai for translating the story and testing the spelling in villages.",
+        "sources": [
+          2
+        ]
+      },
+      {
+        "date": "2021",
+        "text": "The census recorded 993 Thulung residents in Solukhumbu and 875 in Sankhuwasabha.",
+        "sources": [
+          3
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Wikipedia · Thulung language",
+        "url": "https://en.wikipedia.org/wiki/Thulung_language"
+      },
+      {
+        "label": "H. J. Jung, credits for Bear Encounter in Thulung (2003)",
+        "url": "books/pipal-bear-encounter-thulung/?scan=2"
+      },
+      {
+        "label": "National Statistics Office, 2021 population by caste and ethnicity, Annex 1, pp. 46–47",
+        "url": "https://censusresults.nsonepal.gov.np/files/result-folder/Caste%20Ethnicity_report_NPHC_2021.pdf"
+      }
+    ]
+  },
+  {
+    "id": "khaling",
+    "title": "Khaling",
+    "ne": "खालिङ",
+    "aliases": [
+      "Khaling Rai"
+    ],
+    "region": "Solukhumbu and nearby valleys",
+    "intro": "Khaling readers had their own edition of Bear Encounter three years before the Thulung edition appeared.",
+    "origins": "Descriptions of Khaling locate speakers in villages including Kanku, Basa and Jubing in Solukhumbu. Other settlements lie in Khotang and Udayapur. The same illustrated story appeared in Khaling and Thulung, giving readers a way to compare two distinct languages of the eastern hills. [1][2][3]",
+    "timeline": [
+      {
+        "date": "1975",
+        "text": "A study by Toba recorded 223 plant species that Khaling people used for food, healing and daily work. The survey excluded plants used solely for firewood.",
+        "sources": [
+          5
+        ]
+      },
+      {
+        "date": "2000",
+        "text": "The Mother Tongue Pipal Pustak series published Bear Encounter in Khaling.",
+        "sources": [
+          2
+        ]
+      },
+      {
+        "date": "2012",
+        "text": "Dhan Bahadur Rai, Guillaume Jacques, Aimée Lahaussois and Boyd Michailovsky published a study of how Khaling speakers form verbs.",
+        "sources": [
+          1
+        ]
+      },
+      {
+        "date": "2021",
+        "text": "The census recorded 2,555 Khaling residents in Solukhumbu and 1,214 in Sankhuwasabha.",
+        "sources": [
+          4
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Wikipedia · Khaling language",
+        "url": "https://en.wikipedia.org/wiki/Khaling_language"
+      },
+      {
+        "label": "Bear Encounter, Khaling edition (2000)",
+        "url": "books/pipal-bear-encounter-khaling/?scan=1"
+      },
+      {
+        "label": "H. J. Jung, credits for Bear Encounter in Thulung (2003)",
+        "url": "books/pipal-bear-encounter-thulung/?scan=2"
+      },
+      {
+        "label": "National Statistics Office, 2021 population by caste and ethnicity, Annex 1, pp. 46–47",
+        "url": "https://censusresults.nsonepal.gov.np/files/result-folder/Caste%20Ethnicity_report_NPHC_2021.pdf"
+      },
+      {
+        "label": "Maden, Kongren and Limbu, Documentation of Indigenous Knowledge (2009), p. 70",
+        "url": "books/kirat/?scan=79"
+      }
+    ]
+  },
+  {
+    "id": "aathpahariya",
+    "title": "Aathpahariya",
+    "ne": "आठपहरिया",
+    "aliases": [
+      "Athpare",
+      "Athpariya",
+      "Athapre"
+    ],
+    "region": "Dhankuta",
+    "intro": "The name Aathpahariya appears in several forms in studies of the hills north of the Tamur.",
+    "origins": "Researchers use Athpare and Athpariya for the language associated with Dhankuta and Bhirgaun. Older labels can be confusing because some works also use Athpariya II for Belhare, spoken around Belhara. The village named in a source can help readers work out which language the author meant. [1]",
+    "timeline": [
+      {
+        "date": "1985",
+        "text": "Dilli Ram Dahal studied social change among the Athpariya Rais of Dhankuta.",
+        "sources": [
+          1
+        ]
+      },
+      {
+        "date": "1997",
+        "text": "Karen Ebert published A Grammar of Athpare, documenting the language under that spelling.",
+        "sources": [
+          1
+        ]
+      },
+      {
+        "date": "1999",
+        "text": "A study by Dahal described local uses of 25 plant species among Aathpahariya residents of Dhankuta.",
+        "sources": [
+          3
+        ]
+      },
+      {
+        "date": "2021",
+        "text": "Of 5,878 people recorded as Aathpahariya across Nepal, 5,365 lived in Dhankuta district.",
+        "sources": [
+          2
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Wikipedia · Athpare language",
+        "url": "https://en.wikipedia.org/wiki/Athpare_language"
+      },
+      {
+        "label": "National Statistics Office, 2021 population by caste and ethnicity, Annex 1, pp. 39 and 52",
+        "url": "https://censusresults.nsonepal.gov.np/files/result-folder/Caste%20Ethnicity_report_NPHC_2021.pdf"
+      },
+      {
+        "label": "Maden, Kongren and Limbu, Documentation of Indigenous Knowledge (2009), p. 70",
+        "url": "books/kirat/?scan=79"
+      }
+    ]
+  },
+  {
+    "id": "mewahang",
+    "title": "Mewahang",
+    "ne": "मेवाहाङ",
+    "aliases": [
+      "Meohang",
+      "Newahang",
+      "Mewahang Rai"
+    ],
+    "region": "Upper Arun valley",
+    "intro": "The upper Arun valley is home to distinct eastern and western forms of Mewahang.",
+    "origins": "Accounts of western Mewahang name Bala, Yamdang and Tamku west of the Arun. The eastern variety is associated with places including Mangtewa and Yaphu. Researchers have used the spellings Meohang and Newahang as well as Mewahang. Changes in the languages spoken at home mean that a village’s linguistic history can look different across generations. [1]",
+    "timeline": [
+      {
+        "date": "2009",
+        "text": "Ram Kisun Uranw and Dev Narayan Yadav published an introduction to Mewahang in Nepalese Linguistics.",
+        "sources": [
+          1
+        ]
+      },
+      {
+        "date": "2021",
+        "text": "The census recorded 2,786 Mewahang residents in Sankhuwasabha and 1,481 in Ilam.",
+        "sources": [
+          2
+        ]
+      },
+      {
+        "date": "2022",
+        "text": "Narayan P. Sharma’s field report described a change in Bala, where the children surveyed no longer spoke Mewahang.",
+        "sources": [
+          1
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Wikipedia · Mewahang language",
+        "url": "https://en.wikipedia.org/wiki/Mewahang_language"
+      },
+      {
+        "label": "National Statistics Office, 2021 population by caste and ethnicity, Annex 1, pp. 46 and 56",
+        "url": "https://censusresults.nsonepal.gov.np/files/result-folder/Caste%20Ethnicity_report_NPHC_2021.pdf"
+      }
+    ]
+  },
+  {
+    "id": "sampang",
+    "title": "Sampang",
+    "ne": "साम्पाङ",
+    "aliases": [
+      "Sampang Rai"
+    ],
+    "region": "Khotang and Bhojpur",
+    "intro": "A story about kinship and a list of river settlements offer different accounts of Sampang connections.",
+    "origins": "One Kulung telling traces Sampang and Chamling clans to Meratup, one of three brothers who led their followers into different river valleys. [1] Accounts of Sampang speech give a more local geography. They place speakers in villages on the Tap Khola in Khotang and near the headwaters of the Lahure Khola in Bhojpur. [2]",
+    "timeline": [
+      {
+        "date": "1979",
+        "text": "Charles McDougal recorded a version of the account of Meratup. Maden and colleagues cite it in their discussion of Khambu traditions.",
+        "sources": [
+          1
+        ]
+      },
+      {
+        "date": "2011",
+        "text": "The census included Sampang as a separate category. Kirat Rai Yayokkha also recognises Sampang as a linguistic group within the wider Rai community.",
+        "sources": [
+          3,
+          4
+        ]
+      },
+      {
+        "date": "2021",
+        "text": "The census also recorded Sampang communities beyond those valleys, including 1,426 people in Ilam and 1,033 in Sunsari.",
+        "sources": [
+          3
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Maden, Kongren and Limbu, Documentation of Indigenous Knowledge (2009), p. 55, citing McDougal (1979)",
+        "url": "books/kirat/?scan=64"
+      },
+      {
+        "label": "Wikipedia · Sampang language",
+        "url": "https://en.wikipedia.org/wiki/Sampang_language"
+      },
+      {
+        "label": "National Statistics Office, 2021 population by caste and ethnicity, §2.1 and Annex 1, pp. 56 and 66",
+        "url": "https://censusresults.nsonepal.gov.np/files/result-folder/Caste%20Ethnicity_report_NPHC_2021.pdf"
+      },
+      {
+        "label": "National Foundation for Development of Indigenous Nationalities · राई",
+        "url": "https://nfdin.gov.np/pages/rai/"
+      }
+    ]
+  },
+  {
+    "id": "loharung",
+    "title": "Loharung",
+    "ne": "लोहोरूङ",
+    "aliases": [
+      "Lohorung",
+      "Lorung",
+      "Lohrung"
+    ],
+    "region": "Middle Arun valley",
+    "intro": "Between the Arun and the Sabha Khola, village names help distinguish the several spellings of Loharung.",
+    "origins": "Pangma, Angala and Dhupu are among the Sankhuwasabha settlements associated with Lohorung speech. Linguistic accounts also use Lorung and Lohrung. The term Southern Lorung overlaps with Southern Yamphu in some classifications, so a shared name in a language catalogue cannot settle a question of family origins. [1][2]",
+    "timeline": [
+      {
+        "date": "Language documentation",
+        "text": "Descriptions of Lohorung by George van Driem form part of a record that distinguishes the middle Arun settlements from communities farther south in Dhankuta.",
+        "sources": [
+          1
+        ]
+      },
+      {
+        "date": "2011",
+        "text": "The national census listed Loharung separately from Rai. The national foundation also records Lohorung among the groups recognised by Kirat Rai Yayokkha. These two ways of grouping the names serve different purposes.",
+        "sources": [
+          3,
+          4
+        ]
+      },
+      {
+        "date": "2021",
+        "text": "The census used the spelling Loharung. Of 2,598 people recorded under that name nationwide, 1,757 lived in Sankhuwasabha.",
+        "sources": [
+          3
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Wikipedia · Lohorung language",
+        "url": "https://en.wikipedia.org/wiki/Lohorung_language"
+      },
+      {
+        "label": "Wikipedia · Yamphu language",
+        "url": "https://en.wikipedia.org/wiki/Yamphu_language"
+      },
+      {
+        "label": "National Statistics Office, 2021 population by caste and ethnicity, §2.1 and Annex 1, pp. 40 and 46",
+        "url": "https://censusresults.nsonepal.gov.np/files/result-folder/Caste%20Ethnicity_report_NPHC_2021.pdf"
+      },
+      {
+        "label": "National Foundation for Development of Indigenous Nationalities · राई",
+        "url": "https://nfdin.gov.np/pages/rai/"
+      }
+    ]
+  }
+]

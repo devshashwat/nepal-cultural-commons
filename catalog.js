@@ -24,11 +24,82 @@ const basic = (text) => text.normalize('NFC').toLowerCase().trim().replace(/\s+/
 // Fold Latin accents for lookup, keeping Devanagari vowel signs intact.
 export const normalize = (text) =>
   basic(text)
+    .replace(/[\u200b-\u200d\u2060\ufeff]/gu, '')
     .normalize('NFD')
     .replace(/(\p{Script=Latin})\p{Mark}+/gu, '$1')
     .normalize('NFC')
     .replace(/[०-९]/g, (digit) => String(digit.charCodeAt(0) - 0x966))
     .replace(/[’‘]/g, "'")
+
+// Keep the extra lookup fields out of the catalogue download and related-entry logic.
+const searchIndex = new WeakMap()
+const topicNames = {
+  book: 'किताब पुस्तक',
+  artifact: 'कलाकृति पुरावस्तु',
+  history: 'इतिहास',
+  community: 'समुदाय जाति',
+  music: 'संगीत सङ्गीत नृत्य',
+  festival: 'पर्व चाड',
+  language: 'भाषा लिपि',
+  art: 'कला',
+  place: 'स्थान ठाउँ',
+  research: 'अनुसन्धान शोध',
+}
+const foldSearch = (normalized) =>
+  normalized
+    .replace(/ँ/gu, 'ं')
+    .replace(/ङ्(?=[क-घ])/gu, 'ं')
+    .replace(/'/gu, '')
+    .replace(/[^\p{L}\p{N}\p{M}.]+/gu, ' ')
+    .replace(/\.(?=\s|$)/gu, '')
+    .trim()
+const lookup = (text) => foldSearch(normalize(text))
+
+function prepareSearch(records) {
+  // Use the archive's own bilingual names to find, for example, English books
+  // on थारू. Match whole names so Rai does not add राई to every mention of Terai.
+  const names = records.filter((r) => r.ne).map((r) => [' ' + lookup(r.title) + ' ', r.ne])
+  for (const r of records) {
+    const fields = [r.title, r.language, r.region, r.province, ...r.tags]
+    // Keep a gap between fields so two adjacent tags cannot form a new name.
+    const metadata = ' ' + fields.filter(Boolean).map(lookup).join('  ') + ' '
+    const translated = names.filter(([name]) => metadata.includes(name)).map(([, name]) => name)
+    const titles = [r.title, r.ne].filter(Boolean).map(lookup)
+    const identifiers = [r.id, r.doi, r.accession].filter(Boolean).map(lookup)
+    const subjects = lookup([...translated, ...(r.authors || []), topicNames[r.category]].join(' '))
+    const text = ' ' + foldSearch(r.search) + ' ' + subjects + ' '
+    searchIndex.set(r, { titles, identifiers, subjects: metadata + subjects + ' ', text })
+  }
+}
+
+export function searchRecords(records, query, rank = true) {
+  if (!query.trim()) return records.slice()
+  const raw = query.trim().replace(/[“”]/gu, '"').replace(/^https?:\/\/(?:dx\.)?doi\.org\//i, '')
+  const terms = [...raw.matchAll(/"([^"]+)"|[^\s"]+/gu)]
+    .map(([word, phrase]) => lookup(phrase || word))
+    .filter(Boolean)
+  if (!terms.length) return []
+  const full = terms.join(' ')
+  const scores = new Map()
+  const matches = records.filter((r) => {
+    const { titles, identifiers, subjects, text } = searchIndex.get(r)
+    if (!terms.every((term) => text.includes(term))) return false
+    if (!rank) return true
+    let score = 0
+    if (titles.includes(full) || identifiers.includes(full)) score = 6
+    else if (titles.some((title) => title.startsWith(full))) score = 5
+    else if (titles.some((title) => (' ' + title).includes(' ' + full))) score = 4
+    else if (terms.every((term) => titles.some((title) => (' ' + title).includes(' ' + term))))
+      score = 3
+    else if (terms.every((term) => subjects.includes(' ' + term + ' '))) score = 2
+    else if (terms.every((term) => text.includes(' ' + term))) score = 1
+    scores.set(r, score)
+    return true
+  })
+  // Stable ties preserve the editorial order. Explicit sort choices take precedence.
+  return rank ? matches.sort((a, b) => scores.get(b) - scores.get(a)) : matches
+}
+
 const slug = (text) =>
   basic(text)
     .replace(/[^a-z0-9]+/g, '-')
@@ -323,6 +394,10 @@ export async function getArchive() {
         r.authors?.join(' '),
         r.id,
         r.audio?.title,
+        r.audio?.author,
+        ...r.images.map((image) => image.author),
+        r.credit,
+        r.access,
         r.category === 'community' ? 'ethnicity ethnic people' : '',
         ...r.tags,
       ].join(' '),
@@ -355,6 +430,7 @@ export async function getArchive() {
   const catalogue = { records, clips, images, sources, regmi, readings }
   validateCatalogue(catalogue)
   indexReadings(records, readings)
+  prepareSearch(records)
   return catalogue
 }
 

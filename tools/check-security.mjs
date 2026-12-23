@@ -67,6 +67,7 @@ for (const change of [{ url: 'https://example.org/title.pdf' }, { size: -1 }, { 
 console.log(files.size, 'vendor files, document policy, links and reader boundaries checked.')
 for (const step of [
   ['check.mjs'],
+  ['tools/check-search.mjs'],
   ['tools/share-pages.mjs', '--check'],
   ['tools/pin-scans.mjs', '--check'],
 ]) {

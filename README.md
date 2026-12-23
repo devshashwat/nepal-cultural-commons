@@ -2,6 +2,13 @@
 
 [Nepal Archive](https://devshashwat.github.io/nepal-cultural-commons/) is an independent, open-source collection about the peoples, languages, history and cultural life of Nepal. Search 475 records in English or Nepali, save entries, copy citations or [download the catalogue](https://devshashwat.github.io/nepal-cultural-commons/#about).
 
+## Find and save entries
+
+- Search in English or Nepali. Try **थारू पुस्तक** for books about the Tharu community, use quotation marks around **“Bear Encounter”** to keep the words together, or paste a DOI link or museum accession number. Matching topics show how many results each contains. Remove one filter with its × button.
+- On the [cultural map](https://devshashwat.github.io/nepal-cultural-commons/#atlas), search for a place and province together, such as **गण्डकी Pokhara**. Choose **Only list places in view** to update the list as you pan or zoom.
+- Bookmark entries, then open [Saved](https://devshashwat.github.io/nepal-cultural-commons/#saved) to copy citations or download a RIS file for a reference manager such as Zotero. Both actions include every match in the current order, even beyond the first page. Check author names and dates against the original edition.
+- Open **Books → Continue reading** to return to a saved scan or section. The most recently recorded positions appear first. Reading progress stays in this browser.
+
 ## [Community readings](https://devshashwat.github.io/nepal-cultural-commons/readings/)
 
 The first 15 comparisons cover Gurung, Limbu, Magar, Newar, Rai, Sherpa, Tamang and Tharu communities. Each compares passages from at least two works. The [reading notes](data/readings.json) distinguish a shared finding from details specific to each source. They cover selected passages and carry no claim of community endorsement or peer review.

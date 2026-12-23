@@ -1,7 +1,16 @@
 import { openTool } from './dialogs.js?v=notes1'
-import { load, normalize } from './catalog.js?v=notes1'
+import { load, normalize } from './catalog.js?v=search1'
 
 const province = (name) => name.replace(/ Province$/, '').replace('Sudur Paschim', 'Sudurpashchim')
+const provinceNames = {
+  Bagmati: 'बागमती',
+  Gandaki: 'गण्डकी',
+  Karnali: 'कर्णाली',
+  Koshi: 'कोशी',
+  Lumbini: 'लुम्बिनी',
+  Madhesh: 'मधेश',
+  Sudurpashchim: 'सुदूरपश्चिम Sudur Paschim',
+}
 const element = (tag, text, cls) => {
   const el = document.createElement(tag)
   if (text) el.textContent = text
@@ -17,14 +26,15 @@ export function renderAtlas(container, records) {
   root.innerHTML = `
     <div class="atlas-head">
       <div><h1>Cultural map</h1>
-      <p>Explore heritage sites, cities and institutions in Nepal.</p></div>
+      <p>Search for places in English or Nepali, or choose a province.</p></div>
       <div class="atlas-tools">
-        <label class="atlas-search">${icon('search', 18)}<input type="search" enterkeyhint="search" placeholder="Find a place" aria-label="Find a place in English or Nepali"></label>
+        <label class="atlas-search">${icon('search', 18)}<input type="search" enterkeyhint="search" placeholder="Find places" aria-label="Find a place in English or Nepali"></label>
         <label class="atlas-province"><select aria-label="Filter by province"><option value="">All provinces</option></select>${icon('chevron-down', 16)}</label>
       </div>
     </div>
     <div class="atlas-grid">
       <div class="atlas-surface">
+        <button class="atlas-skip" type="button">Skip to list</button>
         <div class="atlas-canvas" aria-label="Interactive map of Nepal" role="region"></div>
         <div class="atlas-actions">
           <button class="atlas-reset" type="button" title="Reset view" aria-label="Reset view">${icon('map', 17)} Reset view</button>
@@ -39,6 +49,7 @@ export function renderAtlas(container, records) {
         <div class="atlas-tally"><span class="atlas-count" role="status">Opening map…</span>
           <input class="atlas-clear" type="button" value="Clear filters" hidden>
         </div>
+        <label class="atlas-scope"><input type="checkbox" class="atlas-window"> Only list places in view</label>
         <ul aria-label="Mapped records"></ul>
       </div>
     </div>
@@ -66,8 +77,64 @@ export function renderAtlas(container, records) {
   const status = find('.atlas-count')
   const field = find('.atlas-search input')
   const select = find('select')
+  const inView = find('.atlas-window')
   const points = records.filter((r) => Number.isFinite(r.lat) && Number.isFinite(r.lon))
   points.sort((a, b) => a.title.localeCompare(b.title, 'en'))
+  const entries = points.map((record) => {
+    const { title, ne, tags, region, id, images } = record
+    const place = province(record.province || '')
+    const terms = normalize(
+      [title, ne, record.province, provinceNames[place], region, ...(tags || [])].join(' '),
+    )
+    const row = element('li')
+    const open = element('a')
+    open.href = '#entry/' + encodeURIComponent(id)
+    open.setAttribute('aria-label', 'Open ' + title)
+    if (images?.[0]) {
+      const image = element('img')
+      const file = images[0].file
+      image.src = file.endsWith('.webp') ? 'assets/thumbs/' + file.split('/').pop() : file
+      image.alt = ''
+      image.loading = 'lazy'
+      open.append(image)
+    }
+    const label = element('span')
+    const location = element('small', place)
+    if (ne) {
+      const local = element('span', ne)
+      local.lang = 'ne'
+      location.append(' · ', local)
+    }
+    label.append(element('strong', title), location)
+    open.append(label)
+    row.append(open)
+    return { record, title, place, terms, row }
+  })
+  for (const name of [...new Set(entries.map((e) => e.place))].filter(Boolean).sort())
+    select.add(new Option(name, name))
+
+  const search = () => {
+    const words = normalize(field.value).split(' ')
+    return entries.filter(
+      (e) => (!select.value || e.place === select.value) && words.every((w) => e.terms.includes(w)),
+    )
+  }
+  function bindFilters(update) {
+    select.onchange = field.oninput = update
+    field.onkeydown = (event) => {
+      if (event.key !== 'Enter' || event.isComposing) return
+      const pin = list.children.length === 1 && list.querySelector('button')
+      if (pin) pin.click()
+      else list.querySelector('a')?.focus()
+    }
+    clear.onclick = () => {
+      field.value = select.value = ''
+      inView.checked = false
+      update()
+      field.focus()
+    }
+  }
+  find('.atlas-skip').onclick = () => inView.focus()
   let map, observer, disposed
   const leaflet = import('./assets/map/leaflet.js').then(
     () => import('./assets/map/leaflet.markercluster.js'),
@@ -124,10 +191,7 @@ export function renderAtlas(container, records) {
         .sort((a, b) => a.name.localeCompare(b.name))
       const districts = L.layerGroup(areas.filter((a) => a.level === 3).map((a) => a.shape))
       country.shape.addTo(map)
-      for (const a of provinces) {
-        select.add(new Option(a.name, a.name))
-        a.shape.addTo(map)
-      }
+      for (const a of provinces) a.shape.addTo(map)
       const clusters = L.markerClusterGroup({
         showCoverageOnHover: false,
         animate: false,
@@ -178,48 +242,20 @@ export function renderAtlas(container, records) {
         })
         if (keyboard) popupLink.focus({ preventScroll: true })
       }
-      const entries = points.map((record) => {
-        const { title, ne, id, images } = record
-        const place = province(record.province || '')
+      for (const entry of entries) {
+        const { record, title, row } = entry
         const marker = L.marker([record.lat, record.lon], {
           title,
           alt: title,
           icon: L.divIcon({ className: 'atlas-pin', iconSize: [36, 36] }),
         })
-        const row = element('li')
-        const open = element('a')
-        open.href = '#entry/' + encodeURIComponent(id)
-        open.setAttribute('aria-label', 'Open ' + title)
-        if (images?.[0]) {
-          const image = element('img')
-          const file = images[0].file
-          image.src = file.endsWith('.webp') ? 'assets/thumbs/' + file.split('/').pop() : file
-          image.alt = ''
-          image.loading = 'lazy'
-          open.append(image)
-        }
-        const label = element('span')
-        const location = element('small', place)
-        if (ne) {
-          const local = element('span', ne)
-          local.lang = 'ne'
-          location.append(' · ', local)
-        }
-        label.append(element('strong', title), location)
-        open.append(label)
         const button = element('button')
         button.type = 'button'
         button.title = 'Show on map'
         button.setAttribute('aria-label', 'Show ' + title + ' on map')
         button.innerHTML = icon('map-pin', 20)
-        row.append(open, button)
-        const entry = {
-          marker,
-          row,
-          title,
-          place,
-          terms: normalize([title, ne, place, ...(record.tags || [])].join(' ')),
-        }
+        row.append(button)
+        entry.marker = marker
         button.onclick = (event) => {
           dismiss()
           surface.scrollIntoView({ block: 'nearest' })
@@ -237,8 +273,7 @@ export function renderAtlas(container, records) {
             reveal(entry, true)
           }
         })
-        return entry
-      })
+      }
       map.on('click zoomstart dragstart', dismiss)
       clusters.on('clusterclick', dismiss)
       find('.atlas-popup button').onclick = () => {
@@ -298,26 +333,36 @@ export function renderAtlas(container, records) {
           maxZoom: 11,
           animate: false,
         })
+      let matches = []
+      function updateList() {
+        clear.hidden = !normalize(field.value) && !select.value && !inView.checked
+        const view = map.getBounds()
+        const visible = inView.checked
+          ? matches.filter((e) => view.contains([e.record.lat, e.record.lon]))
+          : matches
+        list.replaceChildren(...visible.map((e) => e.row))
+        status.textContent = inView.checked
+          ? visible.length + ' of ' + matches.length + ' in view'
+          : matches.length + ' mapped ' + (matches.length === 1 ? 'record' : 'records')
+        if (!visible.length) {
+          const hint = matches.length
+            ? 'Zoom out or reset the view to see matching places.'
+            : 'Try another place or province.'
+          list.append(element('li', hint, 'atlas-empty'))
+        }
+      }
       function update() {
         dismiss()
         const query = normalize(field.value)
         const selected = provinces.find((a) => a.name === select.value)
-        clear.hidden = !query && !selected
-        const matches = entries.filter(
-          (e) => (!selected || e.place === selected.name) && e.terms.includes(query),
-        )
+        matches = search()
         for (const a of provinces) {
           a.shape.setStyle({
             fillColor: a === selected ? '#cd663b' : '#fff1b2',
             fillOpacity: a === selected ? 0.23 : 0.1,
           })
         }
-        list.replaceChildren(...matches.map((e) => e.row))
         list.scrollTop = 0
-        status.textContent =
-          matches.length + ' mapped ' + (matches.length === 1 ? 'record' : 'records')
-        if (!matches.length)
-          list.append(element('li', 'Try another place or province.', 'atlas-empty'))
         bounds =
           query && matches.length
             ? L.latLngBounds(matches.map((e) => e.marker.getLatLng()))
@@ -326,19 +371,11 @@ export function renderAtlas(container, records) {
         fit()
         clusters.addTo(map)
         clusters.addLayers(matches.map((e) => e.marker))
+        updateList()
         drawNames()
       }
-      select.onchange = field.oninput = update
-      field.onkeydown = (event) => {
-        if (event.key === 'Enter') {
-          field.blur()
-          if (list.children.length === 1) list.querySelector('button')?.click()
-        }
-      }
-      clear.onclick = () => {
-        field.value = select.value = ''
-        update()
-      }
+      inView.onchange = updateList
+      bindFilters(update)
       find('.atlas-reset').onclick = () => {
         dismiss()
         clusters.unspiderfy()
@@ -379,7 +416,10 @@ export function renderAtlas(container, records) {
         expanded.close()
       }
       update()
-      map.on('moveend', drawNames)
+      map.on('moveend', () => {
+        drawNames()
+        if (inView.checked) updateList()
+      })
       let width = canvas.clientWidth,
         height = canvas.clientHeight
       observer = new ResizeObserver(() => {
@@ -400,18 +440,20 @@ export function renderAtlas(container, records) {
       if (disposed) return
       console.error(error)
       surface.hidden = true
-      find('.atlas-tools').hidden = true
+      find('.atlas-scope').hidden = true
+      find('.atlas-note').hidden = true
       find('.atlas-grid').classList.add('atlas-fallback')
-      status.textContent = 'Map unavailable. Browse places below.'
-      list.replaceChildren(
-        ...points.map((record) => {
-          const item = element('li')
-          const link = element('a', record.title)
-          link.href = '#entry/' + encodeURIComponent(record.id)
-          item.append(link)
-          return item
-        }),
-      )
+      for (const { row } of entries) row.querySelector('button')?.remove()
+      const update = () => {
+        const matches = search()
+        clear.hidden = !normalize(field.value) && !select.value
+        status.textContent =
+          'Map unavailable · ' + matches.length + (matches.length === 1 ? ' place' : ' places')
+        list.replaceChildren(...matches.map((e) => e.row))
+        if (!matches.length) list.append(element('li', 'Try another place or province.', 'atlas-empty'))
+      }
+      bindFilters(update)
+      update()
     })
   return () => {
     disposed = true

@@ -82,10 +82,10 @@ export function searchIndex(rows, { q, source, kind, pictures }) {
   return matches.sort((a,b) => rank(a) - rank(b))
 }
 
-export function renderCollections(main, volumes, { escape: e, icon, link, inspectImage, routeURL }) {
+export function renderCollections(main, volumes, { escape: e, icon, link, inspectImage, routeURL }, opts = {}) {
+  const { params = new URLSearchParams(location.search), syncURL = () => true } = opts
   const rows = combine(volumes)
   const keys = Object.keys(collections)
-  const params = new URLSearchParams(location.search)
   const pageSize = 24
   const cards = keys.map((key,i) => {
     const c = collections[key]
@@ -170,7 +170,7 @@ export function renderCollections(main, volumes, { escape: e, icon, link, inspec
       </div></article>`
   }
   let page = 1
-  function update(requested = 1) {
+  function update(requested = 1, sync = true) {
     const q = input.value.trim()
     const matches = searchIndex(series.value ? rows.filter((x) => seriesName(x) === series.value) : rows, { source, q, kind:kind.value, pictures:images.checked })
     const pages = Math.max(1, Math.ceil(matches.length / pageSize))
@@ -187,14 +187,16 @@ export function renderCollections(main, volumes, { escape: e, icon, link, inspec
     el('.indexPages span').textContent = page + ' / ' + pages
     el('#indexNext').disabled = page === pages
     el('#indexPrev').disabled = page === 1
-    const url = new URL(routeURL('#collections'))
-    if (source) url.searchParams.set('source',source)
-    if (q) url.searchParams.set('q',q)
-    if (kind.value) url.searchParams.set('type',kind.value)
-    if (series.value) url.searchParams.set('series',series.value)
-    if (images.checked) url.searchParams.set('images','1')
-    if (page > 1) url.searchParams.set('page',page)
-    try { history.replaceState(history.state,'',url) } catch { /* Rapid typing can throttle history writes. */ }
+    if (sync && syncURL()) {
+      const url = new URL(routeURL('#collections'))
+      if (source) url.searchParams.set('source',source)
+      if (q) url.searchParams.set('q',q)
+      if (kind.value) url.searchParams.set('type',kind.value)
+      if (series.value) url.searchParams.set('series',series.value)
+      if (images.checked) url.searchParams.set('images','1')
+      if (page > 1) url.searchParams.set('page',page)
+      try { history.replaceState(history.state,'',url) } catch { /* Rapid typing can throttle history writes. */ }
+    }
   }
   for (const b of main.querySelectorAll('[data-collection]')) b.onclick = () => {
     choose(b.dataset.collection)
@@ -213,11 +215,11 @@ export function renderCollections(main, volumes, { escape: e, icon, link, inspec
     const heading = el('.peopleCount h2')
     heading.tabIndex = -1
     heading.focus({preventScroll:true})
-    heading.scrollIntoView()
+    heading.scrollIntoView({block:'start'})
   }
   el('#indexPrev').onclick = () => turn(-1)
   el('#indexNext').onclick = () => turn(1)
   choose(source,params.get('type'))
   if ([...series.options].some((o) => o.value === params.get('series'))) series.value = params.get('series')
-  update(Number(params.get('page')))
+  update(Number(params.get('page')), false)
 }

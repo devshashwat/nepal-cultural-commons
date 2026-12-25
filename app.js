@@ -3,6 +3,10 @@ import { gallery, objectNav } from './gallery.js?v=1'
 import { journey, historyDetail } from './journey.js?v=3'
 import { createDashboard } from './dashboard.js?v=4'
 import { archiveStories, discovery, renderReading, snippet } from './discovery.js?v=4'
+import { renderCommunities, directory, findGroups } from './communities.js?v=6'
+import { storyResources, mountProfile } from './community-story.js?v=2'
+import { getCollections, renderCollections } from './collections.js?v=2'
+import { renderAtlas } from './atlas.js?v=search1'
 import { citation, ris } from './citations.js'
 import { openTool, handleToolNavigation } from './dialogs.js?v=notes1'
 import { inspectImage } from './viewer.js?v=3'
@@ -20,11 +24,14 @@ import { getArchive, normalize, searchRecords, topics, chronology } from './cata
 
 const $ = (s) => document.querySelector(s)
 const $$ = (s) => Array.from(document.querySelectorAll(s))
-const main = $('#content'),
+const home = $('#content'),
   entry = $('#entry'),
+  detail = $('#detail'),
   filters = $('#filters'),
   player = $('#player'),
   query = $('#query')
+// Every chapter of the one-page archive renders into its own section body.
+const body = (key) => $('#sec-' + key + ' > .pageBody')
 const github = 'https://github.com/devshashwat/nepal-cultural-commons'
 const escape = (v) =>
   String(v ?? '').replace(
@@ -90,6 +97,8 @@ function bookmark(r) {
 function syncSaved() {
   $('#savedCount').textContent = saved.size || ''
   $('.savedDot').hidden = !saved.size
+  const tabBadge = $('.libraryTabs [data-tab="saved"] small')
+  if (tabBadge) tabBadge.textContent = saved.size
   $$('[data-save]').forEach((b) => {
     const on = saved.has(b.dataset.save)
     b.setAttribute('aria-pressed', on)
@@ -180,7 +189,7 @@ function heading(title, text) {
   return `<div class="heading"><h1>${title}</h1><p>${text}</p></div>`
 }
 function sounds() {
-  main.innerHTML =
+  body('sounds').innerHTML =
     heading(
       'Sound Library',
       'Five music recordings and two spoken place names. Select a title to explore its cultural context.',
@@ -355,17 +364,16 @@ function profileReadings(r) {
     <p>Compare the passages below. Each citation opens the scan without changing your saved place.</p>
     ${r.readings.map((n) => readingNote(n, r)).join('')}</section>`
 }
-function communityReadings() {
+function communityReadings(path = '#readings') {
   const communities = archive.records
     .filter((r) => r.category === 'community' && r.readings)
     .sort((a, b) => a.title.localeCompare(b.title, 'en'))
   const group =
-    communities.find((r) => readingPath(r) === currentRoute()) || record('community-rai')
+    communities.find((r) => readingPath(r) === path) || record('community-rai')
   const citations = archive.readings.flatMap((n) => n.citations)
   const editions = new Set(citations.map((c) => c.book))
   const pages = new Set(citations.map((c) => c.book + '/' + c.scan))
-  document.title = group.title + ' · Community readings · Nepal Archive'
-  main.innerHTML = `<div class="readingIntro">
+  body('readings').innerHTML = `<div class="readingIntro">
     <small>From the reading room</small>
     <h1>Community readings</h1>
     <p>Choose a community, compare two accounts and open the pages they come from.</p>
@@ -420,7 +428,7 @@ function homepage() {
   ]
     .map(record)
     .filter(Boolean)
-  main.innerHTML = `<section id="explorer" hidden aria-label="Explore the data"></section><section id="welcome">
+  home.innerHTML = `<section id="explorer" hidden aria-label="Explore the data"></section><section id="welcome">
  <div class="shelfTitle"><h2>Explore collections</h2><a href="#all">View all entries ${icon('arrow-right', 18)}</a></div>
  <div class="portals">${tiles}</div>
  <a class="storiesPromo" href="#stories"><span>${icon('book-open-text',26)} Archive stories</span> <span>63 stories about fieldwork, family traditions and museum objects</span> ${icon('arrow-right',20)}</a>
@@ -524,8 +532,8 @@ function controls(back) {
         .filter(([id]) => page !== 'culture' || id === 'all' || isCulture({ category: id }))
         .map(([id, [label, symbol]]) => [id, label, symbol])
   if (!chips.some(([id]) => id === current)) current = 'all'
-  const host = explore ? $('#hits') : main
-  host.innerHTML = `<div class="titlebar"><div><${explore ? 'h2' : 'h1'} id="resultTitle" tabindex="-1">${title}</${explore ? 'h2' : 'h1'}> <span id="count" aria-live="polite"></span></div>
+  const host = explore ? $('#hits') : body('library')
+  host.innerHTML = `<div class="titlebar"><div><h2 id="libraryTitle" tabindex="-1">${title}</h2> <span id="count" aria-live="polite"></span></div>
  <div class="actions"><button id="filter" aria-label="Filters" aria-haspopup="dialog">${icon('filters', 18)} <span>Filters</span></button>
  ${page === 'history' ? '' : `<div class="layout"><button data-view="tiles" title="Grid view" aria-label="Grid view">${icon('tiles', 18)}</button><button data-view="list" title="List view" aria-label="List view">${icon('list', 20)}</button></div>`}
  </div></div>
@@ -578,18 +586,13 @@ function resetLimit() {
 function clearFilters() {
   options = defaults()
   current = 'all'
-  query.value = ''
-  if (page === 'explore') {
-    homeSearch()
-    return
-  }
   if ($('#categories')) $('#categories').scrollLeft = 0
   if ($('#local')) $('#local').value = ''
   if ($('#onsite')) $('#onsite').checked = false
   resetLimit()
 }
 function homeSearch() {
-  if (page !== 'explore' || !$('#welcome')) return
+  if (!$('#welcome') || !dashboard) return
   const show = !!query.value.trim()
   if (!player.paused) stop()
   $('#welcome').hidden = show
@@ -674,14 +677,15 @@ function showResults() {
   suggestions.pending = update
   if (raw && ['all', 'explore', 'culture'].includes(page) && ['all', 'community'].includes(current)) {
     const term = raw
-    import('./communities.js?v=6').then(async ({ directory, findGroups }) => {
-      const data = await directory(archive)
-      if (!suggestions.isConnected || suggestions.pending !== update) return
-      const matches = findGroups(data.groups, term)
-      if (!matches.length) return
-      suggestions.innerHTML = `<div class="historyMatches"><a href="#communities">Community histories</a>
+    directory(archive)
+      .then((data) => {
+        if (!suggestions.isConnected || suggestions.pending !== update) return
+        const matches = findGroups(data.groups, term)
+        if (!matches.length) return
+        suggestions.innerHTML = `<div class="historyMatches"><a href="#communities">Community histories</a>
         ${matches.slice(0, 4).map((g) => `<a href="#communities/${g.id}">${escape(g.title)} ${icon('arrow-up-right', 14)}</a>`).join('')}</div>`
-    }).catch(() => {}) // Keep catalogue search available offline.
+      })
+      .catch(() => {}) // Keep catalogue search available offline.
   }
   const empty = page === 'saved' && !saved.size
   const timeline = page === 'history'
@@ -935,7 +939,7 @@ function showEntry(r) {
 }
 
 function about() {
-  main.innerHTML =
+  body('about').innerHTML =
     heading(
       'About Nepal Archive',
       'An independent, open-source collection about the people and cultural life of Nepal.',
@@ -969,6 +973,8 @@ function about() {
       localStorage.removeItem('nepal.archive.saved')
       saved.clear()
       syncSaved()
+      if (page === 'saved') showResults()
+      if (page === 'books') refreshShelf(db())
       toast('Bookmarks and reading progress cleared')
     } catch {
       toast('Browser storage is unavailable')
@@ -990,7 +996,7 @@ function about() {
   }
 }
 function sources() {
-  main.innerHTML =
+  body('sources').innerHTML =
     heading(
       'Source directory',
       'Collections, publications and research tools for exploring Nepal. Each provider sets its own access and reuse terms.',
@@ -998,104 +1004,648 @@ function sources() {
     `<a href="#collections" class="readingMore">Search all four linked collections ${icon('arrow-right',16)}</a><div class="directory">${archive.sources.map((s) => `<article><h3><a href="#record/source-${escape(s.id)}">${escape(s.name)} ${icon('arrow-right',16)}</a></h3><p>${escape(s.coverage)}</p><small>${escape(s.license)}</small><p>${link('Visit source',s.url)}</p></article>`).join('')}</div>`
 }
 
-function saveBrowse() {
-  if (
-    !page ||
-    entry.open ||
-    history.state?.tool ||
-    (currentRoute().slice(1).split('/')[0] || 'explore') !== page
-  )
-    return
-  const browse = {
-    page,
-    current,
-    view,
-    limit,
-    options,
-    search: ($('#local') || query).value,
-    onsite: !!$('#onsite')?.checked,
-    topics: $('#categories')?.scrollLeft || 0,
-    shelf: $('.shelf')?.scrollLeft || 0,
-    live: page === 'explore' ? dashboard?.state() : undefined,
-    y: window.scrollY,
-  }
-  try {
-    history.replaceState({ ...history.state, browse }, '')
-  } catch (error) {
-    // Browsers can throttle history writes while someone is typing quickly.
-    if (error.name !== 'SecurityError') throw error
-  }
+// Unified one-page chapter registry, lazy mounting, scroll-spy, and overlay routing.
+const CHAPTERS = [
+  ['explore', '01', 'Discover', '#explore'],
+  ['library', '02', 'Library', '#books'],
+  ['artifacts', '03', 'Museum Exhibit', '#artifacts'],
+  ['history', '04', 'Visual History', '#history'],
+  ['communities', '05', 'Communities', '#communities'],
+  ['atlas', '06', 'Cultural Map', '#atlas'],
+  ['stories', '07', 'Archive Stories', '#stories'],
+  ['readings', '08', 'Community Readings', '#readings'],
+  ['sounds', '09', 'Sound Library', '#sounds'],
+  ['collections', '10', 'Linked Collections', '#collections'],
+  ['sources', '11', 'Sources', '#sources'],
+  ['about', '12', 'About', '#about'],
+]
+const LIBRARY_TABS = [
+  ['books', '#books', 'Books'],
+  ['artifacts', '#artifacts/index', 'Artifacts'],
+  ['history', '#history/index', 'Timeline'],
+  ['culture', '#culture', 'Living culture'],
+  ['research', '#research', 'Research'],
+  ['all', '#all', 'All entries'],
+  ['saved', '#saved', 'Saved'],
+]
+const mounted = new Set(['explore'])
+const mounting = new Map()
+const shelfStates = new Map()
+let activeChapter = 'explore',
+  activeReadingPath = '#readings',
+  activeCollectionsQuery = '',
+  recentHistoryMode = false,
+  detailFocusFrom = null,
+  detailRootDepth = 0,
+  entryRootDepth = 0,
+  programmaticScrollUntil = 0,
+  chapterObserver,
+  booted = false
+
+function headerHeight() {
+  return parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-height')) || 0
 }
-function restoreBrowse() {
-  const state = history.state?.browse
-  if (state?.page !== page) return null
-  const text = (value) => (typeof value === 'string' ? value : '')
-  const position = (value) => (Number.isFinite(value) ? Math.max(0, value) : 0)
-  const { sort, format, region, extra, host } = state.options || {}
-  return {
-    current: text(state.current),
-    view: ['list', 'tiles'].includes(state.view) ? state.view : null,
-    limit:
-      Number.isSafeInteger(state.limit) && state.limit > 0
-        ? Math.min(state.limit, archive.records.length)
-        : 12,
-    options: {
-      sort: Object.hasOwn(sorts, text(sort)) ? sort : 'featured',
-      format: Object.hasOwn(formats, text(format)) ? format : 'any',
-      region: text(region),
-      extra: text(extra),
-      host: page === 'books' && Object.hasOwn(hosts, text(host)) ? text(host) : '',
-    },
-    search: text(state.search),
-    onsite: state.onsite === true,
-    topics: position(state.topics),
-    shelf: position(state.shelf),
-    live: state.live,
-    y: position(state.y),
-  }
-}
-function pageTitle() {
-  if (page === 'readings') return 'Community readings · Nepal Archive'
-  const title =
-    libraryNames[page]?.[1] ||
-    { collections: 'Linked collections', communities: 'Communities of Nepal', atlas: 'Cultural map', sounds: 'Sound library', about: 'About', sources: 'Source directory' }[
-      page
-    ]
-  return title
-    ? title + ' · Nepal Archive'
-    : 'Nepal Archive · Books, artifacts and history of Nepal'
+function tabCount(tab) {
+  if (tab === 'saved') return saved.size
+  if (tab === 'all') return archive.records.length
+  if (tab === 'research') return archive.records.filter((r) => r.doi).length
+  if (tab === 'culture') return archive.records.filter(isCulture).length
+  const cat = libraryNames[tab]?.[0]
+  return archive.records.filter((r) => r.category === cat).length
 }
 function basePage(r) {
-  if (!r) return 'explore'
+  if (!r) return 'books'
   if (isCulture(r)) return 'culture'
   if (r.doi) return 'research'
   return { book: 'books', artifact: 'artifacts', history: 'history' }[r.category] || 'all'
 }
-let turning
-function movePage(returning) {
-  const routeBefore = currentRoute()
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
-  turning?.skipTransition()
-  if (!document.startViewTransition || calm || document.querySelector('dialog[open]') ||
-      routeBefore.startsWith('#entry/') || history.state?.tool || routeBefore.slice(1)===previousPath) {
-    return route()
-  }
-  document.documentElement.classList.toggle('pageReturn',returning)
-  const transition=document.startViewTransition(async()=>{
-    if(currentRoute()!==routeBefore)return
-    await route()
-    const hero=main.querySelector('.csHeroPhoto,.exImage img')
-    if(hero && !hero.complete)await Promise.race([hero.decode().catch(()=>{}),new Promise(r=>setTimeout(r,175))])
-  })
-  turning=transition
-  // A second gesture can intentionally supersede the pending snapshot.
-  transition.ready.catch(()=>{})
-  transition.finished.catch(error=>console.error(error)).finally(()=>{ if(transition===turning)turning=null })
+function chapterTitle(ch = activeChapter) {
+  if (ch === 'explore') return 'Nepal Archive · Books, artifacts and history of Nepal'
+  if (ch === 'library') return (libraryNames[page]?.[1] || 'Library') + ' · Nepal Archive'
+  if (ch === 'readings') return 'Community readings · Nepal Archive'
+  const label = {
+    artifacts: 'Museum exhibit',
+    history: 'History of Nepal',
+    communities: 'Communities of Nepal',
+    atlas: 'Cultural map',
+    stories: 'Archive stories',
+    sounds: 'Sound library',
+    collections: 'Linked collections',
+    sources: 'Source directory',
+    about: 'About',
+  }[ch]
+  return label ? label + ' · Nepal Archive' : 'Nepal Archive · Books, artifacts and history of Nepal'
 }
-async function route() {
+function chapterHash(ch = activeChapter) {
+  if (ch === 'explore') return '#explore'
+  if (ch === 'library') {
+    if (page === 'artifacts') return '#artifacts/index'
+    if (page === 'history') return recentHistoryMode ? '#history/recent' : '#history/index'
+    return '#' + page
+  }
+  if (ch === 'readings') return activeReadingPath || '#readings'
+  if (ch === 'collections') return '#collections' + (activeCollectionsQuery ? '?' + activeCollectionsQuery : '')
+  return '#' + ch
+}
+function navHashForChapter(ch = activeChapter) {
+  if (ch === 'library') return '#' + page
+  return '#' + ch
+}
+function saveShelfState() {
+  if (!page || !mounted.has('library') || !$('#results')) return
+  shelfStates.set(page, {
+    current,
+    view,
+    limit,
+    options: { ...options },
+    search: $('#local')?.value || '',
+    onsite: !!$('#onsite')?.checked,
+    topics: $('#categories')?.scrollLeft || 0,
+    recent: recentHistoryMode,
+  })
+}
+function saveBrowse() {
+  saveShelfState()
+}
+function setLibraryShelf(nextTab, opts = {}) {
+  const tab = Object.hasOwn(libraryNames, nextTab) ? nextTab : 'books'
+  const wantRecent = tab === 'history' && !!opts.recent
+  if (
+    mounted.has('library') &&
+    page === tab &&
+    $('#results') &&
+    (tab !== 'history' || recentHistoryMode === wantRecent) &&
+    !opts.force
+  ) {
+    syncLibraryTabs()
+    return
+  }
+  saveShelfState()
+  page = tab
+  const prior = opts.recent !== undefined && tab === 'history' ? null : shelfStates.get(tab)
+  recentHistoryMode = wantRecent
+  current = wantRecent ? '2025 onward' : prior?.current || 'all'
+  options = wantRecent ? { ...defaults(), sort: 'year' } : prior?.options ? { ...prior.options } : defaults()
+  view = prior?.view || (tab === 'research' ? 'list' : 'tiles')
+  limit = prior?.limit || 12
+  const host = body('library')
+  host.className = 'pageBody wrap ' + tab
+  controls(prior)
+  if (tab === 'history') {
+    host.insertAdjacentHTML(
+      'afterbegin',
+      `<div class="indexTools"><a href="#history" class="returnJourney">${icon('arrow-left', 17)} Visual history</a>
+       <a href="#history/index">All ${db().length} events</a><a href="#history/recent">Recent events ${icon('arrow-right', 15)}</a></div>`,
+    )
+    const hint = host.querySelector('.hint')
+    if (hint)
+      hint.textContent =
+        'Selected events from the sixth century BCE through 24 December 2026. Dates given as ranges are placed by approximate year.'
+  }
+  if (prior?.topics && $('#categories')) $('#categories').scrollLeft = prior.topics
+  syncLibraryTabs()
+}
+function syncLibraryTabs() {
+  $$('.libraryTabs a[data-tab]').forEach((a) => {
+    const on = a.dataset.tab === page
+    if (on) a.setAttribute('aria-current', 'page')
+    else a.removeAttribute('aria-current')
+  })
+}
+function setupOnePage() {
+  page = 'books'
+  $('#chapterRail').innerHTML = CHAPTERS.map(
+    ([key, no, label, href]) =>
+      `<a href="${href}" data-section="${key}"><span>${no}</span><b>${escape(label)}</b></a>`,
+  ).join('')
+  $('#chapters').innerHTML = CHAPTERS.slice(1)
+    .map(
+      ([key, no, label]) =>
+        `<section class="chapter pending" id="sec-${key}" data-section="${key}" tabindex="-1" aria-labelledby="sec-${key}-label">
+          <div class="chapterMark wrap"><span class="chapterNo">${no}</span><h2 class="chapterLabel" id="sec-${key}-label">${escape(label)}</h2><span class="chapterRule"></span></div>
+          ${
+            key === 'library'
+              ? `<nav class="libraryTabs" aria-label="Library shelves">${LIBRARY_TABS.map(
+                  ([tab, href, name]) =>
+                    `<a href="${href}" data-tab="${tab}">${escape(name)} <small>${tabCount(tab)}</small></a>`,
+                ).join('')}</nav>`
+              : ''
+          }
+          <div class="pageBody${key === 'history' ? ' journey' : ' wrap ' + (key === 'library' ? 'books' : key)}"></div>
+        </section>`,
+    )
+    .join('')
+  detail.innerHTML = `<div class="detailBar">
+    <button type="button" class="detailBack" id="detailBack"></button>
+    <span class="detailCrumb" id="detailCrumb"></span>
+    <button type="button" class="close" data-close-detail aria-label="Close">${icon('x', 22)}</button>
+  </div>
+  <div class="pageBody wrap" id="detailBody"></div>`
+  homepage()
+  dashboard = createDashboard(archive, {
+    icon,
+    escape,
+    link,
+    syncPlayer,
+    minutes,
+    bookmark,
+    syncSaved,
+    saveBrowse,
+  })
+  dashboard.attach($('#hits'), query.value, null)
+  $('#welcome').hidden = !!query.value.trim()
+  $('#hits').hidden = !query.value.trim()
+  chapterObserver = new IntersectionObserver(
+    (entries) => {
+      for (const item of entries) {
+        if (!item.isIntersecting) continue
+        chapterObserver.unobserve(item.target)
+        ensureChapter(item.target.dataset.section)
+      }
+    },
+    { rootMargin: '600px 0px 600px 0px' },
+  )
+  $$('#chapters > .chapter.pending').forEach((sec) => chapterObserver.observe(sec))
+  new ResizeObserver(() => realignAnchor()).observe($('#chapters'))
+}
+
+const CHAPTER_ORDER = new Map(CHAPTERS.map(([key], i) => [key, i]))
+let anchorLockChapter = null,
+  anchorLockUntil = 0
+function realignAnchor() {
+  if (!anchorLockChapter || anchorLockChapter === 'explore' || performance.now() >= anchorLockUntil)
+    return
+  const targetSec = $('#sec-' + anchorLockChapter)
+  if (!targetSec) return
+  const desiredViewTop = headerHeight() + 8
+  const delta = targetSec.getBoundingClientRect().top - desiredViewTop
+  if (Math.abs(delta) > 3) {
+    programmaticScrollUntil = performance.now() + 120
+    window.scrollTo({ top: Math.max(0, window.scrollY + delta), behavior: 'instant' })
+  }
+}
+for (const ev of ['wheel', 'touchstart', 'pointerdown'])
+  window.addEventListener(
+    ev,
+    () => {
+      anchorLockUntil = 0
+    },
+    { passive: true },
+  )
+
+async function mountChapter(key, opts = {}) {
+  const sec = $('#sec-' + key)
+  const el = body(key)
+  if (!sec || !el) return
+  try {
+    if (key === 'library') {
+      setLibraryShelf(opts.tab || page || 'books', { ...opts, force: true })
+    } else if (key === 'artifacts') {
+      const items = archive.records.filter((r) => r.category === 'artifact')
+      el.innerHTML = `<div class="exhibitLinks"><a class="readingMore" href="#artifacts/index">Browse &amp; filter all ${items.length} museum objects in the Library ${icon('arrow-right', 16)}</a> <a class="readingMore" href="#collections?source=heritage">Browse the Nepal Heritage Catalogue selection ${icon('arrow-right', 16)}</a></div>`
+      gallery(el, items, { escape, icon, inspectImage })
+    } else if (key === 'history') {
+      const events = archive.records.filter((r) => r.category === 'history')
+      journeyCleanup?.()
+      journeyCleanup = journey(el, events, { escape, icon, inspectImage, record })
+    } else if (key === 'communities') {
+      el.innerHTML = '<p class="loading" role="status">Opening community histories…</p>'
+      const data = await directory(archive)
+      const ui = { escape, icon, inspectImage, credit, routeURL, toast, link }
+      renderCommunities(el, undefined, data, ui)
+      enhanceDirectory(el, data, ui)
+    } else if (key === 'atlas') {
+      el.innerHTML = '<p class="loading">Loading the map…</p>'
+      atlasCleanup?.()
+      atlasCleanup = renderAtlas(el, archive.records)
+    } else if (key === 'stories') {
+      el.innerHTML = '<p class="loading" role="status">Opening archive stories…</p>'
+      const data = await discovery(archive)
+      renderReading(el, 'stories', data, { escape, icon, link, inspectImage })
+    } else if (key === 'readings') {
+      activeReadingPath = opts.readingPath || activeReadingPath || '#readings'
+      communityReadings(activeReadingPath)
+    } else if (key === 'sounds') {
+      sounds()
+    } else if (key === 'collections') {
+      el.innerHTML = '<p class="loading" role="status">Opening linked collections…</p>'
+      const volumes = await getCollections()
+      if (opts.collectionsParams !== undefined && opts.collectionsParams !== null)
+        activeCollectionsQuery = opts.collectionsParams.toString()
+      renderCollections(
+        el,
+        volumes,
+        { escape, icon, link, inspectImage, routeURL },
+        {
+          params: opts.collectionsParams || new URLSearchParams(activeCollectionsQuery),
+          syncURL: () => activeChapter === 'collections' && !entry.open && !detail.open,
+        },
+      )
+    } else if (key === 'sources') {
+      sources()
+    } else if (key === 'about') {
+      about()
+    }
+    mounted.add(key)
+    sec.classList.remove('pending')
+    chapterObserver?.unobserve(sec)
+    syncSaved()
+    if (
+      anchorLockChapter &&
+      anchorLockChapter !== 'explore' &&
+      performance.now() < anchorLockUntil &&
+      CHAPTER_ORDER.get(key) < CHAPTER_ORDER.get(anchorLockChapter)
+    ) {
+      const targetSec = $('#sec-' + anchorLockChapter)
+      if (targetSec) {
+        const pinnedTop = Math.max(
+          0,
+          targetSec.getBoundingClientRect().top + window.scrollY - headerHeight() - 2,
+        )
+        programmaticScrollUntil = performance.now() + 120
+        window.scrollTo({ top: pinnedTop, behavior: 'instant' })
+      }
+    }
+  } catch (error) {
+    console.error(error)
+    sec.classList.remove('pending')
+    el.innerHTML = `<div class="empty"><h2>Unable to load this section</h2><button type="button" data-retry="${escape(key)}">Try again</button></div>`
+  }
+}
+
+async function ensureChapter(key, opts = {}) {
+  if (!key || key === 'explore') return
+  if (mounted.has(key)) {
+    if (key === 'library' && opts.tab) setLibraryShelf(opts.tab, opts)
+    else if (key === 'readings' && opts.readingPath && opts.readingPath !== activeReadingPath) {
+      activeReadingPath = opts.readingPath
+      communityReadings(activeReadingPath)
+      syncSaved()
+    } else if (key === 'collections' && opts.collectionsParams) {
+      const nextQuery = opts.collectionsParams.toString()
+      if (nextQuery !== activeCollectionsQuery) {
+        activeCollectionsQuery = nextQuery
+        const volumes = await getCollections()
+        renderCollections(
+          body('collections'),
+          volumes,
+          { escape, icon, link, inspectImage, routeURL },
+          {
+            params: opts.collectionsParams,
+            syncURL: () => activeChapter === 'collections' && !entry.open && !detail.open,
+          },
+        )
+      }
+    }
+    return
+  }
+  if (mounting.has(key)) {
+    await mounting.get(key)
+    return ensureChapter(key, opts)
+  }
+  const job = mountChapter(key, opts).finally(() => mounting.delete(key))
+  mounting.set(key, job)
+  return job
+}
+
+function parseRoute(rawHash = currentRoute()) {
+  const raw = rawHash.startsWith('#') ? rawHash.slice(1) : rawHash
+  const qIndex = raw.indexOf('?')
+  const pathPart = qIndex >= 0 ? raw.slice(0, qIndex) : raw
+  const queryPart = qIndex >= 0 ? raw.slice(qIndex + 1) : ''
+  if (pathPart === 'entry' || pathPart.startsWith('entry/')) {
+    const item = record(pathPart.slice(6))
+    if (!item) return { kind: 'section', chapter: 'explore', invalidEntry: true }
+    const baseChapter =
+      item.category === 'book'
+        ? 'library'
+        : item.category === 'artifact'
+          ? 'artifacts'
+          : item.category === 'history'
+            ? 'history'
+            : 'library'
+    return { kind: 'entry', item, baseChapter, tab: basePage(item) }
+  }
+  if (pathPart.startsWith('communities/') && pathPart.length > 12) {
+    return {
+      kind: 'detail',
+      detailKind: 'community',
+      id: pathPart.slice(12),
+      path: pathPart,
+      baseChapter: 'communities',
+    }
+  }
+  if (/^(stories|record|study)\/.+/.test(pathPart)) {
+    return {
+      kind: 'detail',
+      detailKind: 'reading',
+      path: pathPart,
+      baseChapter: pathPart.startsWith('record/source-') ? 'sources' : 'stories',
+    }
+  }
+  if (pathPart === 'books') return { kind: 'section', chapter: 'library', tab: 'books' }
+  if (pathPart === 'artifacts/index') return { kind: 'section', chapter: 'library', tab: 'artifacts' }
+  if (pathPart === 'history/index')
+    return { kind: 'section', chapter: 'library', tab: 'history', recent: false }
+  if (pathPart === 'history/recent')
+    return { kind: 'section', chapter: 'library', tab: 'history', recent: true }
+  if (['culture', 'research', 'all', 'saved'].includes(pathPart))
+    return { kind: 'section', chapter: 'library', tab: pathPart }
+  if (pathPart === 'readings' || pathPart.startsWith('readings/'))
+    return { kind: 'section', chapter: 'readings', readingPath: '#' + pathPart }
+  if (pathPart === 'collections') {
+    const fromLocation =
+      !queryPart && location.pathname.endsWith('/collections/') && location.search
+        ? location.search.slice(1)
+        : queryPart
+    return {
+      kind: 'section',
+      chapter: 'collections',
+      collectionsParams: fromLocation ? new URLSearchParams(fromLocation) : null,
+    }
+  }
+  if (
+    [
+      'explore',
+      'library',
+      'artifacts',
+      'history',
+      'communities',
+      'atlas',
+      'stories',
+      'sounds',
+      'sources',
+      'about',
+    ].includes(pathPart)
+  ) {
+    return { kind: 'section', chapter: pathPart, tab: pathPart === 'library' ? page || 'books' : undefined }
+  }
+  return { kind: 'section', chapter: 'explore' }
+}
+
+function updateActiveNav(ch = activeChapter) {
+  activeChapter = ch
+  const target = navHashForChapter(ch)
+  $$('header a, .dock a').forEach((a) => {
+    if (a.getAttribute('href') === target) a.setAttribute('aria-current', 'true')
+    else a.removeAttribute('aria-current')
+  })
+  $$('#chapterRail a[data-section]').forEach((a) => {
+    if (a.dataset.section === ch) a.setAttribute('aria-current', 'true')
+    else a.removeAttribute('aria-current')
+  })
+  if (!entry.open && !detail.open) document.title = chapterTitle(ch)
+}
+
+function scrollToChapter(ch, { instant = false, focus = false } = {}) {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
+  let top = 0
+  if (ch !== 'explore') {
+    const sec = $('#sec-' + ch)
+    if (sec) top = Math.max(0, sec.getBoundingClientRect().top + window.scrollY - headerHeight() - 8)
+  }
+  const fromIdx = CHAPTER_ORDER.get(activeChapter) ?? 0
+  const toIdx = CHAPTER_ORDER.get(ch) ?? 0
+  const [lo, hi] = fromIdx < toIdx ? [fromIdx, toIdx] : [toIdx, fromIdx]
+  let crossesPending = false
+  for (let i = Math.max(1, lo); i < hi; i++) {
+    if (!mounted.has(CHAPTERS[i][0])) crossesPending = true
+  }
+  const far = Math.abs(window.scrollY - top) > window.innerHeight * 2.2
+  const useInstant = instant || calm || far || crossesPending
+  const behavior = useInstant ? 'instant' : 'smooth'
+  programmaticScrollUntil = performance.now() + (behavior === 'smooth' ? 850 : 120)
+  anchorLockChapter = useInstant ? ch : null
+  anchorLockUntil = useInstant ? performance.now() + 1400 : 0
+  updateActiveNav(ch)
+  window.scrollTo({ top, behavior })
+  if (focus && ch !== 'explore') $('#sec-' + ch)?.focus({ preventScroll: true })
+}
+
+let spyFrame = 0,
+  urlSyncTimer = 0
+function measureScrollSpy() {
+  spyFrame = 0
+  const hdr = headerHeight()
+  const heroRect = $('#discovery').getBoundingClientRect()
+  const onHome = heroRect.bottom > hdr + 36
+  document.body.classList.toggle('onHome', onHome)
+  if ($('#cycle')) $('#cycle').hidden = !onHome
+  if (performance.now() < programmaticScrollUntil || entry.open || detail.open) return
+  const probe = hdr + Math.min(220, window.innerHeight * 0.28)
+  let found = 'explore'
+  if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 10) {
+    found = CHAPTERS.at(-1)[0]
+  } else {
+    for (const [key] of CHAPTERS.slice(1)) {
+      const sec = $('#sec-' + key)
+      if (sec && sec.getBoundingClientRect().top <= probe) found = key
+    }
+  }
+  if (found !== activeChapter) updateActiveNav(found)
+  clearTimeout(urlSyncTimer)
+  urlSyncTimer = setTimeout(() => {
+    if (entry.open || detail.open || $('dialog[open]') || performance.now() < programmaticScrollUntil)
+      return
+    const desired = routeURL(chapterHash(activeChapter))
+    if (location.href !== desired) {
+      try {
+        history.replaceState({ ...history.state, depth: 0 }, '', desired)
+      } catch {
+        // Ignore browser history throttling during rapid scroll.
+      }
+    }
+  }, 220)
+}
+function onWindowScroll() {
+  if (!spyFrame) spyFrame = requestAnimationFrame(measureScrollSpy)
+}
+
+async function showDetail(parsed) {
+  const detailBody = $('#detailBody')
+  const crumb = $('#detailCrumb')
+  const backBtn = $('#detailBack')
+  const depth = Number.isSafeInteger(history.state?.depth) ? history.state.depth : 0
+  if (!detail.open) {
+    detailFocusFrom = document.activeElement
+    detailRootDepth = depth
+    detail.showModal()
+  }
+  const stepsInDetail = detailRootDepth > 0 && depth >= detailRootDepth ? depth - detailRootDepth + 1 : 1
+  profileCleanup?.()
+  profileCleanup = null
+  detail.dataset.detailPath = parsed.path
+  detail.dataset.baseChapter = parsed.baseChapter
+  detailBody.className = 'pageBody wrap ' + (parsed.detailKind === 'community' ? 'communities' : 'stories')
+  detailBody.innerHTML = '<p class="loading" role="status">Opening the archive…</p>'
+  backBtn.innerHTML =
+    icon('arrow-left', 18) +
+    ' ' +
+    (stepsInDetail > 1
+      ? 'Back'
+      : parsed.detailKind === 'community'
+        ? 'Communities'
+        : parsed.baseChapter === 'sources'
+          ? 'Sources'
+          : 'Stories')
+  backBtn.onclick = () => (stepsInDetail > 1 ? history.back() : closeDetail())
+  crumb.textContent =
+    parsed.detailKind === 'community'
+      ? parsed.id === 'research'
+        ? 'Contemporary research'
+        : 'Community history'
+      : parsed.path.startsWith('study/')
+        ? 'Research note'
+        : parsed.path.startsWith('record/')
+          ? 'Linked record'
+          : 'Archive story'
+  detail.scrollTop = 0
+  detail.querySelector('[data-close-detail]')?.focus({ preventScroll: true })
+  try {
+    if (parsed.detailKind === 'community') {
+      const data = await directory(archive)
+      if (detail.dataset.detailPath !== parsed.path) return
+      const ui = { escape, icon, inspectImage, credit, routeURL, toast, link, scrollRoot: detail }
+      const group = data.byId.get(parsed.id)
+      const material = group && (await storyResources().catch(() => null))
+      if (detail.dataset.detailPath !== parsed.path) return
+      renderCommunities(detailBody, parsed.id, data, ui)
+      if (material) profileCleanup = mountProfile(detailBody, group, data, material, ui)
+      const research = detailBody.querySelector('.profileStudies')
+      if (research) {
+        archiveStories()
+          .then((all) => {
+            if (!research.isConnected) return
+            const matches = all.filter((s) => s.groups?.includes(parsed.id))
+            if (matches.length)
+              research.insertAdjacentHTML(
+                'beforeend',
+                `<section><h2>Archive stories</h2>${matches
+                  .map(
+                    (s) =>
+                      `<p><a href="#stories/${escape(s.id)}">${escape(s.title)} ${icon('arrow-right', 16)}</a></p>`,
+                  )
+                  .join('')}</section>`,
+              )
+          })
+          .catch(() => {})
+      }
+    } else {
+      const data = await discovery(archive)
+      if (detail.dataset.detailPath !== parsed.path) return
+      renderReading(detailBody, parsed.path, data, { escape, icon, link, inspectImage })
+    }
+    const title = detailBody.querySelector('h1')?.textContent?.trim()
+    if (title) {
+      crumb.textContent = title
+      if (!entry.open) document.title = title + ' · Nepal Archive'
+    }
+    syncSaved()
+  } catch (error) {
+    console.error(error)
+    if (detail.dataset.detailPath === parsed.path) {
+      detailBody.innerHTML =
+        '<div class="empty"><h2>Unable to open this record</h2><button type="button" data-close-detail>Return to archive</button></div>'
+    }
+  }
+}
+
+function closeDetailOverlayDOM() {
+  if (!detail.open) return
+  profileCleanup?.()
+  profileCleanup = null
+  detail.removeAttribute('data-detail-path')
+  detail.close()
+  detailRootDepth = 0
+  detailFocusFrom?.focus?.({ preventScroll: true })
+  detailFocusFrom = null
+}
+
+function closeEntryOverlayDOM() {
+  if (!entry.open) return
+  entry.close()
+  entryRootDepth = 0
+  if (!detail.open) focusFrom?.focus?.({ preventScroll: true })
+}
+
+function closeDetail() {
+  const depth = Number.isSafeInteger(history.state?.depth) ? history.state.depth : 0
+  if (detailRootDepth > 0 && depth >= detailRootDepth) {
+    history.go(-(depth - detailRootDepth + 1))
+  } else {
+    const baseCh = detail.dataset.baseChapter || 'communities'
+    closeDetailOverlayDOM()
+    history.pushState({ depth: 0 }, '', routeURL(chapterHash(baseCh)))
+    route({ scroll: false })
+  }
+}
+
+function closeEntry() {
+  const depth = Number.isSafeInteger(history.state?.depth) ? history.state.depth : 0
+  if (entryRootDepth > 0 && depth >= entryRootDepth) {
+    history.go(-(depth - entryRootDepth + 1))
+  } else if (modalDepth > 0) {
+    history.go(-modalDepth)
+  } else {
+    const item = record(entry.dataset.entryId)
+    const fallbackHash = detail.open
+      ? '#' + detail.dataset.detailPath
+      : item?.category === 'book'
+        ? '#books'
+        : chapterHash(activeChapter)
+    closeEntryOverlayDOM()
+    history.pushState({ depth: detail.open ? depth : 0 }, '', routeURL(fallbackHash))
+    route({ scroll: false })
+  }
+}
+
+async function route(navOpts = {}) {
+  const rawHash =
+    location.hash.startsWith('#collections?') ? location.hash : currentRoute()
   if (
     handleToolNavigation() &&
-    (!entry.open || currentRoute() === '#entry/' + entry.dataset.entryId)
+    (!entry.open || rawHash === '#entry/' + entry.dataset.entryId) &&
+    (!detail.open || entry.open || rawHash === '#' + detail.dataset.detailPath)
   ) {
     saveBrowse()
     return
@@ -1104,14 +1654,8 @@ async function route() {
   menu(false)
   if (location.hash === '#collections' || location.hash.startsWith('#collections?'))
     history.replaceState(history.state, '', routeURL(location.hash))
-  const path = currentRoute().slice(1)
-  const entryPath = path === 'entry' || path.startsWith('entry/')
-  const item = entryPath ? record(path.slice(6)) : undefined
-  const target = entryPath && !item ? 'explore'
-    : ['history/index','history/recent'].includes(path) ? 'history'
-    : /^(stories|record|study)\//.test(path) ? 'stories'
-    : path.startsWith('communities/') ? 'communities'
-    : path.startsWith('readings/') ? 'readings' : path
+  const parsed = parseRoute(rawHash)
+  const item = parsed.kind === 'entry' ? parsed.item : undefined
   const scanParam = new URLSearchParams(location.search).get('scan')
   const scan =
     !location.hash &&
@@ -1120,167 +1664,73 @@ async function route() {
     Number(scanParam) <= item.scan.pages
       ? Number(scanParam)
       : null
-  if (scan && page && history.state?.citationFrom) {
+  if (scan && booted && history.state?.citationFrom) {
     readVolume(item, icon, scan)
     return
   }
   if (item && scanParam !== null && !history.state?.citationFrom)
     history.replaceState(history.state, '', shareURL(item))
-  if (location.hash && (target === 'books' || item?.category === 'book')) {
+  if (location.hash && (parsed.tab === 'books' || item?.category === 'book'))
     history.replaceState(history.state, '', routeURL(location.hash))
-  } else if (entryPath && !item) {
-    history.replaceState(null, '', routeURL('#explore'))
-  }
-  const depth = history.state?.depth
-  modalDepth =
-    item && Number.isSafeInteger(depth) && depth > 0 && depth < history.length ? depth : 0
-  if (item && page) {
-    stop()
+  else if (parsed.invalidEntry)
+    history.replaceState({ depth: 0 }, '', routeURL('#explore'))
+
+  const depth = Number.isSafeInteger(history.state?.depth) ? history.state.depth : 0
+
+  if (parsed.kind === 'entry') {
+    if (!booted) {
+      await ensureChapter(parsed.baseChapter, { tab: parsed.tab })
+      if (parsed.baseChapter !== 'explore')
+        scrollToChapter(parsed.baseChapter, { instant: true })
+    }
+    if (!entry.open) entryRootDepth = depth
+    modalDepth =
+      entryRootDepth > 0 && depth >= entryRootDepth
+        ? depth - entryRootDepth + 1
+        : depth > 0
+          ? depth
+          : 0
     showEntry(item)
     if (scan) readVolume(item, icon, scan)
     return
   }
-  if (entry.open) {
-    stop()
-    entry.close()
-    focusFrom?.focus?.({ preventScroll: true })
-    document.title = main.querySelector('.csHero h1,.longRead h1')?.textContent ? main.querySelector('h1').textContent + ' · Nepal Archive' : pageTitle()
-    if (previousPath === path && page === (target || 'explore')) {
-      syncTime()
+
+  if (entry.open) closeEntryOverlayDOM()
+
+  if (parsed.kind === 'detail') {
+    if (!booted) {
+      await ensureChapter(parsed.baseChapter)
+      scrollToChapter(parsed.baseChapter, { instant: true })
+    }
+    if (detail.open && detail.dataset.detailPath === parsed.path) {
+      const title = $('#detailBody h1')?.textContent?.trim()
+      if (title) document.title = title + ' · Nepal Archive'
       return
     }
+    await showDetail(parsed)
+    return
   }
-  previousPath = item ? undefined : path
-  profileCleanup?.()
-  profileCleanup = null
-  journeyCleanup?.()
-  journeyCleanup = null
-  atlasCleanup?.()
-  atlasCleanup = null
-  page = item
-    ? basePage(item)
-    : [...Object.keys(libraryNames), 'atlas', 'sounds', 'about', 'sources', 'readings', 'communities', 'collections', 'stories'].includes(
-          target,
-        )
-      ? target
-      : 'explore'
-  const back = restoreBrowse()
-  current = back?.current || 'all'
-  options = back?.options || defaults()
-  view = back?.view || (page === 'research' ? 'list' : 'tiles')
-  limit = back?.limit || 12
-  query.value = page === 'explore' ? back?.search || '' : ''
-  document.title = pageTitle()
-  if (page !== 'explore') dashboard?.suspend()
-  $('#discovery').hidden = page !== 'explore'
-  $('#cycle').hidden = page !== 'explore'
-  document.body.classList.toggle('onHome',page === 'explore')
-  main.className = 'wrap ' + page
-  $$('header a,.dock a').forEach((a) => {
-    if (a.hash === '#' + page) a.setAttribute('aria-current', 'page')
-    else a.removeAttribute('aria-current')
-  })
-  stop()
-  window.scrollTo(0, 0)
-  if (page === 'explore') {
-    homepage()
-    dashboard ||= createDashboard(archive, { icon, escape, link, syncPlayer, minutes, bookmark, syncSaved, saveBrowse })
-    dashboard.attach($('#hits'), query.value, back)
-    if (back?.shelf) $('.shelf').scrollLeft = back.shelf
-    $('#welcome').hidden = !!query.value.trim()
-    $('#hits').hidden = !query.value.trim()
-  } else if (page === 'history' && !['history/index','history/recent'].includes(path)) {
-    journeyCleanup = journey(main,db(),{escape,icon,inspectImage,record})
-  } else if (page === 'stories') {
-    main.innerHTML = '<p class="loading" role="status">Opening the archive…</p>'
-    try {
-      const data = await discovery(archive)
-      if (currentRoute().slice(1) !== path) return
-      renderReading(main,path,data,{ escape, icon, link, inspectImage })
-      document.title = main.querySelector('h1').textContent + ' · Nepal Archive'
-    } catch (error) {
-      console.error(error)
-      if (page === 'stories') main.innerHTML = '<div class="empty"><h1>Unable to open this record</h1><a href="#explore">Search the archive</a></div>'
-    }
-  } else if (page === 'collections') {
-    main.innerHTML = '<p class="loading" role="status">Opening linked collections…</p>'
-    try {
-      const { getCollections, renderCollections } = await import('./collections.js?v=2')
-      const volumes = await getCollections()
-      if (page !== 'collections') return
-      renderCollections(main, volumes, { escape, icon, link, inspectImage, routeURL })
-    } catch (error) {
-      console.error(error)
-      if (page === 'collections')
-        main.innerHTML = '<div class="empty"><h2>Linked collections could not load</h2><a href="collections/">Try again</a></div>'
-    }
-  } else if (page === 'communities') {
-    main.innerHTML = '<p class="loading" role="status">Opening community histories…</p>'
-    try {
-      const { renderCommunities, directory } = await import('./communities.js?v=6')
-      const data = await directory(archive)
-      if (currentRoute().slice(1) !== path) return
-      const id = path.split('/')[1]
-      const ui = { escape, icon, inspectImage, credit, routeURL, toast, link }
-      const group = data.byId.get(id)
-      const stories = group && await import('./community-story.js?v=2')
-      const material = group && await stories.storyResources().catch(()=>null)
-      if (currentRoute().slice(1) !== path) return
-      renderCommunities(main, id, data, ui)
-      if (!id) enhanceDirectory(main,data,ui)
-      if (material) profileCleanup = stories.mountProfile(main, group, data, material, ui)
-      const research = main.querySelector('.profileStudies')
-      if (research) archiveStories().then((all) => {
-        if (!research.isConnected) return
-        const stories = all.filter((s) => s.groups?.includes(id))
-        if (stories.length) research.insertAdjacentHTML('beforeend',
-          `<section><h2>Archive stories</h2>${stories.map((s) => `<p><a href="#stories/${escape(s.id)}">${escape(s.title)} ${icon('arrow-right',16)}</a></p>`).join('')}</section>`)
-      }).catch(() => {}) // Profiles are also readable with just the core collection.
 
-      document.title = main.querySelector('h1').textContent + ' · Nepal Archive'
-    } catch (error) {
-      console.error(error)
-      if (page === 'communities')
-        main.innerHTML = '<div class="empty"><h2>Community histories could not load</h2><a href="communities/">Try again</a></div>'
-    }
-  } else if (page === 'atlas') {
-    main.innerHTML = '<p class="loading">Loading the map…</p>'
-    const { renderAtlas } = await import('./atlas.js?v=search1')
-    if (page === 'atlas') atlasCleanup = renderAtlas(main, archive.records)
-    else return
-  } else if (page === 'sounds') sounds()
-  else if (page === 'about') about()
-  else if (page === 'sources') sources()
-  else if (page === 'readings') communityReadings()
-  else {
-    if (path === 'history/recent' && !back) {
-      current='2025 onward'
-      options.sort='year'
-    }
-    controls(back)
-    if (page === 'artifacts') gallery(main,db(),{escape,icon,inspectImage})
-    if (page === 'history') {
-      main.insertAdjacentHTML('afterbegin',`<div class="indexTools"><a href="#history" class="returnJourney">${icon('arrow-left',17)} Visual history</a>
-       <a href="#history/index">All ${db().length} events</a><a href="#history/recent">Recent events ${icon('arrow-right',15)}</a></div>`)
-      const hint=main.querySelector('.hint')
-      hint.textContent='Selected events from the sixth century BCE through 24 December 2026. Dates given as ranges are placed by approximate year.'
-    }
+  if (detail.open) closeDetailOverlayDOM()
+
+  const targetChapter = parsed.chapter || 'explore'
+  const wasMounted = targetChapter === 'explore' || mounted.has(targetChapter)
+  const stayInPlace =
+    navOpts.scroll === false ||
+    (booted &&
+      targetChapter === 'readings' &&
+      activeChapter === 'readings' &&
+      parsed.readingPath)
+  await ensureChapter(targetChapter, parsed)
+  updateActiveNav(targetChapter)
+  if (!stayInPlace) {
+    scrollToChapter(targetChapter, {
+      instant: !booted || !wasMounted || !!navOpts.instant,
+      focus: !!navOpts.focus,
+    })
   }
-  if (back) {
-    if ($('#categories')) $('#categories').scrollLeft = back.topics
-    window.scrollTo(0, back.y)
-  }
-  if (item) showEntry(item)
-  if (scan) readVolume(item, icon, scan)
 }
 
-function closeEntry() {
-  if (modalDepth) history.go(-modalDepth)
-  else {
-    history.replaceState(null, '', routeURL('#' + page))
-    route()
-  }
-}
 function toggleLinks(open) {
   $('#links').hidden = !open
   $('#subnav').setAttribute('aria-expanded', open)
@@ -1303,19 +1753,25 @@ document.addEventListener('click', (e) => {
     $('#main').focus()
     return
   }
-  const destination = e.target.closest('a')?.getAttribute('href')
+  if (button?.hasAttribute('data-close-detail')) {
+    closeDetail()
+    return
+  }
+  if (button?.dataset.retry) {
+    const key = button.dataset.retry
+    mounted.delete(key)
+    ensureChapter(key)
+    return
+  }
+  const a = e.target.closest('a')
+  const destination = a?.getAttribute('href')
   if (destination?.startsWith('#') || button?.id === 'find') saveBrowse()
   if (button?.id === 'find') {
-    if (!page) {
-      query.focus()
-      return
-    }
-    if (page !== 'explore') {
-      history.pushState(null, '', routeURL('#explore'))
-      route()
-    }
-    window.scrollTo(0, 0)
-    query.focus()
+    if (detail.open) closeDetailOverlayDOM()
+    if (entry.open) closeEntryOverlayDOM()
+    history.pushState({ depth: 0 }, '', routeURL('#explore'))
+    scrollToChapter('explore')
+    query.focus({ preventScroll: true })
     return
   }
   if (button?.id === 'menu') {
@@ -1324,60 +1780,60 @@ document.addEventListener('click', (e) => {
     if (open && !e.detail) $('#nav a').focus()
     return
   }
-  const a = e.target.closest('a')
   if (a?.dataset.scan && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
     e.preventDefault()
     saveBrowse()
     readVolume(record(a.dataset.edition), icon, Number(a.dataset.scan))
     return
   }
-  if (
-    a &&
-    a.getAttribute('href')?.startsWith('#entry/') &&
-    !e.metaKey &&
-    !e.ctrlKey &&
-    !e.shiftKey
-  ) {
+  if (a && (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)) return
+  if (destination?.startsWith('#') && booted) {
+    // Allow internal anchors inside journey chapters or community profiles if not an app route.
+    if (destination.startsWith('#journey-chapter-')) return
     e.preventDefault()
-    history.pushState({ depth: modalDepth + 1 }, '', routeURL(a.hash))
-    route()
-    return
-  }
-  if (a && (e.metaKey || e.ctrlKey || e.shiftKey)) return
-  if (a && a.hash === '#explore' && page === 'explore' && !entry.open) {
-    e.preventDefault()
-    clearFilters()
-    window.scrollTo(0, 0)
-  }
-  if (a && a.getAttribute('href') === '#' + page && currentRoute() === '#' + page && !entry.open && !e.metaKey && !e.ctrlKey) {
-    e.preventDefault()
-    window.scrollTo(0, 0)
-    return
-  }
-  if (destination?.startsWith('#') && page) {
-    e.preventDefault()
-    history.pushState(null, '', routeURL(destination))
-    movePage(false)
+    const next = parseRoute(destination)
+    const curDepth = Number.isSafeInteger(history.state?.depth) ? history.state.depth : 0
+    if (next.kind === 'entry' || next.kind === 'detail') {
+      history.pushState({ depth: curDepth + 1 }, '', routeURL(destination))
+      route()
+      return
+    }
+    const inLibraryTabs = !!a.closest('.libraryTabs')
+    if (
+      next.chapter === 'explore' &&
+      activeChapter === 'explore' &&
+      !entry.open &&
+      !detail.open &&
+      window.scrollY < 40
+    ) {
+      if (query.value) {
+        query.value = ''
+        homeSearch()
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+      return
+    }
+    history.pushState({ depth: 0 }, '', routeURL(destination))
+    route({ scroll: !inLibraryTabs })
     return
   }
   if (!button) return
   const d = button.dataset
   if (d.remove) {
     const key = d.remove
-    const field = $('#local') || query
-    if (key === 'search') {
+    const field = $('#local')
+    if (key === 'search' && field) {
       field.value = ''
-      if (page === 'explore') homeSearch()
-      else resetLimit()
+      resetLimit()
       field.focus()
       return
     }
     if (key === 'topic') current = 'all'
-    else if (key === 'onsite') $('#onsite').checked = false
+    else if (key === 'onsite' && $('#onsite')) $('#onsite').checked = false
     else options[key] = defaults()[key]
     resetLimit()
     if (key === 'topic') revealTopic()
-    const focus = $('#applied button') || $('#filter') || query
+    const focus = $('#applied button') || $('#filter') || field || query
     focus.focus({ preventScroll: true })
   }
   if (d.category) {
@@ -1391,29 +1847,27 @@ document.addEventListener('click', (e) => {
   }
   if (d.passage && record(d.passage)?.text) {
     saveBrowse()
-    readVolume(record(d.passage),icon,undefined,[Number(d.section),Number(d.block)])
+    readVolume(record(d.passage), icon, undefined, [Number(d.section), Number(d.block)])
     return
   }
   if (d.read && record(d.read)?.reader) {
     saveBrowse()
-    history.pushState({ depth: 1 }, '', routeURL('#entry/' + d.read))
+    const curDepth = Number.isSafeInteger(history.state?.depth) ? history.state.depth : 0
+    history.pushState({ depth: curDepth + 1 }, '', routeURL('#entry/' + d.read))
     route()
-    $('#read').click()
+    $('#read')?.click()
     return
   }
   if (d.share) shareDialog(d.share, icon)
   if (d.save) toggleSave(d.save)
   if (d.play !== undefined) play(+d.play)
-  if ('reset' in d) {
-    clearFilters()
-    window.scrollTo(0, 0)
-  }
+  if ('reset' in d) clearFilters()
   if ('close' in d) entry.open ? closeEntry() : filters.close()
   if (button.id === 'load') {
     const prev = limit
     limit += 12
     showResults()
-    $$('.card .open')[prev]?.focus({ preventScroll: true })
+    body('library')?.querySelectorAll('.card .open')[prev]?.focus({ preventScroll: true })
   }
 })
 document.addEventListener('input', (e) => {
@@ -1423,6 +1877,10 @@ document.addEventListener('input', (e) => {
 entry.oncancel = (e) => {
   e.preventDefault()
   closeEntry()
+}
+detail.oncancel = (e) => {
+  e.preventDefault()
+  closeDetail()
 }
 for (const dialog of [entry, filters])
   dialog.addEventListener('click', (e) => {
@@ -1438,36 +1896,32 @@ document.addEventListener('keydown', (e) => {
     menu(false)
   }
   if (
-    page &&
+    booted &&
     e.key === '/' &&
     !e.metaKey &&
     !e.ctrlKey &&
     !$('dialog[open]') &&
-    e.target.tagName !== 'INPUT'
+    !['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)
   ) {
     e.preventDefault()
-    if ($('#indexSearch') || $('#studyQuery') || $('#essaySearch') || $('#peopleQuery')) ($('#indexSearch') || $('#studyQuery') || $('#essaySearch') || $('#peopleQuery')).focus()
-    else if ($('#local')) $('#local').focus()
-    else if (page === 'history') {
-      saveBrowse()
-      history.pushState(null, '', routeURL('#history/index'))
-      route()
-      $('#local')?.focus()
-    }
-    else {
-      if (page !== 'explore') {
-        saveBrowse()
-        history.pushState(null, '', routeURL('#explore'))
-        route()
-      }
-      query.focus()
+    const scopedInput =
+      activeChapter === 'library'
+        ? $('#local')
+        : activeChapter !== 'explore'
+          ? $('#sec-' + activeChapter + ' input[type="search"]')
+          : query
+    if (scopedInput) {
+      scopedInput.focus()
+    } else {
+      scrollToChapter('explore')
+      query.focus({ preventScroll: true })
     }
   }
 })
 $('#search').onsubmit = (e) => {
   e.preventDefault()
-  if (!query.value.trim() && current === 'all' && stateIsDefault()) {
-    history.pushState(null,'',routeURL('#all'))
+  if (!query.value.trim()) {
+    history.pushState({ depth: 0 }, '', routeURL('#all'))
     route()
     return
   }
@@ -1484,7 +1938,7 @@ query.onkeydown = (event) => {
 $('#erase').onclick = () => {
   query.value = ''
   homeSearch()
-  query.focus({preventScroll:true})
+  query.focus({ preventScroll: true })
 }
 $('#matchCount').onclick = () => {
   if (dashboard?.hasResults()) dashboard.reveal()
@@ -1494,7 +1948,7 @@ $('.quick').onclick = (e) => {
   if (!e.target.matches('button')) return
   query.value = e.target.textContent
   homeSearch()
-  query.focus({preventScroll:true})
+  query.focus({ preventScroll: true })
 }
 $$('[data-icon]').forEach(
   (el) => (el.outerHTML = icon(el.dataset.icon, el.dataset.icon === 'search' ? 22 : 20)),
@@ -1508,21 +1962,26 @@ $$('#nav > a').forEach((a, i) =>
 )
 window.addEventListener('pagehide', saveBrowse)
 getArchive()
-  .then((data) => {
+  .then(async (data) => {
     archive = data
-    if (query.value && currentRoute() === '#explore')
-      history.replaceState({ browse: { page: 'explore', search: query.value, y: 0 } }, '')
-    document.body.classList.remove('openingRoute')
     for (const item of data.records) recordsById.set(item.id, item)
     loadSaved()
     syncSaved()
     history.scrollRestoration = 'manual'
-    window.onpopstate = () => movePage(true)
-    return route()
+    if (!history.state || typeof history.state.depth !== 'number')
+      history.replaceState({ ...history.state, depth: 0 }, '')
+    setupOnePage()
+    await route({ instant: true })
+    booted = true
+    document.body.classList.remove('openingRoute')
+    measureScrollSpy()
+    window.addEventListener('scroll', onWindowScroll, { passive: true })
+    window.addEventListener('resize', onWindowScroll, { passive: true })
+    window.onpopstate = () => route()
   })
   .catch((error) => {
     document.body.classList.remove('openingRoute')
     console.error(error)
-    main.innerHTML =
+    home.innerHTML =
       '<div class="empty"><h2>Unable to open the collection</h2><a href="">Reload this page</a></div>'
   })

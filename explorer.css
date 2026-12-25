@@ -90,8 +90,8 @@
  #discovery.motionOn .sparkline path { animation:showText .42s ease-out }
  @keyframes showText { from {opacity:.4; transform:translateY(3px)} }
  @keyframes rise { from {transform:scaleY(.03)} }
- .onHome:has(.motionOn) .riseMark { transform-origin:bottom; animation:rise .62s ease-out }
- .onHome:has(.motionOn) :is(.doubleRow rect,.countGrid .fillLine) { transform-origin:left; animation:growMark .62s ease-out }
+ body:has(#discovery.motionOn) .riseMark { transform-origin:bottom; animation:rise .62s ease-out }
+ body:has(#discovery.motionOn) :is(.doubleRow rect,.countGrid .fillLine) { transform-origin:left; animation:growMark .62s ease-out }
 }
 @media(min-width:781px) and (max-width:1080px){
   .quick { gap:4px }

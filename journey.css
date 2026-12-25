@@ -1,5 +1,5 @@
 /* A native-scroll visual history. No scroll capture or fixed scene duration. */
-#content.journey { width:100%; max-width:none; padding:0; --rail:90px; --night:#29271f; color:var(--night) }
+:is(#content, .pageBody).journey { width:100%; max-width:none; padding:0; --rail:90px; --night:#29271f; color:var(--night) }
 .prologue {
   isolation:isolate; position:relative; overflow:hidden;
   background:linear-gradient(160deg,#fcf9f0,#f7edd5 72%,#decfae);
@@ -18,7 +18,7 @@
 .sunHalo:before,.sunHalo:after { content:''; border:1px solid #dba15370; border-radius:50%; position:absolute; inset:-14px }
 .sunHalo:after { inset:-36px; border-style:dashed; border-color:#dba15355 }
 .cranes { position:absolute; color:#674333; width:11vw; left:49%; top:14%; z-index:2 }
-.storyIntro { position:relative; margin:auto; width:min(87%,1430px); min-height:clamp(580px,calc(100svh - 79px - var(--rail)),960px);
+.storyIntro { position:relative; margin:auto; width:min(87%,1430px); min-height:clamp(580px,calc(100svh - var(--header-height) - var(--rail)),960px);
   display:grid; grid-template-columns:50% 50%; align-items:center; padding:24px 0 }
 .introCopy { padding-left:3%; padding-bottom:4%; z-index:1 }
 .storyKicker { display:flex; align-items:center; gap:10px; text-transform:uppercase; letter-spacing:.16em;
@@ -35,7 +35,7 @@
 .storyActions button.startStory svg { transform:rotate(90deg) }
 .storyActions .storyIndex { color:#493a2f }
 .storyActions .storyIndex:hover { color:var(--red) }
-.chapterBar { position:sticky; top:0; height:var(--rail); display:flex; align-items:center; gap:14px; padding:0 max(3.2vw, (100vw - 1530px)/2);
+.chapterBar { position:sticky; top:var(--header-height); height:var(--rail); display:flex; align-items:center; gap:14px; padding:0 max(3.2vw, (100vw - 1530px)/2);
   z-index:4; background:var(--paper); border-bottom:1px solid var(--line); box-shadow:0 4px 14px #47320a06 }
 .eraProgress { position:absolute; top:0; left:0; width:100%; height:3px; background:#b83c28; transform-origin:left; transform:scaleX(0) }
 .eraStops { flex:1; min-width:0; display:flex; gap:10px; align-items:center; justify-content:space-between; position:relative; overflow:auto; scrollbar-width:none; height:100% }
@@ -48,7 +48,7 @@
 .eraStops [aria-current] .pin,.eraStops button:hover .pin { color:white; background:var(--red); border-color:var(--red) }
 .allEvents { width:40px; height:40px; display:grid; place-items:center; border-radius:50%; background:#efeadd }
 .spreads { width:min(88%,1340px); display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.87fr); gap:8%; margin:auto; align-items:start }
-.artWindow { position:sticky; top:var(--rail); height:calc(100svh - var(--rail)); display:flex; flex-direction:column; justify-content:center }
+.artWindow { position:sticky; top:calc(var(--header-height) + var(--rail)); height:calc(100svh - var(--header-height) - var(--rail)); display:flex; flex-direction:column; justify-content:center }
 .illustration { position:relative; height:min(63svh,43vw,665px); overflow:hidden; isolation:isolate; border-radius:20px; background:#efeadc }
 .artStage,.documentary { position:absolute; inset:0; display:grid; place-items:center; width:100%; height:100%; overflow:hidden }
 .frameNumber, .documentary>span {
@@ -72,7 +72,7 @@
 .datedPage { display:grid; place-items:center; align-content:center; gap:15px; text-align:center }
 .datedPage strong { font:500 54px var(--serif) }
 .episode { min-height:calc(83svh - var(--rail)); padding:clamp(70px,14svh,150px) 0 clamp(45px,8svh,104px); position:relative; border-bottom:1px solid var(--line) }
-.episode :is(a,summary,button) { scroll-margin-top:calc(var(--rail) + 14px) }
+.episode :is(a,summary,button) { scroll-margin-top:calc(var(--header-height) + var(--rail) + 14px) }
 .episode p.imageContext { font-size:16px; border-left:2px solid #cdb999; padding-left:17px; color:#645543 }
 .imageContext a { font-weight:600; color:var(--red) }
 .episode:last-child { border:0; padding-bottom:15vh }
@@ -110,7 +110,7 @@
   .storyIntro { padding-block:21px }
   .artControls { margin-top:14px; min-height:76px }
   .illustration { height:min(58svh,44vw) }
-  .storyIntro { min-height:max(535px,calc(100svh - 79px - var(--rail))) }
+  .storyIntro { min-height:max(535px,calc(100svh - var(--header-height) - var(--rail))) }
 }
 @media(max-width:1230px) {
   .chapterBar { padding-inline:2.2% }
@@ -119,10 +119,10 @@
   .storyActions { font-size:15px; gap:18px }
   .storyActions .startStory { padding:15px 19px }
   .introCopy p { max-width:90% }
-  .artWindow { height:min(calc(100svh - var(--rail)),65vw) }
+  .artWindow { height:min(calc(100svh - var(--header-height) - var(--rail)),65vw) }
 }
 @media(max-width:1000px) {
-  #content.journey { --rail:76px }
+  :is(#content, .pageBody).journey { --rail:76px }
   .introCopy { padding-left:0 }
   .introCopy h1 { font-size:7.2vw }
   .storyIntro { width:90% }
@@ -135,11 +135,8 @@
   .eraStops { gap:25px }
 }
 
-@media(max-width:920px) {
-  body:has(.journey) header { position:relative }
-}
 @media(max-width:760px) {
-  #content.journey { --rail:65px }
+  :is(#content, .pageBody).journey { --rail:65px }
   .storyIntro { display:flex; flex-direction:column; padding:32px 0 19px; gap:18px; width:94%; min-height:auto }
   .introCopy { text-align:center; padding:0 }
   .storyKicker { font-size:11px; gap:8px }
@@ -176,17 +173,17 @@
   .episode p { font-size:16px }
   .withinEra a { font-size:14px }
   .withinEra a span { font-size:13px }
-  .episode :is(a,summary,button) { scroll-margin-top:calc(38svh + 90px) }
+  .episode :is(a,summary,button) { scroll-margin-top:calc(38svh + var(--header-height) + var(--rail) + 25px) }
 }
 @media(max-width:370px) {
   .storyActions { font-size:13px; gap:12px }
   .storyActions .startStory { padding:11px 12px }
 }
 @media(max-width:760px) and (max-height:500px){
-  #content.journey { --rail:52px }
+  :is(#content, .pageBody).journey { --rail:52px }
   .artWindow { height:160px; padding-block:4px }
   .artControls { margin-top:3px }
-  .episode :is(a,summary,button) { scroll-margin-top:220px }
+  .episode :is(a,summary,button) { scroll-margin-top:calc(var(--header-height) + 220px) }
   .pictureInfo { max-height:36px }
 }
 @media(prefers-reduced-motion:reduce) {

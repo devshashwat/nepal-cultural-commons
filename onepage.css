@@ -1,0 +1,717 @@
+/* One-page Nepal Archive · chapter rhythm, side rail, library tabs, and detail overlay. */
+
+@property --tab-fade-start {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+@property --tab-fade-end {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+:root {
+  scroll-padding-block: calc(var(--header-height) + 12px) calc(var(--dock-height) + 12px);
+}
+
+/* Sticky frosted header at all widths (short-landscape exception preserved below). */
+.skip {
+  z-index: 30;
+}
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: #fbf8f2eb;
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  -webkit-backdrop-filter: blur(12px) saturate(1.1);
+  backdrop-filter: blur(12px) saturate(1.1);
+  border-bottom: 1px solid #6f4e2524;
+  transition: box-shadow 0.25s ease, background-color 0.25s ease;
+}
+body:not(.onHome) header {
+  box-shadow: 0 6px 22px -12px #3a261029;
+}
+@media (max-height: 500px) and (max-width: 920px) {
+  :root {
+    --header-height: 0px;
+  }
+  header {
+    position: relative;
+    box-shadow: none;
+  }
+}
+
+/* Active indicators for header nav, More dropdown, and mobile dock. */
+#links a[aria-current='true'],
+#links a[aria-current='page'] {
+  color: var(--red);
+  background: #f5e8dc;
+}
+.dock {
+  z-index: 12;
+}
+.dock a[aria-current='true'],
+.dock a[aria-current='page'] {
+  color: var(--red);
+  font-weight: 700;
+}
+
+/* Deep-link reveal: keep #discovery in flow so scroll positions never shift. */
+.openingRoute #main,
+.openingRoute footer {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #main,
+  footer {
+    transition: opacity 0.28s ease-out;
+  }
+}
+
+/* Chapter 01 explore body spacing before the chapter stack. */
+#content.explore {
+  padding-bottom: clamp(44px, 6vw, 72px);
+}
+
+/* Chapter sections & alternating warm parchment cadence. */
+#chapters {
+  display: block;
+}
+.chapter {
+  --chapter-bg: var(--paper);
+  position: relative;
+  scroll-margin-top: calc(var(--header-height) + 8px);
+  padding-block: clamp(54px, 6.8vw, 92px) clamp(44px, 5.8vw, 76px);
+  border-top: 1px solid #6f4e2518;
+  background: var(--chapter-bg);
+}
+.chapter:focus:not(:focus-visible) {
+  outline: none;
+}
+#sec-library,
+#sec-communities,
+#sec-stories,
+#sec-sounds,
+#sec-sources {
+  --chapter-bg: #f6f1e7;
+}
+#sec-library .moment .date:after {
+  border-color: var(--chapter-bg);
+}
+#sec-communities .historyLine li:before {
+  box-shadow: 0 0 0 4px var(--chapter-bg);
+}
+#sec-communities .personList a:hover,
+#sec-communities .personList > p {
+  background: #ede6d8;
+}
+#sec-atlas .atlas-panel {
+  background: #fffdf8;
+}
+
+/* History journey runs full-bleed edge-to-edge on its warm sunlit prologue ground. */
+#sec-history {
+  --chapter-bg: #fcf9f0;
+  padding-block: 0;
+  border-top: 1px solid #b88f5430;
+}
+#sec-history .chapterMark {
+  padding-top: clamp(44px, 5.2vw, 72px);
+  padding-bottom: clamp(18px, 2.4vw, 30px);
+  margin-bottom: 0;
+}
+.chapter > .pageBody {
+  padding-top: clamp(16px, 2vw, 28px);
+  padding-bottom: 0;
+}
+#sec-library > .pageBody {
+  padding-top: clamp(24px, 2.8vw, 36px);
+}
+.chapter > .pageBody.atlas {
+  padding-top: 6px;
+  padding-bottom: 0;
+}
+.chapter > .pageBody.journey {
+  width: 100%;
+  max-width: none;
+  padding: 0;
+}
+
+/* Editorial chapter divider: tabular serif numeral + tracked label + hairline rule. */
+.chapterMark {
+  display: flex;
+  align-items: baseline;
+  gap: clamp(12px, 1.5vw, 22px);
+  margin-bottom: clamp(18px, 2.2vw, 28px);
+}
+.chapterNo {
+  flex: none;
+  font: 500 clamp(30px, 3vw, 46px)/1 var(--serif);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+  color: var(--red);
+}
+.chapterLabel {
+  flex: none;
+  margin: 0;
+  font: 680 12px/1.2 var(--sans);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.chapterRule {
+  flex: 1;
+  min-width: 24px;
+  height: 0;
+  border-top: 1px solid #8a735542;
+  align-self: center;
+  position: relative;
+  transform-origin: left;
+}
+.chapterRule::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: -3.5px;
+  width: 6px;
+  height: 6px;
+  background: var(--red);
+  opacity: 0.65;
+  transform: rotate(45deg);
+}
+
+/* Scroll-driven entrance reveal for chapter dividers (progressive enhancement). */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes chapterMarkReveal {
+      from {
+        opacity: 0.15;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+    @keyframes chapterRuleGrow {
+      from {
+        transform: scaleX(0.12);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+    .chapterMark {
+      animation: chapterMarkReveal auto ease-out both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 85%;
+    }
+    .chapterMark .chapterRule {
+      animation: chapterRuleGrow auto ease-out both;
+      animation-timeline: view();
+      animation-range: entry 10% entry 95%;
+    }
+  }
+}
+
+/* Pending chapters reserve vertical space with a calm parchment shimmer. */
+.chapter.pending .pageBody {
+  min-height: min(90vh, 900px);
+  border-radius: 14px;
+  margin-top: 8px;
+  background-color: #efe9dc;
+  background-image: linear-gradient(
+    110deg,
+    color-mix(in srgb, var(--line) 45%, var(--chapter-bg)) 25%,
+    color-mix(in srgb, #fffdf9 72%, var(--chapter-bg)) 45%,
+    color-mix(in srgb, var(--line) 45%, var(--chapter-bg)) 65%
+  );
+  background-size: 220% 100%;
+}
+#sec-history.pending .pageBody {
+  border-radius: 0;
+  margin-top: 0;
+}
+@keyframes chapterShimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .chapter.pending .pageBody {
+    animation: chapterShimmer 1.8s ease-in-out infinite;
+  }
+}
+
+/* Defer layout/paint for mounted off-screen chapters without sticky rails or maps. */
+.chapter:not(.pending, #sec-history, #sec-atlas, #sec-library) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto none auto 1200px;
+}
+
+/* Sticky library shelf tabs — full-bleed bar aligned with .wrap gutters. */
+nav.libraryTabs {
+  position: sticky;
+  top: var(--header-height);
+  z-index: 4;
+  height: auto;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 10px max(5.5%, (100% - 1320px) / 2);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 560;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  scroll-snap-type: inline proximity;
+  scroll-padding-inline: 2.5rem;
+  background: #f6f1e7eb;
+  background: color-mix(in srgb, var(--chapter-bg) 90%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid #8a735526;
+}
+nav.libraryTabs::-webkit-scrollbar {
+  display: none;
+}
+nav.libraryTabs a {
+  height: auto;
+  min-height: 38px;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid #d7cfc1;
+  background: #fffefa;
+  color: var(--ink);
+  font: 560 14px/1.2 var(--sans);
+  white-space: nowrap;
+  scroll-snap-align: start;
+  position: relative;
+  transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+}
+nav.libraryTabs a::after {
+  content: none;
+}
+nav.libraryTabs a:hover {
+  border-color: var(--red);
+  color: var(--red);
+}
+nav.libraryTabs a:focus-visible {
+  outline: 2px solid #287392;
+  outline-offset: 2px;
+}
+nav.libraryTabs a[aria-current='page'],
+nav.libraryTabs a[aria-current='true'] {
+  background: var(--red);
+  border-color: var(--red);
+  color: #fffaf1;
+}
+nav.libraryTabs a small {
+  font: 500 12px/1 var(--sans);
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+nav.libraryTabs a[aria-current='page'] small,
+nav.libraryTabs a[aria-current='true'] small {
+  color: #fffaf1e0;
+}
+@media (forced-colors: active) {
+  nav.libraryTabs a[aria-current='page'],
+  nav.libraryTabs a[aria-current='true'] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}
+@supports ((animation-timeline: scroll()) and (animation-range: 0px 10px)) {
+  @keyframes tabFadeStart {
+    to {
+      --tab-fade-start: 2rem;
+    }
+  }
+  @keyframes tabFadeEnd {
+    from {
+      --tab-fade-end: 2rem;
+    }
+  }
+  nav.libraryTabs {
+    mask:
+      linear-gradient(black, black) no-clip subtract,
+      linear-gradient(to right, black, transparent) 0 0 / var(--tab-fade-start) 100% no-repeat no-clip,
+      linear-gradient(to right, transparent, black) 100% 0 / var(--tab-fade-end) 100% no-repeat no-clip;
+    animation:
+      tabFadeStart linear both,
+      tabFadeEnd linear both;
+    animation-timeline: scroll(self inline);
+    animation-range: 0 2rem, calc(100% - 2rem) 100%;
+  }
+}
+@media (max-width: 1180px) {
+  nav.libraryTabs {
+    padding-inline: 4.5%;
+  }
+}
+@media (max-width: 760px) {
+  nav.libraryTabs {
+    padding-block: 8px;
+    gap: 6px;
+  }
+  nav.libraryTabs a {
+    min-height: 36px;
+    padding: 6px 12px;
+    font-size: 13px;
+  }
+  nav.libraryTabs a small {
+    font-size: 11.5px;
+  }
+}
+@media (max-width: 470px) {
+  nav.libraryTabs {
+    padding-inline: 5%;
+  }
+}
+@media (max-height: 500px) and (max-width: 920px) {
+  nav.libraryTabs {
+    position: relative;
+    top: 0;
+  }
+}
+
+/* Desktop side chapter rail (scroll-spy). Hidden on hero and below 1280px. */
+nav.chapterRail {
+  display: none;
+}
+@media (min-width: 1280px) {
+  nav.chapterRail {
+    position: fixed;
+    right: clamp(8px, 1vw, 20px);
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 8;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 3px;
+    font-size: 11px;
+    font-weight: 560;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+  }
+  body.onHome nav.chapterRail {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  nav.chapterRail a {
+    height: auto;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 2px;
+    border-radius: 999px;
+    color: var(--muted);
+    transition: color 0.18s ease;
+  }
+  nav.chapterRail a::after {
+    content: none;
+  }
+  nav.chapterRail a span {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 20px;
+    border-radius: 999px;
+    font: 600 10px/1 var(--sans);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.04em;
+    opacity: 0.62;
+    background: transparent;
+    transition: opacity 0.18s ease, color 0.18s ease, background-color 0.18s ease;
+  }
+  nav.chapterRail a b {
+    position: absolute;
+    right: calc(100% + 6px);
+    padding: 3px 9px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: #fbf8f2f0;
+    background: color-mix(in srgb, var(--paper) 94%, transparent);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 3px 12px #2b180b14;
+    font: 600 10.5px/1.2 var(--sans);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--ink);
+    pointer-events: none;
+    opacity: 0;
+    transform: translateX(4px);
+    transition: opacity 0.18s ease, transform 0.18s ease, color 0.18s ease;
+  }
+  nav.chapterRail a:hover span,
+  nav.chapterRail a:focus-visible span {
+    opacity: 1;
+    color: var(--red);
+    background: #f3e6da;
+  }
+  nav.chapterRail a:hover b,
+  nav.chapterRail a:focus-visible b {
+    opacity: 1;
+    transform: translateX(0);
+    color: var(--red);
+  }
+  nav.chapterRail a[aria-current='true'],
+  nav.chapterRail a[aria-current='page'] {
+    color: var(--red);
+  }
+  nav.chapterRail a[aria-current='true'] span,
+  nav.chapterRail a[aria-current='page'] span {
+    opacity: 1;
+    background: var(--red);
+    color: #fffaf1;
+  }
+  nav.chapterRail a[aria-current='true']:is(:hover, :focus-visible) b,
+  nav.chapterRail a[aria-current='page']:is(:hover, :focus-visible) b {
+    border-color: #952b2040;
+  }
+  nav.chapterRail a:focus-visible {
+    outline: 2px solid #287392;
+    outline-offset: 2px;
+  }
+}
+@media (min-width: 1280px) and (max-height: 680px) {
+  nav.chapterRail {
+    gap: 1px;
+  }
+  nav.chapterRail a span {
+    height: 18px;
+  }
+}
+
+/* Full-screen detail dialog for community profiles, stories, records, and studies. */
+#detail {
+  --detail-bar: 56px;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: var(--paper);
+  color: var(--ink);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scroll-padding-top: calc(var(--detail-bar) + 12px);
+}
+#detail::backdrop {
+  background: #1f1c18a8;
+  backdrop-filter: blur(4px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (transition-behavior: allow-discrete) {
+    #detail:not([open]) {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    #detail {
+      transition-property: opacity, transform, display, overlay;
+      transition-duration: 0.26s;
+      transition-timing-function: cubic-bezier(0.16, 0.76, 0.24, 1);
+      transition-behavior: allow-discrete;
+    }
+    #detail::backdrop {
+      opacity: 0;
+      transition-property: opacity, display, overlay;
+      transition-duration: 0.24s;
+      transition-behavior: allow-discrete;
+    }
+    #detail[open] {
+      opacity: 1;
+      transform: none;
+    }
+    #detail[open]::backdrop {
+      opacity: 1;
+    }
+    @starting-style {
+      #detail[open] {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+      #detail[open]::backdrop {
+        opacity: 0;
+      }
+    }
+  }
+}
+
+.detailBar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  height: var(--detail-bar);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding-inline: max(clamp(12px, 3vw, 28px), env(safe-area-inset-left))
+    max(clamp(12px, 3vw, 28px), env(safe-area-inset-right));
+  background: #fbf8f2eb;
+  background: color-mix(in srgb, var(--paper) 90%, transparent);
+  -webkit-backdrop-filter: blur(12px) saturate(1.1);
+  backdrop-filter: blur(12px) saturate(1.1);
+  border-bottom: 1px solid var(--line);
+}
+.detailBack {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  min-width: 44px;
+  padding: 0 10px 0 4px;
+  border-radius: 999px;
+  font: 600 14px/1 var(--sans);
+  color: var(--red);
+  white-space: nowrap;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+.detailBack:hover {
+  background: #f3e9dd;
+}
+.detailCrumb {
+  min-width: 0;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding-inline: 8px;
+  font: 560 15px/1.2 var(--sans);
+  color: var(--muted);
+}
+#detail .detailBar .close {
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  min-height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--ink);
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+#detail .detailBar .close:hover {
+  background: #f3e9dd;
+  color: var(--red);
+  border-color: var(--line);
+}
+
+#detail > .pageBody {
+  padding-top: clamp(22px, 3vw, 40px);
+  padding-bottom: clamp(44px, 6vw, 72px);
+}
+#detail > .pageBody.profileStory {
+  width: 100%;
+  max-width: none;
+  padding: 0 0 56px;
+}
+
+/* Offset community-story sticky rails inside #detail beneath .detailBar. */
+#detail .csHero {
+  min-height: clamp(500px, calc(100dvh - var(--detail-bar) - var(--railH)), 880px);
+}
+#detail .csRail {
+  top: var(--detail-bar);
+}
+#detail .csSticky {
+  top: calc(var(--detail-bar) + var(--railH));
+  height: calc(100dvh - var(--detail-bar) - var(--railH));
+}
+#detail .csPage a {
+  scroll-margin-top: calc(var(--detail-bar) + var(--railH) + 18px);
+}
+#detail .profileGrid h2 {
+  scroll-margin-top: calc(var(--detail-bar) + 24px);
+}
+
+/* Mobile adjustments. */
+@media (max-width: 760px) {
+  .chapter {
+    padding-block: clamp(36px, 8vw, 52px) clamp(32px, 7vw, 44px);
+  }
+  #sec-history {
+    padding-block: 0;
+  }
+  #sec-history .chapterMark {
+    padding-top: 32px;
+    padding-bottom: 14px;
+  }
+  .chapterMark {
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .chapterNo {
+    font-size: 28px;
+  }
+  .chapterLabel {
+    font-size: 11px;
+    letter-spacing: 0.16em;
+  }
+  #detail {
+    --detail-bar: 52px;
+  }
+  #detail .detailCrumb {
+    font-size: 14px;
+  }
+  #detail .csHero {
+    min-height: min(78svh, 720px);
+  }
+  #detail .csSticky {
+    height: clamp(236px, 38svh, 365px);
+  }
+  #detail .csPage a {
+    scroll-margin-top: calc(38svh + var(--detail-bar) + var(--railH) + 20px);
+  }
+}
+@media (max-height: 510px) and (max-width: 760px) {
+  #detail {
+    --detail-bar: 0px;
+  }
+  #detail .detailBar {
+    position: relative;
+    height: 46px;
+  }
+  #detail .csRail {
+    top: 0;
+  }
+  #detail .csSticky {
+    top: var(--railH);
+    height: calc(100svh - 58px);
+  }
+}

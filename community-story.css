@@ -1,5 +1,5 @@
 /* The profile remains a single document with native vertical scrolling. */
-#content.profileStory { width:100%; padding:0 0 52px; --bound:min(88%,1320px); --forest:#153e36; --railH:72px }
+:is(#content, .pageBody).profileStory { width:100%; padding:0 0 52px; --bound:min(88%,1320px); --forest:#153e36; --railH:72px }
 .csHero { position:relative; isolation:isolate; min-height:clamp(520px,calc(100svh - 151px),880px); display:flex; flex-direction:column;
   overflow:hidden; color:white; background:#253932; padding:26px 0 45px }
 .csHeroPhoto,.csHero:after { position:absolute; inset:0; width:100%; height:100%; z-index:-2; object-fit:cover; object-position:50% 40% }
@@ -106,9 +106,8 @@
  .csPanels { min-height:388px }
  .mapModes button,.zoneSelect select { padding:7px 10px; font-size:12px }
 }
-@media(max-width:920px) { body:has(.profileStory) header { position:relative } }
 @media(max-width:760px) {
- #content.profileStory { --railH:54px; --bound:90% }
+ :is(#content, .pageBody).profileStory { --railH:54px; --bound:90% }
  .csHero { min-height:min(82svh,756px); padding:16px 0 18px }
  .csHero:after { background:linear-gradient(#0515119c,transparent 21%,#08191494 44%,#091712ed 98%) }
  .csHero .peopleBack :is(a,button) { font-size:13px }

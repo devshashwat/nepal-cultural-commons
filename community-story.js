@@ -228,11 +228,18 @@ export function mountProfile(main,g,data,[map,counts],ui) {
   const all=[...pages,recordPage]
   const progress=get('.csRail i'),foot=get('.csFoot span')
   const mobile=matchMedia('(max-width:760px) and (min-height:511px)')
+  const scrollRoot=ui.scrollRoot||null
+  const scrollTarget=scrollRoot||window
+  const readScrollY=()=>scrollRoot?scrollRoot.scrollTop:scrollY
+  const readViewH=()=>scrollRoot?scrollRoot.clientHeight:innerHeight
+  const readRootTop=()=>scrollRoot?scrollRoot.getBoundingClientRect().top:0
+  const detailTop=()=>scrollRoot?(parseFloat(getComputedStyle(scrollRoot).getPropertyValue('--detail-bar'))||0):0
   let current=-2,tick=0
-  const height=()=>bar.offsetHeight+(mobile.matches?track.offsetHeight:0)
+  const height=()=>detailTop()+bar.offsetHeight+(mobile.matches?track.offsetHeight:0)
   function scrollToSection(el,within=false){
-    const off=within||pages.includes(el)?height():bar.offsetHeight+12
-    window.scrollTo({top:el?scrollY+el.getBoundingClientRect().top-off:0,behavior:reduce.matches?'instant':'smooth'})
+    const off=within||pages.includes(el)?height():detailTop()+bar.offsetHeight+12
+    const top=el?el.getBoundingClientRect().top-readRootTop()+readScrollY()-off:0
+    scrollTarget.scrollTo({top,behavior:reduce.matches?'instant':'smooth'})
     const title=within?el:el?.querySelector('h2')||get('h1')
     title.tabIndex=-1
     title.focus({preventScroll:true})
@@ -246,10 +253,11 @@ export function mountProfile(main,g,data,[map,counts],ui) {
   const rail=bar.querySelector('div')
   function measure(){
     tick=0
-    const rects=all.map(el=>el.getBoundingClientRect())
-    const mark=height()+.34*(innerHeight-height())
-    let n=rects.findLastIndex((r,i)=>r.top<=(i===4?bar.offsetHeight+90:mark))
-    if(n<0 && rects[0].top<innerHeight*.89)n=0
+    const rootTop=readRootTop(),viewH=readViewH(),sy=readScrollY()
+    const rects=all.map(el=>{const r=el.getBoundingClientRect();return {top:r.top-rootTop,height:r.height}})
+    const mark=height()+.34*(viewH-height())
+    let n=rects.findLastIndex((r,i)=>r.top<=(i===4?detailTop()+bar.offsetHeight+90:mark))
+    if(n<0 && rects[0].top<viewH*.89)n=0
     if(n!==current) {
       current=n
       const show=Math.max(0,Math.min(n,3))
@@ -262,20 +270,20 @@ export function mountProfile(main,g,data,[map,counts],ui) {
       if(rail.scrollWidth>rail.clientWidth)rail.scrollTo({left:b.offsetLeft+(b.offsetWidth-rail.clientWidth)/2,behavior:reduce.matches?'instant':'smooth'})
       foot.textContent=[g.title,dates.length+' dates · '+g.title,'Nepal · Migration and residence',now.year?'Research through '+now.year:'Contemporary studies'][show]
     }
-    if(!reduce.matches && scrollY<picture.clientHeight+180)picture.style.transform='translate3d(0,'+(scrollY*.125)+'px,0)'
+    if(!reduce.matches && sy<picture.clientHeight+180)picture.style.transform='translate3d(0,'+(sy*.125)+'px,0)'
     const f=n>=0?Math.max(0,Math.min(1,(mark-rects[n].top)/rects[n].height)):0
     progress.style.transform='scaleX('+Math.max(0,(n+f)/all.length)+')'
   }
   function update(){if(!tick)tick=requestAnimationFrame(measure)}
   const observer=new ResizeObserver(update)
   observer.observe(feature)
-  window.addEventListener('scroll',update,{passive:true})
+  scrollTarget.addEventListener('scroll',update,{passive:true})
   window.addEventListener('resize',update)
   measure()
   return ()=>{
     observer.disconnect()
     cancelAnimationFrame(tick)
-    window.removeEventListener('scroll',update)
+    scrollTarget.removeEventListener('scroll',update)
     window.removeEventListener('resize',update)
   }
 }

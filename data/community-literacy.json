@@ -1,0 +1,1148 @@
+{
+  "source": {
+    "label": "National Statistics Office · 2021 census, Table 34, literacy by caste and sex, national rows (XLSX)",
+    "url": "https://censusresults.nsonepal.gov.np/files/caste/Indv76_LiteracyStatusByCaste.xlsx"
+  },
+  "check": {
+    "label": "National Statistics Office · Caste and Ethnicity in Nepal, thematic series XXI, Annex II (XLSX)",
+    "url": "https://censusresults.nsonepal.gov.np/files/thematic/Excel%20Tables_Series%20XXI%20Caste%20and%20Ethnicity%20in%20Nepal.xlsx"
+  },
+  "counts": {
+    "Kshetri": {
+      "total": 4420306,
+      "readWrite": 3594226,
+      "female": 2314385,
+      "femaleReadWrite": 1717714,
+      "male": 2105921,
+      "maleReadWrite": 1876512
+    },
+    "Brahman - Hill": {
+      "total": 3079214,
+      "readWrite": 2667584,
+      "female": 1588082,
+      "femaleReadWrite": 1275771,
+      "male": 1491132,
+      "maleReadWrite": 1391813
+    },
+    "Magar": {
+      "total": 1860634,
+      "readWrite": 1505472,
+      "female": 991394,
+      "femaleReadWrite": 742944,
+      "male": 869240,
+      "maleReadWrite": 762528
+    },
+    "Tharu": {
+      "total": 1677852,
+      "readWrite": 1265748,
+      "female": 864869,
+      "femaleReadWrite": 593492,
+      "male": 812983,
+      "maleReadWrite": 672256
+    },
+    "Tamang": {
+      "total": 1511221,
+      "readWrite": 1115431,
+      "female": 777112,
+      "femaleReadWrite": 524653,
+      "male": 734109,
+      "maleReadWrite": 590778
+    },
+    "Bishwokarma": {
+      "total": 1326045,
+      "readWrite": 1011047,
+      "female": 711289,
+      "femaleReadWrite": 501811,
+      "male": 614756,
+      "maleReadWrite": 509236
+    },
+    "Musalman": {
+      "total": 1237238,
+      "readWrite": 762016,
+      "female": 633661,
+      "femaleReadWrite": 343071,
+      "male": 603577,
+      "maleReadWrite": 418945
+    },
+    "Newa: (Newar)": {
+      "total": 1267680,
+      "readWrite": 1077979,
+      "female": 650735,
+      "femaleReadWrite": 514397,
+      "male": 616945,
+      "maleReadWrite": 563582
+    },
+    "Yadav": {
+      "total": 1104962,
+      "readWrite": 741394,
+      "female": 538026,
+      "femaleReadWrite": 305752,
+      "male": 566936,
+      "maleReadWrite": 435642
+    },
+    "Rai": {
+      "total": 596040,
+      "readWrite": 492516,
+      "female": 310229,
+      "femaleReadWrite": 240467,
+      "male": 285811,
+      "maleReadWrite": 252049
+    },
+    "Pariyar": {
+      "total": 512565,
+      "readWrite": 389664,
+      "female": 275117,
+      "femaleReadWrite": 193524,
+      "male": 237448,
+      "maleReadWrite": 196140
+    },
+    "Gurung": {
+      "total": 511748,
+      "readWrite": 414388,
+      "female": 274125,
+      "femaleReadWrite": 205033,
+      "male": 237623,
+      "maleReadWrite": 209355
+    },
+    "Thakuri": {
+      "total": 454289,
+      "readWrite": 374513,
+      "female": 236911,
+      "femaleReadWrite": 178830,
+      "male": 217378,
+      "maleReadWrite": 195683
+    },
+    "Mijar": {
+      "total": 411993,
+      "readWrite": 304171,
+      "female": 221355,
+      "femaleReadWrite": 150156,
+      "male": 190638,
+      "maleReadWrite": 154015
+    },
+    "Teli": {
+      "total": 390024,
+      "readWrite": 287548,
+      "female": 188809,
+      "femaleReadWrite": 120917,
+      "male": 201215,
+      "maleReadWrite": 166631
+    },
+    "Yakthung/Limbu": {
+      "total": 384153,
+      "readWrite": 323606,
+      "female": 199999,
+      "femaleReadWrite": 158052,
+      "male": 184154,
+      "maleReadWrite": 165554
+    },
+    "Chamar/Harijan/Ram": {
+      "total": 348971,
+      "readWrite": 193776,
+      "female": 175134,
+      "femaleReadWrite": 82652,
+      "male": 173837,
+      "maleReadWrite": 111124
+    },
+    "Koiri/Kushwaha": {
+      "total": 321107,
+      "readWrite": 226994,
+      "female": 156363,
+      "femaleReadWrite": 96262,
+      "male": 164744,
+      "maleReadWrite": 130732
+    },
+    "Kurmi": {
+      "total": 249848,
+      "readWrite": 166174,
+      "female": 121325,
+      "femaleReadWrite": 68048,
+      "male": 128523,
+      "maleReadWrite": 98126
+    },
+    "Musahar": {
+      "total": 233026,
+      "readWrite": 83517,
+      "female": 118396,
+      "femaleReadWrite": 36181,
+      "male": 114630,
+      "maleReadWrite": 47336
+    },
+    "Dhanuk": {
+      "total": 226256,
+      "readWrite": 146155,
+      "female": 113728,
+      "femaleReadWrite": 62303,
+      "male": 112528,
+      "maleReadWrite": 83852
+    },
+    "Dusadh/Pasawan/Pasi": {
+      "total": 221080,
+      "readWrite": 118504,
+      "female": 110276,
+      "femaleReadWrite": 50306,
+      "male": 110804,
+      "maleReadWrite": 68198
+    },
+    "Brahman - Tarai": {
+      "total": 202260,
+      "readWrite": 175954,
+      "female": 97744,
+      "femaleReadWrite": 78781,
+      "male": 104516,
+      "maleReadWrite": 97173
+    },
+    "Mallaha": {
+      "total": 183117,
+      "readWrite": 102279,
+      "female": 90869,
+      "femaleReadWrite": 42227,
+      "male": 92248,
+      "maleReadWrite": 60052
+    },
+    "Sanyasi/Dasnami": {
+      "total": 183039,
+      "readWrite": 145736,
+      "female": 95823,
+      "femaleReadWrite": 69474,
+      "male": 87216,
+      "maleReadWrite": 76262
+    },
+    "Kewat": {
+      "total": 165011,
+      "readWrite": 108201,
+      "female": 83797,
+      "femaleReadWrite": 46998,
+      "male": 81214,
+      "maleReadWrite": 61203
+    },
+    "Kanu": {
+      "total": 137255,
+      "readWrite": 94951,
+      "female": 65469,
+      "femaleReadWrite": 38828,
+      "male": 71786,
+      "maleReadWrite": 56123
+    },
+    "Hajam/Thakur": {
+      "total": 123012,
+      "readWrite": 86966,
+      "female": 60247,
+      "femaleReadWrite": 36949,
+      "male": 62765,
+      "maleReadWrite": 50017
+    },
+    "Kalwar": {
+      "total": 123250,
+      "readWrite": 97982,
+      "female": 59002,
+      "femaleReadWrite": 42006,
+      "male": 64248,
+      "maleReadWrite": 55976
+    },
+    "Rajbansi": {
+      "total": 122945,
+      "readWrite": 93125,
+      "female": 63556,
+      "femaleReadWrite": 42926,
+      "male": 59389,
+      "maleReadWrite": 50199
+    },
+    "Sherpa": {
+      "total": 121521,
+      "readWrite": 93892,
+      "female": 61907,
+      "femaleReadWrite": 43564,
+      "male": 59614,
+      "maleReadWrite": 50328
+    },
+    "Kumal": {
+      "total": 118530,
+      "readWrite": 89541,
+      "female": 62047,
+      "femaleReadWrite": 43129,
+      "male": 56483,
+      "maleReadWrite": 46412
+    },
+    "Tatma/Tatwa": {
+      "total": 111225,
+      "readWrite": 64083,
+      "female": 55998,
+      "femaleReadWrite": 27238,
+      "male": 55227,
+      "maleReadWrite": 36845
+    },
+    "Khatwe": {
+      "total": 109551,
+      "readWrite": 58926,
+      "female": 56529,
+      "femaleReadWrite": 25108,
+      "male": 53022,
+      "maleReadWrite": 33818
+    },
+    "Gharti/Bhujel": {
+      "total": 111308,
+      "readWrite": 86539,
+      "female": 57709,
+      "femaleReadWrite": 41548,
+      "male": 53599,
+      "maleReadWrite": 44991
+    },
+    "Majhi": {
+      "total": 101749,
+      "readWrite": 65049,
+      "female": 51871,
+      "femaleReadWrite": 30288,
+      "male": 49878,
+      "maleReadWrite": 34761
+    },
+    "Nuniya": {
+      "total": 96152,
+      "readWrite": 55202,
+      "female": 47344,
+      "femaleReadWrite": 22984,
+      "male": 48808,
+      "maleReadWrite": 32218
+    },
+    "Sundi": {
+      "total": 97822,
+      "readWrite": 76392,
+      "female": 47772,
+      "femaleReadWrite": 33196,
+      "male": 50050,
+      "maleReadWrite": 43196
+    },
+    "Dhobi": {
+      "total": 89659,
+      "readWrite": 54807,
+      "female": 44375,
+      "femaleReadWrite": 23024,
+      "male": 45284,
+      "maleReadWrite": 31783
+    },
+    "Lohar": {
+      "total": 90187,
+      "readWrite": 63034,
+      "female": 44889,
+      "femaleReadWrite": 27406,
+      "male": 45298,
+      "maleReadWrite": 35628
+    },
+    "Bin": {
+      "total": 84500,
+      "readWrite": 39894,
+      "female": 42416,
+      "femaleReadWrite": 16557,
+      "male": 42084,
+      "maleReadWrite": 23337
+    },
+    "Kumhar": {
+      "total": 85245,
+      "readWrite": 55748,
+      "female": 41962,
+      "femaleReadWrite": 23415,
+      "male": 43283,
+      "maleReadWrite": 32333
+    },
+    "Sonar": {
+      "total": 84466,
+      "readWrite": 63806,
+      "female": 41561,
+      "femaleReadWrite": 28125,
+      "male": 42905,
+      "maleReadWrite": 35681
+    },
+    "Chepang/Praja": {
+      "total": 74417,
+      "readWrite": 51236,
+      "female": 36697,
+      "femaleReadWrite": 23701,
+      "male": 37720,
+      "maleReadWrite": 27535
+    },
+    "Ranatharu": {
+      "total": 77394,
+      "readWrite": 57201,
+      "female": 39502,
+      "femaleReadWrite": 26310,
+      "male": 37892,
+      "maleReadWrite": 30891
+    },
+    "Danuwar": {
+      "total": 75237,
+      "readWrite": 53475,
+      "female": 39576,
+      "femaleReadWrite": 25072,
+      "male": 35661,
+      "maleReadWrite": 28403
+    },
+    "Sunuwar": {
+      "total": 72905,
+      "readWrite": 58554,
+      "female": 37821,
+      "femaleReadWrite": 28307,
+      "male": 35084,
+      "maleReadWrite": 30247
+    },
+    "Haluwai": {
+      "total": 65202,
+      "readWrite": 49469,
+      "female": 32288,
+      "femaleReadWrite": 21952,
+      "male": 32914,
+      "maleReadWrite": 27517
+    },
+    "Baraee": {
+      "total": 61254,
+      "readWrite": 43545,
+      "female": 29786,
+      "femaleReadWrite": 18174,
+      "male": 31468,
+      "maleReadWrite": 25371
+    },
+    "Bantar/Sardar": {
+      "total": 55920,
+      "readWrite": 33850,
+      "female": 28681,
+      "femaleReadWrite": 15218,
+      "male": 27239,
+      "maleReadWrite": 18632
+    },
+    "Kahar": {
+      "total": 53684,
+      "readWrite": 35359,
+      "female": 26594,
+      "femaleReadWrite": 15019,
+      "male": 27090,
+      "maleReadWrite": 20340
+    },
+    "Santhal": {
+      "total": 51838,
+      "readWrite": 33685,
+      "female": 26719,
+      "femaleReadWrite": 15684,
+      "male": 25119,
+      "maleReadWrite": 18001
+    },
+    "Baniyan": {
+      "total": 48921,
+      "readWrite": 39595,
+      "female": 23524,
+      "femaleReadWrite": 17271,
+      "male": 25397,
+      "maleReadWrite": 22324
+    },
+    "Kathabaniyan": {
+      "total": 47771,
+      "readWrite": 37451,
+      "female": 23175,
+      "femaleReadWrite": 16154,
+      "male": 24596,
+      "maleReadWrite": 21297
+    },
+    "Badhaee/Badhee": {
+      "total": 47101,
+      "readWrite": 34033,
+      "female": 23529,
+      "femaleReadWrite": 14797,
+      "male": 23572,
+      "maleReadWrite": 19236
+    },
+    "Oraon/Kudukh": {
+      "total": 42456,
+      "readWrite": 27560,
+      "female": 22150,
+      "femaleReadWrite": 12978,
+      "male": 20306,
+      "maleReadWrite": 14582
+    },
+    "Rajput": {
+      "total": 43057,
+      "readWrite": 35577,
+      "female": 20558,
+      "femaleReadWrite": 15575,
+      "male": 22499,
+      "maleReadWrite": 20002
+    },
+    "Amat": {
+      "total": 41701,
+      "readWrite": 28393,
+      "female": 21072,
+      "femaleReadWrite": 12058,
+      "male": 20629,
+      "maleReadWrite": 16335
+    },
+    "Gangai": {
+      "total": 38030,
+      "readWrite": 28584,
+      "female": 19468,
+      "femaleReadWrite": 13019,
+      "male": 18562,
+      "maleReadWrite": 15565
+    },
+    "Lodh": {
+      "total": 35488,
+      "readWrite": 22557,
+      "female": 17567,
+      "femaleReadWrite": 9259,
+      "male": 17921,
+      "maleReadWrite": 13298
+    },
+    "Gaderi/Bhediyar": {
+      "total": 31780,
+      "readWrite": 20836,
+      "female": 15873,
+      "femaleReadWrite": 8912,
+      "male": 15907,
+      "maleReadWrite": 11924
+    },
+    "Ghale": {
+      "total": 33156,
+      "readWrite": 24732,
+      "female": 17119,
+      "femaleReadWrite": 11659,
+      "male": 16037,
+      "maleReadWrite": 13073
+    },
+    "Marwadi": {
+      "total": 32132,
+      "readWrite": 31225,
+      "female": 15365,
+      "femaleReadWrite": 14694,
+      "male": 16767,
+      "maleReadWrite": 16531
+    },
+    "Kayastha": {
+      "total": 31344,
+      "readWrite": 29347,
+      "female": 15212,
+      "femaleReadWrite": 13740,
+      "male": 16132,
+      "maleReadWrite": 15607
+    },
+    "Kulung": {
+      "total": 30881,
+      "readWrite": 24993,
+      "female": 15659,
+      "femaleReadWrite": 11866,
+      "male": 15222,
+      "maleReadWrite": 13127
+    },
+    "Thami": {
+      "total": 29641,
+      "readWrite": 21557,
+      "female": 15313,
+      "femaleReadWrite": 10310,
+      "male": 14328,
+      "maleReadWrite": 11247
+    },
+    "Bhumihar": {
+      "total": 30029,
+      "readWrite": 25961,
+      "female": 14539,
+      "femaleReadWrite": 11845,
+      "male": 15490,
+      "maleReadWrite": 14116
+    },
+    "Rajbhar": {
+      "total": 26356,
+      "readWrite": 17211,
+      "female": 13039,
+      "femaleReadWrite": 7282,
+      "male": 13317,
+      "maleReadWrite": 9929
+    },
+    "Rauniyar": {
+      "total": 25093,
+      "readWrite": 21247,
+      "female": 11908,
+      "femaleReadWrite": 9208,
+      "male": 13185,
+      "maleReadWrite": 12039
+    },
+    "Dhimal": {
+      "total": 23878,
+      "readWrite": 18356,
+      "female": 12646,
+      "femaleReadWrite": 8866,
+      "male": 11232,
+      "maleReadWrite": 9490
+    },
+    "Khawas": {
+      "total": 20942,
+      "readWrite": 15384,
+      "female": 10983,
+      "femaleReadWrite": 7248,
+      "male": 9959,
+      "maleReadWrite": 8136
+    },
+    "Tajpuriya": {
+      "total": 19277,
+      "readWrite": 14143,
+      "female": 10208,
+      "femaleReadWrite": 6648,
+      "male": 9069,
+      "maleReadWrite": 7495
+    },
+    "Kori": {
+      "total": 18425,
+      "readWrite": 10847,
+      "female": 8997,
+      "femaleReadWrite": 4462,
+      "male": 9428,
+      "maleReadWrite": 6385
+    },
+    "Dom": {
+      "total": 17168,
+      "readWrite": 6595,
+      "female": 8500,
+      "femaleReadWrite": 2675,
+      "male": 8668,
+      "maleReadWrite": 3920
+    },
+    "Mali": {
+      "total": 17574,
+      "readWrite": 11586,
+      "female": 8690,
+      "femaleReadWrite": 4894,
+      "male": 8884,
+      "maleReadWrite": 6692
+    },
+    "Darai": {
+      "total": 17308,
+      "readWrite": 13518,
+      "female": 8954,
+      "femaleReadWrite": 6472,
+      "male": 8354,
+      "maleReadWrite": 7046
+    },
+    "Yakkha": {
+      "total": 16255,
+      "readWrite": 13328,
+      "female": 8360,
+      "femaleReadWrite": 6325,
+      "male": 7895,
+      "maleReadWrite": 7003
+    },
+    "Bhote": {
+      "total": 14731,
+      "readWrite": 10057,
+      "female": 7297,
+      "femaleReadWrite": 4344,
+      "male": 7434,
+      "maleReadWrite": 5713
+    },
+    "Bantawa": {
+      "total": 14689,
+      "readWrite": 12335,
+      "female": 7625,
+      "femaleReadWrite": 5978,
+      "male": 7064,
+      "maleReadWrite": 6357
+    },
+    "Rajdhob": {
+      "total": 13971,
+      "readWrite": 10290,
+      "female": 6965,
+      "femaleReadWrite": 4325,
+      "male": 7006,
+      "maleReadWrite": 5965
+    },
+    "Dhunia": {
+      "total": 13074,
+      "readWrite": 7574,
+      "female": 6737,
+      "femaleReadWrite": 3313,
+      "male": 6337,
+      "maleReadWrite": 4261
+    },
+    "Pahari": {
+      "total": 13867,
+      "readWrite": 9963,
+      "female": 6906,
+      "femaleReadWrite": 4544,
+      "male": 6961,
+      "maleReadWrite": 5419
+    },
+    "Bangali": {
+      "total": 12669,
+      "readWrite": 9784,
+      "female": 6247,
+      "femaleReadWrite": 4376,
+      "male": 6422,
+      "maleReadWrite": 5408
+    },
+    "Gondh/Gond": {
+      "total": 11010,
+      "readWrite": 6944,
+      "female": 5250,
+      "femaleReadWrite": 2747,
+      "male": 5760,
+      "maleReadWrite": 4197
+    },
+    "Chamling": {
+      "total": 11348,
+      "readWrite": 9658,
+      "female": 5889,
+      "femaleReadWrite": 4719,
+      "male": 5459,
+      "maleReadWrite": 4939
+    },
+    "Chhantyal/Chhantel": {
+      "total": 11211,
+      "readWrite": 9139,
+      "female": 5893,
+      "femaleReadWrite": 4429,
+      "male": 5318,
+      "maleReadWrite": 4710
+    },
+    "Thakali": {
+      "total": 11190,
+      "readWrite": 9685,
+      "female": 5857,
+      "femaleReadWrite": 4705,
+      "male": 5333,
+      "maleReadWrite": 4980
+    },
+    "Badi": {
+      "total": 10328,
+      "readWrite": 7508,
+      "female": 5425,
+      "femaleReadWrite": 3670,
+      "male": 4903,
+      "maleReadWrite": 3838
+    },
+    "Bote": {
+      "total": 10339,
+      "readWrite": 7602,
+      "female": 5239,
+      "femaleReadWrite": 3598,
+      "male": 5100,
+      "maleReadWrite": 4004
+    },
+    "Pun": {
+      "total": 9317,
+      "readWrite": 7827,
+      "female": 4942,
+      "femaleReadWrite": 3848,
+      "male": 4375,
+      "maleReadWrite": 3979
+    },
+    "Hyolmo/Yholmopa": {
+      "total": 9245,
+      "readWrite": 6275,
+      "female": 4631,
+      "femaleReadWrite": 2858,
+      "male": 4614,
+      "maleReadWrite": 3417
+    },
+    "Khatik": {
+      "total": 8058,
+      "readWrite": 4070,
+      "female": 3964,
+      "femaleReadWrite": 1690,
+      "male": 4094,
+      "maleReadWrite": 2380
+    },
+    "Yamphu": {
+      "total": 8419,
+      "readWrite": 6814,
+      "female": 4218,
+      "femaleReadWrite": 3159,
+      "male": 4201,
+      "maleReadWrite": 3655
+    },
+    "Kewarat": {
+      "total": 8141,
+      "readWrite": 6444,
+      "female": 4233,
+      "femaleReadWrite": 3091,
+      "male": 3908,
+      "maleReadWrite": 3353
+    },
+    "Baram / Baramu": {
+      "total": 7300,
+      "readWrite": 5402,
+      "female": 3863,
+      "femaleReadWrite": 2649,
+      "male": 3437,
+      "maleReadWrite": 2753
+    },
+    "Dev": {
+      "total": 6939,
+      "readWrite": 6254,
+      "female": 3315,
+      "femaleReadWrite": 2784,
+      "male": 3624,
+      "maleReadWrite": 3470
+    },
+    "Nachhiring": {
+      "total": 6718,
+      "readWrite": 5438,
+      "female": 3314,
+      "femaleReadWrite": 2467,
+      "male": 3404,
+      "maleReadWrite": 2971
+    },
+    "Gaine": {
+      "total": 6333,
+      "readWrite": 4966,
+      "female": 3422,
+      "femaleReadWrite": 2484,
+      "male": 2911,
+      "maleReadWrite": 2482
+    },
+    "Bahing": {
+      "total": 6110,
+      "readWrite": 4953,
+      "female": 3123,
+      "femaleReadWrite": 2356,
+      "male": 2987,
+      "maleReadWrite": 2597
+    },
+    "Thulung": {
+      "total": 5783,
+      "readWrite": 4747,
+      "female": 2908,
+      "femaleReadWrite": 2229,
+      "male": 2875,
+      "maleReadWrite": 2518
+    },
+    "Jirel": {
+      "total": 5656,
+      "readWrite": 4514,
+      "female": 2923,
+      "femaleReadWrite": 2126,
+      "male": 2733,
+      "maleReadWrite": 2388
+    },
+    "Khaling": {
+      "total": 5454,
+      "readWrite": 4459,
+      "female": 2756,
+      "femaleReadWrite": 2097,
+      "male": 2698,
+      "maleReadWrite": 2362
+    },
+    "Aathpahariya": {
+      "total": 5444,
+      "readWrite": 4297,
+      "female": 2893,
+      "femaleReadWrite": 2077,
+      "male": 2551,
+      "maleReadWrite": 2220
+    },
+    "Dolpo": {
+      "total": 5536,
+      "readWrite": 2663,
+      "female": 2839,
+      "femaleReadWrite": 1186,
+      "male": 2697,
+      "maleReadWrite": 1477
+    },
+    "Sarbaria": {
+      "total": 5190,
+      "readWrite": 3014,
+      "female": 2671,
+      "femaleReadWrite": 1325,
+      "male": 2519,
+      "maleReadWrite": 1689
+    },
+    "Mewahang": {
+      "total": 5350,
+      "readWrite": 4569,
+      "female": 2675,
+      "femaleReadWrite": 2133,
+      "male": 2675,
+      "maleReadWrite": 2436
+    },
+    "Byasi/Sauka": {
+      "total": 5147,
+      "readWrite": 3669,
+      "female": 2544,
+      "femaleReadWrite": 1568,
+      "male": 2603,
+      "maleReadWrite": 2101
+    },
+    "Dura": {
+      "total": 5307,
+      "readWrite": 4388,
+      "female": 2861,
+      "femaleReadWrite": 2179,
+      "male": 2446,
+      "maleReadWrite": 2209
+    },
+    "Meche": {
+      "total": 4810,
+      "readWrite": 3754,
+      "female": 2561,
+      "femaleReadWrite": 1833,
+      "male": 2249,
+      "maleReadWrite": 1921
+    },
+    "Raji": {
+      "total": 4567,
+      "readWrite": 3351,
+      "female": 2394,
+      "femaleReadWrite": 1648,
+      "male": 2173,
+      "maleReadWrite": 1703
+    },
+    "Sampang": {
+      "total": 4504,
+      "readWrite": 3847,
+      "female": 2329,
+      "femaleReadWrite": 1855,
+      "male": 2175,
+      "maleReadWrite": 1992
+    },
+    "Chai/Khulaut": {
+      "total": 4377,
+      "readWrite": 3161,
+      "female": 2100,
+      "femaleReadWrite": 1272,
+      "male": 2277,
+      "maleReadWrite": 1889
+    },
+    "Chumba/Nubri": {
+      "total": 4030,
+      "readWrite": 1706,
+      "female": 2079,
+      "femaleReadWrite": 699,
+      "male": 1951,
+      "maleReadWrite": 1007
+    },
+    "Dhankar/ Dharikar": {
+      "total": 3643,
+      "readWrite": 2193,
+      "female": 1844,
+      "femaleReadWrite": 965,
+      "male": 1799,
+      "maleReadWrite": 1228
+    },
+    "Munda": {
+      "total": 3311,
+      "readWrite": 2272,
+      "female": 1694,
+      "femaleReadWrite": 1043,
+      "male": 1617,
+      "maleReadWrite": 1229
+    },
+    "Lepcha": {
+      "total": 3346,
+      "readWrite": 2804,
+      "female": 1698,
+      "femaleReadWrite": 1362,
+      "male": 1648,
+      "maleReadWrite": 1442
+    },
+    "Patharkatt/ Kushwadiya": {
+      "total": 2966,
+      "readWrite": 1575,
+      "female": 1459,
+      "femaleReadWrite": 665,
+      "male": 1507,
+      "maleReadWrite": 910
+    },
+    "Hayu": {
+      "total": 2842,
+      "readWrite": 2127,
+      "female": 1469,
+      "femaleReadWrite": 991,
+      "male": 1373,
+      "maleReadWrite": 1136
+    },
+    "Beldar": {
+      "total": 2712,
+      "readWrite": 1607,
+      "female": 1448,
+      "femaleReadWrite": 709,
+      "male": 1264,
+      "maleReadWrite": 898
+    },
+    "Halkhor": {
+      "total": 2595,
+      "readWrite": 1359,
+      "female": 1248,
+      "femaleReadWrite": 554,
+      "male": 1347,
+      "maleReadWrite": 805
+    },
+    "Natuwa": {
+      "total": 2488,
+      "readWrite": 1019,
+      "female": 1222,
+      "femaleReadWrite": 394,
+      "male": 1266,
+      "maleReadWrite": 625
+    },
+    "Loharung": {
+      "total": 2445,
+      "readWrite": 2020,
+      "female": 1295,
+      "femaleReadWrite": 989,
+      "male": 1150,
+      "maleReadWrite": 1031
+    },
+    "Kamar": {
+      "total": 2318,
+      "readWrite": 1663,
+      "female": 1160,
+      "femaleReadWrite": 734,
+      "male": 1158,
+      "maleReadWrite": 929
+    },
+    "Dhandi": {
+      "total": 2141,
+      "readWrite": 1424,
+      "female": 1046,
+      "femaleReadWrite": 593,
+      "male": 1095,
+      "maleReadWrite": 831
+    },
+    "Done": {
+      "total": 1956,
+      "readWrite": 1524,
+      "female": 1019,
+      "femaleReadWrite": 743,
+      "male": 937,
+      "maleReadWrite": 781
+    },
+    "Mugal/Mugum": {
+      "total": 2000,
+      "readWrite": 1160,
+      "female": 1076,
+      "femaleReadWrite": 562,
+      "male": 924,
+      "maleReadWrite": 598
+    },
+    "Punjabi/Sikh": {
+      "total": 1716,
+      "readWrite": 1465,
+      "female": 785,
+      "femaleReadWrite": 625,
+      "male": 931,
+      "maleReadWrite": 840
+    },
+    "Karmarong": {
+      "total": 1533,
+      "readWrite": 932,
+      "female": 833,
+      "femaleReadWrite": 454,
+      "male": 700,
+      "maleReadWrite": 478
+    },
+    "Chidimar": {
+      "total": 1443,
+      "readWrite": 808,
+      "female": 699,
+      "femaleReadWrite": 340,
+      "male": 744,
+      "maleReadWrite": 468
+    },
+    "Kisan": {
+      "total": 1375,
+      "readWrite": 905,
+      "female": 727,
+      "femaleReadWrite": 439,
+      "male": 648,
+      "maleReadWrite": 466
+    },
+    "Lhopa": {
+      "total": 1313,
+      "readWrite": 705,
+      "female": 692,
+      "femaleReadWrite": 293,
+      "male": 621,
+      "maleReadWrite": 412
+    },
+    "Kalar": {
+      "total": 846,
+      "readWrite": 615,
+      "female": 399,
+      "femaleReadWrite": 258,
+      "male": 447,
+      "maleReadWrite": 357
+    },
+    "Phree": {
+      "total": 840,
+      "readWrite": 674,
+      "female": 453,
+      "femaleReadWrite": 330,
+      "male": 387,
+      "maleReadWrite": 344
+    },
+    "Koche": {
+      "total": 781,
+      "readWrite": 528,
+      "female": 414,
+      "femaleReadWrite": 251,
+      "male": 367,
+      "maleReadWrite": 277
+    },
+    "Topkegola": {
+      "total": 578,
+      "readWrite": 426,
+      "female": 300,
+      "femaleReadWrite": 206,
+      "male": 278,
+      "maleReadWrite": 220
+    },
+    "Raute": {
+      "total": 508,
+      "readWrite": 292,
+      "female": 244,
+      "femaleReadWrite": 129,
+      "male": 264,
+      "maleReadWrite": 163
+    },
+    "Walung": {
+      "total": 458,
+      "readWrite": 360,
+      "female": 237,
+      "femaleReadWrite": 173,
+      "male": 221,
+      "maleReadWrite": 187
+    },
+    "Lhomi": {
+      "total": 325,
+      "readWrite": 265,
+      "female": 169,
+      "femaleReadWrite": 127,
+      "male": 156,
+      "maleReadWrite": 138
+    },
+    "Surel": {
+      "total": 301,
+      "readWrite": 267,
+      "female": 158,
+      "femaleReadWrite": 131,
+      "male": 143,
+      "maleReadWrite": 136
+    },
+    "Kusunda": {
+      "total": 234,
+      "readWrite": 178,
+      "female": 130,
+      "femaleReadWrite": 89,
+      "male": 104,
+      "maleReadWrite": 89
+    },
+    "Bankariya": {
+      "total": 160,
+      "readWrite": 135,
+      "female": 89,
+      "femaleReadWrite": 67,
+      "male": 71,
+      "maleReadWrite": 68
+    },
+    "Nurang": {
+      "total": 35,
+      "readWrite": 27,
+      "female": 13,
+      "femaleReadWrite": 7,
+      "male": 22,
+      "maleReadWrite": 20
+    }
+  }
+}

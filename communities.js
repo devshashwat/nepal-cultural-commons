@@ -5,6 +5,7 @@ const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, ''
 const number = (n) => n.toLocaleString('en-US')
 const bookPage = /^books\/([a-z0-9-]+)\/\?scan=([1-9]\d*)$/
 const stories = ['khas', 'reading', 'social', 'eastern', 'additional', 'plains', 'other', 'regional', 'mountain', 'society', 'settlement']
+const contemporary = ['hills', 'settlements', 'tarai', 'society']
 const names = {
   kshetri: 'chhetri', 'brahman-hill': 'bahun', 'newa-newar': 'newar',
   'yakthung-limbu': 'limbu', 'sanyasi-dasnami': 'sannyasi-dasnami', gaine: 'gandharba',
@@ -33,9 +34,11 @@ export function directory(archive) {
 }
 
 async function build(archive) {
-  const [census, residence, settlements, enumeration, collection, ...volumes] = await Promise.all(
-    ['census', 'residence', 'settlements', 'enumeration', 'community-photos', ...stories.map((s) => s + '-histories')].map(load),
-  )
+  const [census, residence, settlements, enumeration, collection, literacy, volumes, research] = await Promise.all([
+    ...['census', 'residence', 'settlements', 'enumeration', 'community-photos', 'community-literacy'].map(load),
+    Promise.all(stories.map((s) => load(s + '-histories'))),
+    Promise.all(contemporary.map((s) => load('contemporary-' + s))),
+  ])
   const groups = new Map()
   const images = new Map(archive.records.flatMap((r) => r.images)
     .concat(archive.images).map((m) => [m.file.split('/').pop().split('.')[0], m]))
@@ -59,6 +62,14 @@ async function build(archive) {
     const g = groups.get(id) || { id, title: record.title, ne: record.ne }
     groups.set(id, { ...g, record })
   }
+  for (const volume of research) {
+    for (const [id, notes] of Object.entries(volume)) {
+      const g = groups.get(id)
+      if (!g || g.studies || !notes.length) throw new Error('Invalid research profile ' + id)
+      for (const study of notes) externalLink(study.url)
+      g.studies = notes.sort((a,b) => b.year - a.year)
+    }
+  }
   for (const g of groups.values()) {
     const original = photos[g.id]?.map((key) => images.get(key)) || g.record?.images || []
     g.images = collection[g.id] || original.map((m) => ({
@@ -71,7 +82,7 @@ async function build(archive) {
     ].join(' '))
   }
   return { groups: [...groups.values()].sort((a,b) => a.title.localeCompare(b.title,'en')),
-    byId: groups, census, residence }
+    byId: groups, census, residence, literacy }
 }
 
 export function findGroups(groups, query) {
@@ -86,7 +97,7 @@ export function findGroups(groups, query) {
 
 export function renderCommunities(main, id, data, ui) {
   const { escape: e, icon, credit, inspectImage, routeURL, toast } = ui
-  const { groups, byId, census, residence } = data
+  const { groups, byId, census, residence, literacy } = data
   const href = (g) => '#communities/' + g.id
   const source = (s, text = s.label) => {
     const scan = bookPage.exec(s.url)
@@ -98,6 +109,70 @@ export function renderCommunities(main, id, data, ui) {
   const methodology = `<details class="scopeNote"><summary>How to read the census figures</summary>
     <p>${e(census.note)}</p><p>In the 2014 Population Monograph, Dilli Ram Dahal counted 60 published categories in 1991, 100 in 2001 and 125 in 2011. The 2021 census added 17. The date a name enters a table tells us about enumeration. A community may have used the name for generations.</p>
     ${refs([...census.sources, residence.source, {label:'Dilli Ram Dahal · Population Monograph of Nepal, vol. II, table 1.3, p. 9',url:'https://nepal.unfpa.org/sites/default/files/pub-pdf/Population%20Monograph%20V02.pdf#page=44'}])}</details>`
+  const researchLink = `<a class="researchLink" href="#communities/research">Browse contemporary research ${icon('arrow-right',17)}</a>`
+  const studyNote = (s, g) => `<article class="studyNote">
+    ${g ? `<a class="studyProfile" href="${href(g)}">${e(g.title)} <span lang="ne">${e(g.ne)}</span> ${icon('arrow-up-right',16)}</a>` : ''}
+    <div class="studyMeta">${s.year ? 'Published ' + s.year : 'Undated'} · ${e(s.topic)}${s.regional ? ' · Regional context' : ''}</div>
+    <h3>${e(s.title)}</h3>
+    <p>${e(s.text)}</p>
+    <div class="studySource">${source(s)} ${icon('arrow-up-right',14)}</div>
+    </article>`
+  if (id === 'research') {
+    const notes = groups.flatMap((g) => g.studies.map((s) => ({
+      g, s, terms: g.terms + ' ' + fold([s.title, s.text, s.label, s.topic, s.year || 'Undated'].join(' ')),
+    }))).sort((a,b) => b.s.year - a.s.year)
+    const options = (values) => [...new Set(values)].map((x) => `<option>${e(String(x))}</option>`).join('')
+    main.innerHTML = `<div class="peopleBack"><a href="#communities">${icon('arrow-left',18)} All communities</a></div>
+      <div class="peopleHead">
+        <div class="eyebrow"><span></span>Community histories</div>
+        <h1>Contemporary research</h1>
+        <p>How do trekking routes shape work in Sherpa villages? How do Maithil artists adapt wall paintings to paper? Explore fieldwork and historical interpretations across ${groups.length} profiles.</p>
+      </div>
+      <div class="peopleTools researchTools">
+        <label class="smallsearch">${icon('search')}<input type="search" id="studyQuery" aria-label="Search communities, topics, authors and places" placeholder="Community, author or place…" autocomplete="off"></label>
+        <select id="studyTopic" aria-label="Research topic"><option value="">All topics</option>${options(notes.map(({s}) => s.topic).sort())}</select>
+        <select id="studyYear" aria-label="Publication year"><option value="">All years</option>${options(notes.map(({s}) => s.year || 'Undated'))}</select>
+        <label class="studyScope"><input type="checkbox" id="studyScope"> Hide regional context</label>
+        <button type="button" id="studyClear">Clear filters</button>
+      </div>
+      <div class="peopleCount"><h2>Research notes</h2><span role="status"></span></div>
+      <p class="peopleIntro">Dates refer to publications. Fieldwork may be earlier. The 2025 census studies use 2021 data. Regional notes describe the wider area. Citations flag summaries drawn from abstracts.</p>
+      <div class="studyList"></div>`
+    const input = main.querySelector('#studyQuery')
+    const topic = main.querySelector('#studyTopic')
+    const year = main.querySelector('#studyYear')
+    const scope = main.querySelector('#studyScope')
+    const reset = main.querySelector('#studyClear')
+    const list = main.querySelector('.studyList')
+    const update = () => {
+      const words = fold(input.value).split(' ')
+      const matches = notes.filter(({s,terms}) => (!topic.value || topic.value === s.topic)
+        && (!year.value || year.value === String(s.year || 'Undated')) && (!scope.checked || !s.regional) && words.every((w) => terms.includes(w)))
+      const count = new Set(matches.map(({g}) => g.id)).size
+      main.querySelector('[role=status]').textContent = matches.length + (matches.length === 1 ? ' note' : ' notes')
+        + ' · ' + count + (count === 1 ? ' profile' : ' profiles')
+      reset.disabled = !(input.value || topic.value || year.value || scope.checked)
+      list.innerHTML = matches.map(({s,g}) => studyNote(s,g)).join('') ||
+        '<p>No research notes match. Try a different name or clear the filters.</p>'
+      try {
+        history.replaceState({...history.state, research: { q:input.value, topic:topic.value, year:year.value, direct:scope.checked }},'')
+      } catch { /* Browsers may throttle history writes. */ }
+    }
+    const state = history.state?.research
+    input.value = state?.q || ''
+    topic.value = state?.topic || ''
+    year.value = state?.year || ''
+    scope.checked = !!state?.direct
+    reset.onclick = () => {
+      scope.checked = false
+      input.value = topic.value = year.value = ''
+      update()
+      input.focus()
+    }
+    input.oninput = topic.onchange = year.onchange = scope.onchange = update
+    update()
+    return
+  }
   const entry = byId.get(id)
   const districtCaption = (m) => {
     if (m.role !== 'district') return ''
@@ -111,7 +186,8 @@ export function renderCommunities(main, id, data, ui) {
     main.innerHTML = `<div class="peopleHead">
       <div class="eyebrow"><span></span>Community histories</div>
       <h1>Communities of Nepal</h1>
-      <p>Explore origin accounts, historical timelines, photographs and census records for 153 communities and identities.</p>
+      <p>Explore recent studies, origin accounts, timelines, photographs and census records for 153 communities and identities.</p>
+      ${researchLink}
       ${id ? '<p>We couldn’t find that profile. Try another name below.</p>' : ''}
       </div>
       <div class="peopleTools"><label class="smallsearch">${icon('search')}<input type="search" id="peopleQuery" aria-label="Find a community in English or Nepali" placeholder="Search names in English or Nepali…" autocomplete="off"></label>
@@ -168,11 +244,21 @@ export function renderCommunities(main, id, data, ui) {
   const related = khas.includes(id) ? khas : dalit.includes(id) ? dalit : []
   const background = ['khas-arya', 'khas', 'limbu', 'newar', 'magar', 'sherpa', 'tharu', 'tamang', 'gurung', 'rai', 'kulung'].includes(id)
     ? 'Origins and identity' : 'Historical background'
+  const literacyPanel = (r) => {
+    const rate = (read, total) => total ? (100 * read / total).toFixed(1) + '%' : '—'
+    const rows = [['All', r.total, r.readWrite], ['Female', r.female, r.femaleReadWrite], ['Male', r.male, r.maleReadWrite]]
+    return `<details class="scopeNote literacy"><summary>Literacy in 2021 · ${rate(r.readWrite, r.total)}</summary>
+      <p>The census asked whether people aged five or older could read and write. These figures describe the population recorded as ${e(c.name)} in 2021. Age distribution and access to schooling can affect the rates. A few people can make a large difference in small populations.</p>
+      <table aria-label="Literacy by sex in 2021"><thead><tr><th>Sex</th><th>Age 5+</th><th>Read and write</th><th>Rate</th></tr></thead>
+      <tbody>${rows.map(([label,total,read]) => `<tr><th scope="row">${label}</th><td>${number(total)}</td><td>${number(read)}</td><td>${rate(read,total)}</td></tr>`).join('')}</tbody></table>
+      ${refs([literacy.source, literacy.check])}</details>`
+  }
   const censusPanel = c ? `<section class="population"><h2>Census records</h2>
     <p>Names and counts follow the cited tables.</p>
     <table><thead><tr><th>Year</th><th>Recorded name</th><th>People</th></tr></thead>
     <tbody>${series.map((r) => `<tr><th scope="row">${r.year}</th><td>${e(r.name)}</td><td>${number(r.population)}</td></tr>`).join('')}</tbody></table>
     <p>${series.length === 1?'The 2021 census added this category to its published list. ':''}Names and reporting practices change. Gaps indicate unavailable or unmatched data.</p>
+    ${literacyPanel(literacy.counts[c.name])}
     <h3>Residence in 2021</h3>
     ${residence.counts[c.name].map((n,i) => `<div class="provinceBar"><span>${e(residence.provinces[i])}</span>
     <meter min="0" max="${c.population}" value="${n || 0}" aria-label="${e(residence.provinces[i])}" ${n == null?'hidden':''}></meter><b>${n==null?'—':number(n)}</b></div>`).join('')}
@@ -189,11 +275,20 @@ export function renderCommunities(main, id, data, ui) {
     ${entry.c && entry.c.name !== entry.title ? `<p class="officialName">2021 census · ${e(entry.c.name)} · <span lang="ne">${e(entry.c.ne)}</span></p>` : ''}
     ${entry.intro?`<p>${e(entry.intro)}</p>`:''}</div>
     ${related.length?`<div class="kinLinks">${related.filter((x)=>x!==id).map((x)=>`<a href="#communities/${x}">${e(byId.get(x).title)} ${icon('arrow-up-right',14)}</a>`).join('')}</div>`:''}
+    <nav class="profileJump" aria-label="On this page">
+      <button data-jump=".profileStudies">Recent research</button>
+      <button data-jump=".profileHistory">${background}</button>
+      <button data-jump=".profileTimeline">Timeline</button>
+      ${c ? '<button data-jump=".population">Census records</button>' : ''}
+    </nav>
     <div class="profileGrid">
       <div class="profileText">
-      ${sections?`<section><h2>${background}</h2>${sections}</section>`:''}
+      <section class="profileStudies"><h2>Recent research</h2>
+        ${entry.studies.map((s) => studyNote(s)).join('')}
+        ${researchLink}</section>
+      ${sections?`<section class="profileHistory"><h2>${background}</h2>${sections}</section>`:''}
       ${note?`<section><h2>Settlement history</h2><p>${e(note.origins)}</p><small>${source({label:'National Foundation for Development of Indigenous Nationalities · '+note.ne,url:note.url})}</small></section>`:''}
-      ${timeline?`<section><h2>Historical timeline</h2><ol class="historyLine">${timeline.map((item)=>`<li><strong>${e(item.date)}</strong>
+      ${timeline?`<section class="profileTimeline"><h2>Historical timeline</h2><ol class="historyLine">${timeline.map((item)=>`<li><strong>${e(item.date)}</strong>
         <p>${e(item.text)} ${cite(item.sources)}</p></li>`).join('')}</ol></section>`:''}
       ${record?`<section><h2>From the archive</h2><p>${e(record.description)}</p><a href="#entry/${record.id}">View profile and sources ${icon('arrow-right',16)}</a>
       ${record.readings?`<p><a href="#readings/${id}">Compare ${record.readings.length} community readings ${icon('arrow-right',16)}</a></p>`:''}</section>`:''}
@@ -206,6 +301,12 @@ export function renderCommunities(main, id, data, ui) {
     ${source({label:'Suggest a correction',url:'https://github.com/devshashwat/nepal-cultural-commons/issues/new?title='+encodeURIComponent('Community history · '+entry.title)})}</div>`
   if (images.length && matchMedia('(max-width:760px)').matches)
     main.querySelector('.profileText').prepend(main.querySelector('.peoplePhoto'))
+  for (const b of main.querySelectorAll('[data-jump]')) b.onclick = () => {
+    const heading = main.querySelector(b.dataset.jump + ' h2')
+    heading.tabIndex = -1
+    heading.focus({ preventScroll: true })
+    heading.scrollIntoView()
+  }
   for (const b of main.querySelectorAll('[data-photo]')) b.onclick = () => inspectImage(images[+b.dataset.photo])
   main.querySelector('#profileCopy').onclick = async () => {
     const url = routeURL(href(entry))

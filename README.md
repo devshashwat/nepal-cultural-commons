@@ -2,6 +2,17 @@
 
 [Nepal Archive](https://devshashwat.github.io/nepal-cultural-commons/) is an independent, open-source collection about the peoples, languages, history and cultural life of Nepal. Search 475 records in English or Nepali, save entries, copy citations or [download the catalogue](https://devshashwat.github.io/nepal-cultural-commons/#about).
 
+## [Linked collections](https://devshashwat.github.io/nepal-cultural-commons/collections/)
+
+The separate index brings together 5,491 entries from four catalogues. Search by title, English or Nepali name, year, accession number or keyword. A link to a filtered page preserves the source, query, type, subcollection, image filter and page number.
+
+- [Nepal Heritage Catalogue](https://devshashwat.github.io/nepal-cultural-commons/collections/?source=heritage) contributes 2,121 CC0 object records, 16 collection guides and 27 reported returns. The 689 image previews include 17 historical photographs also shown on six community profiles. A possible connection to Nepal is marked on 381 object records.
+- [Cast in Nepal](https://devshashwat.github.io/nepal-cultural-commons/collections/?source=lineages) supplies the source labels for 696 bilingual records, two additional names and 154 terms. A name may have more than one catalogue entry. Use the linked source lines to compare them.
+- [Digital Himalaya](https://devshashwat.github.io/nepal-cultural-commons/collections/?source=himalaya) has 56 guides, including the Thak and Thangmi archives. The original media can have separate access conditions.
+- [Archive Nepal](https://devshashwat.github.io/nepal-cultural-commons/collections/?source=archive) has 2,424 entries in 36 collections. Of these, 46 open catalogue searches. Five links shared with Digital Himalaya count once in the combined view.
+
+See [source credits and reuse terms](NOTICE.md#linked-collections). To update the profile reading lists after editing the four `data/index-*.json` files, run `node tools/check-collections.mjs --write`. Verify the entire site with `node tools/check-security.mjs`.
+
 ## [Communities of Nepal](https://devshashwat.github.io/nepal-cultural-commons/communities/)
 
 Search 153 profiles by English or Nepali name. The directory includes all 142 named caste and ethnicity categories published in Nepal’s 2021 census and 11 additional profiles. The latter include [Khas Arya](https://devshashwat.github.io/nepal-cultural-commons/communities/?group=khas-arya), [the historical Khas kingdom](https://devshashwat.github.io/nepal-cultural-commons/communities/?group=khas) and [Dalit histories](https://devshashwat.github.io/nepal-cultural-commons/communities/?group=dalit). These additional entries have no separately assigned census count.

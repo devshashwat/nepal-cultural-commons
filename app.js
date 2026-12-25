@@ -10,7 +10,7 @@ import {
   currentRoute,
   routeURL,
   scanURL,
-} from './library.js?v=communities1'
+} from './library.js?v=collections1'
 import { getArchive, normalize, searchRecords, topics } from './catalog.js?v=search1'
 
 const $ = (s) => document.querySelector(s)
@@ -423,6 +423,12 @@ function homepage() {
    <b>Browse communities ${icon('arrow-right', 17)}</b></span>
    <img alt="" src="assets/photos/ghandruk.webp" loading="lazy">
  </a>
+ <a class="indexPromo" href="#collections">
+   <span><small>Linked collections</small><strong>Beyond the archive</strong>
+   <span>Search family names, museum collections, historical photographs and digitised publications from four catalogues.</span>
+   <b>Explore linked collections ${icon('arrow-right',17)}</b></span>
+   <span class="indexStrip">${['met-503276','rijks-200630614','met-39362'].map((id) => `<img src="assets/heritage/${id}.jpg" loading="lazy" alt="">`).join('')}</span>
+ </a>
  ${readingPromo()}
  <div class="shelfTitle features"><h2>Archive highlights</h2><div class="arrows"><button aria-label="Previous highlights" id="prev">${icon('arrow-left')}</button><button aria-label="Next highlights" id="next">${icon('arrow-right')}</button></div></div>
  <div class="tiles shelf">${spotlight.map(card).join('')}</div>
@@ -514,6 +520,8 @@ function controls(back) {
  <div class="actions"><button id="filter" aria-label="Filters" aria-haspopup="dialog">${icon('filters', 18)} <span>Filters</span></button>
  ${page === 'history' ? '' : `<div class="layout"><button data-view="tiles" title="Grid view" aria-label="Grid view">${icon('tiles', 18)}</button><button data-view="list" title="List view" aria-label="List view">${icon('list', 20)}</button></div>`}
  </div></div>
+ ${page === 'artifacts' ? '<a class="readingMore" href="#collections?source=heritage">Browse the Nepal Heritage Catalogue selection →</a>' : ''}
+ ${page === 'research' || page === 'books' ? '<a class="readingMore" href="#collections?source=archive">Archive Nepal publications →</a> ' : ''}
  ${page === 'culture' ? '<a class="readingMore" href="#communities">Browse community histories →</a> ' : ''}
  ${['books', 'culture'].includes(page) ? `<a href="#readings" class="readingMore">${icon('book-open', 17)} Community readings ${icon('arrow-right', 16)}</a>` : ''}
  ${page === 'books' ? `<div class="shelfNote"><p><b>${db().filter((r) => r.reader).length} titles open here</b>, including ${db().filter((r) => r.kind === 'Community book').length} community books and ${db().filter((r) => r.kind === 'Journal issue').length} journal issues.</p><button data-share="books" aria-label="Share library">${icon('share-2', 17)} Share library</button></div>
@@ -526,7 +534,7 @@ function controls(back) {
  ${page === 'books' ? `<label class="check"><input id="onsite" type="checkbox"> Read on this site</label>` : ''}</div>`
  }
  ${page === 'research' ? '' : `<div id="categories" aria-label="Topics">${chips.map(([id, title, symbol]) => `<button data-category="${escape(id)}" data-label="${escape(title)}">${symbol ? icon(symbol, 18) : ''}${escape(title)}<small></small></button>`).join('')}</div>`}
- <div id="applied"></div><div id="communityMatches"></div><div id="results"></div><div id="more"></div>`
+ <div id="applied"></div><div id="communityMatches"></div><div id="indexMatches"></div><div id="results"></div><div id="more"></div>`
   if (!explore) {
     $('#local').value = back?.search || ''
     $('#local').oninput = resetLimit
@@ -656,13 +664,15 @@ function showResults() {
         `<button data-remove="${key}" aria-label="Remove ${escape(label)}"><span>${escape(label)}</span>${icon('x', 15)}</button>`
       ).join('')}${applied.length > 1 ? '<button data-reset>Clear all</button>' : ''}</div>`
   if (page === 'saved') savedCitations(rows)
+  $('#indexMatches').innerHTML = raw && page !== 'saved'
+    ? `<a class="readingMore" href="#collections?q=${encodeURIComponent(raw)}">Search linked collections for “${escape(raw)}” ${icon('arrow-right',16)}</a>` : ''
   const suggestions = $('#communityMatches')
   suggestions.replaceChildren()
   const update = Symbol()
   suggestions.pending = update
   if (raw && ['all', 'explore', 'culture'].includes(page) && ['all', 'community'].includes(current)) {
     const term = raw
-    import('./communities.js?v=3').then(async ({ directory, findGroups }) => {
+    import('./communities.js?v=4').then(async ({ directory, findGroups }) => {
       const data = await directory(archive)
       if (!suggestions.isConnected || suggestions.pending !== update) return
       const matches = findGroups(data.groups, term)
@@ -930,6 +940,7 @@ function about() {
  <h2>Reading the collection</h2>
  <p>Start with <a href="#books">books</a>, <a href="#artifacts">museum collections</a>, the <a href="#history">timeline</a>, a <a href="#entry/Q1277626">community</a>, listen to the <a href="#sounds">sound library</a> or follow a place on the <a href="#atlas">map</a>. Try a word in English or Nepali, such as <a href="#entry/Q6726202">मादल</a>. Entries link to sources and to related records.</p>
  <p>The <a href="#communities">community directory</a> covers all 142 named census categories and additional histories. The main catalogue includes ${archive.records.filter((r) => r.category === 'community').length} cultural profiles, ${archive.records.filter((r) => r.category === 'language').length} language and script guides, and ${archive.records.filter((r) => r.doi).length} scholarly citations. Many topics and perspectives are still missing. These editorial introductions await community and specialist review. A location refers to the example discussed. It does not define the boundaries of a community or the reach of a language.</p>
+ <p>The <a href="#collections">linked collections</a> index brings together records from Cast in Nepal, Nepal Heritage Catalogue, Digital Himalaya and Archive Nepal. Its source credits and reuse terms apply separately. Museum previews on the home page come from the Metropolitan Museum of Art and Rijksmuseum via Nepal Heritage Catalogue.</p>
  <h2>Reading privacy</h2>
  <p>This site has no accounts or analytics. Your browser stores saved titles and reading positions on this device. Other people using this browser profile can see them. GitHub Pages serves the site. When you open an externally hosted edition, its host receives your IP address and the request for that edition. Sharing links take you to a separate service.</p>
  <p><button id="forgetReading">Clear saved entries and reading progress</button></p>
@@ -977,7 +988,7 @@ function sources() {
       'Source directory',
       'Collections, publications and research tools for exploring Nepal. Each provider sets its own access and reuse terms.',
     ) +
-    `<div class="directory">${archive.sources.map((s) => `<article><h3>${link(s.name, s.url)}</h3><p>${escape(s.coverage)}</p><small>${escape(s.license)}</small></article>`).join('')}</div>`
+    `<a href="#collections" class="readingMore">Search all four linked collections ${icon('arrow-right',16)}</a><div class="directory">${archive.sources.map((s) => `<article><h3>${link(s.name, s.url)}</h3><p>${escape(s.coverage)}</p><small>${escape(s.license)}</small></article>`).join('')}</div>`
 }
 
 function saveBrowse() {
@@ -1038,7 +1049,7 @@ function pageTitle() {
   if (page === 'readings') return 'Community readings · Nepal Archive'
   const title =
     libraryNames[page]?.[1] ||
-    { communities: 'Communities of Nepal', atlas: 'Cultural map', sounds: 'Sound library', about: 'About', sources: 'Source directory' }[
+    { collections: 'Linked collections', communities: 'Communities of Nepal', atlas: 'Cultural map', sounds: 'Sound library', about: 'About', sources: 'Source directory' }[
       page
     ]
   return title
@@ -1061,6 +1072,8 @@ async function route() {
   }
   toggleLinks(false)
   menu(false)
+  if (location.hash === '#collections' || location.hash.startsWith('#collections?'))
+    history.replaceState(history.state, '', routeURL(location.hash))
   const path = currentRoute().slice(1)
   const entryPath = path === 'entry' || path.startsWith('entry/')
   const item = entryPath ? record(path.slice(6)) : undefined
@@ -1109,7 +1122,7 @@ async function route() {
   atlasCleanup = null
   page = item
     ? basePage(item)
-    : [...Object.keys(libraryNames), 'atlas', 'sounds', 'about', 'sources', 'readings', 'communities'].includes(
+    : [...Object.keys(libraryNames), 'atlas', 'sounds', 'about', 'sources', 'readings', 'communities', 'collections'].includes(
           target,
         )
       ? target
@@ -1135,10 +1148,22 @@ async function route() {
     if (!$('#panorama').hasAttribute('src')) $('#panorama').src = 'data/media/stupa.webp'
     if (back?.shelf) $('.shelf').scrollLeft = back.shelf
     if (query.value || current !== 'all' || !stateIsDefault()) homeSearch()
+  } else if (page === 'collections') {
+    main.innerHTML = '<p class="loading" role="status">Opening linked collections…</p>'
+    try {
+      const { getCollections, renderCollections } = await import('./collections.js?v=1')
+      const volumes = await getCollections()
+      if (page !== 'collections') return
+      renderCollections(main, volumes, { escape, icon, link, inspectImage, routeURL })
+    } catch (error) {
+      console.error(error)
+      if (page === 'collections')
+        main.innerHTML = '<div class="empty"><h2>Linked collections could not load</h2><a href="collections/">Try again</a></div>'
+    }
   } else if (page === 'communities') {
     main.innerHTML = '<p class="loading" role="status">Opening community histories…</p>'
     try {
-      const { renderCommunities, directory } = await import('./communities.js?v=3')
+      const { renderCommunities, directory } = await import('./communities.js?v=4')
       const data = await directory(archive)
       if (currentRoute().slice(1) !== path) return
       renderCommunities(main, path.split('/')[1], data, { escape, icon, inspectImage, credit, routeURL, toast })

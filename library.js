@@ -7,6 +7,7 @@ const base = new URL('./', import.meta.url)
 // Preserve old hash links and give the shelf and each edition crawlable URLs.
 export function currentRoute() {
   if (location.hash) return location.hash
+  if (location.pathname === new URL('collections/', base).pathname) return '#collections'
   if (location.pathname === new URL('communities/', base).pathname) {
     const id = new URLSearchParams(location.search).get('group')
     return id && /^[a-z0-9-]+$/.test(id) ? '#communities/' + id : '#communities'
@@ -24,6 +25,8 @@ export function currentRoute() {
 }
 export function routeURL(hash) {
   if (typeof hash !== 'string' || !hash.startsWith('#')) throw new TypeError('Invalid route')
+  if (hash === '#collections' || hash.startsWith('#collections?'))
+    return new URL('collections/' + hash.slice(12), base).href
   if (hash === '#communities') return new URL('communities/', base).href
   if (/^#communities\/[a-z0-9-]+$/.test(hash))
     return new URL('communities/?group=' + hash.slice(13), base).href

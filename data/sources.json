@@ -150,18 +150,18 @@
   {
     "id": "archive-nepal",
     "name": "Archive Nepal",
-    "url": "https://www.archivenepal.org/",
+    "url": "https://www.archivenepal.org/digitalhimalaya",
     "owner": "Archive Nepal and contributing collections",
-    "coverage": "Historical materials on Nepal, including stewardship of Digital Himalaya.",
+    "coverage": "The Digital Himalaya collection includes books, periodicals, reports, film guides and sound records.",
     "api": "No documented public API confirmed",
     "formats": "Web application",
-    "quality": "Page metadata checked. Client-rendered items unassessed.",
-    "license": "No open grant confirmed",
+    "quality": "Direct file and search links checked. A catalogue search does not guarantee access to media.",
+    "license": "Terms vary by item and contributor",
     "terms": "Confirm ownership and terms for each contributing archive.",
-    "strategy": "Request a metadata agreement and canonical collection identifiers.",
+    "strategy": "Link to public files and identify records available only through catalogue search.",
     "mode": "link",
-    "checked": "2026-12-22",
-    "status": "landing-only",
+    "checked": "2026-12-25",
+    "status": "checked",
     "http_status": 200,
     "evidence": [
       "https://digitalhimalaya.com/"
@@ -170,17 +170,17 @@
   {
     "id": "digital-himalaya",
     "name": "Digital Himalaya",
-    "url": "https://digitalhimalaya.com/",
+    "url": "https://www.digitalhimalaya.com/",
     "owner": "Archive Nepal, project founders Alan Macfarlane and Mark Turin, collection depositors",
     "coverage": "Himalayan anthropology, journals and ethnographic collections.",
     "api": "No documented public API confirmed",
     "formats": "Collection and journal web pages",
     "quality": "Historical project context and transfer of stewardship are described. Item detail varies.",
-    "license": "No open grant confirmed",
+    "license": "Project website CC BY-NC-ND 3.0. Deposited works may have different terms.",
     "terms": "Hosting and rights ownership can differ. Check author and depositor terms.",
-    "strategy": "Link at collection level. Reconcile Archive Nepal duplicates before any import.",
+    "strategy": "Link to the original guides and merge shared URLs in the combined search.",
     "mode": "link",
-    "checked": "2026-12-22",
+    "checked": "2026-12-25",
     "status": "checked",
     "http_status": 200,
     "evidence": [
@@ -587,6 +587,46 @@
     "http_status": 200,
     "evidence": [
       "https://mukurtu.org/"
+    ]
+  },
+  {
+    "id": "cast-in-nepal",
+    "name": "Cast in Nepal",
+    "url": "https://github.com/rishav-dahal/cast-in-Nepal/blob/main/README.md",
+    "owner": "Rishav Dahal and contributors",
+    "coverage": "Bilingual name records, gotras, clan terms and family traditions. Shared names cannot determine personal identity.",
+    "api": "Public catalogue files",
+    "formats": "JSON",
+    "quality": "See individual records for attributions and uncertainty.",
+    "license": "MIT as declared in the project README",
+    "terms": "See the attribution notice accompanying the name index. The linked upstream license file is missing.",
+    "strategy": "Index selected fields and link to source records.",
+    "mode": "metadata",
+    "checked": "2026-12-25",
+    "status": "checked",
+    "http_status": 200,
+    "evidence": [
+      "https://github.com/rishav-dahal/cast-in-Nepal/blob/8e48be46092e693c24cf29508af8d20dfc010c92/data/surnames.json"
+    ]
+  },
+  {
+    "id": "nepal-heritage",
+    "name": "Nepal Heritage Catalogue",
+    "url": "https://prazg.github.io/Nepal_Heritage_Catalogue/",
+    "owner": "prazg and contributing institutions",
+    "coverage": "Objects, manuscripts, photographs and archives held abroad, with a record of reported returns to Nepal.",
+    "api": "Public catalogue files",
+    "formats": "JSON",
+    "quality": "See individual records for attributions and uncertainty.",
+    "license": "Rights vary by institution. Object metadata indexed here is marked CC0.",
+    "terms": "Check the holding institution for image rights and provenance.",
+    "strategy": "Index selected fields and link to source records.",
+    "mode": "metadata",
+    "checked": "2026-12-25",
+    "status": "checked",
+    "http_status": 200,
+    "evidence": [
+      "https://prazg.github.io/Nepal_Heritage_Catalogue/data/catalogue_summary.json"
     ]
   }
 ]

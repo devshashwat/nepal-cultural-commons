@@ -34,8 +34,8 @@ export function directory(archive) {
 }
 
 async function build(archive) {
-  const [census, residence, settlements, enumeration, collection, literacy, volumes, research] = await Promise.all([
-    ...['census', 'residence', 'settlements', 'enumeration', 'community-photos', 'community-literacy'].map(load),
+  const [census, residence, settlements, enumeration, collection, literacy, portraits, linked, volumes, research] = await Promise.all([
+    ...['census', 'residence', 'settlements', 'enumeration', 'community-photos', 'community-literacy', 'portrait-albums', 'community-links'].map(load),
     Promise.all(stories.map((s) => load(s + '-histories'))),
     Promise.all(contemporary.map((s) => load('contemporary-' + s))),
   ])
@@ -82,7 +82,7 @@ async function build(archive) {
     ].join(' '))
   }
   return { groups: [...groups.values()].sort((a,b) => a.title.localeCompare(b.title,'en')),
-    byId: groups, census, residence, literacy }
+    byId: groups, census, residence, literacy, portraits, linked }
 }
 
 export function findGroups(groups, query) {
@@ -174,6 +174,12 @@ export function renderCommunities(main, id, data, ui) {
     return
   }
   const entry = byId.get(id)
+  const links = Object.hasOwn(data.linked, id) ? data.linked[id] : []
+  const material = (items) => items.map((s) => `<div class="profileItem">
+    <small>${e(s.publisher)} · ${e(s.kind)}${s.date ? ' · ' + e(s.date) : ''}</small>
+    ${source(s)} ${icon('arrow-up-right',14)}<p>${e(s.description)}</p>
+  </div>`).join('')
+  const portraits = Object.hasOwn(data.portraits, id) ? data.portraits[id] : []
   const districtCaption = (m) => {
     if (m.role !== 'district') return ''
     const n = residence.districts[entry.c.name][m.district]
@@ -188,6 +194,7 @@ export function renderCommunities(main, id, data, ui) {
       <h1>Communities of Nepal</h1>
       <p>Explore recent studies, origin accounts, timelines, photographs and census records for 153 communities and identities.</p>
       ${researchLink}
+      <a class="researchLink" href="#collections?source=lineages">Names, gotras and clans ${icon('arrow-right',17)}</a>
       ${id ? '<p>We couldn’t find that profile. Try another name below.</p>' : ''}
       </div>
       <div class="peopleTools"><label class="smallsearch">${icon('search')}<input type="search" id="peopleQuery" aria-label="Find a community in English or Nepali" placeholder="Search names in English or Nepali…" autocomplete="off"></label>
@@ -279,6 +286,8 @@ export function renderCommunities(main, id, data, ui) {
       <button data-jump=".profileStudies">Recent research</button>
       <button data-jump=".profileHistory">${background}</button>
       <button data-jump=".profileTimeline">Timeline</button>
+      ${links.length ? '<button data-jump=".profileLinks">Linked collections</button>' : ''}
+      ${portraits.length ? '<button data-jump=".albumSection">Historical photographs</button>' : ''}
       ${c ? '<button data-jump=".population">Census records</button>' : ''}
     </nav>
     <div class="profileGrid">
@@ -293,9 +302,23 @@ export function renderCommunities(main, id, data, ui) {
       ${record?`<section><h2>From the archive</h2><p>${e(record.description)}</p><a href="#entry/${record.id}">View profile and sources ${icon('arrow-right',16)}</a>
       ${record.readings?`<p><a href="#readings/${id}">Compare ${record.readings.length} community readings ${icon('arrow-right',16)}</a></p>`:''}</section>`:''}
       ${context?`<section><h2>How the record changed</h2><p>${e(context.text)}</p><small>${source({label:'Dilli Ram Dahal · Population Monograph of Nepal, vol. II (2014), p. '+context.page,url:'https://nepal.unfpa.org/sites/default/files/pub-pdf/Population%20Monograph%20V02.pdf#page='+(35+context.page)})}</small></section>`:''}
+      ${links.length ? `<section class="profileLinks"><h2>Linked collections</h2>
+      ${material(links.slice(0,3))}
+      ${links.length > 3 ? `<details class="scopeNote"><summary>Show ${links.length-3} more</summary>${material(links.slice(3))}</details>` : ''}
+      </section>` : ''}
+      <a class="readingMore" href="#collections?q=${encodeURIComponent(id === 'khas' ? 'Khas' : entry.title.split(' (')[0])}">Search linked collections for ${e(entry.title)} ${icon('arrow-right',16)}</a>
       ${citations}
       </div>
-      <aside>${images.map(photo).join('')}${censusPanel}</aside>
+      <aside>${images.map(photo).join('')}
+      ${portraits.length ? `<section class="albumSection"><h2>Historical photographs</h2>
+        <p>Rijksmuseum · c. 1858–1868</p>
+        <p>These album pages carry historical labels. The museum’s titles tell us how the sitters were catalogued. Their own descriptions are unknown.</p>
+        <div class="albumPages">${portraits.map((m,i) => `<figure>
+        <button data-album="${i}" aria-label="Enlarge ${e(m.title)}"><img src="${e(m.file)}" loading="lazy" alt="${e(m.title)}"></button>
+        <figcaption>${source({url:m.url,label:m.accession})}</figcaption></figure>`).join('')}</div>
+        <small>Public domain · <a href="#collections?source=heritage&amp;q=${encodeURIComponent(entry.title.split(' ')[0])}&amp;type=Photographs%20%26%20film">Nepal Heritage Catalogue selection</a></small>
+      </section>` : ''}
+      ${censusPanel}</aside>
     </div>
     <div class="peopleBack"><a href="#communities">${icon('arrow-left',18)} All communities</a>
     ${source({label:'Suggest a correction',url:'https://github.com/devshashwat/nepal-cultural-commons/issues/new?title='+encodeURIComponent('Community history · '+entry.title)})}</div>`
@@ -306,6 +329,10 @@ export function renderCommunities(main, id, data, ui) {
     heading.tabIndex = -1
     heading.focus({ preventScroll: true })
     heading.scrollIntoView()
+  }
+  for (const b of main.querySelectorAll('[data-album]')) b.onclick = () => {
+    const m = portraits[+b.dataset.album]
+    inspectImage({ ...m, description: m.title })
   }
   for (const b of main.querySelectorAll('[data-photo]')) b.onclick = () => inspectImage(images[+b.dataset.photo])
   main.querySelector('#profileCopy').onclick = async () => {

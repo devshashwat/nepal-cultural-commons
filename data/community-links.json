@@ -1,0 +1,534 @@
+{
+  "magar": [
+    {
+      "publisher": "Cast in Nepal",
+      "kind": "Clan term",
+      "label": "Magarat Thar",
+      "description": "Cast in Nepal uses this heading in its Magar records. It groups clan terms under the word thar.",
+      "url": "https://github.com/rishav-dahal/cast-in-Nepal/blob/8e48be46092e693c24cf29508af8d20dfc010c92/data/surnames.json#L47-L50",
+      "date": ""
+    },
+    {
+      "publisher": "Digital Himalaya",
+      "kind": "Journals",
+      "label": "Occasional Papers in Sociology and Anthropology",
+      "description": "Tribhuvan University’s eleven-volume series is indexed by article. Volume 11 includes Keshav Kumar Shrestha’s study of Rajbanshis in Jhapa, a study of Magar knowledge in Tanahu and research on the wintergreen trade in Dolakha.",
+      "url": "https://www.digitalhimalaya.com/collections/journals/opsa/nonjavascript.php",
+      "date": "1987–2009"
+    },
+    {
+      "publisher": "Archive Nepal",
+      "kind": "Book",
+      "label": "The Kham Magar Women Of Thabang",
+      "description": "Augusta Molnar on Thabang in The Status of Women in Nepal, volume II, part 2.",
+      "url": "https://d1i1jdw69xsqx0.cloudfront.net/digitalhimalaya/collections/rarebooks/downloads/SWIN_02_02.pdf",
+      "date": ""
+    }
+  ],
+  "newar": [
+    {
+      "publisher": "Cast in Nepal",
+      "kind": "Cultural term",
+      "label": "Guthi",
+      "description": "Cast in Nepal places guthi in the lineage field of several Newar entries. The same records use Digu Dya for a clan deity.",
+      "url": "https://github.com/rishav-dahal/cast-in-Nepal/blob/8e48be46092e693c24cf29508af8d20dfc010c92/data/surnames.json#L127-L132",
+      "date": ""
+    },
+    {
+      "publisher": "Archive Nepal",
+      "kind": "Book",
+      "label": "The Newars of Nepal",
+      "description": "Gopal Singh Nepali’s sociology dissertation at the University of Bombay.",
+      "url": "https://d1i1jdw69xsqx0.cloudfront.net/digitalhimalaya/collections/rarebooks/downloads/Nepali_Newars_of_Kathmandu_1959.pdf",
+      "date": "1959"
+    },
+    {
+      "publisher": "Archive Nepal",
+      "kind": "Book",
+      "label": "The Newar Women Of Bulu",
+      "description": "Bulu Bina Pradhan’s contribution to The Status of Women in Nepal, volume II, part 6.",
+      "url": "https://d1i1jdw69xsqx0.cloudfront.net/digitalhimalaya/collections/rarebooks/downloads/SWIN_02_06.pdf",
+      "date": "1981"
+    },
+    {
+      "publisher": "Archive Nepal",
+      "kind": "Journal",
+      "label": "Journal of Newar Studies: NS 1125 / 2004-2005",
+      "description": "Issue of Journal of Newar Studies.",
+      "url": "https://archivenepal.s3.amazonaws.com/digitalhimalaya/collections/journals/jns/pdf/JNS_05.pdf",
+      "date": "2004-2005"
+    },
+    {
+      "publisher": "Archive Nepal",
+      "kind": "Journal",
+      "label": "Journal of Newar Studies: NS 1131 / 2010-2011",
+      "description": "Issue of Journal of Newar Studies.",
+      "url": "https://archivenepal.s3.amazonaws.com/digitalhimalaya/collections/journals/jns/pdf/JNS_07.pdf",
+      "date": "2010-2011"
+    },
+    {
+      "publisher": "Archive Nepal",
+      "kind": "Journal",
+      "label": "Journal of Newar Studies: NS 1118 / 1997",
+      "description": "Issue of Journal of Newar Studies.",
+      "url": "https://archivenepal.s3.amazonaws.com/digitalhimalaya/collections/journals/jns/pdf/JNS_01.pdf",
+      "date": "1997"
+    },
+    {
+      "publisher": "Archive Nepal",
+      "kind": "Journal",
+      "label": "Journal of Newar Studies: NS 1119 / 1998-1999",
+      "description": "Issue of Journal of Newar Studies.",
+      "url": "https://archivenepal.s3.amazonaws.com/digitalhimalaya/collections/journals/jns/pdf/JNS_02.pdf",
+      "date": "1998-1999"
+    },
+    {
+      "publisher": "Archive Nepal",
+      "kind": "Journal",
+      "label": "Journal of Newar Studies: NS 1120 / 1999-2000",
+      "description": "Issue of Journal of Newar Studies.",
+      "url": "https://archivenepal.s3.amazonaws.com/digitalhimalaya/collections/journals/jns/pdf/JNS_03.pdf",
+      "date": "1999-2000"
+    },
+    {
+      "publisher": "Archive Nepal",
+      "kind": "Journal",
+      "label": "Journal of Newar Studies: NS 1121 / 2000-2001",
+      "description": "Issue of Journal of Newar Studies.",
+      "url": "https://archivenepal.s3.amazonaws.com/digitalhimalaya/collections/journals/jns/pdf/JNS_04.pdf",
+      "date": "2000-2001"
+    },
+    {
+      "publisher": "Archive Nepal",
+      "kind": "Journal",
+      "label": "Journal of Newar Studies: NS 1128 / 2007-2008",
+      "description": "Issue of Journal of Newar Studies.",
+      "url": "https://archivenepal.s3.amazonaws.com/digitalhimalaya/collections/journals/jns/pdf/JNS_06.pdf",
+      "date": "2007-2008"
+    }
+  ],
+  "limbu": [
+    {
+      "publisher": "Cast in Nepal",
+      "kind": "Cultural term",
+      "label": "Kirat Mundhum",
+      "description": "The Cast in Nepal catalogue uses this heading alongside Samet and Phaid in its Limbu entries.",
+      "url": "https://github.com/rishav-dahal/cast-in-Nepal/blob/8e48be46092e693c24cf29508af8d20dfc010c92/data/surnames.json#L167-L170",
+      "date": ""
+    },
+    {
+      "publisher": "Cast in Nepal",
+      "kind": "Cultural term",
+      "label": "Yuma Sammang",
+      "description": "Cast in Nepal records Yuma Sammang together with Theba Sammang in a reference to Mundhum traditions.",
+      "url": "https://github.com/rishav-dahal/cast-in-Nepal/blob/8e48be46092e693c24cf29508af8d20dfc010c92/data/surnames.json#L167-L172",
+      "date": ""
+    }
+  ],
+  "rai": [
+    {
+      "publisher": "Cast in Nepal",
+      "kind": "Clan term",
+      "label": "Phaid",
+      "description": "Cast in Nepal uses Phaid in both Limbu and Rai entries. This record pairs it with Samet under the heading Kirat Mundhum.",
+      "url": "https://github.com/rishav-dahal/cast-in-Nepal/blob/8e48be46092e693c24cf29508af8d20dfc010c92/data/surnames.json#L167-L170",
+      "date": ""
+    },
+    {
+      "publisher": "Cast in Nepal",
+      "kind": "Clan term",
+      "label": "Pachha",
+      "description": "In its Rai records, Cast in Nepal pairs Pachha with Phaid under the heading Kirat Mundhum.",
+      "url": "https://github.com/rishav-dahal/cast-in-Nepal/blob/8e48be46092e693c24cf29508af8d20dfc010c92/data/surnames.json#L307-L310",
+      "date": ""
+    },
+    {
+      "publisher": "Cast in Nepal",
+      "kind": "Cultural term",
+      "label": "Suptulung",
+      "description": "Cast in Nepal describes Suptulung as three sacred hearth stones in its Rai records.",
+      "url": "https://github.com/rishav-dahal/cast-in-Nepal/blob/8e48be46092e693c24cf29508af8d20dfc010c92/data/surnames.json#L307-L312",
+      "date": ""
+    },
+    {
+      "publisher": "Digital Himalaya",
+      "kind": "Journals",
+      "label": "Isilim",
+      "description": "The Dumi Kirat Rai Funsikim publishes this magazine on Dumi language and culture. Its title refers to a chestnut bud. The catalogue lists issues by number and Bikram Sambat year.",
+      "url": "https://www.digitalhimalaya.com/collections/journals/isilim/",
+      "date": "2056–2077 BS"
+    }
+  ],
+  "tamang": [
+    {
+      "publisher": "Cast in Nepal",
+      "kind": "Clan term",
+      "label": "Rhu",
+      "description": "Cast in Nepal uses Rhu and Thar together as clan terms in its Tamang entries.",
+      "url": "https://github.com/rishav-dahal/cast-in-Nepal/blob/8e48be46092e693c24cf29508af8d20dfc010c92/data/surnames.json#L187-L190",
+      "date": ""
+    },
+    {
+      "publisher": "Digital Himalaya",
+      "kind": "Documentaries",
+      "label": "The Way of the Road",
+      "description": "Tamang residents of northern Nepal weigh the prospects of a new road to the Tibetan border. The trailer page describes how Ben and Cosmo Campbell combined local accounts of travel and trade with debate over livelihoods.",
+      "url": "https://www.digitalhimalaya.com/collections/films/wayroad/",
+      "date": "Screened 2009"
+    },
+    {
+      "publisher": "Digital Himalaya",
+      "kind": "Journals",
+      "label": "Kailash – Journal of Himalayan Studies",
+      "description": "Ratna Pustak Bhandar printed this Kathmandu journal on rice paper. The expanded article index includes Ben Campbell on Tamang celebrations, Gisèle Krauskopff’s Tharu bibliography and Michael Muhlich on women among the Sherpa, all in volume 17.",
+      "url": "https://www.digitalhimalaya.com/collections/journals/kailash/nonjavascript.php",
+      "date": "1973–2000"
+    }
+  ],
+  "musalman": [
+    {
+      "publisher": "Cast in Nepal",
+      "kind": "Clan term",
+      "label": "Khandaan",
+      "description": "Cast in Nepal gives Khandaan as a family lineage term and pairs it with वंश in the Devanagari field.",
+      "url": "https://github.com/rishav-dahal/cast-in-Nepal/blob/8e48be46092e693c24cf29508af8d20dfc010c92/data/surnames.json#L227-L230",
+      "date": ""
+    }
+  ],
+  "sunuwar": [
+    {
+      "publisher": "Cast in Nepal",
+      "kind": "Clan term",
+      "label": "Koinch Clan",
+      "description": "Cast in Nepal uses Koinch as a clan heading in its Sunuwar records. The Devanagari form uses कुल for clan.",
+      "url": "https://github.com/rishav-dahal/cast-in-Nepal/blob/8e48be46092e693c24cf29508af8d20dfc010c92/data/surnames.json#L627-L630",
+      "date": ""
+    },
+    {
+      "publisher": "Cast in Nepal",
+      "kind": "Cultural term",
+      "label": "Shyandar Pidar",
+      "description": "Cast in Nepal uses this term in a reference to Sunuwar ancestors and nature spirits.",
+      "url": "https://github.com/rishav-dahal/cast-in-Nepal/blob/8e48be46092e693c24cf29508af8d20dfc010c92/data/surnames.json#L627-L632",
+      "date": ""
+    }
+  ],
+  "tharu": [
+    {
+      "publisher": "Cast in Nepal",
+      "kind": "Clan term",
+      "label": "Tharu Clan",
+      "description": "Cast in Nepal uses the word thar in its heading for Tharu clan names.",
+      "url": "https://github.com/rishav-dahal/cast-in-Nepal/blob/8e48be46092e693c24cf29508af8d20dfc010c92/data/surnames.json#L767-L770",
+      "date": ""
+    },
+    {
+      "publisher": "Digital Himalaya",
+      "kind": "Journals",
+      "label": "Gochali",
+      "description": "Founded in Dang in 1972, this Tharu-language magazine takes its name from the word for friend. The editors brought together writing on language, cultural practice and rights. The index uses Bikram Sambat dates.",
+      "url": "https://www.digitalhimalaya.com/collections/journals/gochali/",
+      "date": "Founded 1972"
+    },
+    {
+      "publisher": "Digital Himalaya",
+      "kind": "Journals",
+      "label": "Kailash – Journal of Himalayan Studies",
+      "description": "Ratna Pustak Bhandar printed this Kathmandu journal on rice paper. The expanded article index includes Ben Campbell on Tamang celebrations, Gisèle Krauskopff’s Tharu bibliography and Michael Muhlich on women among the Sherpa, all in volume 17.",
+      "url": "https://www.digitalhimalaya.com/collections/journals/kailash/nonjavascript.php",
+      "date": "1973–2000"
+    },
+    {
+      "publisher": "Archive Nepal",
+      "kind": "Book",
+      "label": "The Tharu Women Of Sukhrwar",
+      "description": "Drone Rajaure on Tharu women of Sukhrwar in The Status of Women in Nepal, volume II, part 3.",
+      "url": "https://d1i1jdw69xsqx0.cloudfront.net/digitalhimalaya/collections/rarebooks/downloads/SWIN_02_03.pdf",
+      "date": "1981"
+    },
+    {
+      "publisher": "Archive Nepal",
+      "kind": "Book",
+      "label": "Indigenous Knowledge and Practices on Medicinal Plants among the Tharu Community in Eastern Nepal",
+      "description": "Pramila Gachhadar documents Tharu knowledge of medicinal plants.",
+      "url": "https://d1i1jdw69xsqx0.cloudfront.net/digitalhimalaya/collections/rarebooks/downloads/Gachhadar_Indigeneous_Knowledge.pdf",
+      "date": ""
+    }
+  ],
+  "gurung": [
+    {
+      "publisher": "Cast in Nepal",
+      "kind": "Clan term",
+      "label": "Tamu Clan",
+      "description": "Cast in Nepal lists Char Jaat and Sora Jaat together under Tamu Clan in the cited Gurung record.",
+      "url": "https://github.com/rishav-dahal/cast-in-Nepal/blob/8e48be46092e693c24cf29508af8d20dfc010c92/data/surnames.json#L4047-L4050",
+      "date": ""
+    },
+    {
+      "publisher": "Digital Himalaya",
+      "kind": "Fieldwork",
+      "label": "The Thak Archive",
+      "description": "Alan Macfarlane and Sarah Harrison linked repeated household surveys in a Gurung village in Kaski to over 3,000 photographs and more than 100 hours of film. The collection guide explains how to trace change across visits.",
+      "url": "https://www.digitalhimalaya.com/collections/thakarchive/",
+      "date": "From 1969"
+    },
+    {
+      "publisher": "Digital Himalaya",
+      "kind": "Photographs",
+      "label": "Christopher Dugan’s photographs of Thak",
+      "description": "A village slideshow credited to Christopher Dugan in the Thak Archive. The original page uses a legacy movie player that may no longer display the photographs.",
+      "url": "https://www.digitalhimalaya.com/collections/thakarchive/thakslideshow.php",
+      "date": "1999"
+    },
+    {
+      "publisher": "Digital Himalaya",
+      "kind": "Field films",
+      "label": "Gato in The Land of the Gurkhas",
+      "description": "Catalogue page for a silent excerpt showing Gurung girls in trance. The archive pairs this sequence with the 1990 recording in Yangjakot so the two accounts of the ritual can be compared. Legacy player.",
+      "url": "https://www.digitalhimalaya.com/collections/haimendorf/haimendorffilm02.php",
+      "date": "1957"
+    },
+    {
+      "publisher": "Digital Himalaya",
+      "kind": "Field films",
+      "label": "Gato in Yangjakot",
+      "description": "Alan Macfarlane’s recording of a performance by Gurung girls in Kaski. The caption links back to the earlier scene filmed by Christoph von Fürer-Haimendorf in 1957. Legacy player.",
+      "url": "https://www.digitalhimalaya.com/collections/thakarchive/ritual/thakfilms08.php",
+      "date": "1990"
+    },
+    {
+      "publisher": "Digital Himalaya",
+      "kind": "Field films",
+      "label": "Rituals in Thak and Yangjakot",
+      "description": "Six catalogue entries cover lamas, lay and shamanic drumming, butter lamps at a death ritual, offerings at a village ceremony and a gato performance. The clips use an older video format.",
+      "url": "https://www.digitalhimalaya.com/collections/thakarchive/ritual/",
+      "date": "1990 and 1995"
+    },
+    {
+      "publisher": "Digital Himalaya",
+      "kind": "Field films",
+      "label": "Rice production in Thak",
+      "description": "Alan Macfarlane and Judith Pettigrew follow Dil Maya Gurung from planting to a meal. Four sections separate the interviews and successive stages of cultivation. The guide also dates the switch from analogue tape to digital video.",
+      "url": "https://www.digitalhimalaya.com/collections/thakarchive/rice/",
+      "date": "1990–2001"
+    },
+    {
+      "publisher": "Digital Himalaya",
+      "kind": "Field films",
+      "label": "Harvesting rice in Thak",
+      "description": "The harvest sequence includes drying, winnowing, threshing and carrying straw. Use the links at the foot of the page to move from fieldwork to food preparation. Legacy player.",
+      "url": "https://www.digitalhimalaya.com/collections/thakarchive/rice/harvesting.php",
+      "date": "1990–2001"
+    }
+  ],
+  "chepang": [
+    {
+      "publisher": "Cast in Nepal",
+      "kind": "Clan term",
+      "label": "Chepang Clan",
+      "description": "The Cast in Nepal catalogue uses both कुल and थर in this heading for Chepang clan terms.",
+      "url": "https://github.com/rishav-dahal/cast-in-Nepal/blob/8e48be46092e693c24cf29508af8d20dfc010c92/data/surnames.json#L9687-L9690",
+      "date": ""
+    },
+    {
+      "publisher": "Cast in Nepal",
+      "kind": "Cultural term",
+      "label": "Namrung",
+      "description": "Cast in Nepal describes Namrung as a deity associated with forests and hunting in a Chepang entry.",
+      "url": "https://github.com/rishav-dahal/cast-in-Nepal/blob/8e48be46092e693c24cf29508af8d20dfc010c92/data/surnames.json#L9687-L9692",
+      "date": ""
+    }
+  ],
+  "rajbansi": [
+    {
+      "publisher": "Cast in Nepal",
+      "kind": "Clan term",
+      "label": "Koch / Rajbanshi Lineage",
+      "description": "Cast in Nepal places the names Koch and Rajbanshi together in this heading. The entry gives no detailed family history.",
+      "url": "https://github.com/rishav-dahal/cast-in-Nepal/blob/8e48be46092e693c24cf29508af8d20dfc010c92/data/surnames.json#L10167-L10170",
+      "date": ""
+    },
+    {
+      "publisher": "Cast in Nepal",
+      "kind": "Cultural term",
+      "label": "Gram Devata",
+      "description": "The Cast in Nepal catalogue lists Gram Devata alongside Thakurani and Kali in a Rajbanshi entry.",
+      "url": "https://github.com/rishav-dahal/cast-in-Nepal/blob/8e48be46092e693c24cf29508af8d20dfc010c92/data/surnames.json#L10167-L10172",
+      "date": ""
+    },
+    {
+      "publisher": "Digital Himalaya",
+      "kind": "Journals",
+      "label": "Occasional Papers in Sociology and Anthropology",
+      "description": "Tribhuvan University’s eleven-volume series is indexed by article. Volume 11 includes Keshav Kumar Shrestha’s study of Rajbanshis in Jhapa, a study of Magar knowledge in Tanahu and research on the wintergreen trade in Dolakha.",
+      "url": "https://www.digitalhimalaya.com/collections/journals/opsa/nonjavascript.php",
+      "date": "1987–2009"
+    }
+  ],
+  "thami": [
+    {
+      "publisher": "Digital Himalaya",
+      "kind": "Fieldwork",
+      "label": "The Thangmi Archive",
+      "description": "Mark Turin and Sara Shneiderman describe their fieldwork in Dolakha and Sindhupalchok. The guide brings together language records, field notes, press clippings and photographs, with links to a dictionary and ritual films.",
+      "url": "https://www.digitalhimalaya.com/collections/thangmiarchive/",
+      "date": "From 1997"
+    },
+    {
+      "publisher": "Digital Himalaya",
+      "kind": "Field films",
+      "label": "Thangmi ritual and oral narrative",
+      "description": "Five captions identify the speakers and practices recorded by Mark Turin and Sara Shneiderman. Rana Bahadur recounts part of an origin narrative, while other sequences document healing in Damarang and the making of flour effigies in Kodari.",
+      "url": "https://www.digitalhimalaya.com/collections/thangmiarchive/thangmifilm.php",
+      "date": "From 1997"
+    },
+    {
+      "publisher": "Digital Himalaya",
+      "kind": "Language",
+      "label": "Nepali–Thami–English dictionary",
+      "description": "A trilingual reference linked from the Thangmi Archive. The direct link opens the dictionary PDF, a companion to the field recordings from northeastern Nepal.",
+      "url": "https://www.digitalhimalaya.com/projectteam/turin/downloads/nepali_thami_dictionary.pdf",
+      "date": ""
+    },
+    {
+      "publisher": "Digital Himalaya",
+      "kind": "Audio",
+      "label": "Thangmi songs in the Himalayan audio catalogue",
+      "description": "Look for Reng Patangko in this regional index, which lists Thangmi songs from Nepal alongside recordings from Bhutan, Tibet and China. The original Cambridge recording link is offline.",
+      "url": "https://www.digitalhimalaya.com/collections/music/",
+      "date": ""
+    },
+    {
+      "publisher": "Archive Nepal",
+      "kind": "Film · Catalogue search",
+      "label": "The Kodari guru diagnosing an ill patient",
+      "description": "Jhankri Maila examines a patient at Kodari.",
+      "url": "https://www.archivenepal.org/search?q=The%20Kodari%20guru%20diagnosing%20an%20ill%20patient&filters%5B0%5D%5Bfield%5D=collection&filters%5B0%5D%5Bvalues%5D%5B0%5D=Digital%20Himalaya&filters%5B0%5D%5Btype%5D=all&filters%5B1%5D%5Bfield%5D=sub_collection&filters%5B1%5D%5Bvalues%5D%5B0%5D=Thangmi%20Film%20Collection&filters%5B1%5D%5Btype%5D=all",
+      "date": "2012"
+    },
+    {
+      "publisher": "Archive Nepal",
+      "kind": "Film · Catalogue search",
+      "label": "Jit Bahadur, Rana Bahadur's son, going into trance to exorcise spirits causing illness",
+      "description": "Jit Bahadur, son of Rana Bahadur, plays the drum.",
+      "url": "https://www.archivenepal.org/search?q=Jit%20Bahadur%2C%20Rana%20Bahadur%27s%20son%2C%20going%20into%20trance%20to%20exorcise%20spirits%20causing%20illness&filters%5B0%5D%5Bfield%5D=collection&filters%5B0%5D%5Bvalues%5D%5B0%5D=Digital%20Himalaya&filters%5B0%5D%5Btype%5D=all&filters%5B1%5D%5Bfield%5D=sub_collection&filters%5B1%5D%5Bvalues%5D%5B0%5D=Thangmi%20Film%20Collection&filters%5B1%5D%5Btype%5D=all",
+      "date": "2012"
+    },
+    {
+      "publisher": "Archive Nepal",
+      "kind": "Film · Catalogue search",
+      "label": "The shaman Rana Bahadur having his hair cut in preparation for a ritual",
+      "description": "A ritual haircut involving Rana Bahadur.",
+      "url": "https://www.archivenepal.org/search?q=The%20shaman%20Rana%20Bahadur%20having%20his%20hair%20cut%20in%20preparation%20for%20a%20ritual&filters%5B0%5D%5Bfield%5D=collection&filters%5B0%5D%5Bvalues%5D%5B0%5D=Digital%20Himalaya&filters%5B0%5D%5Btype%5D=all&filters%5B1%5D%5Bfield%5D=sub_collection&filters%5B1%5D%5Bvalues%5D%5B0%5D=Thangmi%20Film%20Collection&filters%5B1%5D%5Btype%5D=all",
+      "date": "2012"
+    },
+    {
+      "publisher": "Archive Nepal",
+      "kind": "Film · Catalogue search",
+      "label": "The Kodari guru preparing flour effigies of the spirit world for a ritual",
+      "description": "Jhankri Maila uses flour effigies in ritual practice.",
+      "url": "https://www.archivenepal.org/search?q=The%20Kodari%20guru%20preparing%20flour%20effigies%20of%20the%20spirit%20world%20for%20a%20ritual&filters%5B0%5D%5Bfield%5D=collection&filters%5B0%5D%5Bvalues%5D%5B0%5D=Digital%20Himalaya&filters%5B0%5D%5Btype%5D=all&filters%5B1%5D%5Bfield%5D=sub_collection&filters%5B1%5D%5Bvalues%5D%5B0%5D=Thangmi%20Film%20Collection&filters%5B1%5D%5Btype%5D=all",
+      "date": "2012"
+    },
+    {
+      "publisher": "Archive Nepal",
+      "kind": "Film · Catalogue search",
+      "label": "Rana Bahadur narrating a section of the Thangmi origin myth",
+      "description": "Rana Bahadur recounts an origin narrative.",
+      "url": "https://www.archivenepal.org/search?q=Rana%20Bahadur%20narrating%20a%20section%20of%20the%20Thangmi%20origin%20myth&filters%5B0%5D%5Bfield%5D=collection&filters%5B0%5D%5Bvalues%5D%5B0%5D=Digital%20Himalaya&filters%5B0%5D%5Btype%5D=all&filters%5B1%5D%5Bfield%5D=sub_collection&filters%5B1%5D%5Bvalues%5D%5B0%5D=Thangmi%20Film%20Collection&filters%5B1%5D%5Btype%5D=all",
+      "date": "2012"
+    }
+  ],
+  "sherpa": [
+    {
+      "publisher": "Digital Himalaya",
+      "kind": "Fieldwork",
+      "label": "The Fürer-Haimendorf Collection",
+      "description": "Guide to Christoph von Fürer-Haimendorf’s Himalayan films, including The Land of the Gurkhas and the silent Nepal footage from Among the Sherpas. Some links to Cambridge’s former video service are offline.",
+      "url": "https://www.digitalhimalaya.com/collections/haimendorf/",
+      "date": "1930s–1980s"
+    },
+    {
+      "publisher": "Digital Himalaya",
+      "kind": "Documentaries",
+      "label": "A Tribute to Christoph and Betty von Fürer-Haimendorf",
+      "description": "Mark Turin’s portrait of the couple places research among Sherpa communities in Nepal alongside their work in northeast India and Betty’s bibliography of South Asian anthropology.",
+      "url": "https://www.digitalhimalaya.com/collections/films/tribute/",
+      "date": "1996"
+    },
+    {
+      "publisher": "Digital Himalaya",
+      "kind": "Journals",
+      "label": "Kailash – Journal of Himalayan Studies",
+      "description": "Ratna Pustak Bhandar printed this Kathmandu journal on rice paper. The expanded article index includes Ben Campbell on Tamang celebrations, Gisèle Krauskopff’s Tharu bibliography and Michael Muhlich on women among the Sherpa, all in volume 17.",
+      "url": "https://www.digitalhimalaya.com/collections/journals/kailash/nonjavascript.php",
+      "date": "1973–2000"
+    },
+    {
+      "publisher": "Archive Nepal",
+      "kind": "Book",
+      "label": "The Sherpa and the Snowman",
+      "description": "Digital Himalaya’s Rare Books & Manuscripts collection.",
+      "url": "https://d1i1jdw69xsqx0.cloudfront.net/digitalhimalaya/collections/rarebooks/downloads/Sherpa_and_Snowman.pdf",
+      "date": "1955"
+    },
+    {
+      "publisher": "Archive Nepal",
+      "kind": "Film · Catalogue search",
+      "label": "Among the Sherpas of Nepal",
+      "description": "Film drawing on footage recorded in 1971.",
+      "url": "https://www.archivenepal.org/search?q=Among%20the%20Sherpas%20of%20Nepal&filters%5B0%5D%5Bfield%5D=collection&filters%5B0%5D%5Bvalues%5D%5B0%5D=Digital%20Himalaya&filters%5B0%5D%5Btype%5D=all&filters%5B1%5D%5Bfield%5D=sub_collection&filters%5B1%5D%5Bvalues%5D%5B0%5D=F%C3%BCrer-Haimendorf%20Collection&filters%5B1%5D%5Btype%5D=all",
+      "date": "2016"
+    }
+  ],
+  "kusunda": [
+    {
+      "publisher": "Archive Nepal",
+      "kind": "Journal",
+      "label": "The Ban Rajas - A Vanishing Himalayan Tribe",
+      "description": "Johan Reinhard’s study of the Kusunda.",
+      "url": "https://d1i1jdw69xsqx0.cloudfront.net/digitalhimalaya/collections/journals/contributions/pdf/CNAS_04_01_01.pdf",
+      "date": "1976"
+    }
+  ],
+  "barha-gaunle": [
+    {
+      "publisher": "Archive Nepal",
+      "kind": "Book",
+      "label": "The Women Of Baragaon",
+      "description": "Sidney Schuler’s village study in The Status of Women in Nepal, volume II, part 5.",
+      "url": "https://d1i1jdw69xsqx0.cloudfront.net/digitalhimalaya/collections/rarebooks/downloads/SWIN_02_05.pdf",
+      "date": "1981"
+    }
+  ],
+  "maithil": [
+    {
+      "publisher": "Archive Nepal",
+      "kind": "Book",
+      "label": "The Maithili Women Of Sirsia",
+      "description": "Meena Acharya on women of Sirsia in The Status of Women in Nepal, volume II, part 1.",
+      "url": "https://d1i1jdw69xsqx0.cloudfront.net/digitalhimalaya/collections/rarebooks/downloads/SWIN_02_01.pdf",
+      "date": "1981"
+    }
+  ],
+  "yakkha": [
+    {
+      "publisher": "Archive Nepal",
+      "kind": "Book",
+      "label": "The Yakha: Culture, Environment and Development in East Nepal",
+      "description": "Andrew Russell’s Oxford doctoral research on Yakha life.",
+      "url": "https://d1i1jdw69xsqx0.cloudfront.net/digitalhimalaya/collections/rarebooks/downloads/Russell_Yakha.pdf",
+      "date": ""
+    }
+  ],
+  "lepcha": [
+    {
+      "publisher": "Archive Nepal",
+      "kind": "Film · Catalogue search",
+      "label": "Tendong Lho Rum Faat",
+      "description": "Footage of a Lepcha festival in Sikkim filmed in 2008.",
+      "url": "https://www.archivenepal.org/search?q=Tendong%20Lho%20Rum%20Faat&filters%5B0%5D%5Bfield%5D=collection&filters%5B0%5D%5Bvalues%5D%5B0%5D=Digital%20Himalaya&filters%5B0%5D%5Btype%5D=all&filters%5B1%5D%5Bfield%5D=sub_collection&filters%5B1%5D%5Bvalues%5D%5B0%5D=Films&filters%5B1%5D%5Btype%5D=all",
+      "date": "2016"
+    }
+  ]
+}

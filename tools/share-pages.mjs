@@ -61,7 +61,9 @@ function page(path, title, description, art, alt, book) {
   if (path) {
     const prefix = book ? '../../' : '../'
     const fallback =
-      path === 'communities/'
+      path === 'collections/'
+        ? '<h2>Linked collections</h2><a href="data/index-heritage.json">Nepal Heritage Catalogue</a> · <a href="data/index-lineages.json">Cast in Nepal</a> · <a href="data/index-himalaya.json">Digital Himalaya</a> · <a href="data/index-archive.json">Archive Nepal</a>'
+        : path === 'communities/'
         ? '<h2>Communities of Nepal</h2><a href="data/census.json">Census tables</a> · <a href="data/khas-histories.json">Khas Arya histories</a> · <a href="data/reading-histories.json">Community timelines</a> · <a href="data/settlements.json">Settlement histories</a> · <a href="data/community-photos.json">Photograph credits</a> · <a href="data/community-literacy.json">Literacy</a> · <a href="data/contemporary-society.json">Recent research on society</a> · <a href="data/contemporary-settlements.json">Recent research on settlements</a> · <a href="data/contemporary-hills.json">Recent research on hill and mountain communities</a> · <a href="data/contemporary-tarai.json">Recent research on the Tarai</a>'
         : path === 'readings/'
         ? `<h2>Community readings</h2>${readings
@@ -113,6 +115,13 @@ page(
   'Nepal Archive reading room with four historical volumes by Percy Brown, A. H. Savage Landor, Henry Ambrose Oldfield and Sylvain Lévi.',
 )
 page(
+  'collections/',
+  'Linked collections · Nepal Archive',
+  'Search museum objects, historical photographs, names, clan terms, journals and field collections from four catalogues on Nepal.',
+  'archive',
+  'Boudhanath Stupa in Kathmandu at sunset. Photograph by Bijay Chaurasia Photography.',
+)
+page(
   'communities/',
   'Communities of Nepal · Nepal Archive',
   'Explore contemporary research, photographs, timelines and census records for 153 communities and identities in Nepal, including Khas Arya.',
@@ -140,4 +149,4 @@ for (const b of books) {
     b,
   )
 }
-console.log(check ? 'Checked' : 'Wrote', books.length + 4, 'social preview pages.')
+console.log(check ? 'Checked' : 'Wrote', books.length + 5, 'social preview pages.')

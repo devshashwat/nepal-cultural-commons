@@ -2,6 +2,13 @@
 
 Original software in this branch is available under [Apache 2.0](LICENSE). Original descriptive text and catalogue metadata are dedicated to the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) to the extent rights can be waived.
 
+## Linked collections
+
+- [Cast in Nepal](https://github.com/rishav-dahal/cast-in-Nepal/tree/8e48be46092e693c24cf29508af8d20dfc010c92), maintained by Rishav Dahal. See the [source, attribution and MIT notice](data/lineages-LICENSE.txt) for the name index. Spelling variants and reported associations have no authority to determine an individual’s identity.
+- [Nepal Heritage Catalogue](https://prazg.github.io/Nepal_Heritage_Catalogue/) by prazg, [object export](https://prazg.github.io/Nepal_Heritage_Catalogue/data/all_objects.json) and [curated references](https://prazg.github.io/Nepal_Heritage_Catalogue/data/curated.json), 24 December 2026 snapshot. The object selection uses metadata marked CC0 by the source. For return reports and archival guides follow the individual references. Return dates can differ from the dates that objects reached their original sites.
+- The [689 thumbnails](assets/heritage) retain the catalogue’s original preview files. They comprise 459 Cleveland Museum of Art, 165 Metropolitan Museum of Art, 9 Smithsonian National Museum of Asian Art and 8 Minneapolis Institute of Art images designated open access (CC0), plus 48 public-domain Rijksmuseum images. The [index](data/index-heritage.json) records each institution, rights label and link. The original institution pages may contain additional material under different terms. Historical titles and group labels can reflect the language and assumptions of the collector.
+- [Digital Himalaya](https://www.digitalhimalaya.com/), founded by Alan Macfarlane and Mark Turin, and [Archive Nepal](https://www.archivenepal.org/digitalhimalaya), its steward since 2024. The linked indexes use bibliographic facts, editorial notes and links. The project website identifies [CC BY-NC-ND 3.0](https://creativecommons.org/licenses/by-nc-nd/3.0/). Check authors’ and depositors’ rights before using individual works.
+
 ## Catalogue
 
 - The [Nepal Cultural Commons snapshot](https://github.com/devshashwat/nepal-cultural-commons/tree/27a03043ab755e48ff20169f6dde1a716baef277) provides [Wikidata facts](data/records.json) from Wikidata contributors and the [source directory](data/sources.json), CC0. The original extract retains the source revisions and some general vocabulary for provenance. The public index omits generic instrument classes and a regional publication.

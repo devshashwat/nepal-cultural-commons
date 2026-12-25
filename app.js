@@ -419,7 +419,7 @@ function homepage() {
  <div class="portals">${tiles}</div>
  <a class="peopleFeature" href="#communities">
    <span><small>Community histories</small><strong>Peoples of Nepal</strong>
-   <span>Explore 153 illustrated histories, with timelines, origin accounts and census records.</span>
+   <span>Explore 153 illustrated histories, from origin accounts to contemporary anthropology.</span>
    <b>Browse communities ${icon('arrow-right', 17)}</b></span>
    <img alt="" src="assets/photos/ghandruk.webp" loading="lazy">
  </a>
@@ -517,7 +517,7 @@ function controls(back) {
  ${page === 'culture' ? '<a class="readingMore" href="#communities">Browse community histories →</a> ' : ''}
  ${['books', 'culture'].includes(page) ? `<a href="#readings" class="readingMore">${icon('book-open', 17)} Community readings ${icon('arrow-right', 16)}</a>` : ''}
  ${page === 'books' ? `<div class="shelfNote"><p><b>${db().filter((r) => r.reader).length} titles open here</b>, including ${db().filter((r) => r.kind === 'Community book').length} community books and ${db().filter((r) => r.kind === 'Journal issue').length} journal issues.</p><button data-share="books" aria-label="Share library">${icon('share-2', 17)} Share library</button></div>
- <details id="resumeShelf" open hidden><summary>Continue reading <small></small></summary><div></div></details>` : page === 'research' ? seriesLinks() : ''}
+ <details id="resumeShelf" open hidden><summary>Continue reading <small></small></summary><div></div></details>` : page === 'research' ? '<a class="readingMore" href="#communities/research">Contemporary community research →</a>' + seriesLinks() : ''}
  ${
    explore
      ? ''
@@ -662,7 +662,7 @@ function showResults() {
   suggestions.pending = update
   if (raw && ['all', 'explore', 'culture'].includes(page) && ['all', 'community'].includes(current)) {
     const term = raw
-    import('./communities.js?v=2').then(async ({ directory, findGroups }) => {
+    import('./communities.js?v=3').then(async ({ directory, findGroups }) => {
       const data = await directory(archive)
       if (!suggestions.isConnected || suggestions.pending !== update) return
       const matches = findGroups(data.groups, term)
@@ -1138,7 +1138,7 @@ async function route() {
   } else if (page === 'communities') {
     main.innerHTML = '<p class="loading" role="status">Opening community histories…</p>'
     try {
-      const { renderCommunities, directory } = await import('./communities.js?v=2')
+      const { renderCommunities, directory } = await import('./communities.js?v=3')
       const data = await directory(archive)
       if (currentRoute().slice(1) !== path) return
       renderCommunities(main, path.split('/')[1], data, { escape, icon, inspectImage, credit, routeURL, toast })

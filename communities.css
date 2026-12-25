@@ -165,3 +165,46 @@
   .personList a>img { height:58px; width:58px }
   .personList a { gap:10px }
 }
+
+.researchLink,.studyProfile { display:inline-flex; align-items:center; flex-wrap:wrap; gap:6px; font-weight:620; color:var(--red) }
+.peopleHead .researchLink { margin-top:16px; padding:10px 15px; background:#f4e6d6; border-radius:7px }
+.peopleBack + .peopleHead { margin-top:26px }
+.researchTools .smallsearch { min-width:min(275px,100%) }
+.studyScope { display:inline-flex; align-items:center; gap:7px; cursor:pointer; font-size:15px; min-height:36px }
+.studyScope input { width:17px; height:17px; accent-color:var(--red) }
+.researchTools button { font-size:15px; font-weight:600; min-height:44px; color:var(--red); padding:0 8px }
+.researchTools button:disabled { color:var(--muted); cursor:default }
+.studyList { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 clamp(24px,5vw,74px) }
+.studyNote { overflow-wrap:anywhere; border-top:1px solid var(--line); padding:22px 0 28px }
+.studyProfile { margin-bottom:14px; gap:9px }
+.studyProfile [lang=ne] { font:500 16px Noto }
+.studyMeta { font-size:13px; letter-spacing:.055em; font-weight:650; color:var(--muted); text-transform:uppercase }
+.studyNote h3 { font:540 clamp(23px,2vw,30px)/1.18 var(--serif); letter-spacing:-.022em; margin:7px 0 10px }
+.studyNote p { margin-bottom:12px; font-size:clamp(16px,1.24vw,18px); line-height:1.7 }
+.studySource { font-size:14px; color:var(--red); line-height:1.55 }
+.profileStudies .studyNote { border:0; border-left:3px solid #dcc2a4; padding:0 0 0 18px; margin:20px 0 22px }
+.profileStudies .studyMeta { color:var(--red) }
+.profileStudies .researchLink { font-size:15px }
+.literacy td,.literacy thead th:not(:first-child) { text-align:right }
+.literacy td { white-space:nowrap }
+@media(max-width:860px) {
+  .studyList { grid-template-columns:minmax(0,1fr) }
+  .researchTools { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); margin-bottom:12px }
+  .researchTools .smallsearch { grid-column:1/-1; width:100%; max-width:none }
+  .studyScope { font-size:13px; gap:3px }
+  .researchTools button { justify-self:end; min-height:36px; font-size:13px; padding:0 }
+  .peopleBack + .peopleHead { margin-top:18px }
+  .peopleBack + .peopleHead p { font-size:15px }
+  .researchTools select { min-width:0 }
+  .profileStudies .studyNote { padding-left:13px }
+  .studyMeta { font-size:12px }
+}
+@media(max-width:460px) {
+  .literacy td,.literacy th { padding:9px 2px; font-size:12px }
+  .peopleTools.researchTools select { font-size:15px; padding:0 6px }
+}
+
+.profileJump { display:flex; flex-wrap:wrap; gap:6px 20px; margin:-6px 0 23px }
+.profileJump button { min-height:34px; color:var(--red); font-weight:580; font-size:14px; border-bottom:1px solid #dcc2a4 }
+.profileJump button:hover { border-color:var(--red) }
+.profileGrid h2 { scroll-margin-top:100px }

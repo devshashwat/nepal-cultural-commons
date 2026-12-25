@@ -9,13 +9,17 @@ globalThis.fetch = async (path) => ({
   json: () => JSON.parse(readFileSync(path.split('?')[0], 'utf8')),
 })
 const archive = await getArchive()
-const { groups, census, residence, byId } = await directory(archive)
+const { groups, census, residence, byId, literacy } = await directory(archive)
 assert.equal(census.groups.length, 142)
 assert.equal(groups.filter((g) => g.c).length, 142)
 assert.equal(groups.length, 153)
 assert.equal(census.groups.reduce((n, c) => n + c.population, 0), 29016847)
 assert.equal(residence.provinces.length, 7)
-for (const s of [...census.sources, residence.source]) externalLink(s.url)
+for (const s of [...census.sources, residence.source, literacy.source, literacy.check]) externalLink(s.url)
+assert.deepEqual(Object.keys(literacy.counts).sort(), census.groups.map((g) => g.name).sort())
+const topics = new Set(['Migration','Identity','Ritual','Language','Work','Rights','Education','Environment','Health'])
+const publications = new Set()
+let researchNotes = 0
 const years = census.groups.flatMap((c) => c.history.map((row) => row.year))
 assert.deepEqual([1991, 2001, 2011].map((y) => years.filter((x) => x === y).length), [10, 91, 125])
 const collection = JSON.parse(readFileSync('data/community-photos.json', 'utf8'))
@@ -30,9 +34,33 @@ function checkImage(file) {
 let events = 0
 for (const g of groups) {
   assert.match(g.id, /^[a-z0-9-]+$/)
+  assert.notEqual(g.id, 'research')
+  assert.ok(g.studies?.[0]?.year >= 2020, g.id)
+  assert.ok(g.studies.some((s) => !s.regional), g.id)
+  assert.equal(new Set(g.studies.map((s) => s.url)).size, g.studies.length, g.id)
+  let lastYear = Infinity
+  for (const s of g.studies) {
+    assert.ok(s.title && s.text && s.label && topics.has(s.topic), g.id)
+    assert.ok(s.regional === undefined || typeof s.regional === 'boolean', g.id)
+    if (s.year === null) assert.match(s.label, /undated/i)
+    else {
+      assert.ok(Number.isInteger(s.year) && s.year >= 2000 && s.year <= new Date().getUTCFullYear(), s.label)
+      assert.ok(s.label.includes(String(s.year)), s.label)
+    }
+    assert.ok((s.year ?? 0) <= lastYear, g.id)
+    lastYear = s.year ?? 0
+    publications.add(externalLink(s.url).href.split('#')[0])
+    researchNotes++
+  }
   assert.ok(g.title && g.ne && (g.note || g.record || g.context || g.origins), g.id)
   if (g.c) {
     const { name, history, population, ne } = g.c
+    const row = literacy.counts[name]
+    for (const key of ['total','readWrite','male','maleReadWrite','female','femaleReadWrite'])
+      assert.ok(Number.isSafeInteger(row[key]) && row[key] >= 0, name)
+    assert.equal(row.total, row.female + row.male, name)
+    assert.equal(row.readWrite, row.femaleReadWrite + row.maleReadWrite, name)
+    assert.ok(row.total > 0 && row.total <= population && row.maleReadWrite <= row.male && row.femaleReadWrite <= row.female, name)
     for (const q of [name, ne]) assert.ok(findGroups(groups, q).includes(g), q)
     const totals = residence.counts[name]
     assert.equal(totals.length, 7, name)
@@ -93,5 +121,7 @@ for (const record of archive.records.filter((r) => r.category === 'community'))
   assert.equal(byId.get(record.title.toLowerCase().replaceAll(' ', '-'))?.record, record)
 for (const name of ['Khas Arya', 'खस आर्य']) assert.equal(findGroups(groups, name)[0].id, 'khas-arya')
 assert.equal(byId.get('khas-arya').c, undefined)
+assert.ok(byId.get('khas-arya').studies.some((s) => s.topic === 'Rights' && s.year >= 2024))
+console.log(researchNotes, 'research notes,', publications.size, 'distinct source links and', Object.keys(literacy.counts).length, 'literacy tables checked.')
 assert.ok(['chhetri','bahun','thakuri','sannyasi-dasnami'].every((k) => byId.get(k)?.c))
 console.log(groups.length, 'community profiles,', events, 'historical entries,', photos.size, 'photographs and', years.length, 'earlier census counts checked.')

@@ -8,11 +8,11 @@ import { ask, textIndex } from './questions.js?v=1'
 import { explorer, periodsFor, readingList } from './explorer.js?v=1'
 import { figures } from './figures.js?v=1'
 import { collections, getCollections, combine, searchIndex } from './collections.js?v=2'
-import { renderAtlas } from './atlas.js?v=search1'
-import { selections } from './gallery.js?v=1'
+import { renderAtlas } from './atlas.js?v=bento2'
+import { selections } from './gallery.js?v=bento2'
 import { readingPosition, scanURL } from './library.js?v=archive2'
-import { createFlipEngine } from './flip.js?v=1'
-import { mountTileDetail } from './tile-detail.js?v=1'
+import { createFlipEngine } from './flip.js?v=bento2'
+import { mountTileDetail } from './tile-detail.js?v=bento2'
 
 const number = (n) => n.toLocaleString('en-US')
 const BATCH_SIZE = 24

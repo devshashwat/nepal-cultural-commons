@@ -4,20 +4,24 @@ import { externalLink } from './safety.js'
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, '')
 const number = (n) => n.toLocaleString('en-US')
 const bookPage = /^books\/([a-z0-9-]+)\/\?scan=([1-9]\d*)$/
-const stories = ['khas', 'reading', 'social', 'eastern', 'additional', 'plains', 'other', 'regional']
+const stories = ['khas', 'reading', 'social', 'eastern', 'additional', 'plains', 'other', 'regional', 'mountain', 'society', 'settlement']
 const names = {
   kshetri: 'chhetri', 'brahman-hill': 'bahun', 'newa-newar': 'newar',
   'yakthung-limbu': 'limbu', 'sanyasi-dasnami': 'sannyasi-dasnami', gaine: 'gandharba',
 }
 const khas = ['khas-arya', 'khas', 'chhetri', 'bahun', 'thakuri', 'sannyasi-dasnami']
 const dalit = ['dalit', 'bishwokarma', 'pariyar', 'mijar', 'gandharba', 'badi', 'musahar', 'dom', 'tatma-tatwa', 'khatwe', 'bantar-sardar', 'halkhor']
-const featured = ['khas-arya', 'newar', 'tharu', 'gurung', 'sherpa', 'tamang', 'rai', 'maithil']
+const featured = ['khas-arya', 'chepang', 'santhal', 'newar', 'kusunda', 'tharu', 'marphali-thakali', 'maithil']
 const photos = {
   'khas-arya': ['sinja'], khas: ['sinja'], lhopa: ['lo'], maithil: ['janakpur'],
   gandharba: ['sarangi'], newar: ['newar','devi-nach','peacock-window','rice'],
   gurung: ['gurung','ghandruk','tamu-lhosar'], sherpa: ['sherpa','thame','summit'],
   tharu: ['tharu','ashtimki','mokha','tharu-food'],
 }
+const photoLabels = { community: 'Community life', context: 'Historical context', district: 'District view' }
+const contextPhotos = new Set(['sinja', 'lo', 'janakpur', 'sarangi', 'ghandruk', 'thame', 'peacock-window', 'rice'])
+const thumb = (m) => m.file.startsWith('assets/communities/')
+  ? m.file.replace('communities/', 'communities/thumbs/') : 'assets/thumbs/' + m.file.split('/').pop()
 const fold = (s) => normalize(s).replace(/[^\p{L}\p{N}\p{M}]+/gu, ' ').trim()
 let pending
 export function directory(archive) {
@@ -29,8 +33,8 @@ export function directory(archive) {
 }
 
 async function build(archive) {
-  const [census, residence, settlements, enumeration, ...volumes] = await Promise.all(
-    ['census', 'residence', 'settlements', 'enumeration', ...stories.map((s) => s + '-histories')].map(load),
+  const [census, residence, settlements, enumeration, collection, ...volumes] = await Promise.all(
+    ['census', 'residence', 'settlements', 'enumeration', 'community-photos', ...stories.map((s) => s + '-histories')].map(load),
   )
   const groups = new Map()
   const images = new Map(archive.records.flatMap((r) => r.images)
@@ -56,7 +60,12 @@ async function build(archive) {
     groups.set(id, { ...g, record })
   }
   for (const g of groups.values()) {
-    g.images = photos[g.id]?.map((key) => images.get(key)) || g.record?.images || []
+    const original = photos[g.id]?.map((key) => images.get(key)) || g.record?.images || []
+    g.images = collection[g.id] || original.map((m) => ({
+      ...m, role: contextPhotos.has(m.file.split('/').pop().split('.')[0]) ? 'context' : 'community',
+    }))
+    if (g.id === 'khas-arya')
+      g.images[0].description += ' The valley was a centre of the medieval Khas kingdom. The modern electoral category covers several communities with different histories.'
     g.terms = fold([g.title, g.ne, g.c?.name, g.c?.ne, g.note?.ne, g.region, g.record?.region,
       ...(g.aliases || []), ...(g.c?.history.map((h) => h.name) || []), ...(g.record?.tags || []),
     ].join(' '))
@@ -89,19 +98,24 @@ export function renderCommunities(main, id, data, ui) {
   const methodology = `<details class="scopeNote"><summary>How to read the census figures</summary>
     <p>${e(census.note)}</p><p>In the 2014 Population Monograph, Dilli Ram Dahal counted 60 published categories in 1991, 100 in 2001 and 125 in 2011. The 2021 census added 17. The date a name enters a table tells us about enumeration. A community may have used the name for generations.</p>
     ${refs([...census.sources, residence.source, {label:'Dilli Ram Dahal · Population Monograph of Nepal, vol. II, table 1.3, p. 9',url:'https://nepal.unfpa.org/sites/default/files/pub-pdf/Population%20Monograph%20V02.pdf#page=44'}])}</details>`
+  const entry = byId.get(id)
+  const districtCaption = (m) => {
+    if (m.role !== 'district') return ''
+    const n = residence.districts[entry.c.name][m.district]
+    return `<span class="districtCaption">The ${source(residence.source,'2021 census')} recorded ${number(n)} people under “${e(entry.c.name)}” in ${e(m.district)} district. The photograph documents the area only.</span>`
+  }
   const photo = (m,i) => `<figure class="peoplePhoto">
     <button data-photo="${i}" aria-label="Enlarge ${e(m.title)}"><img src="${e(m.file)}" alt="${e(m.description)}" ${i?'loading="lazy"':''}>${icon('focus')}</button>
-    <figcaption>${e(m.description)} ${credit(m)}</figcaption></figure>`
-  const entry = byId.get(id)
+    <figcaption><strong>${photoLabels[m.role]}</strong> ${e(m.description)}${districtCaption(m)} ${credit(m)}</figcaption></figure>`
   if (!entry) {
     main.innerHTML = `<div class="peopleHead">
       <div class="eyebrow"><span></span>Community histories</div>
       <h1>Communities of Nepal</h1>
-      <p>Explore settlement stories, photographs and census records from 1991 to 2021.</p>
+      <p>Explore origin accounts, historical timelines, photographs and census records for 153 communities and identities.</p>
       ${id ? '<p>We couldn’t find that profile. Try another name below.</p>' : ''}
       </div>
       <div class="peopleTools"><label class="smallsearch">${icon('search')}<input type="search" id="peopleQuery" aria-label="Find a community in English or Nepali" placeholder="Search names in English or Nepali…" autocomplete="off"></label>
-      <select aria-label="Filter communities" id="peopleFilter"><option value="all">All profiles</option><option value="timeline">Detailed timelines</option><option value="photo">With photographs</option><option value="census">2021 census</option><option value="other">Beyond census labels</option></select></div>
+      <select aria-label="Filter communities" id="peopleFilter"><option value="all">All profiles</option><option value="community">Photos of community life</option><option value="context">Context photographs</option><option value="district">District views</option><option value="census">2021 census</option><option value="other">Beyond census labels</option></select></div>
       <div class="peopleSpot">${featured.map((key) => {
         const g = byId.get(key)
         const m = g.images[0]
@@ -109,7 +123,7 @@ export function renderCommunities(main, id, data, ui) {
           <span lang="ne">${e(g.ne)}</span><strong>${e(g.title)}</strong>${icon('arrow-up-right',18)}</a>`
       }).join('')}</div>
       <div class="peopleCount"><h2>Community directory</h2><span role="status"></span></div>
-      <p class="peopleIntro">All 142 census categories appear here alongside histories of communities and broader identities such as Khas Arya. Some profiles trace earlier settlements and oral traditions. Others begin with census records where evidence of origins is limited.</p>
+      <p class="peopleIntro">All 142 census categories appear here alongside histories of communities and broader identities such as Khas Arya. Some histories begin with oral traditions or early documents. Others begin with census records. Filter by the first photograph to find scenes of community life, historical subjects or district views.</p>
       <div class="peopleShortcuts"><a href="#communities/khas-arya">Khas Arya</a> · <a href="#communities/dalit">Dalit histories</a> · <a href="#communities/maithil">Maithil</a> · <a href="#readings">Community readings</a></div>
       <div class="personList"></div>${methodology}`
     const input = main.querySelector('#peopleQuery')
@@ -118,15 +132,16 @@ export function renderCommunities(main, id, data, ui) {
     const update = () => {
       const view = filter.value
       const visible = findGroups(groups,input.value).filter((g) =>
-        view === 'all' || (view === 'timeline' && g.timeline) || (view === 'photo' && g.images.length)
+        view === 'all' || view === g.images[0].role
         || (view === 'census' && g.c) || (view === 'other' && !g.c))
       const searching = view !== 'all' || !!input.value.trim()
       for (const section of main.querySelectorAll('.peopleSpot, .peopleShortcuts, .peopleIntro'))
         section.hidden = searching
       main.querySelector('[role=status]').textContent = visible.length + (visible.length === 1?' profile':' profiles')
-      list.innerHTML = visible.map((g) => `<a href="${href(g)}"><span><strong>${e(g.title)}</strong>
+      list.innerHTML = visible.map((g) => `<a href="${href(g)}">
+        <img src="${e(thumb(g.images[0]))}" width="72" height="72" loading="lazy" decoding="async" alt=""><span><strong>${e(g.title)}</strong>
         <span lang="ne">${e(g.ne)}</span>
-        <small>${g.timeline?'Timeline':g.note?'Settlement history':g.context?'Census history':g.record?'Community profile':'Census records'}${g.images.length?' · Photos':''}</small></span>${icon('arrow-right',17)}</a>`).join('') ||
+        <small>${g.timeline.length} timeline entries · ${photoLabels[g.images[0].role]}</small></span>${icon('arrow-right',17)}</a>`).join('') ||
         '<p>No profiles match. <button type="button">Clear search and filters</button></p>'
       list.querySelector('button')?.addEventListener('click', () => {
         input.value = ''
@@ -140,6 +155,7 @@ export function renderCommunities(main, id, data, ui) {
     }
     input.value = history.state?.people?.q || ''
     filter.value = history.state?.people?.view || 'all'
+    if (!filter.value) filter.value = 'all'
     input.oninput = filter.onchange = update
     update()
     return

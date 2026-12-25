@@ -153,3 +153,15 @@
   .peopleHead .eyebrow {font-size:10px}
 }
 .profileHead .officialName,.profileHead .officialName [lang=ne] { font: 15px/1.6 var(--sans);color:var(--muted) }
+
+.personList a>span { flex:1; min-width:0 }
+.personList a>img { flex:none; object-fit:cover; border-radius:6px; background:#e9e2d4 }
+.personList a>svg { flex:none }
+.peoplePhoto figcaption { overflow-wrap:anywhere }
+.peoplePhoto figcaption strong { display:block; color:var(--ink); font-size:15px }
+.districtCaption { display:block; margin-top:6px }
+.districtCaption a { text-decoration:underline; text-underline-offset:3px }
+@media(max-width:1190px) {
+  .personList a>img { height:58px; width:58px }
+  .personList a { gap:10px }
+}

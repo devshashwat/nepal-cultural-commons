@@ -123,7 +123,7 @@
     "title": "Bhote",
     "ne": "भोटे",
     "origins": "The word Bhote has had several uses in documents and everyday speech. The foundation discusses its use as a broad label and its use for a distinct community. This ambiguity matters when reading records from different Himalayan settlements or comparing census years.",
-    "url": "https://nfdin.gov.np/pages/bhote/"
+    "url": "https://nfdin.gov.np/pages/bhote/?lang=ne"
   },
   {
     "name": "Pahari",
@@ -165,7 +165,7 @@
     "title": "Baram",
     "ne": "बराम",
     "origins": "One narrative reaches back to the war of the Mahabharata. A study cited by the foundation instead starts from the geography of Gorkha between the Chepe and Budhi Gandaki rivers. The accounts differ in purpose and in the evidence they can offer.",
-    "url": "https://nfdin.gov.np/pages/baram/"
+    "url": "https://nfdin.gov.np/pages/baram/?lang=ne"
   },
   {
     "name": "Jirel",
@@ -284,7 +284,7 @@
     "title": "Lhomi",
     "ne": "ल्होमी (शिङसावा)",
     "origins": "Chepuwa and Hatiya in northern Sankhuwasabha are among the settlements named in accounts of Lhomi history. The foundation also records movement away from these villages. Contemporary residence and attachment to ancestral places can therefore have different geographies.",
-    "url": "https://nfdin.gov.np/pages/lhomi/"
+    "url": "https://nfdin.gov.np/pages/lhomi/?lang=ne"
   },
   {
     "name": "Surel",
@@ -333,7 +333,7 @@
     "title": "Thudam",
     "ne": "थुदाम",
     "origins": "Thudam village in Sankhuwasabha gives the community its name. The foundation describes households farming as tenants and trading agricultural products across the border with Tibet. It also records use of the surname Bhote on official papers, one reason that names alone are difficult to interpret.",
-    "url": "https://nfdin.gov.np/pages/thudam/"
+    "url": "https://nfdin.gov.np/pages/thudam/?lang=ne"
   },
   {
     "name": null,
@@ -354,6 +354,6 @@
     "title": "Larke (Nubri)",
     "ne": "लार्के (चुम्बा / नुब्री)",
     "origins": "The foundation records Larke in the official list of Indigenous nationalities and Nubri in local use. Sama, Lho, Prok and Bihi in northern Gorkha are among the villages in its account. The 2021 national census includes Nubri in a combined category, so its total cannot be assigned to Larke alone.",
-    "url": "https://nfdin.gov.np/pages/larke/"
+    "url": "https://nfdin.gov.np/pages/larke/?lang=ne"
   }
 ]

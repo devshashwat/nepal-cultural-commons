@@ -62,7 +62,7 @@ function page(path, title, description, art, alt, book) {
     const prefix = book ? '../../' : '../'
     const fallback =
       path === 'communities/'
-        ? '<h2>Communities of Nepal</h2><a href="data/census.json">Census tables</a> · <a href="data/khas-histories.json">Khas Arya histories</a> · <a href="data/reading-histories.json">Community timelines</a> · <a href="data/settlements.json">Settlement histories</a>'
+        ? '<h2>Communities of Nepal</h2><a href="data/census.json">Census tables</a> · <a href="data/khas-histories.json">Khas Arya histories</a> · <a href="data/reading-histories.json">Community timelines</a> · <a href="data/settlements.json">Settlement histories</a> · <a href="data/community-photos.json">Photograph credits</a>'
         : path === 'readings/'
         ? `<h2>Community readings</h2>${readings
             .map(

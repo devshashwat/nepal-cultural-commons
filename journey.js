@@ -1,3 +1,4 @@
+import { chronology } from './catalog.js?v=immersive1'
 // A place in a chapter can be found again in the chronological index.
 // The chapter ranges use dated event IDs, so new events also reach the reader.
 export const chapters = [
@@ -48,13 +49,22 @@ export const chapters = [
       ['history-conflict',null,'Roads interrupted','Six years later a war began. In this photograph from 2003, a line of stones sends drivers back and forth across a road in western Nepal.'],
       ['history-peace',null,'Questions after the war','In the spring of 2007, a supporter carried a red flag at a rally in Kathmandu. Five months had passed since the signing of the peace accord.'],
     ] },
-  { title:'A republic', period:'2007 onward', start:'history-mustang-paintings',
+  { title:'A republic', period:'2007 – 2019', start:'history-mustang-paintings',
     name:'Making a future together',
     opening:'For the first time in generations, the country was about to decide how to govern itself without a king. The decision would come before the new rules.',
     scenes:[
       ['history-republic',null,'The first sitting','A newly elected assembly had a question to settle before it could write the constitution.'],
       ['Q19830062',null,'A street transformed','This photograph was taken the day after the earthquake. Between the piles of rubble, parts of the square still stand.'],
       ['history-restoration',null,'The hands that rebuild','Return to this 2014 view of Patan. A year after the picture was taken, the earthquake would put the skills of the valley’s stone carvers to the test.'],
+    ] },
+  { title:'Today', period:'2020 – 2026', start:'chron-durbar-school',
+    name:'A changing country',
+    opening:'Think of the lights that come on at dusk in Kathmandu. For the first time in 2024, electricity generated in Nepal also travelled through India to reach Bangladesh.',
+    scenes:[
+      ['chron-power-bangladesh',null,'Kathmandu after dark','A view from 2009, before cross-border exports began.'],
+      ['chron-karki-interim','ledger','An interim government','A writing desk represents the transfer of power. This is an illustration.'],
+      ['chron-house-2026','ballot','The vote','A study of a ballot box and folded paper. The design is illustrative.'],
+      ['chron-kurtha-test',null,'A railway connection','A view of Janaki Mandir in Janakpur, one of the cities the proposed service would connect.'],
     ] },
 ]
 
@@ -101,6 +111,8 @@ const cube='<svg class="icon" viewBox="0 0 24 24" height="17" width="17" aria-hi
 const orbit='<svg class="icon" viewBox="0 0 24 24" height="22" width="22" aria-hidden="true"><path d="M8 19c-9-2-8-10 4-10s13 8 4 10m2-4-3 4 4 2M12 4v12"/></svg>'
 const num=n=>String(n).padStart(2,'0')
 const captions={
+  'chron-power-bangladesh':'Kathmandu during Tihar · 2009',
+  'chron-kurtha-test':'Janaki Mandir · Janakpur',
   'history-krishna':'Patan Durbar Square · 2014',
   'history-restoration':'Before the earthquake · Patan, 2014',
   'history-valley':'Bhaktapur Durbar Square · 2014',
@@ -111,8 +123,8 @@ const captions={
   Q19830062:'After the earthquake · 26 April 2015',
 }
 const poster=name=>'assets/models/'+name+'.webp'
-const labels={temple:'Nyatapola, Bhaktapur',grove:'Timber gateway, Tilaurakot',stupa:'Boudhanath, Kathmandu',radio:'Table radio',hills:'Himalayan village'}
-function modelHTML(key) {
+const labels={ballot:'A ballot box',terrace:'Hillside terraces',riverside:'Riverside fields',highpass:'A high valley settlement',ledger:'A writing desk',temple:'Nyatapola, Bhaktapur',grove:'Timber gateway, Tilaurakot',stupa:'Boudhanath, Kathmandu',radio:'Table radio',hills:'Himalayan village'}
+export function modelHTML(key) {
   return `<div class="studyModel" data-model="${key}" aria-label="3D interpretation of ${labels[key]}">
     <div class="sculpture"><img class="modelPoster" src="${poster(key)}" alt="An illustrated model of ${labels[key]}" draggable="false"></div>
     <div class="turnControls">
@@ -147,7 +159,7 @@ function prologue(icon) {
 }
 
 // Mount one canvas at a time. It follows the active scene, and only redraws on input.
-function makeStage(main,reduce) {
+export function makeStage(main,reduce) {
   let module,studio,host,key,drag,angle=0,tilt=0,extra=0,queued,failed=false
   const canvas=document.createElement('canvas')
   canvas.setAttribute('aria-hidden','true')
@@ -214,7 +226,7 @@ function makeStage(main,reduce) {
     try {
       if (!studio && (!window.WebGL2RenderingContext ||
         !canvas.getContext('webgl2',{alpha:true,antialias:true,powerPreference:'low-power'}))) return fallback()
-      module ||= import('./miniatures.js?v=1')
+      module ||= import('./miniatures.js?v=2')
       const api=await module
       if(!el.isConnected || host!==el)return
       studio ||= api.studio(canvas)
@@ -239,12 +251,23 @@ function makeStage(main,reduce) {
 export function journey(main,events,{escape:e,icon,inspectImage,record}) {
   main.classList.add('journey')
   main.classList.remove('stillModels')
-  const ordered=events.slice().sort((a,b)=>a.year-b.year)
-  const offset=chapters.map(ch=>ordered.indexOf(record(ch.start)))
+  const ordered=events.slice().sort(chronology)
+  const offset=chapters.map(ch=>ordered.findIndex(r=>r.year>=record(ch.start).year))
+  const further={
+    'chron-power-bangladesh':['chron-mcc-ratification','chron-trishuli-power'],
+    'chron-karki-interim':['chron-gen-z-shootings','chron-gen-z-resignation','chron-baral'],
+    'chron-house-2026':['chron-kathmandu-independent','chron-balen-premier'],
+    'chron-kurtha-test':['chron-ordinances','chron-siraha-cane']
+  }
+  const list=items=>items.map(g=>`<a href="#entry/${g.id}"><span>${e(g.date)}</span>${e(g.title)}${icon('arrow-up-right',16)}</a>`).join('')
+
   const scenes=[]
   const stops=chapters.map((ch,i)=>{
     const first=scenes.length
     const other=ordered.slice(offset[i],offset[i+1]).filter(r=>!ch.scenes.some(([id])=>id===r.id))
+    const overview=other.filter(r=>!r.brief)
+    const brief=other.filter(r=>r.brief)
+    const extra=i===chapters.length-1?brief.slice().reverse():brief
     const episodes=ch.scenes.map(([id,key,short,narration,context],j)=>{
       const r=record(id)
       const photo=record(context || id).images[0]
@@ -258,13 +281,14 @@ export function journey(main,events,{escape:e,icon,inspectImage,record}) {
         ${j>0 && !key && !context?`<p class="transitionLine">${e(narration)}</p>`:''}
         <p>${e(r.description)}</p>
         ${context?`<p class="imageContext">${e(narration)} <a href="#entry/${context}">View manuscript ${icon('arrow-up-right',15)}</a></p>`:''}
-        <a class="moreStory" href="#entry/${id}">Read the full story ${icon('arrow-up-right',16)}</a>
-        <details class="miniLine"><summary>${r.historyNote.details.length} dates in context ${icon('chevron-down',16)}</summary>
+        <a class="moreStory" href="#entry/${id}">${r.brief?'View event and sources':'Read the full story'} ${icon('arrow-up-right',16)}</a>
+        ${r.historyNote?`<details class="miniLine"><summary>${r.historyNote.details.length} dates in context ${icon('chevron-down',16)}</summary>
           <ol class="eventDates">${r.historyNote.details.map(d=>`<li><strong>${e(d.date)}</strong><p>${e(d.text).replace(/\[(\d+)\]/g,(_,n)=>`<sup><a href="${e(r.historyNote.sources[n-1].url)}" target="_blank" rel="noopener noreferrer">[${n}]</a></sup>`)}</p></li>`).join('')}</ol>
-        </details>
+        </details>`:`<div class="withinEra"><h4>Related dates</h4>${list((further[id]||[]).map(record))}</div>`}
         ${j===ch.scenes.length-1 && other.length?`<div class="withinEra">
-          <h4>More from this chapter</h4>
-          ${other.map(g=>`<a href="#entry/${g.id}"><span>${e(g.date)}</span>${e(g.title)}${icon('arrow-up-right',16)}</a>`).join('')}</div>`:''}
+          ${overview.length?`<h4>More from this chapter</h4>${list(overview)}`:''}
+          ${extra.length?`<details><summary>Explore ${extra.length} more events · ${ch.period}</summary>${list(extra)}</details>`:''}
+          </div>`:''}
       </section>`
     }).join('')
     return {first,episodes}
@@ -293,6 +317,7 @@ export function journey(main,events,{escape:e,icon,inspectImage,record}) {
       <p>Follow one of the people, places or objects you met along the way.</p>
       <div class="storyActions">
         <a class="startStory" href="#communities">Community histories ${icon('arrow-right',16)}</a>
+        <a class="storyIndex" href="#history/recent">Recent events</a>
         <a class="storyIndex" href="#history/index">All ${ordered.length} events</a>
         <button data-jump="-1">Back to the start ↑</button>
       </div>

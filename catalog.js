@@ -119,6 +119,14 @@ function mediaFromLegacy(m) {
     description: m.title,
   }
 }
+const months = 'January February March April May June July August September October November December'.split(' ')
+function withinYear(date) {
+  const match = /^(?:(\d{1,2}) )?([A-Z][a-z]+) /.exec(date)
+  return match ? (months.indexOf(match[2])+1)*32 + Number(match[1]||0) : 0
+}
+export function chronology(a,b) {
+  return a.year-b.year || withinYear(a.date)-withinYear(b.date)
+}
 export async function getArchive() {
   const [
     legacy,
@@ -135,7 +143,7 @@ export async function getArchive() {
     books,
     artifacts,
     events,
-    historyImages, earlyHistory, modernHistory,
+    historyImages, earlyHistory, modernHistory, earlyDates, modernDates,
     regmi,
     readings,
   ] = await Promise.all(
@@ -154,7 +162,7 @@ export async function getArchive() {
       'books',
       'artifacts',
       'history',
-      'history-images', 'history-early', 'history-modern',
+      'history-images', 'history-early', 'history-modern', 'chronicle-early', 'chronicle-modern',
       'regmi',
       'readings',
     ].map(load),
@@ -285,6 +293,11 @@ export async function getArchive() {
       ne: e.ne || previous?.name_ne,
       images: image ? [image] : [],
     })
+  }
+  const chronicleArt = {'chron-power-bangladesh':'tihar','chron-kurtha-test':'janakpur'}
+  for (const event of [...earlyDates,...modernDates]) {
+    const image = images.find(m=>m.id && m.id===chronicleArt[event.id])
+    records.push({...event,category:'history',brief:true,tags:[],images:image?[image]:[]})
   }
   const gallery = {
     Kathmandu: ['basantapur','stupa'],
@@ -430,7 +443,7 @@ export async function getArchive() {
     if (r.category === 'book')
       r.rank = !r.reader ? 45 : r.edition < 16 ? 1 + r.edition : r.series ? 40 : 22
     if (r.category === 'artifact') r.rank = 2
-    if (r.category === 'history') r.rank = r.images.length ? 3 : 24
+    if (r.category === 'history') r.rank = r.brief ? 35 : r.images.length ? 3 : 24
   }
   records.sort((a, b) => a.rank - b.rank)
   for (const clip of clips) {

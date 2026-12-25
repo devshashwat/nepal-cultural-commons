@@ -1,0 +1,46 @@
+/* Let the browser keep the old frame while a linked archive page is prepared. */
+@keyframes sheetIn { from { opacity:0; transform:translateY(14px) scale(.994) } }
+@keyframes sheetOut { to { opacity:0; transform:translateY(-9px) scale(1.002) } }
+@keyframes sheetBackIn { from { opacity:0; transform:translateY(-10px) scale(.996) } }
+@keyframes sheetBackOut { to { opacity:0; transform:translateY(13px) scale(.997) } }
+@media(prefers-reduced-motion:no-preference) {
+  ::view-transition-old(root) { animation:sheetOut 230ms ease-in both; mix-blend-mode:normal }
+  ::view-transition-new(root) { animation:sheetIn 365ms cubic-bezier(.17,.72,.23,1) both; mix-blend-mode:normal }
+  html.pageReturn::view-transition-new(root) { animation-name:sheetBackIn }
+  html.pageReturn::view-transition-old(root) { animation-name:sheetBackOut }
+  @supports (transition-behavior:allow-discrete) {
+    dialog:not([open]) { transform:translateY(11px) scale(.984); opacity:0 }
+    dialog { transition:opacity .19s ease,transform .27s cubic-bezier(.15,.72,.24,1),display .23s allow-discrete,overlay .23s allow-discrete }
+    dialog::backdrop { opacity:0; transition:opacity .24s,display .24s allow-discrete,overlay .24s allow-discrete }
+    dialog[open]::backdrop { opacity:1 }
+    @starting-style {
+      dialog[open] { transform:translateY(17px) scale(.975); opacity:0 }
+      dialog[open]::backdrop { opacity:0 }
+    }
+  }
+  .open,.caseNav a,.exActions button,.csActions button,.startStory,.profileStory button,.csNext { transition:color .24s,background-color .24s,box-shadow .24s,scale .24s }
+  .open:active,.caseNav a:active,.exActions button:active,.csActions button:active,.startStory:active,.profileStory button:active { scale:.985 }
+  .csNext:hover { background:#265446 }
+}
+@media(prefers-reduced-motion:reduce) {
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*) { animation:none!important }
+}
+.indexTools { display:flex; align-items:center; justify-content:flex-end; flex-wrap:wrap; gap:12px 24px; margin-bottom:25px }
+.indexTools a { display:inline-flex; align-items:center; color:var(--red); font-size:15px; font-weight:600; gap:6px; min-height:35px }
+.indexTools .returnJourney { margin:0 auto 0 0 }
+.indexTools a:hover { text-decoration:underline }
+.withinEra summary { cursor:pointer; font:540 22px/1.36 var(--serif); padding:18px 0; color:var(--red) }
+.withinEra details[open] summary { margin-bottom:13px }
+.finalPage .storyActions { flex-wrap:wrap }
+@media(min-width:1001px) and (max-width:1370px) {
+  .journey .eraStops button { gap:6px; font-size:13px }
+  .journey .eraStops .pin { width:29px; height:29px; font-size:13px }
+  .journey .chapterBar { padding-inline:2% }
+}
+@media(max-width:1150px) {
+  .journey .eraStops { gap:19px }
+}
+@media(max-width:520px) {
+  .indexTools { justify-content:flex-start; gap:5px 14px }
+  .indexTools a { font-size:14px }
+}

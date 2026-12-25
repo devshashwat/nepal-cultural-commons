@@ -1,4 +1,4 @@
-import { load, normalize, topics, indexedText } from './catalog.js?v=journey1'
+import { load, normalize, topics, indexedText } from './catalog.js?v=immersive1'
 import { directory } from './communities.js?v=5'
 import { combine, getCollections, collections, recordPath } from './collections.js?v=2'
 import { externalLink } from './safety.js'

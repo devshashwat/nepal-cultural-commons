@@ -1,0 +1,103 @@
+/* Guided object studies. The numbered controls reference the uncropped image. */
+#content.artifacts { padding-top:30px }
+.exhibit { --gold:#edc889; background:radial-gradient(ellipse at 9% 22%,#35251a,transparent 62%),#100f0d; color:#fff8e9; border-radius:19px; overflow:hidden; display:grid; isolation:isolate; grid-template-columns:47% 53%; margin-bottom:55px }
+.exCopy { padding:clamp(32px,4.1vw,66px) 0 clamp(20px,2.7vw,44px) 11%; align-self:center; position:relative; z-index:1 }
+.exEyebrow { color:var(--gold); display:flex; align-items:center; gap:12px; font-size:12px; font-weight:600; letter-spacing:.16em; text-transform:uppercase }
+.exEyebrow img { filter:brightness(0) saturate(100%) invert(88%) sepia(21%) saturate(719%) hue-rotate(341deg) }
+.exEyebrow span { letter-spacing:.07em; font-variant-numeric:tabular-nums; opacity:.76; border-left:1px solid #bcac845c; padding-left:16px }
+.exLabel { margin:36px 0 29px; min-height:205px }
+.exLabel h2 { font:480 clamp(46px,5.45vw,89px)/.98 var(--serif); text-wrap:balance; letter-spacing:-.052em; color:#fff6e5; margin:0 0 17px }
+.exLabel p { line-height:1.57; color:#e0d9ce; font-size:clamp(17px,1.35vw,21px); max-width:39ch; margin-top:21px; text-wrap:pretty }
+.exLabel small { color:var(--gold); font-size:15px; font-weight:480 }
+.exActions,.exPaging,.caseNav { display:flex; align-items:center; flex-wrap:wrap; gap:16px }
+.exActions :is(a,button) { display:inline-flex; align-items:center; justify-content:center; gap:8px; font-size:16px; font-weight:570; min-height:48px; color:#fff6e9 }
+.exActions a { padding:0 7px }
+.exActions a:hover { color:var(--gold) }
+.exActions .exCloseup { border-radius:28px; background:var(--gold); color:#2c190d; padding:12px 21px }
+.exActions .exCloseup:hover { background:#fff5d7 }
+.exPaging { margin-top:clamp(25px,3vw,48px); font-size:14px; color:#d9cec1; font-variant-numeric:tabular-nums }
+.exPaging span { min-width:92px; text-align:center }
+.exPaging button,.caseNav a,.exExpand { display:grid; place-items:center; width:40px; height:40px; border-radius:50%; border:1px solid #fff5df5c; color:white }
+.exPaging button:hover,.exExpand:hover { background:#fff2dc2a }
+.exArt { position:relative; min-height:420px; isolation:isolate; overflow:hidden; background:#080807 }
+.exArt:after { content:""; position:absolute; inset:0; background:linear-gradient(90deg,#1a150ff5,transparent 19%),linear-gradient(0deg,#090807de,transparent 17%); pointer-events:none }
+.exArt:before { content:""; position:absolute; inset:-25% 0 -25% -40%; background:radial-gradient(ellipse,#68533155,transparent 67%); pointer-events:none }
+.exMount { position:absolute; inset:5% 4% 7%; display:grid; grid-template-rows:100%; place-items:center; container-type:size }
+.exObject { position:relative; width:100%; opacity:0; transition:opacity .55s ease; isolation:isolate }
+.exObject.ready { opacity:1 }
+.exImage { display:block; width:100%; height:100%; position:absolute; inset:0; cursor:zoom-in }
+.exImage img { width:100%; height:100%; object-fit:contain; transition:transform .9s cubic-bezier(.22,.65,.15,1); box-shadow:0 0 50px #0004 }
+.exObject [data-detail] { position:absolute; transform:translate(-50%,-50%); width:33px; height:33px; color:white; font-size:14px; font-weight:620; background:#26160bc9; border:1px solid #fff; border-radius:50%; box-shadow:0 0 0 6px #fffbeb52,0 2px 12px #15080074; transition:background .25s,box-shadow .25s }
+.exObject [data-detail]:hover { background:#a8371a; box-shadow:0 0 0 10px #fffbeb59 }
+.looking [data-detail] { visibility:hidden }
+.exExpand { position:absolute; z-index:2; top:20px; right:20px; background:#06060561 }
+.exCredit { position:absolute; bottom:13px; width:100%; left:0; z-index:2; color:#eee6dcd9; text-align:center; font-size:12px; padding:0 15px; text-shadow:0 1px 4px #111 }
+.exStrip { display:flex; gap:4px; padding:12px 2%; background:#201c16; border-top:1px solid #fbe7c926; grid-column:1/-1; overflow:auto; position:relative; scrollbar-width:thin }
+.exStrip button { flex:1; min-width:142px; font-size:14px; font-weight:510; text-align:left; gap:10px; padding:7px; color:#ddd2c4; border-radius:10px; justify-content:flex-start; border:1px solid transparent }
+.exStrip img { width:48px; height:51px; object-fit:cover; border-radius:5px; flex:none }
+.exStrip [aria-pressed=true] { color:var(--gold); background:#764d232d; border-color:#d1a76d9c }
+.exStrip button:hover { color:white; background:#fff1 }
+.artifacts .tiles .artifact { border:none; background:transparent; box-shadow:none; border-radius:0 }
+.artifacts .tiles .artifact .cover { border-radius:11px; background:#221e18; aspect-ratio:1.01 }
+.artifacts .tiles .artifact .cover img { object-fit:contain; transition:transform .72s cubic-bezier(.18,.66,.21,1) }
+.artifacts .tiles .artifact .open:hover img { transform:scale(1.12) }
+.artifacts .tiles .artifact .copy { padding:18px 2px 13px }
+.artifacts .tiles .artifact .copy h3 { font-size:clamp(23px,1.95vw,32px); line-height:1.12; margin-top:10px }
+.artifacts .tiles .artifact .bookmark { background:#fff8ebee }
+.caseNav { font-size:14px; color:var(--muted); margin-top:23px; justify-content:flex-start; gap:14px }
+.caseNav a { color:var(--red); border-color:#d3bfa5 }
+.caseNav a:hover { background:#f1eadc }
+@media(min-width:921px) {
+ #entry.details-artifact[open] { width:min(92%,1210px); max-height:90dvh; height:82dvh; display:grid; grid-template-columns:54% 46%; grid-template-rows:100%; overflow:hidden }
+ .details-artifact .dialogtools { position:absolute; right:0; left:0 }
+ .details-artifact .story { overflow:auto; padding:83px clamp(32px,3vw,60px) 45px; overscroll-behavior:contain; scrollbar-width:thin }
+ .details-artifact .story h2 { font-size:clamp(35px,3.35vw,56px); letter-spacing:-.045em }
+ .details-artifact .story dl { margin-top:20px }
+ .details-artifact .leadimage { height:100%; display:grid; place-items:center; background:#171612 }
+ .details-artifact .leadimage .photo { position:absolute; inset:0; height:100%; width:100% }
+}
+@media(max-width:960px) {
+ .exCopy { padding:32px 0 27px 8% }
+ .exLabel h2 { font-size:48px }
+ .exActions { gap:12px }
+ .exActions :is(a,button) { font-size:14px }
+}
+@media(max-width:760px) {
+ #content.artifacts { padding-top:17px }
+ .exhibit { display:flex; flex-direction:column; margin-bottom:32px }
+ .exArt { order:-1; min-height:0; height:clamp(255px,38svh,428px) }
+ .exArt:after { background:linear-gradient(0deg,#201810ce,transparent 16%) }
+ .exMount { inset:3% 4% 8% }
+ .exCopy { display:grid; grid-template-columns:1fr auto; align-items:center; padding:19px 6% 22px; width:100% }
+ .exEyebrow,.exLabel { grid-column:1/-1 }
+ .exLabel { min-height:auto; margin:13px 0 16px }
+ .exLabel h2 { font-size:clamp(34px,8.65vw,49px); margin:0 0 7px; line-height:1.02 }
+ .exLabel p { font-size:15px; margin-top:10px; line-height:1.5 }
+ .exLabel small { font-size:13px }
+ .exEyebrow { font-size:10px; gap:8px }
+ .exEyebrow img { width:19px; height:19px }
+ .exEyebrow span { padding-left:10px }
+ .exActions { gap:10px }
+ .exActions :is(a,button) { min-height:41px; font-size:14px; gap:5px }
+ .exActions .exCloseup { padding:9px 14px }
+ .exActions a { padding:0 }
+ .exPaging { gap:7px; margin:0 }
+ .exPaging button { width:35px; height:35px }
+ .exPaging span,.exStrip button span { display:none }
+ .exStrip { gap:4px; padding:8px 4% }
+ .exStrip img { width:100%; height:48px; min-width:0; flex:1 }
+ .exStrip button { min-width:39px; padding:3px; border-radius:7px }
+ .exCredit { font-size:10px; bottom:7px }
+ .exExpand { right:11px; top:11px; width:33px; height:33px }
+ .exObject [data-detail] { width:28px; height:28px; font-size:12px; box-shadow:0 0 0 4px #fffbeb52 }
+ .artifacts .tiles .artifact .copy { padding:12px 1px 14px }
+ .artifacts .tiles .artifact .copy h3 { font-size:21px; -webkit-line-clamp:3 }
+ .artifacts .tiles .artifact .copy p { font-size:13px }
+}
+@media(max-width:415px) {
+ .exActions :is(a,button) { font-size:13px; gap:4px }
+ .exActions .exCloseup { padding:8px 11px }
+ .exActions svg { display:none }
+ .exActions { gap:11px }
+ .exCopy { padding-inline:5% }
+}

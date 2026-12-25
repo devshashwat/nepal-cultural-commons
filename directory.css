@@ -1,0 +1,149 @@
+/* Directory route only. The profile and research routes reuse the base controls. */
+#content.communityDirectory { padding-top:clamp(23px,3vw,46px) }
+.dirLead {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);
+  gap:4%;
+  align-items:center;
+  margin-bottom:clamp(32px,3.4vw,52px);
+}
+.dirLead .eyebrow b { font:560 18px/1.5 NotoSerif; letter-spacing:normal }
+.dirLead .peopleHead h1 {
+  font:515 clamp(55px,6.45vw,97px)/.99 var(--serif);
+  letter-spacing:-.056em;
+  margin:22px 0 15px;
+}
+.dirLead h1 em { display:block; font-weight:500 }
+.dirLead .peopleHead p { max-width:41ch; text-wrap:pretty; font-size:clamp(16px,1.39vw,21px) }
+.dirLead .peopleHead .researchLink { padding:4px 0; background:none; margin:17px 21px 0 0; font-size:15px; font-weight:600 }
+.dirLead .researchLink:last-child { margin-right:0 }
+.dirPhotos {
+  display:grid;
+  grid-template-columns:1.15fr 1fr;
+  grid-template-rows:repeat(2,minmax(0,1fr));
+  height:clamp(346px,32vw,482px);
+  gap:clamp(8px,1vw,14px);
+}
+.dirPhotos>div { position:relative; min-width:0 }
+.dirPhotos>div:first-child { grid-row:span 2 }
+.dirPhotos a {
+  position:absolute;
+  inset:0;
+  isolation:isolate;
+  overflow:hidden;
+  border-radius:12px;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  padding:clamp(12px,1.45vw,22px);
+  color:white;
+  background:#433526;
+}
+.dirPhotos img, .dirPhotos a::after { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:-2 }
+.dirPhotos>div:first-child img { object-position:58% 50% }
+.dirPhotos>div:last-child img { object-position:50% 35% }
+.dirPhotos a::after { content:''; z-index:-1; background:linear-gradient(transparent 26%,#130900b8) }
+.dirPhotos>div:first-child a::after { background:linear-gradient(transparent 52%,#130900c9) }
+.dirPhotos strong { font:530 clamp(24px,2.2vw,34px)/1.1 var(--serif); letter-spacing:-.025em }
+.dirPhotos>div:first-child strong { font-size:clamp(31px,3vw,46px) }
+.dirPhotos strong, .dirPhotos span { text-shadow:0 1px 5px #000a }
+.dirPhotos strong svg { vertical-align:baseline; margin-left:3px }
+.dirPhotos span { font:540 16px/1.6 Noto; margin-bottom:2px }
+.dirPhotos button {
+  position:absolute;
+  top:11px;
+  right:11px;
+  width:36px;
+  height:36px;
+  border-radius:50%;
+  color:white;
+  border:1px solid #ffffff70;
+  background:#17110a91;
+}
+.dirPhotos button:hover { background:#231f18 }
+.dirPhotos button:focus-visible { outline-color:white }
+@media(prefers-reduced-motion:no-preference) {
+  .dirPhotos img { transition:transform .5s ease }
+  .dirPhotos a:is(:hover,:focus-visible) img { transform:scale(1.05) }
+}
+.communityDirectory .peopleCount { border-top:1px solid var(--line); padding-top:28px; justify-content:start; gap:5px 20px }
+.communityDirectory .peopleCount h2 { font-size:clamp(29px,2.65vw,40px) }
+.communityDirectory .peopleCount [role=status] { font-variant-numeric:tabular-nums }
+.dirActions { order:1; margin-left:auto }
+.dirAbout { margin:0 }
+.dirAbout summary { cursor:pointer; font-size:14px; font-weight:590; color:var(--red); padding-block:6px }
+.dirActions:has(details[open]) { width:100% }
+.dirNote { margin:4px 0 8px; max-width:90ch; color:var(--muted); line-height:1.6 }
+.communityDirectory .peopleTools { margin:18px 0; gap:14px }
+.communityDirectory .peopleTools .smallsearch { max-width:none; height:56px; box-shadow:0 3px 12px #4128050a }
+.communityDirectory .smallsearch>svg { color:var(--red) }
+.communityDirectory .peopleTools select { min-height:56px }
+.dirLetters { display:flex; gap:4px; flex-wrap:wrap }
+.dirLetters button {
+  flex:1;
+  min-width:32px;
+  min-height:38px;
+  padding-inline:7px;
+  border-radius:6px;
+  font-size:15px;
+  font-weight:600;
+}
+.dirLetters button:first-child { flex:1.5 }
+.dirLetters button:hover { background:#f5e9db }
+.dirLetters button[aria-pressed=true] { color:white; background:var(--red) }
+.communityDirectory .personList { margin-top:16px }
+.communityDirectory .personList a { padding:21px 0; gap:16px }
+.communityDirectory .personList a:hover { text-decoration:none; background:#f7f2e8 }
+.communityDirectory .personList a>img { width:clamp(66px,6.1vw,94px); height:clamp(72px,6.1vw,94px); border-radius:8px }
+.communityDirectory .personList strong { display:block; font-size:clamp(22px,1.88vw,29px); margin:0 }
+.communityDirectory .personList [lang=ne] { color:#6d4336 }
+.communityDirectory .personList small { font-size:13px; line-height:1.4 }
+.communityDirectory .personList>p { grid-column:1/-1; padding:20px; background:#f7f2e8 }
+@media(max-width:1050px) {
+  .dirLead .peopleHead .researchLink { font-size:14px; margin:10px 12px 0 0 }
+  .dirLead .peopleHead h1 { margin:14px 0 8px }
+  .dirLetters button { min-width:28px; padding-inline:4px }
+  .communityDirectory .personList a { gap:11px }
+}
+@media(max-width:800px) {
+  .dirLead { grid-template-columns:1fr; gap:20px; margin-bottom:24px }
+  .dirLead .peopleHead h1 { font-size:clamp(43px,8.4vw,66px); margin-top:6px; text-wrap:balance }
+  .dirLead h1 em { display:inline }
+  .dirLead .peopleHead p { max-width:60ch }
+  .dirLead .eyebrow { margin-bottom:10px }
+  .dirLead .eyebrow b { font-size:16px }
+  .dirPhotos { height:clamp(240px,53vw,345px) }
+  .dirPhotos a { padding:10px; border-radius:9px }
+  .dirPhotos button { width:32px; height:32px; right:7px; top:7px }
+  .dirPhotos span { font-size:14px }
+  .dirPhotos strong { font-size:21px }
+  .dirPhotos strong svg { width:15px; margin:0; vertical-align:middle }
+  .communityDirectory .peopleCount { padding-top:17px }
+  .communityDirectory .peopleTools { margin:10px 0; gap:9px }
+  .communityDirectory .peopleTools select { min-height:44px }
+  .communityDirectory .peopleTools .smallsearch { height:50px }
+  .dirLetters { display:grid; grid-template-columns:repeat(auto-fit,minmax(36px,1fr)) }
+  .dirLetters button { min-height:36px; font-size:14px }
+  .dirActions { width:100% }
+  .communityDirectory .personList a { padding:15px 0; gap:14px }
+}
+@media(max-width:480px) {
+  .dirLetters { grid-template-columns:repeat(8,minmax(0,1fr)) }
+  .dirPhotos { grid-template-columns:1.04fr 1fr }
+  .dirPhotos>div:last-child img { object-position:68% 18% }
+  .dirPhotos>div:last-child button { left:7px; right:auto }
+  .dirLead .peopleHead .researchLink { font-size:13px; gap:3px; margin-right:9px }
+  .dirLead .peopleHead .researchLink:last-child { margin-right:0 }
+  .communityDirectory .peopleCount { gap:3px 10px }
+}
+.dirCredits { margin-top:14px; max-width:90ch; font-size:14px; line-height:1.6; overflow-wrap:anywhere }
+.dirCredits p { margin:8px 0 }
+.dirCredits a { text-decoration:underline; text-underline-offset:3px; color:var(--red) }
+
+@media(max-width:365px) {
+  .dirLead .peopleHead .researchLink { margin:7px 4px 0 0 }
+  .dirLead .researchLink svg { display:none }
+  .dirLead .peopleHead .researchLink:last-child { padding-left:7px; border-left:1px solid var(--line) }
+  .communityDirectory .peopleCount h2 { font-size:24px }
+  .communityDirectory .peopleCount [role=status] { font-size:12px }
+}

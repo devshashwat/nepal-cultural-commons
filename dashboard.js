@@ -1,4 +1,4 @@
-import { catalogueRows, discovery, labels, searchAll, snippet } from './discovery.js?v=2'
+import { catalogueRows, discovery, labels, searchAll, snippet } from './discovery.js?v=3'
 
 const number = (n) => n.toLocaleString('en-US')
 const symbol = { books:'book-open', heritage:'landmark', places:'map-pin', people:'users',

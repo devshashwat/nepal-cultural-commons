@@ -73,11 +73,11 @@ The [four reader texts](data/text) and [102 accompanying images](assets/plates) 
 
 The [artifact records](data/artifacts.json) include accession numbers and links for 40 objects from [The Cleveland Museum of Art](https://www.clevelandart.org/open-access) and 24 from [The Metropolitan Museum of Art](https://www.metmuseum.org/hubs/open-access). The 65 open-access images are CC0. They were resized and converted to WebP with metadata removed. Retain the museum and collection credits stored with each image. Dates are as catalogued. Numeric sort years may approximate the midpoint of a range.
 
-The [timeline](data/history.json) includes the sources used for each account. Some events use later photographs of the place or participants. For example, the portrait of Edmund Hillary and Tenzing Norgay dates to around 1971, years after their 1953 ascent.
+The [timeline](data/history.json) includes the sources used for each account. The [early](data/history-early.json) and [modern](data/history-modern.json) essays and dated notes identify sources by number within each account. Some rely on secondary chronologies. The dates refer to publications or later reporting where explicitly identified. Some events use later photographs of the place or participants. For example, the portrait of Edmund Hillary and Tenzing Norgay dates to around 1971, years after their 1953 ascent.
 
 ## Homepage and previews
 
-All photographs and historical illustrations on the current site come from credited collection material. The layout uses responsive crops and shading behind text. The archive uses no AI-generated imagery.
+All photographs and historical illustrations on the current site come from credited collection material. The layout uses responsive crops and shading behind text. The illustrated landscape and [study models](miniatures.js) in History are new, interpretive illustrations built with code. The models of Nyatapola and Boudhanath draw on the archive’s [photographs](data/media.json) of Taumadhi Square and Boudhanath. The Tilaurakot gateway, mountain settlement and radio are imagined scenes. The [still images](assets/models) are renders of these same models for devices without WebGL. None of the models are measured reconstructions.
 
 | Placement | Image | Credit and terms |
 | --- | --- | --- |
@@ -99,7 +99,7 @@ The smaller WebP files in [assets/thumbs](assets/thumbs) are resized copies of t
 
 The following manifests contain individual Wikimedia Commons source links, titles, attribution, license links and modification notes. Preserve these notices and indicate further changes when redistributing. Adaptations of CC BY-SA works remain under the original work’s specific ShareAlike license. A license does not establish community endorsement, performer consent for other uses, or clearance of personality rights.
 
-- [Nine additional historical images](data/history-images.json) from Wikimedia Commons include public domain, CC BY-SA 3.0 and CC BY-SA 4.0 works. Their individual notices include changes and attribution.
+- [Sixteen additional historical images](data/history-images.json) from Wikimedia Commons include public domain, CC BY-SA 3.0 and CC BY-SA 4.0 works. Their individual notices include changes and attribution.
 - [Community directory photographs and documentary stills](data/community-photos.json) appear under [assets/communities](assets/communities). Each file uses its Wikimedia Commons page number. The smaller previews under `thumbs/` carry the same credit, license and modification notice as the matching larger image. District photographs illustrate geography. Where a photograph documents a community, the caption follows the source’s identification.
 - [21 documentary photographs](data/photos.json) resized where needed, converted to WebP and stripped of metadata.
 - [14 additional images](data/media.json) and [two spoken place names](data/pronunciations.json) from the Nepal Cultural Commons snapshot. Its [full source and change history](https://github.com/devshashwat/nepal-cultural-commons/blob/27a03043ab755e48ff20169f6dde1a716baef277/docs/MEDIA.md) applies here. Local paths in these two manifests start at the data directory. The Janki Mandir photo also credits [Abhishek Dutta](https://abhishekdutta.org).
@@ -107,6 +107,8 @@ The following manifests contain individual Wikimedia Commons source links, title
 - The two JPEG stills at 00:06 from Krish Dulal’s [Cultural Program in Lalitpur](https://commons.wikimedia.org/wiki/File:Cultural_Program_in_Lalitpur.ogv) and [Khaijadi Bhajan](https://commons.wikimedia.org/wiki/File:Khaijadi_Bhajan.ogv) are [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
 
 ## Map and interface
+
+- [Three.js](https://github.com/mrdoob/three.js/tree/r180), r180, is bundled locally for the illustrated history under the [MIT license](assets/three/LICENSE). The [release checks](tools/vendor-checks.json) record the npm package integrity and the digests of the bundled module and license. The ES module was tree-shaken and minified with esbuild 0.25.12.
 
 - Administrative outlines in [geography.json](data/geography.json) come from the Survey Department of Nepal and UN Resident Coordinator’s Office in Nepal, [Nepal COD-AB v01 via OCHA HDX](https://data.humdata.org/dataset/cod-ab-npl), [CC BY 3.0 IGO](https://creativecommons.org/licenses/by/3.0/igo/). Nepal Cultural Commons selected attributes, simplified polygons, reduced precision and added labels. The [province tile](assets/provinces.svg) projects the same simplified boundaries into a seven-colour diagram. No endorsement is implied. Rivers and shaded relief derive from [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/), public domain.
 - [PDF.js](https://github.com/mozilla/pdf.js), distributed as `pdfjs-dist` 6.5.438, powers the scan reader. The local module and worker use the [Apache 2.0 license](assets/pdfjs/LICENSE). Retain the additional license files for [character maps](assets/pdfjs/cmaps/LICENSE), [ICC profiles](assets/pdfjs/iccs/LICENSE), [standard fonts](assets/pdfjs/standard_fonts) and [WebAssembly components](assets/pdfjs/wasm).

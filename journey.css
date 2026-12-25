@@ -1,0 +1,233 @@
+/* A native-scroll visual history. No scroll capture or fixed scene duration. */
+#content.journey { width:100%; max-width:none; padding:0; --rail:90px; --night:#29271f; color:var(--night) }
+.prologue {
+  isolation:isolate; position:relative; overflow:hidden;
+  background:linear-gradient(160deg,#fcf9f0,#f7edd5 72%,#decfae);
+}
+.skyArt { position:absolute; inset:0; z-index:-1; pointer-events:none }
+.mountainRange { width:100%; height:96%; position:absolute; bottom:0; inset-inline:0 }
+.skyArt:after {
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(to right,#fbf8ef9c, #fbf8eff5 16%, #fbf8efee 32%, #fbf8ef36 64%,#fbf8ef15),
+    linear-gradient(0deg,#f7e7c959,transparent 29%,#ffefcb3d);
+  mask-image:linear-gradient(transparent 0%,black 35%,black 78%,#0008);
+}
+.sunHalo { position:absolute; width:min(40vw,69vh,620px); aspect-ratio:1; top:9%; left:73%; transform:translateX(-50%);
+  border-radius:50%; background:linear-gradient(#f5bd64b5,#ffdb8f80 65%,transparent);
+  box-shadow:0 0 90px #ffca5e30 }
+.sunHalo:before,.sunHalo:after { content:''; border:1px solid #dba15370; border-radius:50%; position:absolute; inset:-14px }
+.sunHalo:after { inset:-36px; border-style:dashed; border-color:#dba15355 }
+.cranes { position:absolute; color:#674333; width:11vw; left:49%; top:14%; z-index:2 }
+.storyIntro { position:relative; margin:auto; width:min(87%,1430px); min-height:clamp(580px,calc(100svh - 79px - var(--rail)),960px);
+  display:grid; grid-template-columns:50% 50%; align-items:center; padding:24px 0 }
+.introCopy { padding-left:3%; padding-bottom:4%; z-index:1 }
+.storyKicker { display:flex; align-items:center; gap:10px; text-transform:uppercase; letter-spacing:.16em;
+  color:#a33121; font-size:clamp(11px,.91vw,14px); line-height:1.4; font-weight:720 }
+.introCopy h1 { font-size:clamp(62px,7.15vw,119px); font-weight:475; letter-spacing:-.065em; line-height:.96;
+  margin:clamp(22px,3.9vh,40px) -3% 22px 0 }
+.introCopy h1 em { font-weight:500; color:#a43623 }
+.introCopy p,.finalPage p { font-size:clamp(17px,1.34vw,21px); line-height:1.65; max-width:25em; color:#504a3f }
+.storyActions { display:flex; align-items:center; gap:clamp(18px,2vw,30px); margin-top:clamp(24px,4.7vh,44px); font-size:16px; font-weight:570 }
+.storyActions a,.storyActions button,.returnJourney { display:inline-flex; align-items:center; gap:10px; line-height:1.2; min-height:44px }
+.storyActions .startStory { background:#a63120; color:#fffaf1; padding:17px 24px; border-radius:100px;
+  box-shadow:0 5px 13px #82341b1a; transition:background .25s,transform .25s }
+.storyActions .startStory:hover { background:#852117; transform:translateY(-2px) }
+.storyActions button.startStory svg { transform:rotate(90deg) }
+.storyActions .storyIndex { color:#493a2f }
+.storyActions .storyIndex:hover { color:var(--red) }
+.mainModel { display:grid; justify-items:center; align-content:center; position:relative; padding-bottom:37px; margin-right:-6% }
+.studyModel { width:100%; max-width:clamp(405px,calc(100svh - 296px),760px); position:relative; display:flex; align-items:center; justify-content:center; flex-direction:column }
+.sculpture { position:relative; width:100%; aspect-ratio:1 }
+.sculpture:before { content:''; position:absolute; width:80%; height:13%; background:radial-gradient(ellipse,#38190b66 0%,transparent 70%); bottom:-2%; left:10%; filter:blur(7px) }
+.sculpture canvas,.modelPoster { position:absolute; inset:0; width:100%; height:100%; user-select:none; touch-action:pan-y pinch-zoom }
+.sculpture canvas { cursor:grab; opacity:0 }
+.sculpture canvas:active { cursor:grabbing }
+.rendered .modelPoster { visibility:hidden }
+.rendered canvas { opacity:1 }
+.turnControls { display:flex; z-index:2; margin-top:-2px; gap:0; align-items:center; border-radius:30px;
+  background:#fffaf0ed; border:1px solid #c1a57f70; box-shadow:0 1px 8px #60442b14;
+  opacity:0; pointer-events:none; transition:opacity .4s }
+.studyModel:not(.rendered) .turnControls { visibility:hidden }
+.rendered .turnControls { opacity:1; pointer-events:auto }
+.turnControls button { font-size:22px; min-width:36px; min-height:36px; color:#4e463c }
+.turnControls button.dragHint { gap:7px; font-size:13px; font-weight:600; padding:0 4px }
+.turnControls button:hover,.returnJourney:hover { color:var(--red) }
+.modelLegend { position:absolute; bottom:-5px; display:flex; gap:6px; align-items:center; color:#fffefa; border-radius:22px; padding:3px 9px; background:#1a40379c; text-shadow:0 1px 3px #14231e; font-weight:600; font-size:14px }
+.modelLegend span { font-weight:420 }
+.modelLegend:hover { color:white; text-decoration:underline }
+.chapterBar { position:sticky; top:0; height:var(--rail); display:flex; align-items:center; gap:14px; padding:0 max(3.2vw, (100vw - 1530px)/2);
+  z-index:4; background:var(--paper); border-bottom:1px solid var(--line); box-shadow:0 4px 14px #47320a06 }
+.eraProgress { position:absolute; top:0; left:0; width:100%; height:3px; background:#b83c28; transform-origin:left; transform:scaleX(0) }
+.eraStops { flex:1; min-width:0; display:flex; gap:10px; align-items:center; justify-content:space-between; position:relative; overflow:auto; scrollbar-width:none; height:100% }
+.eraStops button { flex:none; position:relative; white-space:nowrap; text-align:left; gap:10px; font:630 clamp(13px,1vw,16px)/1.35 var(--sans); min-height:58px }
+.eraStops button:focus-visible { outline-offset:-2px }
+.eraStops .pin { width:36px; height:36px; display:grid; place-items:center; border-radius:50%; border:1px solid #d9c9b4; font:570 14px var(--sans); color:#995236; transition:all .32s }
+.eraStops small { display:block; color:#716a60; font-weight:430; font-size:12px; margin-top:4px }
+.eraStops .past .pin { background:#f3e2cc; border-color:transparent }
+.eraStops [aria-current],.eraStops button:hover { color:var(--red) }
+.eraStops [aria-current] .pin,.eraStops button:hover .pin { color:white; background:var(--red); border-color:var(--red) }
+.allEvents { width:40px; height:40px; display:grid; place-items:center; border-radius:50%; background:#efeadd }
+.spreads { width:min(88%,1340px); display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.87fr); gap:8%; margin:auto; align-items:start }
+.artWindow { position:sticky; top:var(--rail); height:calc(100svh - var(--rail)); display:flex; flex-direction:column; justify-content:center }
+.illustration { position:relative; height:min(63svh,43vw,665px); overflow:hidden; isolation:isolate; border-radius:20px; background:#efeadc }
+.artStage,.documentary { position:absolute; inset:0; display:grid; place-items:center; width:100%; height:100%; overflow:hidden }
+.artStage.artModel { background:radial-gradient(ellipse at 45% 30%,#fff4cc 3%,transparent 65%),linear-gradient(158deg,#f4ebda,#d9d5b7) }
+.artStage .studyModel { max-width:min(100%,56svh,607px); width:100%; height:100%; padding:18px 0 12px }
+.artStage .sculpture { width:auto; height:auto; max-height:calc(100% - 44px); max-width:100%; flex:1; min-height:0 }
+.artStage .turnControls { margin-top:4px; box-shadow:none }
+.artStage .prelude { width:88%; height:88%; object-fit:contain; position:absolute }
+.frameNumber, .illustration button[data-compare], .documentary>span {
+  position:absolute; display:inline-flex; align-items:center; justify-content:center;
+  gap:7px; background:#fffaf1eb; padding:7px 13px; border-radius:30px; color:#473426; font-size:13px; letter-spacing:.015em; font-weight:620 }
+.frameNumber { top:18px; left:18px; pointer-events:none; font-variant-numeric:tabular-nums }
+.illustration button[data-compare] { top:18px; right:18px; min-height:35px }
+.illustration button[data-compare]:hover { background:white; color:var(--red) }
+.documentary { cursor:zoom-in; background:#ede5d7 }
+.documentary img { width:100%; height:100%; position:absolute; inset:0; object-fit:cover; transition:transform 1s ease }
+.fullPlate img:not(.backdrop) { object-fit:contain }
+.documentary .backdrop { filter:blur(18px) brightness(.69); transform:scale(1.16) }
+.documentary:not(.fullPlate):hover img { transform:scale(1.035) }
+.documentary>span { bottom:18px; right:18px; width:39px; height:39px; padding:0 }
+.artControls { display:flex; gap:16px; align-items:flex-start; justify-content:space-between; margin-top:20px; min-height:95px }
+.artControls button { border:1px solid var(--line); border-radius:50%; width:42px; height:42px; flex:none }
+.artControls button:disabled { opacity:.35; cursor:auto }
+.artControls button:enabled:hover { background:#f2e9d9; border-color:#c5af92 }
+.pictureInfo { text-align:center; font-size:13px; color:#665c4e; line-height:1.45; overflow-wrap:anywhere }
+.pictureInfo strong { display:block; font-size:16px; color:var(--night); line-height:1.3; margin:3px 0 }
+.pictureInfo p { margin-top:3px }
+.pictureInfo a { margin-left:6px; color:#98412e }
+.datedPage { display:grid; place-items:center; align-content:center; gap:15px; text-align:center }
+.datedPage strong { font:500 54px var(--serif) }
+.episode { min-height:calc(83svh - var(--rail)); padding:clamp(70px,14svh,150px) 0 clamp(45px,8svh,104px); position:relative; border-bottom:1px solid var(--line) }
+.episode :is(a,summary,button) { scroll-margin-top:calc(var(--rail) + 14px) }
+.episode p.imageContext { font-size:16px; border-left:2px solid #cdb999; padding-left:17px; color:#645543 }
+.imageContext a { font-weight:600; color:var(--red) }
+.episode:last-child { border:0; padding-bottom:15vh }
+.episode :focus:not(:focus-visible),.episode :is(h2,h3):focus { outline:none }
+.episode h2,.finalPage h2 { font-size:clamp(42px,4.4vw,74px); font-weight:500; margin:22px 0 18px; line-height:1.02; letter-spacing:-.045em }
+.episode h3 { font-size:clamp(30px,2.5vw,45px); font-weight:535; margin:13px 0 17px; line-height:1.11 }
+.episode p { font-size:clamp(17px,1.28vw,21px); line-height:1.72; margin:12px 0; color:#484237 }
+.episode p.leadIn { margin:0 0 44px; font:460 clamp(22px,1.7vw,30px)/1.47 var(--serif); color:#57412d }
+.epDate { font-weight:650; color:var(--red); font-size:16px; display:flex; align-items:center; gap:9px }
+.epDate span { width:9px; height:9px; border-radius:50%; background:var(--red); box-shadow:0 0 0 4px #b6382812 }
+.storyKicker span { width:29px; height:1px; background:#b63828a1 }
+.moreStory,.returnJourney { display:inline-flex; align-items:center; color:var(--red); font-size:16px; font-weight:650; margin:6px 0 20px; gap:8px }
+.moreStory:hover,.returnJourney:hover { text-decoration:underline; text-underline-offset:4px }
+.miniLine { padding:14px 18px; background:#f3eee3; border-radius:10px }
+.miniLine summary { cursor:pointer; list-style:none; display:flex; align-items:center; justify-content:space-between; font-size:15px; font-weight:600 }
+.miniLine summary::-webkit-details-marker { display:none }
+.miniLine[open] svg { transform:rotate(180deg) }
+.withinEra { padding-top:34px }
+.withinEra h4 { font:550 24px var(--serif); letter-spacing:-.02em; margin:0 0 10px }
+.withinEra a { display:grid; grid-template-columns:28% 1fr 17px; align-items:center; gap:12px; border-top:1px solid var(--line); padding:13px 0; font-weight:540; font-size:15px }
+.withinEra a span { font-size:14px; color:var(--muted) }
+.finalPage { background:#f2ead8; padding:12vh 7%; text-align:center }
+.finalPage p { margin:auto }
+.finalPage .storyActions { justify-content:center }
+.eventDates { margin:25px 0 12px 6px; padding:0; border-left:1px solid #d2b99b; list-style:none }
+.eventDates li { position:relative; padding-left:22px; margin:0 0 19px }
+.eventDates li:before { content:''; position:absolute; width:9px; height:9px; border-radius:50%; background:var(--red); left:-5px; top:7px }
+.eventDates strong { color:#9c3121; font-size:15px }
+.eventDates li p { font-size:16px; line-height:1.55; margin:4px 0 }
+.eventEssay sup,.eventDates sup { line-height:0; font-size:.75em; color:var(--red); margin-inline:2px }
+.eventEssay sup .icon { display:none }
+.eventSources { padding-left:23px; font-size:15px }
+.eventSources li { margin-bottom:10px }
+@media(min-width:761px) and (max-height:800px){
+  .storyIntro { padding-block:21px }
+  .artControls { margin-top:14px; min-height:76px }
+  .illustration { height:min(58svh,44vw) }
+  .storyIntro { min-height:max(535px,calc(100svh - 79px - var(--rail))) }
+}
+@media(max-width:1230px) {
+  .chapterBar { padding-inline:2.2% }
+  .eraStops button { gap:6px }
+  .eraStops .pin { width:30px;height:30px;font-size:12px }
+  .storyActions { font-size:15px; gap:18px }
+  .storyActions .startStory { padding:15px 19px }
+  .introCopy p { max-width:90% }
+  .artWindow { height:min(calc(100svh - var(--rail)),65vw) }
+}
+@media(max-width:1000px) {
+  #content.journey { --rail:76px }
+  .introCopy { padding-left:0 }
+  .introCopy h1 { font-size:7.2vw }
+  .storyIntro { width:90% }
+  .introCopy p { font-size:16px }
+  .spreads { gap:6%; width:91%; grid-template-columns:46% 48% }
+  .artControls { gap:9px }
+  .artControls button { width:36px;height:36px }
+  .pictureInfo strong { font-size:14px }
+  .pictureInfo { font-size:12px }
+  .modelLegend { font-size:12px }
+  .eraStops { gap:25px }
+}
+
+@media(max-width:920px) {
+  body:has(.journey) header { position:relative }
+}
+@media(max-width:760px) {
+  #content.journey { --rail:65px }
+  .storyIntro { display:flex; flex-direction:column; padding:32px 0 19px; gap:18px; width:94%; min-height:auto }
+  .introCopy { text-align:center; padding:0 }
+  .storyKicker { font-size:11px; gap:8px }
+  .introCopy .storyKicker { justify-content:center }
+  .introCopy h1 { font-size:clamp(44px,12vw,71px); margin:16px 0 13px; line-height:.97 }
+  .introCopy p { font-size:15px; line-height:1.5; margin:auto; max-width:90% }
+  .storyActions { flex-wrap:wrap; justify-content:center; margin-top:20px; gap:16px; font-size:14px }
+  .storyActions .startStory { padding:12px 16px }
+  .storyActions a,.storyActions button { gap:7px }
+  .mainModel { width:min(87%,45svh,385px); margin:0; padding-bottom:31px }
+  .modelLegend { white-space:nowrap; font-size:12px; gap:4px }
+  .mountainRange { height:59%; width:134%; left:-16% }
+  .sunHalo { width:min(78vw,38svh); top:auto; bottom:12%; left:50% }
+  .skyArt:after { background:linear-gradient(#fcf9f0 20%, #fcf9f0c4 45%,transparent 79%) }
+  .cranes { width:19vw; left:7%; top:48% }
+  .turnControls button { min-height:32px; font-size:20px }
+  .turnControls button.dragHint { font-size:12px }
+  .chapterBar { padding-inline:12px; gap:8px }
+  .eraStops { gap:17px; padding-right:18px; mask-image:linear-gradient(to right,black calc(100% - 18px),transparent) }
+  .eraStops button { min-height:48px }
+  .allEvents { width:35px; height:35px }
+  .eraStops small { font-size:11px; margin-top:1px }
+  .spreads { display:block; width:100% }
+  .artWindow { height:clamp(208px,36svh,375px); padding:10px 4.5% 8px; background:var(--paper); z-index:3; box-shadow:0 5px 10px #48391c09 }
+  .illustration { border-radius:12px; height:auto; flex:1 }
+  .artStage .studyModel { max-width:100%; padding:2px 0 }
+  .artStage .sculpture { height:100%; max-height:100%; flex:none }
+  .artStage .turnControls { position:absolute; bottom:6px; right:7px }
+  .artStage .dragHint { display:none }
+  .artStage .turnControls button { min-width:30px; min-height:30px }
+  .artControls { margin-top:7px; min-height:34px; align-items:center }
+  .artControls button { width:33px; height:33px }
+  .pictureInfo { font-size:11px; max-height:54px; overflow:auto }
+  .pictureInfo strong { margin:0; font-size:13px }
+  .pictureInfo p { display:none }
+  .frameNumber,.illustration button[data-compare] { font-size:11px; padding:5px 9px; top:10px; min-height:28px }
+  .illustration button[data-compare] { right:10px }
+  .frameNumber { left:10px }
+  .documentary>span { width:30px; height:30px; bottom:8px; right:9px }
+  .episode { padding:36px 0 42px; min-height:55svh; margin-inline:6% }
+  .episode h2 { font-size:38px; margin:18px 0 14px }
+  .episode h3 { font-size:28px }
+  .episode p.leadIn { font-size:21px; margin-bottom:23px }
+  .episode p { font-size:16px }
+  .withinEra a { font-size:14px }
+  .withinEra a span { font-size:13px }
+  .episode :is(a,summary,button) { scroll-margin-top:calc(38svh + 90px) }
+}
+@media(max-width:370px) {
+  .storyActions { font-size:13px; gap:12px }
+  .storyActions .startStory { padding:11px 12px }
+  .modelLegend { font-size:11px }
+}
+@media(max-width:760px) and (max-height:500px){
+  #content.journey { --rail:52px }
+  .artWindow { height:160px; padding-block:4px }
+  .artControls { margin-top:3px }
+  .episode :is(a,summary,button) { scroll-margin-top:220px }
+  .pictureInfo { max-height:36px }
+}
+@media(prefers-reduced-motion:reduce) {
+  .journey * { transition:none !important }
+}

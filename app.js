@@ -1,5 +1,6 @@
-import { createDashboard } from './dashboard.js?v=1'
-import { archiveStories, discovery, renderReading } from './discovery.js?v=1'
+import { journey, historyDetail } from './journey.js?v=1'
+import { createDashboard } from './dashboard.js?v=2'
+import { archiveStories, discovery, renderReading, snippet } from './discovery.js?v=2'
 import { citation, ris } from './citations.js'
 import { openTool, handleToolNavigation } from './dialogs.js?v=notes1'
 import { inspectImage } from './viewer.js?v=resume1'
@@ -13,7 +14,7 @@ import {
   routeURL,
   scanURL,
 } from './library.js?v=collections1'
-import { getArchive, normalize, searchRecords, topics } from './catalog.js?v=live1'
+import { getArchive, normalize, searchRecords, topics } from './catalog.js?v=journey1'
 
 const $ = (s) => document.querySelector(s)
 const $$ = (s) => Array.from(document.querySelectorAll(s))
@@ -36,7 +37,7 @@ const minutes = (s) => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).pad
 const waveform = [4, 9, 13, 6, 16, 23, 11, 5, 12, 19, 9, 6, 12, 22, 17, 8, 14, 6, 4]
   .map((h) => `<i class="bar-${h}"></i>`)
   .join('')
-let dashboard
+let dashboard, journeyCleanup
 let archive,
   page,
   atlasCleanup,
@@ -240,7 +241,7 @@ function entryDetails(r) {
       .filter((a) => a.category === 'history')
       .sort((a, b) => a.year - b.year)
     const pos = list.indexOf(r)
-    return `<div class="chronology"><strong>${escape(r.date)}</strong><div>${pos ? `<a href="#entry/${list[pos - 1].id}" aria-label="Previous event">${icon('arrow-left')}</a>` : ''}<a href="#history">Timeline</a>${pos < list.length - 1 ? `<a href="#entry/${list[pos + 1].id}" aria-label="Next event">${icon('arrow-right')}</a>` : ''}</div></div>`
+    return `<div class="chronology"><strong>${escape(r.date)}</strong><div>${pos ? `<a href="#entry/${list[pos - 1].id}" aria-label="Previous event">${icon('arrow-left')}</a>` : ''}<a href="#history/index">Event index</a>${pos < list.length - 1 ? `<a href="#entry/${list[pos + 1].id}" aria-label="Next event">${icon('arrow-right')}</a>` : ''}</div></div>`
   } else return ''
   return `${actions}<dl>${fields
     .filter((f) => f[1])
@@ -593,7 +594,9 @@ function homeSearch() {
   saveBrowse()
 }
 function timelineEvent(r) {
-  return `<article class="moment"><div class="date">${escape(r.date)}</div><a href="#entry/${r.id}" class="open">${r.images.length ? artwork(r) : ''}<div><h3>${escape(r.title)}</h3><p>${escape(r.description)}</p><small>Read story ${icon('arrow-right', 15)}</small></div></a>${bookmark(r)}</article>`
+  const queryText = $('#local')?.value.trim()
+  const passage = snippet({r,text:r.description},queryText || '')
+  return `<article class="moment"><div class="date">${escape(r.date)}</div><a href="#entry/${r.id}" class="open">${r.images.length ? artwork(r) : ''}<div><h3>${escape(r.title)}</h3><p>${escape(passage)}</p><small>Read story · ${r.historyNote.details.length} dates in context ${icon('arrow-right', 15)}</small></div></a>${bookmark(r)}</article>`
 }
 function showResults() {
   if (!$('#results')) return
@@ -850,6 +853,7 @@ function showEntry(r) {
  ${r.ne ? `<span class="ne" lang="ne">${escape(r.ne)}</span>` : ''}
  ${r.region ? `<p class="location">${icon('map-pin', 16)} ${escape(r.region)}</p>` : ''}
  <p>${escape(r.description)}</p>
+ ${historyDetail(r,{escape,link})}
  ${r.descriptionNe ? `<p lang="ne">${escape(r.descriptionNe)}</p>` : ''}
  ${r.category === 'community' ? `<a class="readingMore" href="#communities/${r.title.toLowerCase().replaceAll(' ', '-')}">History and records ${icon('arrow-right', 17)}</a>` : ''}
  ${profileReadings(r)}
@@ -932,7 +936,8 @@ function about() {
     `
  <div class="essay">
  <h2>Reading the collection</h2>
- <p>Start with <a href="#books">books</a>, <a href="#artifacts">museum collections</a>, the <a href="#history">timeline</a>, a <a href="#entry/Q1277626">community</a>, listen to the <a href="#sounds">sound library</a> or follow a place on the <a href="#atlas">map</a>. Try a word in English or Nepali, such as <a href="#entry/Q6726202">मादल</a>. Entries link to sources and to related records.</p>
+ <p>Start with <a href="#books">books</a>, <a href="#artifacts">museum collections</a>, the <a href="#history">visual history</a>, a <a href="#entry/Q1277626">community</a>, listen to the <a href="#sounds">sound library</a> or follow a place on the <a href="#atlas">map</a>. Try a word in English or Nepali, such as <a href="#entry/Q6726202">मादल</a>. Entries link to sources and to related records.</p>
+ <p>The five interactive models in <a href="#history">History</a> are artistic interpretations. The gateway, buildings, landscapes and radio include imagined details. Compare the models with credited photographs where available, or look up all the accounts and their sources in the <a href="#history/index">event index</a>.</p>
  <p>The <a href="#communities">community directory</a> covers all 142 named census categories and additional histories. The main catalogue includes ${archive.records.filter((r) => r.category === 'community').length} cultural profiles, ${archive.records.filter((r) => r.category === 'language').length} language and script guides, and ${archive.records.filter((r) => r.doi).length} scholarly citations. Many topics and perspectives are still missing. These editorial introductions await community and specialist review. A location refers to the example discussed. It does not define the boundaries of a community or the reach of a language.</p>
  <p>The <a href="#collections">linked collections</a> index brings together records from Cast in Nepal, Nepal Heritage Catalogue, Digital Himalaya and Archive Nepal. Its source credits and reuse terms apply separately. Museum previews on the home page come from the Metropolitan Museum of Art and Rijksmuseum via Nepal Heritage Catalogue.</p>
  <p>Read our <a href="#stories">archive stories</a>. The mountain photograph is ${link('Mount Everest morning','https://commons.wikimedia.org/wiki/File:Mount_Everest_morning.jpg')} by Ralf Kayser, ${link('CC BY 2.0','https://creativecommons.org/licenses/by/2.0/')}, shown at reduced size. The miniature map uses the same ${link('province boundaries','https://data.humdata.org/dataset/cod-ab-npl')} as the <a href="#atlas">atlas</a>. Population and language figures follow the cited Nepal census reports.</p>
@@ -1075,6 +1080,7 @@ async function route() {
   const entryPath = path === 'entry' || path.startsWith('entry/')
   const item = entryPath ? record(path.slice(6)) : undefined
   const target = entryPath && !item ? 'explore'
+    : path === 'history/index' ? 'history'
     : /^(stories|record|study)\//.test(path) ? 'stories'
     : path.startsWith('communities/') ? 'communities'
     : path.startsWith('readings/') ? 'readings' : path
@@ -1111,11 +1117,13 @@ async function route() {
     entry.close()
     focusFrom?.focus?.({ preventScroll: true })
     document.title = pageTitle()
-    if (page === (target || 'explore') && page !== 'readings' && page !== 'communities' && page !== 'stories') {
+    if (page === (target || 'explore') && (page !== 'history' || main.classList.contains('journey') === (path === 'history')) && page !== 'readings' && page !== 'communities' && page !== 'stories') {
       syncTime()
       return
     }
   }
+  journeyCleanup?.()
+  journeyCleanup = null
   atlasCleanup?.()
   atlasCleanup = null
   page = item
@@ -1150,6 +1158,8 @@ async function route() {
     if (back?.shelf) $('.shelf').scrollLeft = back.shelf
     $('#welcome').hidden = !!query.value.trim()
     $('#hits').hidden = !query.value.trim()
+  } else if (page === 'history' && path !== 'history/index') {
+    journeyCleanup = journey(main,db(),{escape,icon,inspectImage,record})
   } else if (page === 'stories') {
     main.innerHTML = '<p class="loading" role="status">Opening the archive…</p>'
     try {
@@ -1204,7 +1214,12 @@ async function route() {
   else if (page === 'about') about()
   else if (page === 'sources') sources()
   else if (page === 'readings') communityReadings()
-  else controls(back)
+  else {
+    controls(back)
+    if (page === 'history') {
+      main.insertAdjacentHTML('afterbegin',`<a href="#history" class="returnJourney">${icon('arrow-left',17)} Back to the visual history</a>`)
+    }
+  }
   if (back) {
     if ($('#categories')) $('#categories').scrollLeft = back.topics
     window.scrollTo(0, back.y)
@@ -1382,6 +1397,12 @@ document.addEventListener('keydown', (e) => {
     e.preventDefault()
     if ($('#indexSearch') || $('#studyQuery') || $('#essaySearch') || $('#peopleQuery')) ($('#indexSearch') || $('#studyQuery') || $('#essaySearch') || $('#peopleQuery')).focus()
     else if ($('#local')) $('#local').focus()
+    else if (page === 'history') {
+      saveBrowse()
+      history.pushState(null, '', routeURL('#history/index'))
+      route()
+      $('#local')?.focus()
+    }
     else {
       if (page !== 'explore') {
         saveBrowse()

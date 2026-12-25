@@ -1,4 +1,4 @@
-import { load, normalize, topics, indexedText } from './catalog.js?v=live1'
+import { load, normalize, topics, indexedText } from './catalog.js?v=journey1'
 import { directory } from './communities.js?v=5'
 import { combine, getCollections, collections, recordPath } from './collections.js?v=2'
 import { externalLink } from './safety.js'
@@ -138,6 +138,19 @@ export function searchAll(rows,query) {
 
 // Show the matching article in the issue preview, with the full index on its page.
 export function snippet(row, query) {
+  const note = row.r?.historyNote
+  if (note && query) {
+    const terms = fold(query).split(' ')
+    const matches = text => {
+      const s = fold(text)
+      return terms.every(term=>s.includes(term))
+    }
+    if (!matches(row.text)) {
+      const lines = [...note.details.map(d=>d.date+' · '+d.text), ...note.text.split(/\n\n+/)]
+      const line = lines.find(matches)
+      if (line) return line.replace(/\[\d+\]/g,'').trim()
+    }
+  }
   if (row.contents) {
     const q = fold(query)
     const words = q.split(' ')

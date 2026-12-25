@@ -1,0 +1,72 @@
+// Offline release checks for the illustrated history and the searchable chronology.
+import assert from 'node:assert/strict'
+import { existsSync, readFileSync } from 'node:fs'
+import { getArchive, searchRecords } from '../catalog.js?v=journey1'
+import { chapters, historyDetail } from '../journey.js'
+import { snippet } from '../discovery.js'
+import { externalLink } from '../safety.js'
+
+const data = name => JSON.parse(readFileSync(name, 'utf8'))
+globalThis.fetch = async path => ({ ok:true, json:()=>data(path.split('?')[0]) })
+const { records } = await getArchive()
+const events = records.filter(r=>r.category==='history').sort((a,b)=>a.year-b.year)
+const notes = ['early','modern'].flatMap(name=>data('data/history-'+name+'.json'))
+assert.deepEqual(notes.map(r=>r.id).sort(), events.map(r=>r.id).sort())
+let dates = 0
+for (const {id,historyNote:note} of events) {
+  assert.ok(note.details.length >= 2 && note.text.length > 200, id)
+  const cited = new Set()
+  for (const text of [...note.text.split(/\n\n+/),...note.details.map(d=>d.text)]) {
+    const refs = [...text.matchAll(/\[(\d+)\]/g)]
+    assert.ok(refs.length, id+' missing citation in '+text)
+    for (const [,n] of refs) {
+      assert.ok(note.sources[n-1]?.label, id+' reference '+n)
+      cited.add(n)
+    }
+  }
+  assert.equal(cited.size,note.sources.length,id)
+  note.sources.forEach(s=>externalLink(s.url))
+  let year = -Infinity
+  for (const d of note.details) {
+    assert.ok(d.date && Number.isInteger(d.year) && d.year>=year, id)
+    year = d.year
+    dates++
+  }
+  const html = historyDetail({historyNote:note},{escape:s=>s,link:(label,url)=>label+url})
+  assert.ok(!html.includes('undefined') && html.includes(note.sources[0].url),id)
+}
+const pos = id => events.findIndex(r=>r.id===id)
+assert.equal(pos(chapters[0].start),0)
+let count = 0
+const models = new Set()
+for (const [i,ch] of chapters.entries()) {
+  const start = pos(ch.start), end = chapters[i+1] ? pos(chapters[i+1].start) : events.length
+  let prior = start-1
+  assert.ok(start>=0 && start<end && ch.scenes.length,ch.title)
+  for (const [id,key,title,caption,context] of ch.scenes) {
+    assert.ok(title && caption && pos(id)>prior && pos(id)<end,id)
+    prior = pos(id)
+    if(key) {
+      assert.ok(existsSync('assets/models/'+key+'.webp'),key)
+      models.add(key)
+    }
+    const photo = records.find(r=>r.id===(context || id)).images[0]
+    assert.ok(key || photo,id)
+    if (photo) {
+      assert.ok(photo.author && photo.description && photo.license && existsSync(photo.file), id)
+      externalLink(photo.source)
+    }
+    count++
+  }
+}
+for(const photo of data('data/history-images.json')){
+  assert.equal(events[pos(photo.event)]?.images[0].file,photo.file)
+  assert.ok(photo.changes && photo.license && photo.author && existsSync(photo.file))
+  externalLink(photo.source)
+  externalLink(photo.licenseUrl)
+}
+assert.ok(searchRecords(events,'Mukherji').some(r=>r.id==='history-tilaurakot'))
+assert.ok(searchRecords(events,'mushroom farming').some(r=>r.id==='history-kamaiya'))
+const early = events[0]
+assert.match(snippet({r:early,text:early.description},'Mukherji'), /Mukherji/)
+console.log(events.length,'accounts,', dates,'dated notes,',count,'scenes and',models.size,'illustrated models checked.')

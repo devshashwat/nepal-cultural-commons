@@ -1,4 +1,9 @@
-import { catalogueRows, discovery, labels, searchAll, snippet } from './discovery.js?v=3'
+import { catalogueRows, discovery, labels, snippet } from './discovery.js?v=4'
+
+import { load } from './catalog.js?v=archive2'
+import { ask, textIndex } from './questions.js?v=1'
+import { explorer, periodsFor, readingList } from './explorer.js?v=1'
+import { figures } from './figures.js?v=1'
 
 const number = (n) => n.toLocaleString('en-US')
 const symbol = { books:'book-open', heritage:'landmark', places:'map-pin', people:'users',
@@ -28,7 +33,62 @@ export function createDashboard(archive,ui) {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)')
   let playing = !reduce.matches, round = 0, timer, host, q = '', category = 'all', count = 18
   let data = { rows:catalogueRows(archive) }, ready = false, failed = false
-  let found = []
+  let found = [], lookup, books, cleanup, desk={}, scanTimer
+  const scans={editions:[],postings:Object.create(null)}
+  const loadedLetters=new Map()
+  // Keep the 35-volume scan index off the hot path. No search text is sent to a service.
+  function indexLater() {
+    clearTimeout(scanTimer)
+    if(!ready||!lookup?.terms||/["“”]/.test(q))return
+    const words=lookup.terms.toLowerCase().split(' ')
+    if(words.length>5 || !words.every(word=>/^[a-z]{3,35}$/.test(word)))return
+    const missing=[...new Set(words.map(w=>w[0]))].filter(letter=>!loadedLetters.has(letter))
+    if(missing.length)scanTimer=setTimeout(()=>{
+      for (const letter of missing){
+        const request=load('scan-words-'+letter).then(data=>{
+          scans.editions=data.editions
+          Object.assign(scans.postings,data.postings)
+          refreshText()
+        }).catch(()=>loadedLetters.delete(letter))
+        loadedLetters.set(letter,request)
+      }
+    },180)
+  }
+  const instant=$('#instant'), chart=$('#openChart')
+  const prompts=['Gurung vs Magar','Recent events','Where do the Tharu live?', 'How tall is Everest?', 'Sherpa migration', 'Kathmandu', 'Khas Arya','Newar','Dashain', 'Books on Nepal', 'Patan', 'Tamang']
+  let promptIndex=0
+  function search(value) {
+    const input=$('#query')
+    input.value=value
+    input.dispatchEvent(new Event('input',{bubbles:true}))
+    input.focus({preventScroll:true})
+  }
+  const shuffle=document.createElement('button')
+  shuffle.className='shuffle'
+  shuffle.innerHTML=icon('sparkles',14)+' Surprise me'
+  shuffle.onclick=event=>{
+    event.stopPropagation()
+    search(prompts[promptIndex++%prompts.length])
+  }
+  board.querySelector('.quick').append(shuffle)
+  chart.onclick=()=>{
+    const target=$('#explorer')
+    target.querySelector('h2')?.focus({preventScroll:true})
+    target.scrollIntoView({behavior:motion()?'smooth':'instant'})
+  }
+  function updateDesk() {
+    const el=$('#explorer')
+    if(!el||!ready||board.hidden)return
+    if(q&&!found.length){el.hidden=true;return}
+    explorer(el,data,q,lookup,ui,desk,kind=>{
+      if(!q) search(labels[kind])
+      category=kind
+      count=18
+      results()
+      saveBrowse()
+      reveal()
+    })
+  }
   const slots = new Map()
   const initial = new Map()
   for (const name of cells) {
@@ -148,13 +208,24 @@ export function createDashboard(archive,ui) {
     cycle.title = label
     cycle.innerHTML = '<span></span>Live tiles ' + icon(playing ? 'pause' : 'play',13)
     cycle.classList.toggle('running',playing && !cycle.disabled)
-    if (playing && !q) timer = setInterval(() => {
+    if (motion()) timer = setInterval(() => {
       if (board.hidden || document.hidden || $('dialog[open]') || scrollY > 200) return
+      if(q){
+        if(found.length<12)return
+        const names=['city','paper','temple','faces']
+        const key=names[round%names.length]
+        if(slots.get(key).matches(':hover,:focus-within'))return
+        const occupied=new Set([...mosaic.querySelectorAll('a:not([inert])')].map(a=>a.hash))
+        const options=found.filter(x=>x.picture&&!occupied.has(x.href))
+        if(options.length&&!slots.get(key).inert&&!slots.get(key).querySelector(".routeTile"))paint(key,resultTile(options[round%options.length]))
+        round++
+        return
+      }
       const r = alternatives[round % alternatives.length]
       if (slots.get(r[0]).matches(':hover, :focus-within')) return
       paint(r[0], round < alternatives.length ? photo(r) : initial.get(r[0]))
       round = (round+1) % (alternatives.length*2)
-    },12000)
+    },8500)
   }
   cycle.onclick = () => { playing = !playing; clock() }
   reduce.onchange = () => {
@@ -186,6 +257,12 @@ export function createDashboard(archive,ui) {
       return
     }
     const counts = countFor(found)
+    const inlineChart=(title,items,kind,cls='')=>{
+      const max=Math.max(...items.map(t=>t[1]),1)
+      return `<button class="barTile ${cls}" data-inspect="${kind}"><span class="tileTop">${icon(kind==='history'?'history':'users',15)}${e(title)}</span>
+        ${items.map(([name,n,label])=>`<span class="meterRow"><span>${e(name)}</span><svg viewBox="0 0 100 7" preserveAspectRatio="none" aria-hidden="true"><rect width="100" height="7" rx="3" opacity=".18"/><rect class="fillLine" width="${Math.max(1,100*n/max)}" height="7" rx="3"/></svg><b>${e(label||number(n))}</b></span>`).join('')}</button>`
+    }
+    const eras=periodsFor(found).filter(b=>b.events.length)
     const used = new Set()
     const matches = found.filter((x) => {
       const key = (x.picture || x.title.toLowerCase())
@@ -202,7 +279,21 @@ export function createDashboard(archive,ui) {
       next.set('peak',resultTile(matches.shift()))
       next.set('trend',breakdown(counts))
       const g = found[0].g
-      if (g?.c && g.c.history.length >= 2) {
+      if(g?.c && data.directory && lookup.people.length) {
+        const tables=figures(g,data.directory)
+        const districts=tables.find(t=>t.key==='districts')
+        const literacy=tables.find(t=>t.key==='literacy')
+        next.set('map',inlineChart('Districts · 2021',districts.rows,'communities','localTile'))
+        next.set('audio',inlineChart('Literacy · 5+',literacy.rows,'literacy','readingTile'))
+        if(g.route)next.set('city',`<a class="textTile routeTile" href="#communities/${g.id}"><span class="tileTop">${icon('map',17)} ${e(g.route[4])}</span>
+          <strong>${e(g.route[0])} → ${e(g.route[1])}</strong><small>View mapped account</small></a>`)
+      }
+      if(eras.length && !next.has('map')){
+        next.set('map',inlineChart('Events by period',eras.slice(-3).map(b=>[b.title,b.events.length]),'history','localTile'))
+      }
+      if(g?.c && !g.c.history.length)next.set('script',`<a class="populationTile" href="#communities/${g.id}"><span class="tileTop">${icon('users',16)} Census</span>
+          <strong>${number(g.c.population)}</strong><small>${e(g.title)} · 2021</small></a>`)
+      if (g?.c && g.c.history.length) {
         next.set('script',`<a class="populationTile" href="#communities/${g.id}"><span class="tileTop">${icon('users',16)} Census</span>
           <strong>${number(g.c.population)}</strong><small>${e(g.title)} · 2021</small>
           ${graph([...g.c.history.map((h) => h.population),g.c.population])}</a>`)
@@ -212,6 +303,7 @@ export function createDashboard(archive,ui) {
         ['faces',x => x.picture], ['city',x => x.picture], ['audio',x => x.audio!=null],
         ['paper',x => x.story],['map',x => x.g || x.type==='places'],
       ]) {
+        if(next.has(key))continue
         const x = take(fn)
         if (x) next.set(key,resultTile(x))
       }
@@ -242,19 +334,40 @@ export function createDashboard(archive,ui) {
       ],{duration:540,delay:Math.min(stagger++ * 36,180),fill:'backwards'})
     }
   },{rootMargin:'0px 0px 24px'})
+  const inside=x=>x.passage||x.scans
+  const passes=x=>category==='all'||(category==='inside'?inside(x):x.type===category)
+  function scanLinks(x) {
+    if(!x.scans)return ''
+    const button=page=>`<a class="scanMatch" href="books/${e(x.r.id.slice(5))}/?scan=${page}" data-edition="${e(x.r.id)}" data-scan="${page}">Scan ${page}</a>`
+    return `<div class="matchedScans"><span>Page text</span>${x.scans.slice(0,3).map(button).join('')}
+      ${x.scans.length>3?`<details><summary>+${x.scans.length-3} more</summary><div>${x.scans.slice(3).map(button).join('')}</div></details>`:''}</div>`
+  }
   function results(start = 0) {
     if (!host?.isConnected || !q) return
-    const rows = category==='all' ? found : found.filter((x) => x.type===category)
+    const rows = category==='all' ? found : found.filter(passes)
     const facets = [['all',found.length], ...countFor(found)]
+    const inBooks=found.filter(inside).length
+    if(inBooks)facets.splice(1,0,['inside',inBooks])
     if (!start) {
       entrances.disconnect()
+      cleanup?.()
       host.innerHTML = `<div class="resultsTitle"><h2 id="resultTitle" tabindex="-1">${found.length ? 'Search results' : ready ? 'No results found' : 'Searching…'}</h2>
       <button data-top>${icon('search',16)} Edit search</button></div>
       ${failed ? '<p>Some collections could not load. <button data-retry>Retry search</button></p>' : ''}
-      ${found.length ? `<div class="liveFacets">${facets.map(([k,n]) => `<button data-facet="${k}" aria-pressed="${k===category}">${e(labels[k])} <span>${number(n)}</span></button>`).join('')}</div>`
+      ${found.length ? `<div class="liveFacets">${facets.map(([k,n]) => `<button data-facet="${k}" aria-pressed="${k===category}">${k==='inside'?'Inside books':e(labels[k])} <span>${number(n)}</span></button>`).join('')}</div>`
         : ready ? '<p>Try a shorter name or a different spelling. You can also explore the <a href="#stories">archive stories</a> or <a href="#communities">community histories</a>.</p>' : ''}
+      ${rows.length>1 && category==='all'?`<details class="readingList"><summary>${icon('book-open-text',19)} Read across sources ${icon('chevron-down',17)}</summary>
+        <div class="aiControls"></div><div class="sourcePicks"></div></details>`:''}
+      ${category==='inside'?'<p class="indexNote">Matches include four transcribed books and searchable text on local scans. A scan matches when the search words share a page. Scanned text may contain errors. Check the page image before quoting.</p>':''}
       <div class="liveResults"></div>
       ${rows.length>count ? `<button class="moreLive" data-next>Show more ${icon('chevron-down',16)}</button>` : ''}`
+      const reading=host.querySelector('.readingList')
+      if(reading) reading.ontoggle=()=>{
+        if(reading.open&&!reading.dataset.ready&&reading.isConnected){
+          reading.dataset.ready='true'
+          cleanup=readingList(reading,q,lookup,ui)
+        }
+      }
     } else if (rows.length <= count) host.querySelector('[data-next]')?.remove()
     const list = host.querySelector('.liveResults')
     const page = rows.slice(start,count)
@@ -263,7 +376,8 @@ export function createDashboard(archive,ui) {
         ${x.picture ? `<img src="${e(x.picture)}" loading="lazy" alt="">` : `<span class="noPic">${icon(symbol[x.type],26)}</span>`}
         <span><small>${e(x.g ? 'Community history' : x.r?.category==='community' ? 'Community guide' : x.item ? x.label : labels[x.type])}${x.context ? ' · '+e(x.context) : ''}${x.date ? ' · '+e(x.date) : ''}</small>
         <strong>${e(x.title)}</strong>${x.ne ? `<span lang="ne">${e(x.ne)}</span>` : ''}
-        <span class="snippet">${e(snippet(x,q).slice(0,235))}</span></span></a>
+        <span class="snippet">${e(snippet(x,lookup.terms).slice(0,235))}</span></span></a>
+        ${scanLinks(x)}${x.passage?`<button class="passageLink" data-passage="${x.r.id}" data-section="${x.passage.section}" data-block="${x.passage.block}">Read matching passage ${icon('book-open',15)}</button>`:''}
         ${x.r ? bookmark(x.r) : ''}</article>`).join(''))
     page.forEach((x,i) => {
       const card = list.children[start+i]
@@ -291,7 +405,12 @@ export function createDashboard(archive,ui) {
   function handle(event) {
     const b = event.target.closest('button')
     if (!b) return
-    if (b.dataset.facet) {
+    if(b.dataset.inspect){
+      desk.tab=b.dataset.inspect==='history'?'history':'communities'
+      desk.metric=b.dataset.inspect==='literacy'?'literacy':'population'
+      updateDesk()
+      chart.click()
+    } else if (b.dataset.facet) {
       category=b.dataset.facet
       count=18
       results()
@@ -311,13 +430,31 @@ export function createDashboard(archive,ui) {
   mosaic.addEventListener('click',handle)
   function update(raw,back) {
     q=raw.trim()
+    cleanup?.()
+    cleanup=null
+    desk=back?.desk && typeof back.desk==='object'?{...back.desk}:{}
+    round=0
     count = Number.isSafeInteger(back?.count) ? Math.min(7200,Math.max(18,back.count)) : 18
-    category=back?.category && Object.hasOwn(labels,back.category) ? back.category : 'all'
+    category=back?.category && (Object.hasOwn(labels,back.category)||back.category==='inside') ? back.category : 'all'
     board.classList.toggle('hasQuery',!!q)
     $('#erase').hidden = !raw
     match.hidden = !q
     clock()
-    found = q ? searchAll(data.rows,q) : []
+    lookup=q?ask(data,q,books,scans):null
+    indexLater()
+    found=lookup?.found||[]
+    if(ready && category!=='all' && category!=='inside'&&!found.some(passes))category='all'
+    chart.hidden=!q||!ready||!found.length
+    instant.hidden=!q||!lookup?.answer
+    if(instant.hidden)instant.replaceChildren()
+    else {
+      const {x,text,source}=lookup.answer
+      const title=x.g?x.title+' · '+source:x.title
+      instant.innerHTML=`<a href="${e(x.href)}"><strong>${e(title)} ${icon('arrow-up-right',14)}</strong>
+        <span>${e(text)}</span></a>`
+    }
+    if(!chart.hidden)chart.textContent=lookup.people.some(p=>p.g.c)?'Compare data':'Explore data'
+    if(ready)updateDesk()
     if (!q) {
       for (const box of slots.values()) {
         box.inert = false
@@ -335,12 +472,26 @@ export function createDashboard(archive,ui) {
     }
     tiles()
   }
+  function refreshText() {
+    if(!q || !host?.isConnected || board.hidden || host.querySelector(':focus:not(#resultTitle)') || host.querySelector('details[open]'))return
+    const latest=ask(data,q,books,scans)
+    if(latest.found.filter(inside).length!==found.filter(inside).length) {
+      const keep=$('#resultTitle')===document.activeElement
+      update(q,{category,count,desk})
+      if(keep)$('#resultTitle')?.focus({preventScroll:true})
+    }
+  }
   function hydrate() {
     failed = false
     discovery(archive).then((db) => {
       data=db
       ready=true
-      if (q && host.isConnected) update(q,{category,count})
+      if (q && host.isConnected) update(q,{category,count,desk})
+      else updateDesk()
+      textIndex(db).then(index=>{
+        books=index
+        refreshText()
+      }).catch(()=>{}) // Search still covers book metadata if a transcription is unavailable.
     }).catch((err) => {
       console.error(err)
       failed=true
@@ -349,11 +500,13 @@ export function createDashboard(archive,ui) {
   }
   hydrate()
   function suspend() {
+    clearTimeout(scanTimer)
+    cleanup?.()
     clearInterval(timer)
     entrances.disconnect()
     settle()
   }
-  return {update, reveal, suspend, hasResults:() => !ready || found.length > 0, state:() => ({category,count}),attach(el,raw,back) {
+  return {update, reveal, suspend, hasResults:() => !ready || found.length > 0, state:() => ({category,count,desk}),attach(el,raw,back) {
     host=el
     host.onclick=handle
     update(raw,back?.live)

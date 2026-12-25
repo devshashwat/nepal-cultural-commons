@@ -1,6 +1,6 @@
 import { checkBook } from './safety.js'
 import { openTool } from './dialogs.js?v=notes1'
-import { readBook } from './viewer.js?v=resume1'
+import { readBook } from './viewer.js?v=3'
 import { showScan } from './scan.js?v=books1'
 import { arrangeBooks, readingTools } from './books.js?v=1'
 
@@ -110,13 +110,13 @@ export function refreshShelf(books) {
   row.scrollTop = 0
 }
 
-export function readVolume(r, icon, startScan) {
+export function readVolume(r, icon, startScan, passage) {
   checkBook(r)
   const reader = document.querySelector('#reader')
   reader.classList.remove('readingFocus', 'facsimile')
   delete reader.dataset.tone
   if (r.text) {
-    const reading = readBook(r)
+    const reading = readBook(r,passage)
     readingTools(reader, r)
     return reading
   }

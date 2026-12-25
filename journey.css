@@ -35,26 +35,6 @@
 .storyActions button.startStory svg { transform:rotate(90deg) }
 .storyActions .storyIndex { color:#493a2f }
 .storyActions .storyIndex:hover { color:var(--red) }
-.mainModel { display:grid; justify-items:center; align-content:center; position:relative; padding-bottom:37px; margin-right:-6% }
-.studyModel { width:100%; max-width:clamp(405px,calc(100svh - 296px),760px); position:relative; display:flex; align-items:center; justify-content:center; flex-direction:column }
-.sculpture { position:relative; width:100%; aspect-ratio:1 }
-.sculpture:before { content:''; position:absolute; width:80%; height:13%; background:radial-gradient(ellipse,#38190b66 0%,transparent 70%); bottom:-2%; left:10%; filter:blur(7px) }
-.sculpture canvas,.modelPoster { position:absolute; inset:0; width:100%; height:100%; user-select:none; touch-action:pan-y pinch-zoom }
-.sculpture canvas { cursor:grab; opacity:0 }
-.sculpture canvas:active { cursor:grabbing }
-.rendered .modelPoster { visibility:hidden }
-.rendered canvas { opacity:1 }
-.turnControls { display:flex; z-index:2; margin-top:-2px; gap:0; align-items:center; border-radius:30px;
-  background:#fffaf0ed; border:1px solid #c1a57f70; box-shadow:0 1px 8px #60442b14;
-  opacity:0; pointer-events:none; transition:opacity .4s }
-.studyModel:not(.rendered) .turnControls { visibility:hidden }
-.rendered .turnControls { opacity:1; pointer-events:auto }
-.turnControls button { font-size:22px; min-width:36px; min-height:36px; color:#4e463c }
-.turnControls button.dragHint { gap:7px; font-size:13px; font-weight:600; padding:0 4px }
-.turnControls button:hover,.returnJourney:hover { color:var(--red) }
-.modelLegend { position:absolute; bottom:-5px; display:flex; gap:6px; align-items:center; color:#fffefa; border-radius:22px; padding:3px 9px; background:#1a40379c; text-shadow:0 1px 3px #14231e; font-weight:600; font-size:14px }
-.modelLegend span { font-weight:420 }
-.modelLegend:hover { color:white; text-decoration:underline }
 .chapterBar { position:sticky; top:0; height:var(--rail); display:flex; align-items:center; gap:14px; padding:0 max(3.2vw, (100vw - 1530px)/2);
   z-index:4; background:var(--paper); border-bottom:1px solid var(--line); box-shadow:0 4px 14px #47320a06 }
 .eraProgress { position:absolute; top:0; left:0; width:100%; height:3px; background:#b83c28; transform-origin:left; transform:scaleX(0) }
@@ -71,17 +51,10 @@
 .artWindow { position:sticky; top:var(--rail); height:calc(100svh - var(--rail)); display:flex; flex-direction:column; justify-content:center }
 .illustration { position:relative; height:min(63svh,43vw,665px); overflow:hidden; isolation:isolate; border-radius:20px; background:#efeadc }
 .artStage,.documentary { position:absolute; inset:0; display:grid; place-items:center; width:100%; height:100%; overflow:hidden }
-.artStage.artModel { background:radial-gradient(ellipse at 45% 30%,#fff4cc 3%,transparent 65%),linear-gradient(158deg,#f4ebda,#d9d5b7) }
-.artStage .studyModel { max-width:min(100%,56svh,607px); width:100%; height:100%; padding:18px 0 12px }
-.artStage .sculpture { width:auto; height:auto; max-height:calc(100% - 44px); max-width:100%; flex:1; min-height:0 }
-.artStage .turnControls { margin-top:4px; box-shadow:none }
-.artStage .prelude { width:88%; height:88%; object-fit:contain; position:absolute }
-.frameNumber, .illustration button[data-compare], .documentary>span {
+.frameNumber, .documentary>span {
   position:absolute; display:inline-flex; align-items:center; justify-content:center;
   gap:7px; background:#fffaf1eb; padding:7px 13px; border-radius:30px; color:#473426; font-size:13px; letter-spacing:.015em; font-weight:620 }
 .frameNumber { top:18px; left:18px; pointer-events:none; font-variant-numeric:tabular-nums }
-.illustration button[data-compare] { top:18px; right:18px; min-height:35px }
-.illustration button[data-compare]:hover { background:white; color:var(--red) }
 .documentary { cursor:zoom-in; background:#ede5d7 }
 .documentary img { width:100%; height:100%; position:absolute; inset:0; object-fit:cover; transition:transform 1s ease }
 .fullPlate img:not(.backdrop) { object-fit:contain }
@@ -159,7 +132,6 @@
   .artControls button { width:36px;height:36px }
   .pictureInfo strong { font-size:14px }
   .pictureInfo { font-size:12px }
-  .modelLegend { font-size:12px }
   .eraStops { gap:25px }
 }
 
@@ -177,14 +149,10 @@
   .storyActions { flex-wrap:wrap; justify-content:center; margin-top:20px; gap:16px; font-size:14px }
   .storyActions .startStory { padding:12px 16px }
   .storyActions a,.storyActions button { gap:7px }
-  .mainModel { width:min(87%,45svh,385px); margin:0; padding-bottom:31px }
-  .modelLegend { white-space:nowrap; font-size:12px; gap:4px }
   .mountainRange { height:59%; width:134%; left:-16% }
   .sunHalo { width:min(78vw,38svh); top:auto; bottom:12%; left:50% }
   .skyArt:after { background:linear-gradient(#fcf9f0 20%, #fcf9f0c4 45%,transparent 79%) }
   .cranes { width:19vw; left:7%; top:48% }
-  .turnControls button { min-height:32px; font-size:20px }
-  .turnControls button.dragHint { font-size:12px }
   .chapterBar { padding-inline:12px; gap:8px }
   .eraStops { gap:17px; padding-right:18px; mask-image:linear-gradient(to right,black calc(100% - 18px),transparent) }
   .eraStops button { min-height:48px }
@@ -193,18 +161,12 @@
   .spreads { display:block; width:100% }
   .artWindow { height:clamp(208px,36svh,375px); padding:10px 4.5% 8px; background:var(--paper); z-index:3; box-shadow:0 5px 10px #48391c09 }
   .illustration { border-radius:12px; height:auto; flex:1 }
-  .artStage .studyModel { max-width:100%; padding:2px 0 }
-  .artStage .sculpture { height:100%; max-height:100%; flex:none }
-  .artStage .turnControls { position:absolute; bottom:6px; right:7px }
-  .artStage .dragHint { display:none }
-  .artStage .turnControls button { min-width:30px; min-height:30px }
   .artControls { margin-top:7px; min-height:34px; align-items:center }
   .artControls button { width:33px; height:33px }
   .pictureInfo { font-size:11px; max-height:54px; overflow:auto }
   .pictureInfo strong { margin:0; font-size:13px }
   .pictureInfo p { display:none }
-  .frameNumber,.illustration button[data-compare] { font-size:11px; padding:5px 9px; top:10px; min-height:28px }
-  .illustration button[data-compare] { right:10px }
+  .frameNumber { font-size:11px; padding:5px 9px; top:10px; min-height:28px }
   .frameNumber { left:10px }
   .documentary>span { width:30px; height:30px; bottom:8px; right:9px }
   .episode { padding:36px 0 42px; min-height:55svh; margin-inline:6% }
@@ -219,7 +181,6 @@
 @media(max-width:370px) {
   .storyActions { font-size:13px; gap:12px }
   .storyActions .startStory { padding:11px 12px }
-  .modelLegend { font-size:11px }
 }
 @media(max-width:760px) and (max-height:500px){
   #content.journey { --rail:52px }
@@ -230,4 +191,29 @@
 }
 @media(prefers-reduced-motion:reduce) {
   .journey * { transition:none !important }
+}
+
+.historyPrint { display:block; justify-self:center; width:min(87%,54vh,535px); position:relative; isolation:isolate; transform:rotate(2.5deg); padding:12px 12px 0; background:#fffdf3; box-shadow:0 9px 32px #392d153b,0 1px 2px #50290952; transition:transform .45s ease }
+.historyPrint img { width:100%; aspect-ratio:1.03; object-fit:cover; object-position:center; display:block }
+.historyPrint span { display:flex; align-items:center; justify-content:space-between; padding:15px 6px; font:italic 500 clamp(16px,1.6vw,23px)/1 var(--serif); color:#492a1a }
+.newsPlate { width:100%; height:100%; display:flex; flex-direction:column; text-align:left; background:linear-gradient(155deg,#57231c,#922f1f); color:#fff8ee; padding:7%; justify-content:center; gap:4%; container-type:inline-size }
+.newsPlate strong { font:500 min(10cqw,7svh)/1 var(--serif); color:inherit; letter-spacing:-.045em }
+.newsPlate a { display:flex; align-items:center; gap:6%; font-size:clamp(13px,4cqw,21px); border-top:1px solid #ffffff6b; padding-top:3%; line-height:1.28 }
+.newsPlate a:hover { text-decoration:underline }
+.newsPlate b { min-width:12%; font:500 min(8cqw,6svh) var(--serif); color:#ffda96 }
+.newsPlate small { font-size:clamp(13px,4cqw,20px) }
+.newsPlate p { font-size:clamp(14px,5cqw,23px);line-height:1.15 }
+.newsPlate svg { max-height:19%; width:100%; color:#f6cb78 }
+.radioPlate { background:linear-gradient(155deg,#152e2b,#2c6255) }
+.resultPlate { background:linear-gradient(155deg,#332b48,#524871) }
+.resultPlate strong { font-size:min(23cqw,15svh) }
+@media(prefers-reduced-motion:no-preference){.historyPrint:hover { transform:rotate(0) scale(1.02) }}
+@media(max-width:760px) {
+  .historyPrint { width:min(85%,36svh,355px); padding:8px 8px 0;margin-bottom:8px }
+  .historyPrint span { padding:10px 3px }
+  .newsPlate { padding:38px 6% 14px; gap:3%; }
+  .newsPlate strong {font-size:min(8cqw,4svh)}
+  .newsPlate a {font-size:13px; padding-top:2%}
+  .newsPlate b {font-size:20px}
+  .resultPlate strong {font-size:min(16cqw,8svh)}
 }

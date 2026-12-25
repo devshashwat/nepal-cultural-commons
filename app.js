@@ -1,11 +1,11 @@
 import { enhanceDirectory } from "./directory.js?v=1"
 import { gallery, objectNav } from './gallery.js?v=1'
-import { journey, historyDetail } from './journey.js?v=2'
-import { createDashboard } from './dashboard.js?v=3'
-import { archiveStories, discovery, renderReading, snippet } from './discovery.js?v=3'
+import { journey, historyDetail } from './journey.js?v=3'
+import { createDashboard } from './dashboard.js?v=4'
+import { archiveStories, discovery, renderReading, snippet } from './discovery.js?v=4'
 import { citation, ris } from './citations.js'
 import { openTool, handleToolNavigation } from './dialogs.js?v=notes1'
-import { inspectImage } from './viewer.js?v=resume1'
+import { inspectImage } from './viewer.js?v=3'
 import {
   readVolume,
   readingPosition,
@@ -15,8 +15,8 @@ import {
   currentRoute,
   routeURL,
   scanURL,
-} from './library.js?v=books1'
-import { getArchive, normalize, searchRecords, topics, chronology } from './catalog.js?v=immersive1'
+} from './library.js?v=archive2'
+import { getArchive, normalize, searchRecords, topics, chronology } from './catalog.js?v=archive2'
 
 const $ = (s) => document.querySelector(s)
 const $$ = (s) => Array.from(document.querySelectorAll(s))
@@ -420,7 +420,7 @@ function homepage() {
   ]
     .map(record)
     .filter(Boolean)
-  main.innerHTML = `<section id="welcome">
+  main.innerHTML = `<section id="explorer" hidden aria-label="Explore the data"></section><section id="welcome">
  <div class="shelfTitle"><h2>Explore collections</h2><a href="#all">View all entries ${icon('arrow-right', 18)}</a></div>
  <div class="portals">${tiles}</div>
  <a class="storiesPromo" href="#stories"><span>${icon('book-open-text',26)} Archive stories</span> <span>63 stories about fieldwork, family traditions and museum objects</span> ${icon('arrow-right',20)}</a>
@@ -674,7 +674,7 @@ function showResults() {
   suggestions.pending = update
   if (raw && ['all', 'explore', 'culture'].includes(page) && ['all', 'community'].includes(current)) {
     const term = raw
-    import('./communities.js?v=5').then(async ({ directory, findGroups }) => {
+    import('./communities.js?v=6').then(async ({ directory, findGroups }) => {
       const data = await directory(archive)
       if (!suggestions.isConnected || suggestions.pending !== update) return
       const matches = findGroups(data.groups, term)
@@ -944,7 +944,7 @@ function about() {
  <div class="essay">
  <h2>Reading the collection</h2>
  <p>Start with <a href="#books">books</a>, <a href="#artifacts">museum collections</a>, the <a href="#history">visual history</a>, a <a href="#entry/Q1277626">community</a>, listen to the <a href="#sounds">sound library</a> or follow a place on the <a href="#atlas">map</a>. Try a word in English or Nepali, such as <a href="#entry/Q6726202">मादल</a>. Entries link to sources and to related records.</p>
- <p>The interactive models in <a href="#history">History</a> and <a href="#communities">Communities</a> are artistic interpretations. The gateway, buildings, landscapes and radio include imagined details. Compare the models with credited photographs where available, or look up all the accounts and their sources in the <a href="#history/index">event index</a>.</p>
+ <p>The <a href="#history/index">event index</a> includes the sources used for the charts and photographs in History. <a href="#communities">Community profiles</a> distinguish oral traditions, documented travel and census residence. The arcs on the maps link approximate locations.</p>
  <p>The <a href="#communities">community directory</a> covers all 142 named census categories and additional histories. The main catalogue includes ${archive.records.filter((r) => r.category === 'community').length} cultural profiles, ${archive.records.filter((r) => r.category === 'language').length} language and script guides, and ${archive.records.filter((r) => r.doi).length} scholarly citations. Many topics and perspectives are still missing. These editorial introductions await community and specialist review. A location refers to the example discussed. It does not define the boundaries of a community or the reach of a language.</p>
  <p>The <a href="#collections">linked collections</a> index brings together records from Cast in Nepal, Nepal Heritage Catalogue, Digital Himalaya and Archive Nepal. Its source credits and reuse terms apply separately. Museum previews on the home page come from the Metropolitan Museum of Art and Rijksmuseum via Nepal Heritage Catalogue.</p>
  <p>Read our <a href="#stories">archive stories</a>. The mountain photograph is ${link('Mount Everest morning','https://commons.wikimedia.org/wiki/File:Mount_Everest_morning.jpg')} by Ralf Kayser, ${link('CC BY 2.0','https://creativecommons.org/licenses/by/2.0/')}, shown at reduced size. The miniature map uses the same ${link('province boundaries','https://data.humdata.org/dataset/cod-ab-npl')} as the <a href="#atlas">atlas</a>. Population and language figures follow the cited Nepal census reports.</p>
@@ -1217,13 +1217,13 @@ async function route() {
   } else if (page === 'communities') {
     main.innerHTML = '<p class="loading" role="status">Opening community histories…</p>'
     try {
-      const { renderCommunities, directory } = await import('./communities.js?v=5')
+      const { renderCommunities, directory } = await import('./communities.js?v=6')
       const data = await directory(archive)
       if (currentRoute().slice(1) !== path) return
       const id = path.split('/')[1]
       const ui = { escape, icon, inspectImage, credit, routeURL, toast, link }
       const group = data.byId.get(id)
-      const stories = group && await import('./community-story.js?v=1')
+      const stories = group && await import('./community-story.js?v=2')
       const material = group && await stories.storyResources().catch(()=>null)
       if (currentRoute().slice(1) !== path) return
       renderCommunities(main, id, data, ui)
@@ -1388,6 +1388,11 @@ document.addEventListener('click', (e) => {
   if (d.view) {
     view = d.view
     showResults()
+  }
+  if (d.passage && record(d.passage)?.text) {
+    saveBrowse()
+    readVolume(record(d.passage),icon,undefined,[Number(d.section),Number(d.block)])
+    return
   }
   if (d.read && record(d.read)?.reader) {
     saveBrowse()

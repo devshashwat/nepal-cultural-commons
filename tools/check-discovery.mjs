@@ -1,8 +1,8 @@
 // Exercise the real discovery index and reading templates without a browser or network.
 import assert from 'node:assert/strict'
 import { readFileSync, readdirSync } from 'node:fs'
-import { getArchive } from '../catalog.js?v=immersive1'
-import { directory, renderCommunities } from '../communities.js?v=5'
+import { getArchive } from '../catalog.js?v=archive2'
+import { directory, renderCommunities } from '../communities.js?v=6'
 import { combine, getCollections, recordPath } from '../collections.js?v=2'
 import { discovery, labels, renderReading, searchAll } from '../discovery.js'
 import { externalLink } from '../safety.js'

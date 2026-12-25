@@ -1,9 +1,9 @@
 // Match the NSO's 2021 tables, map regions and references before publishing.
 import assert from 'node:assert/strict'
-import { readFileSync, existsSync } from 'node:fs'
-import { getArchive } from '../catalog.js?v=immersive1'
-import { directory } from '../communities.js?v=5'
-import { landscapeOf, movementNotes, routes } from '../community-story.js'
+import { readFileSync } from 'node:fs'
+import { getArchive } from '../catalog.js?v=archive2'
+import { directory } from '../communities.js?v=6'
+import { movementNotes } from '../community-story.js'
 import { externalLink } from '../safety.js'
 
 const read = path => JSON.parse(readFileSync(path,'utf8'))
@@ -20,8 +20,6 @@ assert.equal(Object.values(migration).reduce((n,[m])=>n+m,320),2761033)
 assert.equal(Object.values(migration).reduce((n,[,f])=>n+f,607),5466867)
 const ui = { escape:s=>s, link:(text,url)=>text+' '+externalLink(url).href }
 for (const group of data.groups) {
-  const key=landscapeOf(group,data.residence)
-  assert.ok(existsSync('assets/models/'+key+'.webp'),key)
   assert.ok(group.images.length && group.sources.length && group.timeline.length && group.studies.length)
   const text=movementNotes(group,data,migration,ui)
   assert.ok(text.includes('National flows') && !/undefined|NaN|\[object Object\]/.test(text),group.id)
@@ -30,6 +28,7 @@ for (const group of data.groups) {
     for(const district of values)assert.ok(districts.includes(district.replace(' (Bardaghat Susta East)',' East').replace(' (Bardaghat Susta West)',' West')),district)
   }
 }
+const routes=Object.fromEntries(data.groups.filter(g=>g.route).map(g=>[g.id,g.route]))
 for(const [id,[a,b,p,q,kind,text,n]] of Object.entries(routes)){
   const g=data.byId.get(id)
   assert.ok(g && a && b && kind && text && Number.isInteger(n),id)

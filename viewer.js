@@ -123,7 +123,7 @@ export function inspectImage(m) {
   }
 }
 
-export async function readBook(r) {
+export async function readBook(r,passage) {
   const key = 'nepal.read.' + r.id
   reader.innerHTML = `<div class="readerhead">
    <div class="bookbar"><strong></strong><button autofocus aria-label="Close reader">${icon('x')}</button></div>
@@ -357,7 +357,14 @@ export async function readBook(r) {
       $('.passage')?.focus()
     }
   }
-  render(section, true)
+  if (passage && Number.isSafeInteger(passage[0]) && Number.isSafeInteger(passage[1]) &&
+      data[passage[0]]?.blocks[passage[1]] !== undefined) {
+    render(passage[0])
+    const target=article.children[passage[1]+2]
+    target.classList.add('matched')
+    target.scrollIntoView({block:'center'})
+    remember()
+  } else render(section, true)
   paper.onscroll = remember
   const watcher = new ResizeObserver(restore)
   watcher.observe(article)

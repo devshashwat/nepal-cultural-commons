@@ -16,7 +16,7 @@ export const topics = {
 }
 export const load = async (name) => {
   if (!/^(?:text\/)?[a-z0-9-]+$/.test(name)) throw new Error('Invalid collection name')
-  const res = await fetch('data/' + name + '.json' + (name === 'books' ? '?v=secure1' : name === 'history-images' ? '?v=journey1' : ''))
+  const res = await fetch('data/' + name + '.json' + (name === 'community-photos' ? '?v=people2' : name === 'books' ? '?v=secure1' : name === 'history-images' ? '?v=journey1' : ''))
   if (!res.ok) throw new Error('Failed to load ' + name)
   return res.json()
 }

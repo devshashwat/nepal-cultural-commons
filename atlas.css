@@ -1,7 +1,7 @@
 @import url('assets/map/leaflet.css');
 @import url('assets/map/MarkerCluster.css');
 
-#content.atlas {
+:is(#content, .pageBody).atlas {
   padding-bottom: 0;
 }
 .atlas section.atlas {

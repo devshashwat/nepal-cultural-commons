@@ -52,9 +52,10 @@
     <link rel="stylesheet" href="motion.css?v=1" />
     <link rel="stylesheet" href="books.css?v=1" />
     <link rel="stylesheet" href="explorer.css?v=1" />
+    <link rel="stylesheet" href="onepage.css?v=1" />
     <script type="module" src="app.js?v=archive2"></script>
   </head>
-  <body>
+  <body class="onHome">
     <a class="skip" href="#main">Skip to content</a>
     <header>
       <div class="wrap bar">
@@ -118,6 +119,7 @@
       <a href="#history"><span data-icon="history"></span>History</a>
       <a href="#saved"><span data-icon="bookmark"></span>Saved<b class="savedDot" hidden></b></a>
     </div>
+    <nav class="chapterRail" id="chapterRail" aria-label="Sections"></nav>
     <main id="main" tabindex="-1">
       <section id="discovery" aria-label="Explore the archive">
         <script src="start.js?v=live1"></script>
@@ -139,10 +141,11 @@
         </div>
         <div id="mosaic"></div>
       </section>
-      <div class="wrap" id="content">
+      <div class="wrap pageBody explore" id="content">
         <p class="loading" role="status">Opening the archive…</p>
         <noscript><h2>मौलिक ज्ञान तथा सीपहरु</h2><p>Raj Kumar Baral · 2005</p><p>This illustrated Nepali reading collection introduces traditional skills through the materials and tools people use. The section on bamboo follows Tharu makers in Rupandehi, where baskets, fans and wedding gifts take different forms. Other sections explore pottery, masks, weaving and fishing equipment.</p><a href="https://zenodo.org/api/records/24114516/files/Indigenous%20Knowledge%20Systems,%20Traditional%20Skills,%20Wisdom%20of%20Nepal%20%E2%80%93%20Post-Literacy%20Reading%20Text%20by%20Raj%20Kumar%20Baral.docx.pdf/content">Open source edition</a></noscript>
       </div>
+      <div id="chapters"></div>
     </main>
     <footer>
       <div class="wrap">
@@ -155,6 +158,7 @@
     </footer>
     <dialog id="sharing" aria-label="Share a link"></dialog>
     <dialog id="entry" aria-labelledby="entrytitle"></dialog>
+    <dialog id="detail" aria-label="Archive story and community history"></dialog>
     <dialog id="viewer" aria-label="Enlarged image"></dialog>
     <dialog id="reader" aria-label="Book reader"></dialog>
     <dialog id="filters" aria-labelledby="filtertitle"></dialog>

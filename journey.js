@@ -189,7 +189,7 @@ export function journey(main,events,{escape:e,icon,inspectImage,record}) {
       scenes.push({r,photo,key,short,i,narration})
       return `<section class="episode" data-scene="${index}">
         ${j===0?`<div class="storyKicker">Chapter ${num(i+1)} <span></span> ${ch.title}</div>
-        <h2 id="chapter${i}" tabindex="-1">${ch.name}</h2><p class="leadIn">${ch.opening}</p>`:''}
+        <h2 id="journey-chapter-${i}" tabindex="-1">${ch.name}</h2><p class="leadIn">${ch.opening}</p>`:''}
         <div class="epDate"><span></span>${e(r.date)}</div>
         <h3>${e(r.title)}</h3>
         ${j>0 && !key && !context?`<p class="transitionLine">${e(narration)}</p>`:''}
@@ -279,10 +279,13 @@ export function journey(main,events,{escape:e,icon,inspectImage,record}) {
     const upcoming=scenes[n+1]?.photo
     if(upcoming) { const pre=new Image(); pre.src=upcoming.file }
   }
+  const headerHeight=()=>parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-height'))||0
+  const windowArt=$('.artWindow')
   function go(n) {
-    const el=n<0?hero:pages[n]
-    const offset=n<0?0:bar.offsetHeight+(narrow.matches?$('.artWindow').offsetHeight:0)
-    const destination=n<0?0:el.getBoundingClientRect().top+scrollY-offset
+    const hdr=headerHeight()
+    const el=n<0?main:pages[n]
+    const offset=n<0?hdr:hdr+bar.offsetHeight+(narrow.matches?windowArt.offsetHeight:0)
+    const destination=Math.max(0,el.getBoundingClientRect().top+scrollY-offset)
     window.scrollTo({top:destination,behavior:reduce.matches?'instant':'smooth'})
     if (n>=0) {
       const target=el.querySelector('h2,h3')
@@ -299,14 +302,17 @@ export function journey(main,events,{escape:e,icon,inspectImage,record}) {
     if(b.hasAttribute('data-zoom'))inspectImage(scenes[current].photo)
   }
   main.addEventListener('click',click)
-  const windowArt=$('.artWindow')
   function locate() {
     frame=0
+    const mainRect=main.getBoundingClientRect()
+    if (current!==-2 && (mainRect.bottom<=0 || mainRect.top>=innerHeight)) return
+    const hdr=headerHeight()
     const bounds=hero.getBoundingClientRect(),barH=bar.offsetHeight
-    const mark=narrow.matches?barH+windowArt.offsetHeight+(innerHeight-barH-windowArt.offsetHeight)*.33:innerHeight*.46
+    const topInset=hdr+barH+(narrow.matches?windowArt.offsetHeight:0)
+    const mark=narrow.matches?topInset+Math.max(0,innerHeight-topInset)*.33:Math.max(hdr+barH,hdr+(innerHeight-hdr)*.46)
     const rects=pages.map(el=>el.getBoundingClientRect())
     let n=rects.findLastIndex(rect=>rect.top<=mark)
-    if (n<0 && bounds.bottom<innerHeight*.48)n=0
+    if (n<0 && bounds.bottom<hdr+(innerHeight-hdr)*.48)n=0
     if (n!==current) {
       current=n
       const i=n<0?-1:scenes[n].i
@@ -325,7 +331,7 @@ export function journey(main,events,{escape:e,icon,inspectImage,record}) {
       if(rail.scrollWidth>rail.clientWidth)rail.scrollTo({left:b.offsetLeft-(rail.clientWidth-b.offsetWidth)*.5,behavior:reduce.matches?'instant':'smooth'})
     }
     if(!reduce.matches && bounds.bottom>0)
-      sky.style.transform='translate3d(0,'+Math.max(0,-bounds.top*.16)+'px,0)'
+      sky.style.transform='translate3d(0,'+Math.max(0,(hdr-bounds.top)*.16)+'px,0)'
     const r=rects[n]
     const fraction=r?Math.max(0,Math.min(1,(mark-r.top)/r.height)):0
     progress.style.transform='scaleX('+(n<0?0:(n+fraction)/scenes.length)+')'

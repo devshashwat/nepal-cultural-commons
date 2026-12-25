@@ -1,5 +1,5 @@
 /* Directory route only. The profile and research routes reuse the base controls. */
-#content.communityDirectory { padding-top:clamp(23px,3vw,46px) }
+:is(#content, .pageBody).communityDirectory { padding-top:clamp(23px,3vw,46px) }
 .dirLead {
   display:grid;
   grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);

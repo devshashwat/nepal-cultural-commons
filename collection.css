@@ -82,7 +82,7 @@
   color: white;
   background: #722019;
 }
-#content.explore {
+:is(#content, .pageBody).explore {
   padding-top: 38px;
 }
 .shelfTitle {
@@ -817,7 +817,7 @@ mark {
   .shelfTitle a .icon {
     width: 15px;
   }
-  #content.explore {
+  :is(#content, .pageBody).explore {
     padding-top: 25px;
   }
   .features {
@@ -1284,8 +1284,13 @@ body:has(#hero.searching) #content.explore {
 }
 :root {
   --dock-height: 0px;
-  --header-height: 0px;
+  --header-height: 79px;
   scroll-padding-block: calc(var(--header-height) + 6px) calc(var(--dock-height) + 8px);
+}
+@media (max-width: 1040px) {
+  :root {
+    --header-height: 71px;
+  }
 }
 #main {
   scroll-margin-top: 0;
@@ -1415,7 +1420,7 @@ select {
     padding-left: 12px;
     margin-left: 15px;
   }
-  #content .hint {
+  :is(#content, .pageBody) .hint {
     font-size: 15px;
     line-height: 1.5;
     margin: 10px 0;
@@ -1646,8 +1651,8 @@ select {
   }
 }
 @media (max-width: 480px) {
-  #content {
-    padding-top: 24px;
+  :is(#content, .pageBody) {
+    padding-top: 20px;
   }
   #nav.expanded {
     padding-inline: 3%;

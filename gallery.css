@@ -1,5 +1,5 @@
 /* Guided object studies. The numbered controls reference the uncropped image. */
-#content.artifacts { padding-top:30px }
+:is(#content, .pageBody).artifacts { padding-top:30px }
 .exhibit { --gold:#edc889; background:radial-gradient(ellipse at 9% 22%,#35251a,transparent 62%),#100f0d; color:#fff8e9; border-radius:19px; overflow:hidden; display:grid; isolation:isolate; grid-template-columns:47% 53%; margin-bottom:55px }
 .exCopy { padding:clamp(32px,4.1vw,66px) 0 clamp(20px,2.7vw,44px) 11%; align-self:center; position:relative; z-index:1 }
 .exEyebrow { color:var(--gold); display:flex; align-items:center; gap:12px; font-size:12px; font-weight:600; letter-spacing:.16em; text-transform:uppercase }
@@ -63,7 +63,7 @@
  .exActions :is(a,button) { font-size:14px }
 }
 @media(max-width:760px) {
- #content.artifacts { padding-top:17px }
+ :is(#content, .pageBody).artifacts { padding-top:17px }
  .exhibit { display:flex; flex-direction:column; margin-bottom:32px }
  .exArt { order:-1; min-height:0; height:clamp(255px,38svh,428px) }
  .exArt:after { background:linear-gradient(0deg,#201810ce,transparent 16%) }

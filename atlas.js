@@ -135,7 +135,7 @@ export function renderAtlas(container, records) {
     }
   }
   find('.atlas-skip').onclick = () => inView.focus()
-  let map, observer, disposed
+  let map, observer, visibility, pendingPop, pendingClose, disposed
   const leaflet = import('./assets/map/leaflet.js').then(
     () => import('./assets/map/leaflet.markercluster.js'),
   )
@@ -389,6 +389,7 @@ export function renderAtlas(container, records) {
         expand.setAttribute('aria-label', expand.title)
         expand.focus({ preventScroll: true })
       })
+      let openedFrom
       expand.onclick = () => {
         if (expanded.open) {
           expanded.close()
@@ -398,6 +399,7 @@ export function renderAtlas(container, records) {
         expand.innerHTML = icon('x', 21)
         expand.title = 'Close expanded map'
         expand.setAttribute('aria-label', expand.title)
+        openedFrom = location.href
         openTool(expanded)
         expand.focus({ preventScroll: true })
       }
@@ -406,13 +408,27 @@ export function renderAtlas(container, records) {
         // Let the expanded map leave the history stack before opening the entry.
         event.preventDefault()
         event.stopPropagation()
-        window.addEventListener(
-          'popstate',
-          () => {
-            if (!disposed && location.hash === '#atlas') popupLink.click()
-          },
-          { once: true },
-        )
+        if (pendingPop) {
+          window.removeEventListener('popstate', pendingPop)
+          pendingPop = undefined
+        }
+        if (pendingClose) {
+          expanded.removeEventListener('close', pendingClose)
+          pendingClose = undefined
+        }
+        const open = () => {
+          pendingPop = undefined
+          pendingClose = undefined
+          if (!disposed && !expanded.open) popupLink.click()
+        }
+        if (openedFrom && location.href !== openedFrom) {
+          pendingClose = open
+          expanded.addEventListener('close', pendingClose, { once: true })
+          expanded.close()
+          return
+        }
+        pendingPop = open
+        window.addEventListener('popstate', pendingPop, { once: true })
         expanded.close()
       }
       update()
@@ -422,8 +438,8 @@ export function renderAtlas(container, records) {
       })
       let width = canvas.clientWidth,
         height = canvas.clientHeight
-      observer = new ResizeObserver(() => {
-        if (disposed) return
+      const refreshSize = () => {
+        if (disposed || !canvas.clientWidth || !canvas.clientHeight) return
         map.invalidateSize({ animate: false })
         const changed =
           Math.abs(canvas.clientWidth - width) > 24 || Math.abs(canvas.clientHeight - height) > 50
@@ -433,8 +449,13 @@ export function renderAtlas(container, records) {
           if (active) reveal(active)
           else fit()
         }
-      })
+      }
+      observer = new ResizeObserver(refreshSize)
       observer.observe(canvas)
+      visibility = new IntersectionObserver((items) => {
+        if (items.some((item) => item.isIntersecting)) refreshSize()
+      })
+      visibility.observe(canvas)
     })
     .catch((error) => {
       if (disposed) return
@@ -457,8 +478,17 @@ export function renderAtlas(container, records) {
     })
   return () => {
     disposed = true
+    if (pendingPop) {
+      window.removeEventListener('popstate', pendingPop)
+      pendingPop = undefined
+    }
+    if (pendingClose) {
+      expanded.removeEventListener('close', pendingClose)
+      pendingClose = undefined
+    }
     if (expanded.open) expanded.close()
     observer?.disconnect()
+    visibility?.disconnect()
     map?.remove()
   }
 }

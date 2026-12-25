@@ -94,7 +94,7 @@
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-#content.readings {
+:is(#content, .pageBody).readings {
   max-width: 1100px;
 }
 .readingIntro {

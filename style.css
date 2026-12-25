@@ -136,8 +136,9 @@ h3 {
 header {
   background: var(--paper);
   border-bottom: 1px solid #6f4e2524;
-  position: relative;
-  z-index: 5;
+  position: sticky;
+  top: 0;
+  z-index: 10;
 }
 .bar,
 .tools,
@@ -372,11 +373,10 @@ kbd {
     transform: scaleY(0.3);
   }
 }
-#content {
-  padding: 52px 0 70px;
-  min-height: 65vh;
+:is(#content, .pageBody) {
+  padding: 36px 0 48px;
 }
-#content.explore {
+:is(#content, .pageBody).explore {
   padding-top: 37px;
 }
 .titlebar {
@@ -727,9 +727,14 @@ dialog {
   background: var(--paper);
   color: var(--ink);
 }
+dialog:modal {
+  overscroll-behavior: contain;
+}
 dialog::backdrop {
   background: #1f1c18a8;
   backdrop-filter: blur(4px);
+  overflow: hidden;
+  overscroll-behavior: contain;
 }
 .dialogtools {
   position: sticky;
@@ -1134,10 +1139,10 @@ time {
   .track .typeArt {
     height: 190px;
   }
-  #content {
-    padding: 32px 0 40px;
+  :is(#content, .pageBody) {
+    padding: 24px 0 36px;
   }
-  #content.explore {
+  :is(#content, .pageBody).explore {
     padding-top: 26px;
   }
   .story {
@@ -1365,7 +1370,7 @@ time {
   }
 }
 
-#content.atlas {
+:is(#content, .pageBody).atlas {
   padding-top: 0;
 }
 .atlas-panel li button {

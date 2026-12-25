@@ -1,8 +1,10 @@
 /* The search stays in place as the surrounding tiles change. */
-.openingRoute #discovery, .onHome .tools :is(.git,#find), .hasQuery .quick { display:none }
+.hasQuery .quick { display:none }
+.tools #find { transition:opacity .2s ease, visibility .2s }
+.onHome .tools #find { opacity:0; visibility:hidden; pointer-events:none }
 .visuallyHidden { position:absolute; height:1px; width:1px; overflow:hidden; clip-path:inset(50%) }
-.onHome .bar, #discovery { width:min(94%,1660px) }
-.onHome .tools { min-width:182px; justify-content:flex-end; gap:22px }
+.bar, #discovery { width:min(94%,1660px) }
+.tools { min-width:182px; justify-content:flex-end; gap:22px }
 #cycle { font-size:13px; font-weight:550; white-space:nowrap; gap:7px; padding:8px 0 }
 #cycle span { width:7px; height:7px; border-radius:50%; background:#999487 }
 #cycle.running span { background:#248064; box-shadow:0 0 0 4px #24806414 }
@@ -143,7 +145,7 @@
 #hits { scroll-margin-top:30px; padding-bottom:30px }
 .resultsTitle { display:flex; align-items:center; justify-content:space-between; gap:14px }
 .resultsTitle button { white-space:nowrap; color:var(--red) }
-#resultTitle:focus { outline:none }
+#resultTitle:focus, #libraryTitle:focus { outline:none }
 .liveFacets { display:flex; gap:9px; overflow:auto; padding:6px 6px 12px; margin:14px -6px 12px; scrollbar-width:thin }
 .liveFacets button { flex:none; padding:8px 15px }
 .liveFacets button[aria-pressed=true],.moreLive { color:white; background:var(--red); border-color:var(--red) }
@@ -197,9 +199,9 @@
 .issueList li { padding:8px 0; border-bottom:1px solid var(--line) }
 .issueList small { display:block; color:var(--muted); font-size:15px }
 @media(min-width:921px) and (max-width:1170px) {
-  .onHome .bar { gap:13px }
-  .onHome .bar nav { gap:1.5vw; font-size:14px }
-  .onHome .bar .tools { min-width:140px; gap:14px }
+  .bar { gap:13px }
+  .bar nav { gap:1.5vw; font-size:14px }
+  .bar .tools { min-width:140px; gap:14px }
 }
 @media(max-height:785px) and (min-width:781px) {
   #discovery { --pad:16px; --gap:13px; margin-top:16px; height:clamp(594px,calc(100svh - 113px),700px) }
@@ -227,8 +229,8 @@
   .storiesPromo span:first-child { font-size:23px; flex:none }
 }
 @media(max-width:920px) {
-  .onHome .bar .tools { min-width:0; gap:12px }
-  .onHome .tools #menu { margin:0 }
+  .bar .tools { min-width:0; gap:12px }
+  .tools #menu { margin:0 }
   .resultLink,.essayCard { gap:13px }
   .liveResults,.essayCards { grid-template-columns:100% }
   .storiesPromo span+span { display:none }
@@ -240,7 +242,7 @@
     grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:auto;
     grid-auto-rows:clamp(138px,36vw,205px); height:auto; margin-top:10px;
   }
-  .onHome .bar { width:92% }
+  .bar { width:92% }
   .finder { grid-area:1/1/2/3; padding:27px 0 21px }
   .crest { display:none }
   .finder h1 { font-size:clamp(42px,12.1vw,68px); margin-bottom:18px }
@@ -292,7 +294,7 @@
 }
 @media(max-width:520px) {
   #cycle { font-size:0; gap:5px; height:40px; min-width:30px }
-  .onHome .bar .tools { gap:5px }
+  .bar .tools { gap:5px }
   .tile .corner { display:none }
   .tile .tileTop { padding:0 }
   .tile .country img { top:20%; width:88%; height:60% }
@@ -304,7 +306,6 @@
 }
 @media(max-width:370px) {
   .quick button { padding:5px 8px; font-size:12px }
-  .onHome #savedLink { display:none }
   #discovery { --pad:11px }
   #discovery #query::placeholder { font-size:12px }
   .tile .tileTop { font-size:9px }
@@ -352,7 +353,7 @@
   .hasQuery .tileCaption>span { -webkit-line-clamp:1 }
 }
 @media(min-width:1180px) {
-  .onHome .tools { min-width:195px }
+  .tools { min-width:195px }
 }
 .longRead .eyebrow { color:var(--red); line-height:1.5; margin-bottom:17px }
 @media(min-width:781px) { .liveFacets { flex-wrap:wrap } }

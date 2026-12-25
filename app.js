@@ -1,6 +1,8 @@
-import { journey, historyDetail } from './journey.js?v=1'
-import { createDashboard } from './dashboard.js?v=2'
-import { archiveStories, discovery, renderReading, snippet } from './discovery.js?v=2'
+import { enhanceDirectory } from "./directory.js?v=1"
+import { gallery, objectNav } from './gallery.js?v=1'
+import { journey, historyDetail } from './journey.js?v=2'
+import { createDashboard } from './dashboard.js?v=3'
+import { archiveStories, discovery, renderReading, snippet } from './discovery.js?v=3'
 import { citation, ris } from './citations.js'
 import { openTool, handleToolNavigation } from './dialogs.js?v=notes1'
 import { inspectImage } from './viewer.js?v=resume1'
@@ -13,8 +15,8 @@ import {
   currentRoute,
   routeURL,
   scanURL,
-} from './library.js?v=collections1'
-import { getArchive, normalize, searchRecords, topics } from './catalog.js?v=journey1'
+} from './library.js?v=books1'
+import { getArchive, normalize, searchRecords, topics, chronology } from './catalog.js?v=immersive1'
 
 const $ = (s) => document.querySelector(s)
 const $$ = (s) => Array.from(document.querySelectorAll(s))
@@ -37,7 +39,7 @@ const minutes = (s) => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).pad
 const waveform = [4, 9, 13, 6, 16, 23, 11, 5, 12, 19, 9, 6, 12, 22, 17, 8, 14, 6, 4]
   .map((h) => `<i class="bar-${h}"></i>`)
   .join('')
-let dashboard, journeyCleanup
+let dashboard, journeyCleanup, profileCleanup, previousPath
 let archive,
   page,
   atlasCleanup,
@@ -235,11 +237,11 @@ function entryDetails(r) {
       ['Collection', r.museum],
       ['Accession', r.accession],
     ]
-    actions = `<div class="readlinks">${link('Museum record', r.sources[0].url)}</div>`
+    actions = objectNav(archive.records.filter(a=>a.category==='artifact'), r, {escape,icon}) + `<div class="readlinks">${link('Museum record', r.sources[0].url)}</div>`
   } else if (r.category === 'history') {
     const list = archive.records
       .filter((a) => a.category === 'history')
-      .sort((a, b) => a.year - b.year)
+      .sort(chronology)
     const pos = list.indexOf(r)
     return `<div class="chronology"><strong>${escape(r.date)}</strong><div>${pos ? `<a href="#entry/${list[pos - 1].id}" aria-label="Previous event">${icon('arrow-left')}</a>` : ''}<a href="#history/index">Event index</a>${pos < list.length - 1 ? `<a href="#entry/${list[pos + 1].id}" aria-label="Next event">${icon('arrow-right')}</a>` : ''}</div></div>`
   } else return ''
@@ -478,7 +480,9 @@ const period = (y) =>
           ? '1846–1950'
           : y < 1990
             ? '1951–1989'
-            : '1990 onward'
+            : y < 2008 ? '1990–2007'
+            : y < 2020 ? '2008–2019'
+            : y < 2025 ? '2020–2024' : '2025 onward'
 const facets = { books: 'genre', artifacts: 'type', history: 'period' }
 function controls(back) {
   const explore = page === 'explore'
@@ -596,7 +600,7 @@ function homeSearch() {
 function timelineEvent(r) {
   const queryText = $('#local')?.value.trim()
   const passage = snippet({r,text:r.description},queryText || '')
-  return `<article class="moment"><div class="date">${escape(r.date)}</div><a href="#entry/${r.id}" class="open">${r.images.length ? artwork(r) : ''}<div><h3>${escape(r.title)}</h3><p>${escape(passage)}</p><small>Read story · ${r.historyNote.details.length} dates in context ${icon('arrow-right', 15)}</small></div></a>${bookmark(r)}</article>`
+  return `<article class="moment"><div class="date">${escape(r.date)}</div><a href="#entry/${r.id}" class="open">${r.images.length ? artwork(r) : ''}<div><h3>${escape(r.title)}</h3><p>${escape(passage)}</p><small>${r.brief?'Event and sources':'Read story · '+r.historyNote.details.length+' dates in context'} ${icon('arrow-right', 15)}</small></div></a>${bookmark(r)}</article>`
 }
 function showResults() {
   if (!$('#results')) return
@@ -618,10 +622,11 @@ function showResults() {
   )
   const matches = searchRecords(candidates, raw, sort === 'featured' && page !== 'history')
   const rows = current === 'all' ? matches : matches.filter((r) => selected(r) === current)
-  if (sort === 'az') rows.sort((a, b) => a.title.localeCompare(b.title))
+  if (page === 'history') rows.sort(sort==='year' ? (a,b)=>chronology(b,a) : chronology)
+  else if (sort === 'az') rows.sort((a, b) => a.title.localeCompare(b.title))
   else if (sort === 'za') rows.sort((a, b) => b.title.localeCompare(a.title))
   else if (sort === 'year') rows.sort((a, b) => (b.year ?? -Infinity) - (a.year ?? -Infinity))
-  else if (sort === 'oldest' || page === 'history')
+  else if (sort === 'oldest')
     rows.sort((a, b) => (a.year ?? Infinity) - (b.year ?? Infinity))
   $('#count').textContent =
     rows.length +
@@ -846,7 +851,7 @@ function showEntry(r) {
  <button id="sendRecord" aria-label="${navigator.share ? 'Share entry' : 'Copy entry link'}">${icon(navigator.share ? 'share-2' : 'link-2')}</button>
  ${bookmark(r)}${closeButton}</div>
  ${banner(r, first)}
- ${first && r.category === 'history' ? `<figcaption class="caption">${escape(first.description)}</figcaption>` : ''}
+ ${first && r.category === 'history' ? `<figcaption class="caption">${escape(r.id==='chron-power-bangladesh' ? 'Kathmandu during Tihar in 2009, before the cross-border sale.' : r.id==='chron-kurtha-test' ? 'Janaki Mandir, Janakpur. A view of the proposed destination.' : first.description)}</figcaption>` : ''}
  <div class="story">
  <small class="kicker">${icon(topics[r.category][1], 17)} ${r.doi ? 'Journal article' : topics[r.category][2]}</small>
  <h2 id="entrytitle">${escape(r.title)}</h2>${entryDetails(r)}
@@ -905,6 +910,8 @@ function showEntry(r) {
   for (const button of entry.querySelectorAll('[data-enlarge]'))
     button.onclick = () => inspectImage(r.images[+button.dataset.enlarge])
   if (!entry.open) entry.showModal()
+  else if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
+    entry.querySelector('.story').animate([{opacity:.35,transform:'translateY(7px)'},{opacity:1,transform:'none'}],{duration:300,easing:'ease-out'})
   entry.scrollTop = 0
   entry.querySelector('[data-close]').focus({ preventScroll: true })
   document.title = r.title + ' · Nepal Archive'
@@ -937,7 +944,7 @@ function about() {
  <div class="essay">
  <h2>Reading the collection</h2>
  <p>Start with <a href="#books">books</a>, <a href="#artifacts">museum collections</a>, the <a href="#history">visual history</a>, a <a href="#entry/Q1277626">community</a>, listen to the <a href="#sounds">sound library</a> or follow a place on the <a href="#atlas">map</a>. Try a word in English or Nepali, such as <a href="#entry/Q6726202">मादल</a>. Entries link to sources and to related records.</p>
- <p>The five interactive models in <a href="#history">History</a> are artistic interpretations. The gateway, buildings, landscapes and radio include imagined details. Compare the models with credited photographs where available, or look up all the accounts and their sources in the <a href="#history/index">event index</a>.</p>
+ <p>The interactive models in <a href="#history">History</a> and <a href="#communities">Communities</a> are artistic interpretations. The gateway, buildings, landscapes and radio include imagined details. Compare the models with credited photographs where available, or look up all the accounts and their sources in the <a href="#history/index">event index</a>.</p>
  <p>The <a href="#communities">community directory</a> covers all 142 named census categories and additional histories. The main catalogue includes ${archive.records.filter((r) => r.category === 'community').length} cultural profiles, ${archive.records.filter((r) => r.category === 'language').length} language and script guides, and ${archive.records.filter((r) => r.doi).length} scholarly citations. Many topics and perspectives are still missing. These editorial introductions await community and specialist review. A location refers to the example discussed. It does not define the boundaries of a community or the reach of a language.</p>
  <p>The <a href="#collections">linked collections</a> index brings together records from Cast in Nepal, Nepal Heritage Catalogue, Digital Himalaya and Archive Nepal. Its source credits and reuse terms apply separately. Museum previews on the home page come from the Metropolitan Museum of Art and Rijksmuseum via Nepal Heritage Catalogue.</p>
  <p>Read our <a href="#stories">archive stories</a>. The mountain photograph is ${link('Mount Everest morning','https://commons.wikimedia.org/wiki/File:Mount_Everest_morning.jpg')} by Ralf Kayser, ${link('CC BY 2.0','https://creativecommons.org/licenses/by/2.0/')}, shown at reduced size. The miniature map uses the same ${link('province boundaries','https://data.humdata.org/dataset/cod-ab-npl')} as the <a href="#atlas">atlas</a>. Population and language figures follow the cited Nepal census reports.</p>
@@ -1064,6 +1071,27 @@ function basePage(r) {
   if (r.doi) return 'research'
   return { book: 'books', artifact: 'artifacts', history: 'history' }[r.category] || 'all'
 }
+let turning
+function movePage(returning) {
+  const routeBefore = currentRoute()
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
+  turning?.skipTransition()
+  if (!document.startViewTransition || calm || document.querySelector('dialog[open]') ||
+      routeBefore.startsWith('#entry/') || history.state?.tool || routeBefore.slice(1)===previousPath) {
+    return route()
+  }
+  document.documentElement.classList.toggle('pageReturn',returning)
+  const transition=document.startViewTransition(async()=>{
+    if(currentRoute()!==routeBefore)return
+    await route()
+    const hero=main.querySelector('.csHeroPhoto,.exImage img')
+    if(hero && !hero.complete)await Promise.race([hero.decode().catch(()=>{}),new Promise(r=>setTimeout(r,175))])
+  })
+  turning=transition
+  // A second gesture can intentionally supersede the pending snapshot.
+  transition.ready.catch(()=>{})
+  transition.finished.catch(error=>console.error(error)).finally(()=>{ if(transition===turning)turning=null })
+}
 async function route() {
   if (
     handleToolNavigation() &&
@@ -1080,7 +1108,7 @@ async function route() {
   const entryPath = path === 'entry' || path.startsWith('entry/')
   const item = entryPath ? record(path.slice(6)) : undefined
   const target = entryPath && !item ? 'explore'
-    : path === 'history/index' ? 'history'
+    : ['history/index','history/recent'].includes(path) ? 'history'
     : /^(stories|record|study)\//.test(path) ? 'stories'
     : path.startsWith('communities/') ? 'communities'
     : path.startsWith('readings/') ? 'readings' : path
@@ -1116,12 +1144,15 @@ async function route() {
     stop()
     entry.close()
     focusFrom?.focus?.({ preventScroll: true })
-    document.title = pageTitle()
-    if (page === (target || 'explore') && (page !== 'history' || main.classList.contains('journey') === (path === 'history')) && page !== 'readings' && page !== 'communities' && page !== 'stories') {
+    document.title = main.querySelector('.csHero h1,.longRead h1')?.textContent ? main.querySelector('h1').textContent + ' · Nepal Archive' : pageTitle()
+    if (previousPath === path && page === (target || 'explore')) {
       syncTime()
       return
     }
   }
+  previousPath = item ? undefined : path
+  profileCleanup?.()
+  profileCleanup = null
   journeyCleanup?.()
   journeyCleanup = null
   atlasCleanup?.()
@@ -1158,7 +1189,7 @@ async function route() {
     if (back?.shelf) $('.shelf').scrollLeft = back.shelf
     $('#welcome').hidden = !!query.value.trim()
     $('#hits').hidden = !query.value.trim()
-  } else if (page === 'history' && path !== 'history/index') {
+  } else if (page === 'history' && !['history/index','history/recent'].includes(path)) {
     journeyCleanup = journey(main,db(),{escape,icon,inspectImage,record})
   } else if (page === 'stories') {
     main.innerHTML = '<p class="loading" role="status">Opening the archive…</p>'
@@ -1190,12 +1221,19 @@ async function route() {
       const data = await directory(archive)
       if (currentRoute().slice(1) !== path) return
       const id = path.split('/')[1]
-      renderCommunities(main, id, data, { escape, icon, inspectImage, credit, routeURL, toast })
+      const ui = { escape, icon, inspectImage, credit, routeURL, toast, link }
+      const group = data.byId.get(id)
+      const stories = group && await import('./community-story.js?v=1')
+      const material = group && await stories.storyResources().catch(()=>null)
+      if (currentRoute().slice(1) !== path) return
+      renderCommunities(main, id, data, ui)
+      if (!id) enhanceDirectory(main,data,ui)
+      if (material) profileCleanup = stories.mountProfile(main, group, data, material, ui)
       const research = main.querySelector('.profileStudies')
       if (research) archiveStories().then((all) => {
         if (!research.isConnected) return
         const stories = all.filter((s) => s.groups?.includes(id))
-        if (stories.length) research.insertAdjacentHTML('afterend',
+        if (stories.length) research.insertAdjacentHTML('beforeend',
           `<section><h2>Archive stories</h2>${stories.map((s) => `<p><a href="#stories/${escape(s.id)}">${escape(s.title)} ${icon('arrow-right',16)}</a></p>`).join('')}</section>`)
       }).catch(() => {}) // Profiles are also readable with just the core collection.
 
@@ -1215,9 +1253,17 @@ async function route() {
   else if (page === 'sources') sources()
   else if (page === 'readings') communityReadings()
   else {
+    if (path === 'history/recent' && !back) {
+      current='2025 onward'
+      options.sort='year'
+    }
     controls(back)
+    if (page === 'artifacts') gallery(main,db(),{escape,icon,inspectImage})
     if (page === 'history') {
-      main.insertAdjacentHTML('afterbegin',`<a href="#history" class="returnJourney">${icon('arrow-left',17)} Back to the visual history</a>`)
+      main.insertAdjacentHTML('afterbegin',`<div class="indexTools"><a href="#history" class="returnJourney">${icon('arrow-left',17)} Visual history</a>
+       <a href="#history/index">All ${db().length} events</a><a href="#history/recent">Recent events ${icon('arrow-right',15)}</a></div>`)
+      const hint=main.querySelector('.hint')
+      hint.textContent='Selected events from the sixth century BCE through 24 December 2026. Dates given as ranges are placed by approximate year.'
     }
   }
   if (back) {
@@ -1311,7 +1357,7 @@ document.addEventListener('click', (e) => {
   if (destination?.startsWith('#') && page) {
     e.preventDefault()
     history.pushState(null, '', routeURL(destination))
-    route()
+    movePage(false)
     return
   }
   if (!button) return
@@ -1465,7 +1511,8 @@ getArchive()
     for (const item of data.records) recordsById.set(item.id, item)
     loadSaved()
     syncSaved()
-    window.onpopstate = route
+    history.scrollRestoration = 'manual'
+    window.onpopstate = () => movePage(true)
     return route()
   })
   .catch((error) => {

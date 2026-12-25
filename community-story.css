@@ -1,0 +1,174 @@
+/* The profile remains a single document with native vertical scrolling. */
+#content.profileStory { width:100%; padding:0 0 52px; --bound:min(88%,1320px); --forest:#153e36; --railH:72px }
+.csHero { position:relative; isolation:isolate; min-height:clamp(520px,calc(100svh - 151px),880px); display:flex; flex-direction:column;
+  overflow:hidden; color:white; background:#253932; padding:26px 0 45px }
+.csHeroPhoto,.csHero:after { position:absolute; inset:0; width:100%; height:100%; z-index:-2; object-fit:cover; object-position:50% 40% }
+.csHero:after { content:""; z-index:-1; background:linear-gradient(90deg,#101a17db, #15231d94 39%,#141b1a10 85%),linear-gradient(#05151172,transparent 25%,transparent 53%,#081710ac) }
+.csWelcome,.csHero .peopleBack,.csJourney,.csRecords,.csNext,.profileStory>.peopleBack { width:var(--bound); margin-inline:auto }
+.csWelcome { padding:clamp(74px,11vh,125px) 0 24px; margin-block:auto 0 }
+.csWelcome .profileHead { margin:0 0 29px; max-width:min(820px,85%); color:white }
+.csWelcome .profileHead h1 { font-size:clamp(76px,9vw,146px); font-weight:495; line-height:.98; letter-spacing:-.052em; margin:26px 0 3px; color:#fffaf0; text-wrap:balance }
+.csWelcome .longTitle h1 { font-size:clamp(52px,6.3vw,103px) }
+.csWelcome .profileHead>span[lang=ne] { font-size:clamp(28px,2.75vw,47px); color:#f6d89c }
+.csWelcome .profileHead p { color:#fffcf5; max-width:48ch; text-shadow:0 1px 5px #0e171275; line-height:1.56; font-size:clamp(17px,1.46vw,23px) }
+.csWelcome .profileHead .officialName { color:#e6e1ce; display:none }
+.csWelcome .profileHead .eyebrow { color:#f6d89c; letter-spacing:.17em; font-size:12px; line-height:1.55; font-weight:650; max-width:65ch }
+.csWelcome .eyebrow:before { content:""; width:35px; height:1px; background:currentColor; flex-shrink:0 }
+.csHero .peopleBack { border:none; padding:0 }
+.csHero .peopleBack :is(a,button) { color:white; font-size:15px }
+.csActions { display:flex; align-items:center; gap:24px }
+.csActions button,.csZoom { display:flex; align-items:center; gap:10px; font-weight:600; min-height:46px }
+.csActions button:first-child { padding:15px 22px; border-radius:30px; background:#fff9ec; color:#242e26 }
+.csActions button:first-child svg { transform:rotate(90deg) }
+.csActions button:hover { color:#f8d89b }
+.csActions button:first-child:hover { background:#f8d89b; color:#242e26 }
+.csZoom { color:white; text-align:right; font-size:14px; position:absolute; bottom:30px; right:6%; max-width:min(29%,390px); flex-direction:row-reverse }
+.csZoom svg { padding:10px; width:41px; height:41px; border-radius:50%; background:#fff3; flex:none }
+.csZoom small { display:block; font-weight:400; margin-top:3px; font-size:12px; line-height:1.4; overflow-wrap:anywhere }
+.csRail,.csFoot,.mapModes,.zoneSelect,.changeCount,.csLocations>div,.csNext { display:flex; align-items:center }
+.csRail { background:var(--paper); border-bottom:1px solid var(--line); gap:22px; justify-content:space-between; padding:0 max(5%,(100% - 1340px)/2);
+  position:sticky; top:0; z-index:5; height:var(--railH); box-shadow:0 5px 12px #4c280706 }
+.csRail>strong { font:540 23px var(--serif); overflow:hidden; white-space:nowrap; text-overflow:ellipsis; max-width:225px }
+.csRail>div { display:flex; min-width:0; overflow:auto; position:relative; gap:clamp(14px,2.8vw,44px); scrollbar-width:none }
+.csRail button { gap:7px; white-space:nowrap; height:56px; font-size:15px; font-weight:600 }
+.csRail button span { color:#9b775e; font-size:12px; font-variant-numeric:tabular-nums; font-weight:450 }
+.csRail .csTop,.csFoot button { width:38px; height:38px; border-radius:50%; border:1px solid #d2c8ba; flex:none; font-size:20px }
+.csRail button[aria-current],.csRail button:hover,.csRail button[aria-current] span { color:var(--red) }
+.csRail i { position:absolute; bottom:0; left:0; width:100%; height:3px; background:var(--red); transform-origin:left; transform:scaleX(0) }
+.csJourney { display:grid; grid-template-columns:49% minmax(0,1fr); align-items:start; gap:8% }
+.csSticky { position:sticky; top:var(--railH); height:calc(100svh - var(--railH)); display:flex; flex-direction:column; justify-content:center }
+.csPanels { position:relative; height:min(65svh,43vw,668px); min-height:318px; isolation:isolate; border-radius:20px; overflow:hidden; background:#efe9d6 }
+.csPanel { position:absolute; inset:0; opacity:0; visibility:hidden; transition:opacity .57s ease,visibility .57s,transform .7s cubic-bezier(.22,.7,.18,1); transform:scale(1.03) }
+.csPanel.inView { opacity:1; transform:none; visibility:visible; z-index:1 }
+.csLand { background:radial-gradient(ellipse at 40% 27%,#fff3c9,transparent 72%),linear-gradient(140deg,#eee6d0,#b9c6af) }
+.csLand:nth-child(4) { background:radial-gradient(ellipse at 50% 30%,#f8e9bc,transparent 72%),linear-gradient(140deg,#f3e1c6,#dbb892) }
+.placeModel,.placeModel .studyModel { display:flex; align-items:center; flex-direction:column; width:100%; height:100%; max-width:none; min-height:0 }
+.placeModel { padding:2% 0 3% }
+.placeModel .sculpture { max-width:100%; width:auto; height:auto; flex:1; min-height:0; max-height:calc(100% - 45px) }
+.placeModel small { margin-top:8px; font-size:13px; color:#58432e; font-weight:550; text-align:center }
+.csPlate { display:flex; flex-direction:column; justify-content:flex-end; background:#211e17; color:white }
+.csEnlarge,.csEnlarge img,.csPlate:after { width:100%; height:100%; inset:0; position:absolute; object-fit:cover }
+.csPlate:after { content:""; background:linear-gradient(0deg,#000c,transparent 61%); pointer-events:none }
+.csEnlarge svg { position:absolute; top:20px; right:20px; border-radius:50%; padding:10px; width:42px; height:42px; background:#0006 }
+.csPlate>div { z-index:1; pointer-events:none; padding:6% }
+.csPlate b,.csPlate span { display:block; color:white; font-size:15px }
+.csPlate b { font:520 28px/1.14 var(--serif); margin-bottom:10px }
+.csFoot { margin-top:18px; gap:12px; justify-content:space-between; text-align:center; color:#67594c; font-size:14px; font-weight:500 }
+.csFoot button:hover,.csRail .csTop:hover { background:#eee7dc }
+.csPage { min-height:calc(85svh - var(--railH)); padding:clamp(62px,14vh,141px) 0 clamp(46px,9vh,95px); border-bottom:1px solid var(--line); overflow-wrap:anywhere }
+.csPage:last-child { border:0 }
+.csPage :is(h2,h3),.csRecords h2 { font-weight:520; letter-spacing:-.04em; line-height:1.07; text-wrap:balance }
+.csPage h2,.csHeading h2 { font-size:clamp(39px,4.2vw,66px); margin:22px 0 32px }
+.csPage h3 { font-size:clamp(25px,2.1vw,34px); margin:34px 0 15px }
+.csPage p { font-size:clamp(17px,1.38vw,21px); line-height:1.73; margin:0 0 19px; color:#433d34 }
+.csPage sup { font-size:12px; line-height:0; margin-inline:2px }
+.csPage small { color:var(--muted); display:block; margin:10px 0; font-size:14px; line-height:1.55 }
+.csPage a,.csRecords a { color:var(--red); scroll-margin-top:calc(var(--railH) + 18px) }
+.csPage .studyNote h3 { margin-top:11px }
+.csPage .studyNote { padding:24px 0; margin:0; background:none; box-shadow:none; border:0; border-top:1px solid var(--line); border-radius:0 }
+.csPage .historyLine { padding-left:29px }
+.csPage .historyLine li { padding-bottom:10px }
+.csPage .historyLine li:before { left:-35px; top:11px }
+.csPage .historyLine strong { font:530 27px var(--serif); color:var(--red) }
+.csPage>section { margin-top:45px }
+.csPage>section h2 { font-size:35px; margin:16px 0 }
+.csEyeline,.csHeading>span { color:var(--red); font-size:12px; font-weight:680; text-transform:uppercase; letter-spacing:.16em }
+.csRecords { border-top:1px solid var(--line); padding:70px 0 24px }
+.csHeading { margin-bottom:40px }
+.csRecords .profileGrid { grid-template-columns:1fr 1fr }
+.csRecords .profileText,.csRecords aside { min-width:0 }
+.csNext { color:white; background:var(--forest); border-radius:17px; gap:28px; overflow:hidden; margin-bottom:32px; padding-right:35px; font-size:15px }
+.csNext img { width:28%; height:166px; object-fit:cover }
+.csNext span { min-width:0; overflow-wrap:anywhere }
+.csNext strong { display:block; font:520 clamp(26px,3.2vw,48px)/1.1 var(--serif); margin-top:9px }
+.csNext svg { margin-left:auto; flex:none }
+.csLocations { border-bottom:1px solid var(--line); margin:25px 0 }
+.csLocations>div { gap:13px; padding:13px 0; border-top:1px solid var(--line); font-size:15px }
+.csLocations b { font-size:12px; font-weight:600; border-radius:50%; background:var(--red); color:white; width:22px; height:22px; display:grid; place-items:center }
+.csLocations strong { margin-left:auto; font-weight:600 }
+.changeCount { gap:18px; margin:24px 0; color:var(--forest) }
+.changeCount strong { font:500 clamp(36px,4vw,58px)/1 var(--serif); letter-spacing:-.042em }
+.changeCount span { font-size:14px; font-weight:550 }
+.csMap { display:flex; flex-direction:column; align-items:center; justify-content:center; background:radial-gradient(ellipse at center,#fffdf2 20%,#ece4cc 105%); gap:8px; padding:4% }
+.mapModes { background:#fffaf0; padding:4px; border-radius:30px; gap:3px; justify-content:center; white-space:nowrap }
+.mapModes button,.zoneSelect select { font:570 14px var(--sans); padding:9px 14px; color:#423c2f; border-radius:24px }
+.mapModes [aria-pressed=true] { color:white; background:var(--forest) }
+.mapBody { width:100%; min-height:0; flex:1 }
+.mapBody svg { width:100%; height:100% }
+.mapBody path[data-region] { cursor:pointer }
+.mapBody path[data-region]:hover { stroke:#514435; stroke-width:2 }
+.movement { stroke-dasharray:1; animation:csTrail .82s cubic-bezier(.15,.72,.25,1) }
+@keyframes csTrail { from {stroke-dashoffset:1} to {stroke-dashoffset:0} }
+.mapText { color:#5c5245; font-size:14px; text-align:center; font-variant-numeric:tabular-nums }
+.mapText strong { display:block; font:560 clamp(20px,1.9vw,30px)/1.1 var(--serif); color:#1f3d34; margin-bottom:4px }
+.zoneSelect { gap:6px; justify-content:center; max-width:100% }
+.zoneSelect select { border:1px solid #bcb399; background:#fffcf2; min-width:0; max-width:100% }
+@media(max-width:1000px) {
+ .csRail>strong { display:none }
+ .csJourney { gap:5%; grid-template-columns:47% minmax(0,1fr) }
+ .csWelcome .profileHead { max-width:88% }
+ .csHero { padding-bottom:58px }
+ .csZoom { bottom:16px; max-width:48% }
+ .csPanels { min-height:388px }
+ .mapModes button,.zoneSelect select { padding:7px 10px; font-size:12px }
+}
+@media(max-width:920px) { body:has(.profileStory) header { position:relative } }
+@media(max-width:760px) {
+ #content.profileStory { --railH:54px; --bound:90% }
+ .csHero { min-height:min(82svh,756px); padding:16px 0 18px }
+ .csHero:after { background:linear-gradient(#0515119c,transparent 21%,#08191494 44%,#091712ed 98%) }
+ .csHero .peopleBack :is(a,button) { font-size:13px }
+ .csWelcome { padding:120px 0 24px }
+ .csWelcome .profileHead { max-width:100%; margin:0 0 23px }
+ .csWelcome .profileHead h1 { font-size:clamp(54px,15vw,90px); margin:18px 0 7px }
+ .csWelcome .longTitle h1 { font-size:clamp(41px,11vw,70px) }
+ .csWelcome .profileHead .eyebrow { font-size:10px }
+ .csWelcome .profileHead p { font-size:16px }
+ .csZoom { position:relative; inset:auto; align-self:flex-start; flex-direction:row; margin:0 5%; text-align:left; font-size:12px; max-width:90% }
+ .csZoom small { font-size:11px }
+ .csZoom svg { width:32px; height:32px; padding:7px }
+ .csActions { gap:15px; font-size:14px; flex-wrap:wrap }
+ .csActions button:first-child { padding:11px 16px }
+ .csRail { padding-inline:4%; gap:12px }
+ .csRail button { height:50px; font-size:13px }
+ .csRail>div { padding-right:18px; mask-image:linear-gradient(to right,black calc(100% - 18px),transparent) }
+ .csRail>div { gap:19px }
+ .csRail .csTop { width:32px; height:32px }
+ .csJourney { display:block; width:100% }
+ .csSticky { height:clamp(236px,38svh,365px); padding:9px 4% 6px; background:var(--paper); box-shadow:0 5px 14px #361b040a; z-index:3 }
+ .csPanels { border-radius:14px; min-height:0; flex:1 }
+ .csFoot { margin-top:5px; font-size:12px; line-height:1.2 }
+ .csFoot button { width:30px; height:30px }
+ .placeModel { padding:0 }
+ .placeModel .turnControls { position:absolute; bottom:8px; right:9px }
+ .placeModel .dragHint { display:none }
+ .placeModel .sculpture { max-height:100% }
+ .placeModel small { font-size:11px; position:absolute; bottom:10px; left:9px; background:#fffaf0ed; padding:6px 9px; border-radius:21px; max-width:68% }
+ .csPlate>div { padding:15px }
+ .csPlate b { font-size:20px; margin-bottom:4px }
+ .csPlate span { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; font-size:12px }
+ .csMap { padding:5px; gap:2px }
+ .mapModes button,.zoneSelect select { font-size:12px; padding:5px 8px }
+ .mapText { font-size:11px; line-height:1.3 }
+ .mapText strong { font-size:17px; margin-bottom:1px }
+ .csManuscript { padding:0 6% }
+ .csPage { padding:35px 0; min-height:57svh }
+ .csPage h2 { font-size:35px; margin:15px 0 18px }
+ .csPage p { font-size:16px }
+ .csPage .historyLine strong { font-size:23px }
+ .csPage a { scroll-margin-top:calc(38svh + 88px) }
+ .csRecords { padding-top:40px }
+ .csHeading h2 { font-size:36px }
+ .csNext { gap:14px; padding-right:15px; font-size:13px }
+ .csNext img { height:130px }
+}
+@media(max-height:510px) and (max-width:760px) {
+ .csJourney { display:grid; width:96%; grid-template-columns:42% minmax(0,1fr); gap:12px }
+ .csSticky { height:calc(100svh - 58px); padding:5px 0 }
+ .csManuscript { padding:0 }
+ .csPage { padding:20px 0 }
+ .mapModes button { font-size:10px; padding:5px }
+}
+@media(prefers-reduced-motion:reduce) {
+ .profileStory * { animation:none!important; transition:none!important }
+}

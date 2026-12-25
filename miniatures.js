@@ -342,7 +342,217 @@ function miniature(name) {
     slab(0,4.56,0,2.84,.48,.22,wood)
     beam([-2.83,4.08,-.34],[-3.56,5.92,-.42],.063,'#9b9280',.03)
   }
-  const scenes={temple,grove,hills,stupa,radio}
+  // Place studies in the community reader. These deliberately show a regional
+  // landscape or a method of recording history, never a community "type".
+  function dwelling(x,y,z,w,h,slate=false) {
+    const plaster=pick(['#f6d69e','#f1bd77','#fcdfa8','#e0b279'])
+    slab(x,y,z,w,w*.73,h,plaster)
+    const front=z+w*.365
+    slab(x,y,front+.01,w,.035,.17,'#a4492b')
+    slab(x,y,front+.04,w*.24,.08,h*.77,wood)
+    slab(x,y,front+.085,w*.18,.02,h*.67,dark)
+    for(const k of [-1,1]) {
+      slab(x+k*w*.31,y+.39*h,front+.028,w*.185,.05,h*.3,teal)
+      slab(x+k*w*.31,y+.48*h,front+.065,w*.125,.025,h*.19,dark)
+      slab(x+k*w*.31,y+.68*h,front+.048,w*.25,.066,.045,wood)
+    }
+    const top=y+h
+    slab(x,top,z,w*1.12,w*.88,.085,wood)
+    if (slate) {
+      slab(x,top+.08,z,w*1.08,w*.85,.08,'#787c79')
+      for(let i=0;i<14;i++)slab(x+(i-6.5)*w/13,top+.024,front+.07,.04,.12,.048,ochre)
+      return
+    }
+    const s=pick([['#903a29','#ac4d32','#cf5e34'],['#405357','#546465','#667570']])
+    for(let k=0;k<14;k++) {
+      const u=x+(k-6.5)*w*.085
+      for(const j of [-1,1]) {
+        const a=[u,top+.5*w*.6,z],b=[u,top+.074,z+j*w*.47]
+        quad(a,b,[b[0]+w*.086,b[1],b[2]],[a[0]+w*.086,a[1],a[2]],pick(s))
+        beam(a,b,.014,wood)
+      }
+    }
+    beam([x-.58*w,top+w*.3,z],[x+w*.62,top+w*.3,z],.046,wood)
+  }
+  function terrace() {
+    base(false)
+    const crops=['#efd46e','#9faf3e','#bbc743','#8aaa46','#90ac45','#6a953d','#4e8042']
+    for(let k=0;k<7;k++){
+      const front=3.64-k*.95, w=3.15+1.02*sin(k*.58)-.07*k,h=.2+k*.4
+      for(let j=0;j<26;j++){
+        const curve=t=>[t*w,h,front-.44*t*t+.25*sin(t*5+k*.54)]
+        const a=curve(j/13-1), b=curve((j+1)/13-1)
+        const below=p=>[p[0],-.015,p[2]], back=p=>[p[0]*.94,h,Math.max(-3.74,p[2]-1.59)]
+        quad(a,b,below(b),below(a),pick(['#ba8350','#976344','#af7647']))
+        quad(a,b,back(b),back(a),crops[k])
+        beam(a,b,.048,'#e9c76e')
+        for(let n=0;n<3 && k<5;n++){
+          const x=a[0]+rand()*.17,z=a[2]-.2-n*.21
+          if(Math.abs(x-.27*sin(k))>.25)beam([x,h,z],[x+.02,h+.07+.16*rand(),z],.019,k<2?'#f2cf51':'#739631')
+        }
+        if(!j || j===25){
+          const u=j?b:a,v=back(u)
+          quad(u,v,below(v),below(u),'#89563b')
+        }
+        if(k===6)quad(back(a),back(b),below(back(b)),below(back(a)),'#825230')
+      }
+      if(k<6)for(let j=0;j<4;j++)slab(.21*sin(k),h+j*.1,front-.16-j*.21,.41,.235,.1,pick(stone))
+    }
+    dwelling(-.76,2.6,-2.68,1.49,.95)
+    dwelling(1.13,2.6,-2.72,1.47,.77)
+    pine(-2.27,2.58,-2.7,1.97)
+    tree(2.32,2.38,-2.23,1.56,true)
+    for(const i of [-1,1]) {
+      pine(i*3.56,1.25,.22,1.68)
+      tree(i*2.59,.55,2.19,1.47)
+    }
+    person(-.92,.6,2.24,.48,red)
+    person(.82,1.81,-.64,.47,teal)
+  }
+  function riverside() {
+    base(false)
+    // The shallow water is built from ribbons of triangles on the same mesh.
+    for(let i=0;i<38;i++) {
+      const edge=(n,v)=>[(n-19)*.22,.073,.81+.45*sin(n*.14)+v]
+      const p=edge(i,0),q=edge(i+1,0)
+      for(let j=0;j<6;j++) {
+        const v=j*.36-.78
+        quad(edge(i,v),edge(i+1,v),edge(i+1,v+.37),edge(i,v+.37),j===0||j===5?'#dcb873':pick(['#319aa4','#3ba4a6','#429e9e','#368d94']))
+      }
+      if(i%2===0)beam([p[0],.095,p[2]],[q[0]+.09,.095,q[2]],.012,'#c5edda')
+    }
+    for(let i=0;i<7;i++){
+      const x=-2.5+i*.85
+      for(let j=0;j<4;j++){
+        const z=2.23+.35*j-.12*x
+        if(x*x+z*z>15.5)continue
+        slab(x,.02,z,.835,.32,.069,pick(['#aabb49','#b4c442','#f2c355']))
+        for(let k=0;k<6;k++)post(x+rand()*.74-.37,.076,z+rand()*.12,.025,.2*rand(),ochre,.006,4)
+      }
+    }
+    for (const [x,z,w] of [[-2,-1.43,1.58],[.03,-2.06,1.36],[1.93,-1.21,1.6]])dwelling(x,.03,z,w,.99)
+    for(const i of [-1,1])tree(i*2.13,.06,-2.84,2.8)
+    tree(.93,.04,-.55,1.48,true)
+    for(let n=0;n<3;n++) {
+      const x=-3.52+n*.24
+      post(x,.05,-.44,.04,2.2,'#546a31',.022)
+      for(let i=0;i<6;i++)lump(x+.15*cos(i),1.32+rand()*1.28,-.44+.18*sin(i),.23,.58,.24,pick(green))
+    }
+    for(let i=0;i<3;i++)slab(2.94,.08+i*.054,1.05-i*.24,.76,.26,.066,wood)
+    for(let i=-10;i<=10;i++){
+      const x=i*.112-.6,z=1.22-i*.01,y=.11+i*i*.0024,d=.5-i*i*.004
+      slab(x,y,z,.118,d,.093,wood)
+      for(const k of [-1,1])slab(x,y+.075,z+k*d/2,.118,.035,.085,'#ab562a')
+    }
+    person(-.12,.19,1.16,.56,red)
+    beam([-.19,.61,1.12],[.21,.07,1.66],.024,dark)
+    person(-1.09,.06,-.49,.56,teal)
+    for(let i=0;i<12;i++)lump(rand()*1.3-1.04,.08,-.83+rand()*.37,.128,.1,.13,pick(stone))
+  }
+  function highpass(){
+    base(false)
+    // A ridge behind the flat roofs of a high valley settlement.
+    for(let i=-3;i<=3;i++){
+      const h=2.56+(3-Math.abs(i))*.6+rand()*.97,x=i*.95,z=-2.75+.16*i*i
+      const pts=(u,y)=>make(8,n=>ring(x,y,z,u*(.83+rand()*.33),tau*n/8))
+      const a=pts(1.37,0),b=pts(.47,h*.68),c=pts(.078,h)
+      join(a,b,()=>pick(['#876855','#977665','#b29176','#946c57']))
+      join(b,c,()=>pick(['#fff3da','#d8e2e2','#f2eada']))
+    }
+    for(let j=0;j<3;j++) for(let i=0;i<3;i++){
+      if(j===2&&i===1) continue
+      const x=(i-1)*1.54+j*.08,z=j*1.37-.99,y=1.38-j*.58
+      slab(x,.04,z,1.53,1.47,y,'#ac8260')
+      dwelling(x,y,z,1.15+rand()*.22,.87+rand()*.4,true)
+    }
+    for(let i=0;i<12;i++)slab(.12,.02+i*.071,3.08-i*.168,.78,.19,.088,pick(stone))
+    for(let i of [-1,1]) {
+      post(i*1.46,.22,2.39,.026,2.2,wood)
+      pine(i*2.8,.03,1.44,1.45)
+    }
+    const flag=i=>[-1.46+i*.1825,2.28-.46*sin(i*PI/16),2.39]
+    for(let i=0;i<16;i++){
+      const p=flag(i),q=flag(i+1),down=a=>[a[0],a[1]-.217,a[2]+.063]
+      beam(p,q,.012,wood)
+      quad(p,q,down(q),down(p),['#22577b',ivory,red,teal,ochre][i%5])
+    }
+    person(.73,.052,2.82,.51,red)
+  }
+  function ledger() {
+    const cloth=['#8f281e','#226960','#9f4c31','#b47721']
+    slab(.02,-.62,.08,6.92,5.05,.62,'#552f21')
+    slab(.02,-.06,.08,7.14,5.22,.12,'#8c4728')
+    for(let i=0;i<16;i++)slab(.03,.07,-2.37+.32*i,7.05,.312,.02,pick(['#b8663b','#a0512d','#ac5e34']))
+    for(let i=0;i<3;i++){
+      const x=-1.92+i*.055,z=-1.29+i*.044,y=.11+i*.38
+      slab(x,y,z,2.42,1.64,.061,cloth[i])
+      slab(x+.06,y+.06,z,2.28,1.54,.254,'#f3d89e')
+      slab(x,y+.31,z,2.42,1.64,.058,cloth[i])
+      slab(x-1.14,y,z,.16,1.62,.36,cloth[i])
+      for(let j=0;j<4;j++)slab(x-1.16,y+.01,z-.68+j*.412,.14,.05,.36,gold)
+    }
+    slab(-1.73,1.243,-1.202,1.11,.59,.02,gold)
+    slab(-1.73,1.263,-1.202,1.06,.54,.01,cloth[2])
+    slab(.02,.095,1,4.77,2.45,.083,teal)
+    for(const side of [-1,1]){
+      const curve=(x,z,h=0)=>[x*side,.24+.23*sin(1.32*x)+h,z]
+      for(let i=0;i<22;i++) {
+        const a=i*.1,b=a+.101
+        quad(curve(a,-.13),curve(b,-.13),curve(b,2.07),curve(a,2.07),'#fce7ba')
+        quad(curve(a,2.07),curve(b,2.07),[b*side,.18,2.07],[a*side,.18,2.07],'#cba573')
+        for(let j=0;j<10;j++){
+          if(i<2 || i>19 || rand()<.13)continue
+          const z=.2+j*.16
+          quad(curve(a,z,.014),curve(b,z,.014),curve(b,z+.034,.014),curve(a,z+.034,.014),j?wood:red)
+        }
+      }
+    }
+    slab(-.24,.51,1.81,.105,.94,.022,red)
+    post(2.32,.11,-1.15,.41,.6,'#124e53',.27)
+    post(2.32,.68,-1.15,.36,.1,gold)
+    post(2.32,.78,-1.15,.26,.05,dark)
+    beam([2.32,.76,-1.15],[2.74,2.86,-1.72],.065,wood)
+    beam([2.41,1.23,-1.27],[2.74,2.86,-1.72],.24,'#fee8b4',.016)
+  }
+  function ballot() {
+    // A stylised polling desk. The slip and seals carry no party marks.
+    slab(0,-.55,0,7.25,5.63,.52,'#652e19')
+    for(let i=0;i<18;i++)slab(0,-.05,(i-8.5)*.321,7.32,.31,.13,pick(['#925436','#9d5432','#b3653e']))
+    const blue='#264d68', lid='#387291', paper='#ffefd1'
+    slab(-.42,.1,-.06,3.83,3.03,3.26,'#e8dfc9',4.2,3.33)
+    slab(-.42,3.29,-.06,4.39,3.54,.19,blue)
+    slab(-.42,3.48,-.06,4.27,3.43,.17,lid)
+    slab(-.42,3.65,-.06,4.04,3.22,.09,blue)
+    slab(-.42,3.74,-.06,3.78,2.97,.035,lid)
+    slab(-.42,3.776,-.06,2.12,.21,.025,dark)
+    for(const i of [-1,1]){
+      const x=i*1.38-.42
+      slab(x,3.07,1.67,.45,.21,.49,blue)
+      slab(x,3.18,1.795,.29,.04,.11,ochre)
+      post(x,2.71,1.86,.027,.53,red)
+      slab(x,2.67,1.85,.096,.07,.18,red)
+      for(let j=0;j<2;j++)slab(-.42+2.1*i,2.58,j-.42,.14,.18,.29,blue)
+      beam([-.42+2.1*i,2.69,-.39],[-.42+2.1*i,2.69,.62],.072,blue)
+    }
+    slab(-.42,1.06,1.59,1.75,.055,1.22,paper)
+    for (const k of [-1,1]) {
+      beam([-.42,.72*k*.54+1.65,1.627],[-.42+.66*k,1.65+.72*k*.54,1.627],.026,blue)
+      beam([-.42,1.65-.72*k*.54,1.627],[-.42+.66*k,1.65-.72*k*.54,1.627],.026,blue)
+      beam([-.42+.66*k,1.26,1.627],[-.42+.66*k,2.04,1.627],.026,blue)
+      beam([-.42+.66*k,2.04,1.627],[-.42,1.61,1.627],.026,blue)
+    }
+    quad([-1.26,3.79,-.04],[.42,3.79,-.04],[.72,5.29,-.47],[-.96,5.29,-.47],paper)
+    quad([-1.26,3.79,-.042],[.42,3.79,-.042],[.63,5.12,-.62],[-1.05,5.12,-.62],'#dfc59c')
+    for(let i=0;i<8;i++)slab(2.54,.09+i*.047,.87,1.46,1.91,.046,i%2?paper:'#ddb884')
+    for(let j=0;j<5;j++){
+      slab(2.11,.466,.31+j*.3,.154,.146,.009,lid)
+      slab(2.74,.466,.31+j*.3,.74,.049,.009,wood)
+    }
+    post(2.57,.12,-1.47,.41,.57,blue)
+    post(2.57,.68,-1.47,.31,.23,wood)
+    post(2.57,.91,-1.47,.28,.17,red)
+  }
+  const scenes={ballot,temple,grove,hills,stupa,radio,terrace,riverside,highpass,ledger}
   scenes[name]()
   stoneMesh.dispose()
   const geo=new T.BufferGeometry()
@@ -353,6 +563,8 @@ function miniature(name) {
 }
 
 const frames = {
+  ballot:[2.09,9.74,.32,.44],
+  terrace:[1.35,10.8,.24,.46], riverside:[.97,10.65,-.17,.51], highpass:[1.85,10.8,.27,.37], ledger:[.66,9.16,-.26,.69],
   temple:[3.2,10.8,.34,.30], grove:[1.26,10.9,.32,.42],
   stupa:[2.25,10.8,-.36,.32], hills:[1.96,10.8,.24,.34], radio:[2.55,9.34,.43,.26],
 }

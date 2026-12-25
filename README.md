@@ -1,6 +1,6 @@
 # Nepal Archive
 
-[Nepal Archive](https://devshashwat.github.io/nepal-cultural-commons/) is an independent, open-source collection about the peoples, languages, history and cultural life of Nepal. Search 6,488 records in English or Nepali, save entries from the core catalogue, copy citations or [download its 475 entries](https://devshashwat.github.io/nepal-cultural-commons/#about).
+[Nepal Archive](https://devshashwat.github.io/nepal-cultural-commons/) is an independent, open-source collection about the peoples, languages, history and cultural life of Nepal. Search 6,810 records in English or Nepali, save entries from the core catalogue, copy citations or [download its 797 entries](https://devshashwat.github.io/nepal-cultural-commons/#about).
 
 ## [Discover Nepal](https://devshashwat.github.io/nepal-cultural-commons/)
 
@@ -16,7 +16,7 @@ Run `node tools/check-discovery.mjs` to check the search index, permalinks, read
 
 Follow the chapters by scrolling, using the numbered stops or stepping through with the arrows. Drag a model horizontally or use the turn buttons. Open the photograph for a closer look. The [event index](https://devshashwat.github.io/nepal-cultural-commons/#history/index) and the homepage search include dated notes from the longer accounts. Try **Mukherji** or **mushroom farming**. Use **Live tiles** to pause motion in search. System reduced-motion settings also disable drift and scroll animation.
 
-Run `node tools/check-journey.mjs` to check event coverage, citation numbers, dates, images and models. The local Three.js bundle is loaded only in the visual history. It uses esbuild 0.25.12 with `--bundle --format=esm --minify` on the following entry point, with trailing spaces and tabs stripped from each output line. The package and file checksums are in `tools/vendor-checks.json`.
+Run `node tools/check-journey.mjs` to check event coverage, citation numbers, dates, images and models. The local Three.js bundle is loaded when viewing the illustrated history or a community story. It uses esbuild 0.25.12 with `--bundle --format=esm --minify` on the following entry point, with trailing spaces and tabs stripped from each output line. The package and file checksums are in `tools/vendor-checks.json`.
 
 ```js
 export { WebGLRenderer, Scene, OrthographicCamera, BufferGeometry, Float32BufferAttribute, MeshLambertMaterial, Mesh, Color, DirectionalLight, HemisphereLight, DoubleSide, PCFShadowMap, Vector3, IcosahedronGeometry } from 'three'
@@ -37,12 +37,15 @@ See [source credits and reuse terms](NOTICE.md#linked-collections). To update th
 
 Search 153 profiles by English or Nepali name. The directory includes all 142 named caste and ethnicity categories published in Nepal’s 2021 census and 11 additional profiles. The latter include [Khas Arya](https://devshashwat.github.io/nepal-cultural-commons/communities/?group=khas-arya), [the historical Khas kingdom](https://devshashwat.github.io/nepal-cultural-commons/communities/?group=khas) and [Dalit histories](https://devshashwat.github.io/nepal-cultural-commons/communities/?group=dalit). These additional entries have no separately assigned census count.
 
+Move through the five sections of each community story by scrolling or choosing a tab. The first and fourth sections display rotatable illustrations shared across profiles. The third includes a map. The final section keeps original captions, credits, references and any available census tables. The [Khas Arya story](https://devshashwat.github.io/nepal-cultural-commons/communities/?group=khas-arya) shows four separate rows and discusses the relationship between census and constitutional terms.
+
 Every profile has a timeline, photographs or documentary stills, and source links. Filter by the lead image to see community life, historical context or district views. Coverage varies. Some histories begin with a published census or a local study. Oral accounts can preserve relationships and places without establishing an exact date. The histories are editorial summaries awaiting specialist and community review.
 
 [Contemporary research](https://devshashwat.github.io/nepal-cultural-commons/communities/?group=research) brings together field studies, historical interpretations and official reports. The 268 editorial notes link to sources and are searchable by name, author, place, topic and publication year. A publication can inform several profiles. The four `data/contemporary-*.json` files use profile IDs as keys. Use `regional: true` when a finding gives wider context and `year: null` when the source is undated. Flag abstract-based summaries in the citation. Publication dates and fieldwork dates can differ.
 
 - [Literacy](data/community-literacy.json) records counts for ages five and older from the national rows of the 2021 census, Table 34. The total rates calculated from those counts agree to one decimal place with Annex II of the National Statistics Office’s thematic tables on caste and ethnicity.
 - [Census records](data/census.json) preserve the published labels, including historical terminology. The 1991, 2001 and 2011 columns cover only rows that could be matched. The sources and limitations are in the data file and each census panel.
+- [Migration](data/migration.json) contains the male and female counts in that order, from Nepal’s [Internal Migration in Nepal, 2025](https://censusresults.nsonepal.gov.np/files/result-folder/Internal%20Migration%20in%20Nepal%20Report.pdf#page=156), Annex 9. The table uses last prior residence regardless of duration. The 142 named rows exclude “Others”. The spelling “Sunda” is retained and left unmatched to “Sundi”. “Mallah” and “Dusadh/Paswan/Pasi” are keyed to “Mallaha” and “Dusadh/Pasawan/Pasi”. The national map shows the largest incoming share for each of the eight receiving areas in Figure 4.5. Those flows describe all communities together. Thirty profiles also map an account of travel, trade, migration or settlement with approximate endpoints and a reference to the individual source. Run `node tools/check-community-stories.mjs` for data and coverage checks.
 - [Residence](data/residence.json) gives published counts for seven provinces and the three largest reported district counts for each category from the National Statistics Office’s 2021 Table 1. Missing province rows are null. These figures describe where people lived at enumeration.
 - [Photograph records](data/community-photos.json) document the additional images and how each relates to a profile. A district view shows a location in one of the three districts with the largest reported counts for that category in 2021. The photograph makes no claim about the identity of a person in the frame or where a community originated.
 - [Settlement histories](data/settlements.json) summarize Nepali accounts from the National Foundation for Development of Indigenous Nationalities. [Enumeration notes](data/enumeration.json) cite Dilli Ram Dahal in the 2014 Population Monograph of Nepal, vol. II.
@@ -78,12 +81,18 @@ The shelf shows reduced images of actual covers, publisher images, library bindi
 
 To share the collection, choose **Share library** and copy the link or open X or LinkedIn. For a single book, use **Copy link** on its record. The site generates a separate address for each title.
 
+## Reading and looking closely
+
+In [Books](https://devshashwat.github.io/nepal-cultural-commons/books/), use the arrows to preview illustrated editions. Open a volume and press **F** for focus mode. In a text edition, switch between paper, sepia and night settings or use the keyboard arrows to change sections. The scan reader supports page jumps and fit controls. Reading positions stay in the browser.
+
+In [Artifacts](https://devshashwat.github.io/nepal-cultural-commons/#artifacts), choose a photograph and a numbered point to follow a detail. The arrows then step between details. Choose **Whole object** to return to the sequence of objects. Every record has previous and next controls and a full-resolution zoom viewer.
+
 ## Explore the archive
 
 | Collection | What to explore |
 | --- | --- |
-| [Artifacts](https://devshashwat.github.io/nepal-cultural-commons/#artifacts) | 64 museum records from Cleveland and The Met. Inspect 65 photographs at full screen, search materials and accession numbers, and follow links to museum records. |
-| [History](https://devshashwat.github.io/nepal-cultural-commons/#history) | Seven illustrated chapters with 20 scenes and five interactive models. The [event index](https://devshashwat.github.io/nepal-cultural-commons/#history/index) covers 46 events from the sixth century BCE to 2018, with 121 dated notes including follow-ups through December 2026. |
+| [Artifacts](https://devshashwat.github.io/nepal-cultural-commons/#artifacts) | Six guided close-ups and 64 museum records from Cleveland and The Met. Inspect 65 photographs at full screen, search materials and accession numbers, and follow links to museum records. |
+| [History](https://devshashwat.github.io/nepal-cultural-commons/#history) | Eight illustrated chapters with 24 scenes and seven interactive models. The [event index](https://devshashwat.github.io/nepal-cultural-commons/#history/index) covers 368 events from the sixth century BCE to 24 December 2026, including 46 longer accounts with 121 dated notes. The [recent view](https://devshashwat.github.io/nepal-cultural-commons/#history/recent) opens the latest entries first. |
 | [Living culture](https://devshashwat.github.io/nepal-cultural-commons/#culture) | 26 community profiles, 25 language and script guides, music and dance, festivals, food, crafts and places. Listen to [five music recordings](https://devshashwat.github.io/nepal-cultural-commons/#sounds) and two spoken place names or browse [the map](https://devshashwat.github.io/nepal-cultural-commons/#atlas). |
 | [Research](https://devshashwat.github.io/nepal-cultural-commons/#research) | 70 scholarly citations with DOI links and a separate guide to 21 volumes of the *Regmi Research Series* from 1969 to 1989. |
 

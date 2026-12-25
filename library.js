@@ -1,7 +1,8 @@
 import { checkBook } from './safety.js'
 import { openTool } from './dialogs.js?v=notes1'
 import { readBook } from './viewer.js?v=resume1'
-import { showScan } from './scan.js?v=resume1'
+import { showScan } from './scan.js?v=books1'
+import { arrangeBooks, readingTools } from './books.js?v=1'
 
 const base = new URL('./', import.meta.url)
 // Preserve old hash links and give the shelf and each edition crawlable URLs.
@@ -60,7 +61,7 @@ export function readingPosition(book) {
   const { page, section, fraction, updatedAt } = saved
   const time = Number.isSafeInteger(updatedAt) && updatedAt > 0 ? updatedAt : 0
   if (book.scan && Number.isSafeInteger(page) && page > 1 && page <= book.scan.pages)
-    return { time, label: `Scan ${page} of ${book.scan.pages}` }
+    return { time, label: `Scan ${page} of ${book.scan.pages}`, page }
   if (
     book.text &&
     Number.isSafeInteger(section) &&
@@ -78,6 +79,7 @@ export function refreshShelf(books) {
     .map((book) => ({ book, position: readingPosition(book) }))
     .filter(({ position }) => position)
     .sort((a, b) => b.position.time - a.position.time)
+  arrangeBooks(shelf, books, positions)
   shelf.hidden = !positions.length
   shelf.querySelector('small').textContent = `(${positions.length})`
   const row = shelf.querySelector('div')
@@ -91,8 +93,15 @@ export function refreshShelf(books) {
       button.innerHTML = '<img alt="" loading="lazy"><span><strong></strong><small></small></span>'
       button.querySelector('img').src = book.cover.file
       button.querySelector('strong').textContent = book.title
+      if (book.scan) {
+        const meter = document.createElement('progress')
+        meter.max = book.scan.pages
+        meter.setAttribute('aria-hidden', 'true')
+        button.append(meter)
+      }
     }
     button.querySelector('small').textContent = position.label
+    if (book.scan) button.querySelector('progress').value = position.page
     button.title = book.title
     row.append(button)
     existing.delete(book.id)
@@ -103,8 +112,14 @@ export function refreshShelf(books) {
 
 export function readVolume(r, icon, startScan) {
   checkBook(r)
-  if (r.text) return readBook(r)
   const reader = document.querySelector('#reader')
+  reader.classList.remove('readingFocus', 'facsimile')
+  delete reader.dataset.tone
+  if (r.text) {
+    const reading = readBook(r)
+    readingTools(reader, r)
+    return reading
+  }
   reader.classList.add('facsimile')
   reader.innerHTML = `<div class="volumeTop"><strong></strong><a target="_blank" rel="noopener noreferrer" class="readerSource">Source ${icon('arrow-up-right', 16)}</a><button aria-label="Close reader" autofocus>${icon('x', 22)}</button></div><div class="scanArea"></div>`
   const head = reader.querySelector('.volumeTop')
@@ -135,7 +150,10 @@ export function readVolume(r, icon, startScan) {
     frame.src = r.frame + '#main-content'
     frame.title = r.title + ' · University of California Press'
     reader.querySelector('.scanArea').append(frame, loading)
-  } else showScan(reader, r, icon, startScan)
+  } else {
+    readingTools(reader, r)
+    showScan(reader, r, icon, startScan)
+  }
 }
 
 export function shareDialog(target, icon) {

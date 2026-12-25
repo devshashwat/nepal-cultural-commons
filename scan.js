@@ -173,11 +173,13 @@ export async function showScan(reader, r, icons, startScan) {
     // Start at the first identified cover or title page after blank flyleaves.
     pageNumber = startScan || scan.startPage || r.cover?.page || 1,
     zoom = 1,
+    wholePage = false,
     currentPage
   try {
     const saved = !startScan && JSON.parse(localStorage.getItem(key))
     if (Number.isInteger(saved?.page)) pageNumber = clamp(saved.page, 1, scan.pages)
     if (Number.isFinite(saved?.zoom)) zoom = clamp(saved.zoom, 1, 3.5)
+    wholePage = saved?.wholePage === true
   } catch {}
   const source = $('.readerSource')
   const provider = scan.url.startsWith('library/')
@@ -188,6 +190,7 @@ export async function showScan(reader, r, icons, startScan) {
   const host = $('.scanArea')
   host.innerHTML = `<div class="scanTools">
  <button data-decrease aria-label="Zoom out">−</button><button data-fit title="Fit page width" aria-label="Fit page width">100%</button><button data-increase aria-label="Zoom in">+</button>
+ <button data-whole title="Fit entire page" aria-label="Fit entire page" aria-pressed="false"><svg class="icon" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="1.5"/><path d="M9 7h6m-6 4h6m-6 4h3"/></svg><span>Fit page</span></button>
  <span class="divider"></span>
  <button data-first title="First page" aria-label="First page">${icons('book-open', 18)}<span>First page</span></button>
  <small></small></div>
@@ -196,28 +199,40 @@ export async function showScan(reader, r, icons, startScan) {
  <div class="pager">
  <button data-prev aria-label="Previous page">${icons('chevron-left', 20)}<span>Previous</span></button>
  <form><label>Page <input type="text" maxlength="5" inputmode="numeric" aria-label="Go to page" enterkeyhint="go"></label><span></span></form>
- <button data-next aria-label="Next page"><span>Next</span>${icons('chevron-right', 20)}</button></div>`
+ <button data-next aria-label="Next page"><span>Next</span>${icons('chevron-right', 20)}</button>
+ <input class="pageSlider" type="range" min="1" aria-label="Browse scans"></div>`
   const frame = $('.scanFrame'),
     status = $('.scanStatus'),
-    input = $('.pager input')
+    input = $('.pager form input')
   const prev = $('[data-prev]'),
     next = $('[data-next]'),
     minus = $('[data-decrease]'),
     plus = $('[data-increase]'),
     first = $('[data-first]'),
-    fit = $('[data-fit]')
-  const controls = [prev, next, minus, plus, fit, input, first]
+    fit = $('[data-fit]'),
+    full = $('[data-whole]'),
+    slider = $('.pageSlider')
+  slider.max = scan.pages
+  const controls = [prev, next, minus, plus, fit, full, input, first, slider]
+  const updateSlider = () => {
+    const page = Number(slider.value)
+    slider.style.setProperty('--page', ((page - 1) / Math.max(1, scan.pages - 1)) * 100 + '%')
+    slider.setAttribute('aria-valuetext', `Page ${page} of ${scan.pages}`)
+    input.value = page
+  }
   const lock = () => controls.forEach((control) => (control.disabled = true))
   lock()
   const refresh = () => {
-    input.value = pageNumber
+    slider.value = pageNumber
+    updateSlider()
     $('.pager form>span').textContent = 'of ' + scan.pages
     prev.disabled = first.disabled = pageNumber <= 1
     next.disabled = pageNumber >= scan.pages
     plus.disabled = zoom >= 3.5
     minus.disabled = zoom <= 1
-    fit.textContent = Math.round(zoom * 100) + '%'
-    fit.disabled = input.disabled = false
+    fit.textContent = wholePage ? 'Width' : Math.round(zoom * 100) + '%'
+    full.setAttribute('aria-pressed', String(wholePage))
+    fit.disabled = full.disabled = slider.disabled = input.disabled = false
   }
   const loading = (label) => {
     status.hidden = false
@@ -256,10 +271,12 @@ export async function showScan(reader, r, icons, startScan) {
     direct.textContent = mismatch ? 'View source record' : 'Open source edition'
     status.append(again, direct)
   }
-  let lastWidth = frame.clientWidth
+  let lastWidth = frame.clientWidth, lastHeight = frame.clientHeight
   const observer = new ResizeObserver(() => {
-    if (!doc || signal.aborted || frame.clientWidth === lastWidth) return
+    if (!doc || signal.aborted) return
+    if (frame.clientWidth === lastWidth && (!wholePage || frame.clientHeight === lastHeight)) return
     lastWidth = frame.clientWidth
+    lastHeight = frame.clientHeight
     clearTimeout(resizeTimer)
     resizeTimer = setTimeout(() => draw(pageNumber, true), 160)
   })
@@ -299,7 +316,9 @@ export async function showScan(reader, r, icons, startScan) {
       const p = await doc.getPage(inCopy ? 1 : n)
       if (id !== requestId || signal.aborted) return
       const natural = p.getViewport({ scale: 1 })
-      const width = Math.floor(Math.min(frame.clientWidth - 12, 920) * zoom)
+      const available = Math.min(frame.clientWidth - 12, 920)
+      const fitHeight = (frame.clientHeight - 20) * natural.width / natural.height
+      const width = Math.max(1, Math.floor(wholePage ? Math.min(available, fitHeight) : available * zoom))
       const height = (width * natural.height) / natural.width
       // Cap pixel memory on phones and use independent canvases for rapid turns.
       const ratio = Math.min(
@@ -321,6 +340,9 @@ export async function showScan(reader, r, icons, startScan) {
       if (id !== requestId || signal.aborted) return
       renderTask = null
       if (currentPage && currentPage !== p) currentPage.cleanup()
+      if (currentPage && !keep && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        canvas.animate([{ opacity: 0.85, transform: 'translateY(5px)' }, { opacity: 1, transform: 'none' }], { duration: 210, easing: 'ease-out' })
+      }
       currentPage = p
       frame.replaceChildren(canvas)
       frame.scrollTop = keep ? frame.scrollHeight * top : 0
@@ -328,7 +350,7 @@ export async function showScan(reader, r, icons, startScan) {
       clearTimeout(timer)
       status.hidden = true
       try {
-        if (!startScan) localStorage.setItem(key, JSON.stringify({ page: n, zoom, updatedAt: Date.now() }))
+        if (!startScan) localStorage.setItem(key, JSON.stringify({ page: n, zoom, wholePage, updatedAt: Date.now() }))
       } catch {}
       const text = await p.getTextContent().catch(() => null)
       if (text && id === requestId) {
@@ -342,11 +364,20 @@ export async function showScan(reader, r, icons, startScan) {
     }
   }
   const changeZoom = (x) => {
+    wholePage = false
     zoom = clamp(x, 1, 3.5)
     draw(pageNumber, true)
   }
   minus.onclick = () => changeZoom(zoom - 0.5)
-  plus.onclick = () => changeZoom(zoom + 0.5)
+  plus.onclick = () => changeZoom(wholePage ? 1 : zoom + 0.5)
+  full.onclick = () => {
+    wholePage = !wholePage
+    zoom = 1
+    draw(pageNumber, true)
+  }
+  // Preview the destination while dragging. Fetch only the committed page.
+  slider.oninput = updateSlider
+  slider.onchange = () => draw(Number(slider.value))
   fit.onclick = () => changeZoom(1)
   first.onclick = () => draw(1)
   prev.onclick = () => draw(pageNumber - 1)
@@ -362,11 +393,11 @@ export async function showScan(reader, r, icons, startScan) {
   input.onblur = () => {
     input.value = pageNumber
   }
-  frame.ondblclick = () => changeZoom(zoom === 1 ? 2 : 1)
+  frame.ondblclick = () => changeZoom(!wholePage && zoom === 1 ? 2 : 1)
   reader.addEventListener(
     'keydown',
     (e) => {
-      if (e.target === input || e.ctrlKey || e.metaKey || e.altKey) return
+      if (e.target === input || e.target === slider || e.ctrlKey || e.metaKey || e.altKey) return
       if (e.key === 'ArrowLeft' && zoom === 1) prev.click()
       else if (e.key === 'ArrowRight' && zoom === 1) next.click()
       else if (e.key === '+' || e.key === '=') plus.click()

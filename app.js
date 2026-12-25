@@ -419,7 +419,7 @@ function homepage() {
  <div class="portals">${tiles}</div>
  <a class="peopleFeature" href="#communities">
    <span><small>Community histories</small><strong>Peoples of Nepal</strong>
-   <span>Explore origin accounts, photographs and census records across 142 categories.</span>
+   <span>Explore 153 illustrated histories, with timelines, origin accounts and census records.</span>
    <b>Browse communities ${icon('arrow-right', 17)}</b></span>
    <img alt="" src="assets/photos/ghandruk.webp" loading="lazy">
  </a>
@@ -662,7 +662,7 @@ function showResults() {
   suggestions.pending = update
   if (raw && ['all', 'explore', 'culture'].includes(page) && ['all', 'community'].includes(current)) {
     const term = raw
-    import('./communities.js?v=1').then(async ({ directory, findGroups }) => {
+    import('./communities.js?v=2').then(async ({ directory, findGroups }) => {
       const data = await directory(archive)
       if (!suggestions.isConnected || suggestions.pending !== update) return
       const matches = findGroups(data.groups, term)
@@ -1138,7 +1138,7 @@ async function route() {
   } else if (page === 'communities') {
     main.innerHTML = '<p class="loading" role="status">Opening community histories…</p>'
     try {
-      const { renderCommunities, directory } = await import('./communities.js?v=1')
+      const { renderCommunities, directory } = await import('./communities.js?v=2')
       const data = await directory(archive)
       if (currentRoute().slice(1) !== path) return
       renderCommunities(main, path.split('/')[1], data, { escape, icon, inspectImage, credit, routeURL, toast })

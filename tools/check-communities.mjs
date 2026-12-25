@@ -18,7 +18,15 @@ assert.equal(residence.provinces.length, 7)
 for (const s of [...census.sources, residence.source]) externalLink(s.url)
 const years = census.groups.flatMap((c) => c.history.map((row) => row.year))
 assert.deepEqual([1991, 2001, 2011].map((y) => years.filter((x) => x === y).length), [10, 91, 125])
+const collection = JSON.parse(readFileSync('data/community-photos.json', 'utf8'))
 const photos = new Set()
+const sourceImages = new Set()
+for (const id of Object.keys(collection)) assert.ok(byId.has(id), id)
+function checkImage(file) {
+  const bytes = readFileSync(file)
+  assert.equal(bytes.toString('ascii', 0, 4), 'RIFF', file)
+  assert.equal(bytes.toString('ascii', 8, 12), 'WEBP', file)
+}
 let events = 0
 for (const g of groups) {
   assert.match(g.id, /^[a-z0-9-]+$/)
@@ -41,14 +49,27 @@ for (const g of groups) {
       previous = h.year
     }
   }
+  assert.ok(g.images.length, g.id)
   for (const m of g.images) {
+    assert.ok(['district', 'community', 'context'].includes(m.role), g.id)
+    if (m.role === 'district')
+      assert.ok(residence.districts[g.c.name][m.district] > 0, g.id)
+    if (collection[g.id]) {
+      assert.match(m.file, /^assets\/communities\/[0-9]+\.webp$/)
+      assert.ok(m.title && m.description && m.originalTitle && m.changes, g.id)
+      assert.ok(!sourceImages.has(m.source) && !photos.has(m.file), m.file)
+      sourceImages.add(m.source)
+      checkImage(m.file)
+      checkImage(m.file.replace('communities/', 'communities/thumbs/'))
+    }
+
     assert.ok(m && m.author && m.license && existsSync(m.file), g.id)
     externalLink(m.source)
     externalLink(m.licenseUrl)
     photos.add(m.file)
   }
   if (g.note) externalLink(g.note.url)
-  if (!g.timeline) continue
+  assert.ok(g.timeline?.length >= 3, g.id)
   assert.ok(g.timeline.length && g.sources.length && g.origins, g.id)
   const check = (n) => assert.ok(Number.isInteger(n) && g.sources[n - 1], g.id)
   assert.match(g.origins, /\[\d+\]/)

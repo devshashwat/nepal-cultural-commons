@@ -8,8 +8,15 @@
     ],
     "region": "Gandaki hills",
     "intro": "Myagdi and Kaski together account for more than two thirds of the people recorded as Pun in Nepal.",
-    "origins": "The first separate national figures for Pun in the recent census series reveal a close connection with the Gandaki hills. Of 9,827 people recorded under that name, 8,217 lived in Gandaki Province. A second cluster appears farther south in Chitwan. These figures locate households in 2021, but leave the question of earlier settlement open. [1][2]",
+    "origins": "The Pun name also appears farther west in Francis Hamilton’s account of Dang. He describes a court that moved from a hill called Dang to Phalabamb, overlooking the plain. His list of families under the Raja of Tulasipur includes “Puns” alongside “Ales”. The account gives no genealogy linking these households to those of Myagdi or Kaski. [3]\n\nThe first separate national figures for Pun in the recent census series reveal a close connection with the Gandaki hills. Of 9,827 people recorded under that name, 8,217 lived in Gandaki Province. A second cluster appears farther south in Chitwan. These figures locate households in 2021, but leave the question of earlier settlement open. [1][2]",
     "timeline": [
+      {
+        "date": "1819",
+        "text": "Hamilton published his account of the territory of Dana Bahadur, Raja of Tulasipur. He listed Puns among its most numerous groups.",
+        "sources": [
+          3
+        ]
+      },
       {
         "date": "2011",
         "text": "The published ethnic categories had no separate line for Pun. The returns cannot tell us how people who later used this name described themselves in 2011.",
@@ -33,6 +40,10 @@
       {
         "label": "National Statistics Office, Population Composition of Nepal, Annexes 9 and 10",
         "url": "https://censusresults.nsonepal.gov.np/files/result-folder/Final%20Population%20Composition.pdf"
+      },
+      {
+        "label": "Francis Hamilton, An Account of the Kingdom of Nepal (1819), section IV, Dang and Tulasipur",
+        "url": "https://www.gutenberg.org/ebooks/30364"
       }
     ]
   },
@@ -45,8 +56,15 @@
     ],
     "region": "Mugu, Karnali",
     "intro": "The name Karmarong appears on maps of Mugu and in two distinct sets of census returns.",
-    "origins": "Mugum Karmarong is a rural municipality in Mugu with its administrative centre at Pulu. The name joins two terms that appear separately in national tables of community identity, Mugal/Mugum and Karmarong. Reading a place name as the identity of every resident would lose that distinction. [1][2]\n\nMugu has a particularly strong connection to the Karmarong language. In that district 2,456 people reported Karmarong as their mother tongue, while 1,441 reported Karmarong as their community. The two questions capture different ties to the name. [1]",
+    "origins": "In Mugu Karan, the national foundation places Mugu village and thirteen neighbouring settlements at the heart of a regional history of farming, herding and trade across the Tibetan border. Its profile uses the place-based name Mugali and records both Karmarong and Mugum as names people use for themselves. [3]\n\nMugum Karmarong is a rural municipality in Mugu with its administrative centre at Pulu. The name joins two terms that appear separately in national tables of community identity, Mugal/Mugum and Karmarong. Reading a place name as the identity of every resident would lose that distinction. [1][2]\n\nMugu has a particularly strong connection to the Karmarong language. In that district 2,456 people reported Karmarong as their mother tongue, while 1,441 reported Karmarong as their community. The two questions capture different ties to the name. [1]",
     "timeline": [
+      {
+        "date": "11th century · oral tradition",
+        "text": "The foundation records a tradition of migration from Ngari in western Tibet. The account covers several communities in Mugu Karan and gives no separate arrival date for Karmarong families.",
+        "sources": [
+          3
+        ]
+      },
       {
         "date": "10 March 2017",
         "text": "Mugum Karmarong became a rural municipality with nine wards.",
@@ -70,6 +88,10 @@
       {
         "label": "Wikipedia · Mugum Karmarong Rural Municipality",
         "url": "https://en.wikipedia.org/wiki/Mugum_Karmarong_Rural_Municipality"
+      },
+      {
+        "label": "National Foundation for Development of Indigenous Nationalities · मुगाली",
+        "url": "https://nfdin.gov.np/pages/mughali/"
       }
     ]
   },
@@ -89,6 +111,13 @@
       {
         "date": "16th century",
         "text": "Rani Durgavati of Garha resisted the forces of the Mughal emperor Akbar. Her story belongs to the history of the central Indian kingdom.",
+        "sources": [
+          2
+        ]
+      },
+      {
+        "date": "1740s",
+        "text": "Maratha attacks drove Gond rulers and their subjects from the central Indian plains into hills and forests. Raghoji Bhonsle compelled the rulers of Garha-Mandla to pay tribute.",
         "sources": [
           2
         ]
@@ -121,7 +150,7 @@
     ],
     "region": "Kavrepalanchok, Sindhupalchok and Udayapur",
     "intro": "In Udayapur, many more people named Done as their mother tongue than as their community.",
-    "origins": "Two neighbouring districts in Bagmati account for most of the people listed as Done. The census recorded 1,217 in Kavrepalanchok and 685 in Sindhupalchok. To follow the history of the language, the search also needs to take in Udayapur farther east. There, 1,137 people named Done as their mother tongue and 213 identified as Done in the ethnicity table. The published totals do not show how each person answered both questions. [1]",
+    "origins": "The national language study discusses Done alongside Danuwar in its account of eastern Indo-Aryan languages. The distinction between family history and everyday speech appears in the returns themselves. Across Nepal, 3,519 people named Done as an ancestral language and 3,100 as a mother tongue. [3]\n\nTwo neighbouring districts in Bagmati account for most of the people listed as Done. The census recorded 1,217 in Kavrepalanchok and 685 in Sindhupalchok. To follow the history of the language, the search also needs to take in Udayapur farther east. There, 1,137 people named Done as their mother tongue and 213 identified as Done in the ethnicity table. The published totals do not show how each person answered both questions. [1]",
     "timeline": [
       {
         "date": "2011",
@@ -137,6 +166,13 @@
           1,
           2
         ]
+      },
+      {
+        "date": "2025",
+        "text": "The national language study identified Done speakers in four census communities. Among the 3,100 people who named Done as a mother tongue, 3,088 reported Nepali as a second language.",
+        "sources": [
+          3
+        ]
       }
     ],
     "sources": [
@@ -147,6 +183,10 @@
       {
         "label": "National Statistics Office, Population Composition of Nepal, Annexes 9 and 10",
         "url": "https://censusresults.nsonepal.gov.np/files/result-folder/Final%20Population%20Composition.pdf"
+      },
+      {
+        "label": "National Statistics Office, Languages in Nepal (2025), pp. 23, 34, 98, 154 and 163",
+        "url": "https://censusresults.nsonepal.gov.np/files/result-folder/Language%20in%20Nepal.pdf"
       }
     ]
   },
@@ -159,7 +199,7 @@
     ],
     "region": "Morang, eastern Terai",
     "intro": "The census lists Kewarat and Kewat separately, even within the same district.",
-    "origins": "Morang is central to the geography of Kewarat settlement in the census. Of 8,809 people recorded as Kewarat in Nepal, 8,693 lived there. The Morang table also lists 21,864 people under the similar name Kewat. The two entries need to be read separately when tracing family or community histories. [1]\n\nThe mother tongue table offers a second perspective. In Morang, 3,415 people named Kewarat as their first language. It would take household histories to explain which other languages people used and when they learned them. [1][2]",
+    "origins": "Kewarat speakers live close to Maithili-speaking areas of the plains. The national language study leaves the precise relationship between the languages open. Across Nepal, 3,508 people named Kewarat as an ancestral language, slightly more than the 3,469 who named it as a mother tongue. [3]\n\nMorang is central to the geography of Kewarat settlement in the census. Of 8,809 people recorded as Kewarat in Nepal, 8,693 lived there. The Morang table also lists 21,864 people under the similar name Kewat. The two entries need to be read separately when tracing family or community histories. [1]\n\nThe mother tongue table offers a second perspective. In Morang, 3,415 people named Kewarat as their first language. It would take household histories to explain which other languages people used and when they learned them. [1][2]",
     "timeline": [
       {
         "date": "2011",
@@ -175,6 +215,13 @@
           1,
           2
         ]
+      },
+      {
+        "date": "2025",
+        "text": "The national language study documented Kewarat speakers across nine census communities. Among people who named Kewarat as their mother tongue, 3,345 reported Nepali as a second language and 95 reported Maithili.",
+        "sources": [
+          3
+        ]
       }
     ],
     "sources": [
@@ -185,6 +232,10 @@
       {
         "label": "National Statistics Office, Population Composition of Nepal, Annexes 9 and 10",
         "url": "https://censusresults.nsonepal.gov.np/files/result-folder/Final%20Population%20Composition.pdf"
+      },
+      {
+        "label": "National Statistics Office, Languages in Nepal (2025), pp. 24, 98, 154 and 163",
+        "url": "https://censusresults.nsonepal.gov.np/files/result-folder/Language%20in%20Nepal.pdf"
       }
     ]
   },
@@ -255,6 +306,14 @@
         ]
       },
       {
+        "date": "7 February 2002",
+        "text": "The law establishing the national foundation received the royal seal. Kisan appeared first in its schedule of Indigenous nationalities.",
+        "sources": [
+          4,
+          5
+        ]
+      },
+      {
         "date": "2021",
         "text": "Jhapa recorded 1,221 of Nepal’s 1,479 Kisan residents. In a separate question, 992 people in Jhapa named Kisan as their mother tongue.",
         "sources": [
@@ -274,6 +333,14 @@
       {
         "label": "Dilli Ram Dahal, Population Monograph of Nepal, vol. II (2014), pp. 10–11",
         "url": "https://nepal.unfpa.org/sites/default/files/pub-pdf/PopulationMonographVolume2.pdf"
+      },
+      {
+        "label": "National Foundation for Development of Indigenous Nationalities Act, 2058 BS, schedule, item 1",
+        "url": "https://giwmscdnone.gov.np/media/pages/files/Nepali_Ain_gwvedwt.pdf#page=13"
+      },
+      {
+        "label": "NFDIN, An Introduction (2003), English schedule and date of royal seal, scan 29",
+        "url": "books/nfdin/?scan=29"
       }
     ]
   },
@@ -286,8 +353,15 @@
     ],
     "region": "Morang, Sunsari and Jhapa",
     "intro": "The Khawas story in the census crosses a boundary between how researchers grouped communities and where families lived.",
-    "origins": "Dilli Ram Dahal’s review of newly distinguished communities placed Khawas in a table headed “Other cultural groups (Hills)”. The census for the same year recorded 16,903 of the 18,513 Khawas residents in the Terai. The heading reflects a classification choice. A reader looking for family histories would also want to follow the district records into the eastern plains. [2][3]",
+    "origins": "An account collected by Francis Hamilton links the Khawas name with the households of chiefs who traced their origins to Chitaur. Hamilton describes people held in slavery who travelled with a chief and later held positions of trust. His account concerns the history of a particular court tradition. Whether families in the eastern Terai share that history remains an open question. [4]\n\nDilli Ram Dahal’s review of newly distinguished communities placed Khawas in a table headed “Other cultural groups (Hills)”. The census for the same year recorded 16,903 of the 18,513 Khawas residents in the Terai. The heading reflects a classification choice. A reader looking for family histories would also want to follow the district records into the eastern plains. [2][3]",
     "timeline": [
+      {
+        "date": "1819",
+        "text": "Hamilton’s published account identifies stewardship of a chief’s household as one of the duties entrusted to Khawas.",
+        "sources": [
+          4
+        ]
+      },
       {
         "date": "2011",
         "text": "The national report listed Khawas separately. Of the people recorded under that name, 17,427 lived in rural areas.",
@@ -315,6 +389,10 @@
       {
         "label": "Central Bureau of Statistics, 2011 National Report, vol. 1, table 20",
         "url": "https://unstats.un.org/unsD/demographic/sources/census/wphc/Nepal/Nepal-Census-2011-Vol1.pdf"
+      },
+      {
+        "label": "Francis Hamilton, An Account of the Kingdom of Nepal (1819), chapter I, household service and the Chitaur chiefs",
+        "url": "https://www.gutenberg.org/ebooks/30364"
       }
     ]
   },
@@ -327,8 +405,15 @@
     ],
     "region": "Northern Gorkha and Dhading",
     "intro": "The Ghale name links villages in northern Gorkha to a wider population across the central hills.",
-    "origins": "Accounts of Ghale speech name Barpak and Laprak among the southern varieties and Uiya and Jagat among the northern ones. Speakers from different villages can have difficulty understanding each other. This local history of language adds detail to a census category that groups those varieties together. [2][1]",
+    "origins": "Yogendra B. Gurung traces two different paths into the Ghale census category. He describes people previously counted as Gurung and also points to the separation of Ghale from Tamang in Dhading, Nuwakot and Rasuwa. These changes help explain why a search under just one name can miss earlier records. [5]\n\nAccounts of Ghale speech name Barpak and Laprak among the southern varieties and Uiya and Jagat among the northern ones. Speakers from different villages can have difficulty understanding each other. This local history of language adds detail to a census category that groups those varieties together. [2][1]",
     "timeline": [
+      {
+        "date": "2001–2011",
+        "text": "Comparing the two censuses, Gurung found that some people recorded as Gurung in 2001 identified as Ghale a decade later.",
+        "sources": [
+          5
+        ]
+      },
       {
         "date": "2011",
         "text": "The census distinguished Ghale as a separate community and recorded 22,881 people. Of these, 17,866 lived in the hill belt.",
@@ -361,6 +446,10 @@
       {
         "label": "Central Bureau of Statistics, 2011 National Report, vol. 1, table 20",
         "url": "https://unstats.un.org/unsD/demographic/sources/census/wphc/Nepal/Nepal-Census-2011-Vol1.pdf"
+      },
+      {
+        "label": "Yogendra B. Gurung, Social Demography of Nepal, Population Monograph of Nepal, vol. II (2014), p. 121",
+        "url": "https://nepal.unfpa.org/sites/default/files/pub-pdf/PopulationMonographVolume2.pdf"
       }
     ]
   },

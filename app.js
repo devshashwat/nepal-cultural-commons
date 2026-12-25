@@ -1,17 +1,17 @@
 // Unified Live Bento Tile application controller for Nepal Archive.
 // Everything renders, searches, morphs, reads, maps, and expands within the live tile grid.
 
-import { createDashboard } from './dashboard.js?v=bento2'
+import { createDashboard } from './dashboard.js?v=bento3'
 import { citation, ris } from './citations.js'
 import { handleToolNavigation } from './dialogs.js?v=notes1'
-import { inspectImage } from './viewer.js?v=bento2'
+import { inspectImage } from './viewer.js?v=bento3'
 import {
   shareURL,
   shareDialog,
   currentRoute,
   routeURL,
   scanURL,
-} from './library.js?v=archive2'
+} from './library.js?v=bento3'
 import { getArchive, normalize } from './catalog.js?v=archive2'
 
 const $ = (s) => document.querySelector(s)
@@ -31,7 +31,7 @@ const escape = (v) =>
     (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c],
   )
 const icon = (name, size = 19) =>
-  `<svg aria-hidden="true" class="icon" width="${size}" height="${size}"><use href="assets/icons.svg#${name}"/></svg>`
+  `<svg aria-hidden="true" class="icon" width="${size}" height="${size}"><use href="assets/icons.svg?v=bento3#${name}"/></svg>`
 const link = (label, url) =>
   `<a href="${escape(url)}" target="_blank" rel="noopener noreferrer">${escape(label)} ${icon('arrow-up-right', 15)}</a>`
 const minutes = (s) => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0')
@@ -88,8 +88,10 @@ function bookmark(r) {
 }
 
 function syncSaved() {
-  $('#savedCount').textContent = saved.size || ''
-  $('.savedDot').hidden = !saved.size
+  const sc = $('#savedCount')
+  if (sc) sc.textContent = saved.size || ''
+  const dot = $('.savedDot')
+  if (dot) dot.hidden = !saved.size
   $$('[data-save]').forEach((b) => {
     const on = saved.has(b.dataset.save)
     b.setAttribute('aria-pressed', on)
@@ -238,13 +240,13 @@ function profileReadings(r) {
   if (!r.readings) return ''
   if (r.category === 'book') {
     return `<section class="citedIn"><h3>Community readings citing this edition</h3>
-     ${r.readings
+     <div class="citedInGrid">${r.readings
        .map((note) => {
          const cit = note.citations.find((c) => 'book-' + c.book === r.id)
          const groups = note.communities.map(record).filter(Boolean)
-         return `<a href="${readingPath(groups[0])}"><span>${escape(groups.map((g) => g.title).join(' & '))} · ${escape(cit.section || 'p. ' + cit.page)}</span>${escape(note.title)} ${icon('arrow-right', 16)}</a>`
+         return `<a class="citedInCard" href="${readingPath(groups[0])}"><span>${escape(groups.map((g) => g.title).join(' & '))} · ${escape(cit.section || 'p. ' + cit.page)}</span><strong>${escape(note.title)}</strong>${icon('arrow-right', 15)}</a>`
        })
-       .join('')}</section>`
+       .join('')}</div></section>`
   }
   return `<section class="profileNotes"><h3>Community readings</h3>
     <p>Compare the passages below. Each citation opens the scan directly inside this tile.</p>
@@ -352,7 +354,7 @@ function lensHash(activeLens) {
 
 function updateActiveNav(activeLens) {
   const target = '#' + (activeLens === 'history-recent' ? 'history' : activeLens)
-  $$('header a, .glassDock a').forEach((a) => {
+  $$('.glassDock a[href^="#"]').forEach((a) => {
     if (a.getAttribute('href') === target) a.setAttribute('aria-current', 'true')
     else a.removeAttribute('aria-current')
   })
@@ -445,8 +447,7 @@ function applyLens(nextLens, { push = false, instant = false, colSource, readSlu
 
 function routeFromLocation({ instant = false } = {}) {
   if (handleToolNavigation()) return
-  toggleLinks(false)
-  menu(false)
+
   const rawHash = location.hash.startsWith('#collections?') ? location.hash : currentRoute()
   const parsed = parseTileRoute(rawHash)
   if (parsed.kind === 'expand') {
@@ -470,20 +471,60 @@ function routeFromLocation({ instant = false } = {}) {
 
 function tray(open) {
   if (!glassTray) return
-  if (open) glassDock.classList.remove('mini')
   glassTray.hidden = !open
-  glassStart.setAttribute('aria-expanded', open)
-  glassDock.classList.toggle('trayOpen', open)
+  glassStart?.setAttribute('aria-expanded', open)
+  glassDock?.classList.toggle('trayOpen', open)
 }
-function toggleLinks(open) {
-  $('#links').hidden = !open
-  $('#subnav').setAttribute('aria-expanded', open)
+
+const schemeQuery = matchMedia('(prefers-color-scheme: dark)')
+const themeMeta = document.querySelector('meta[name="theme-color"]')
+const schemeMeta = document.querySelector('meta[name="color-scheme"]')
+function isDarkRendered() {
+  const explicit = document.documentElement.dataset.theme
+  if (explicit === 'dark') return true
+  if (explicit === 'light') return false
+  return schemeQuery.matches
 }
-function menu(open) {
-  $('#menu').setAttribute('aria-expanded', open)
-  $('#nav').classList.toggle('expanded', open)
-  $('#menu').innerHTML = icon(open ? 'x' : 'menu', 24)
+function syncThemeUI() {
+  const dark = isDarkRendered()
+  document.documentElement.dataset.resolvedTheme = dark ? 'dark' : 'light'
+  if (themeMeta) themeMeta.content = dark ? '#101215' : '#f6f3ec'
+  const btn = $('#themeToggle')
+  if (btn) {
+    const label = dark ? 'Switch to light mode' : 'Switch to dark mode'
+    btn.setAttribute('aria-label', label)
+    btn.title = label
+  }
 }
+function toggleTheme() {
+  const sysDark = schemeQuery.matches
+  const target = isDarkRendered() ? 'light' : 'dark'
+  const matchesSys = (target === 'dark') === sysDark
+  if (matchesSys) {
+    delete document.documentElement.dataset.theme
+    if (schemeMeta) schemeMeta.content = 'light dark'
+    try { localStorage.removeItem('nepal.archive.theme') } catch {}
+  } else {
+    document.documentElement.dataset.theme = target
+    if (schemeMeta) schemeMeta.content = target
+    try { localStorage.setItem('nepal.archive.theme', target) } catch {}
+  }
+  syncThemeUI()
+}
+schemeQuery.addEventListener?.('change', syncThemeUI)
+window.addEventListener('storage', (ev) => {
+  if (ev.key !== 'nepal.archive.theme') return
+  const v = ev.newValue
+  if (v === 'dark' || v === 'light') {
+    document.documentElement.dataset.theme = v
+    if (schemeMeta) schemeMeta.content = v
+  } else {
+    delete document.documentElement.dataset.theme
+    if (schemeMeta) schemeMeta.content = 'light dark'
+  }
+  syncThemeUI()
+})
+syncThemeUI()
 
 function syncSearchInputs(val, source) {
   if (source !== query && query) query.value = val
@@ -496,25 +537,13 @@ function syncSearchInputs(val, source) {
 
 document.addEventListener('click', (e) => {
   const button = e.target.closest('button')
-  if (button?.id === 'subnav') {
-    toggleLinks($('#links').hidden)
-    return
-  }
-  toggleLinks(false)
-  if (button?.id !== 'menu' && $('#nav').classList.contains('expanded')) menu(false)
   if (e.target.closest('a.skip')) {
     e.preventDefault()
     $('#main').focus()
     return
   }
-  if (button?.id === 'menu') {
-    const open = !$('#nav').classList.contains('expanded')
-    menu(open)
-    if (open && !e.detail) $('#nav a').focus()
-    return
-  }
-  if (button?.id === 'find') {
-    glassQuery?.focus({ preventScroll: true })
+  if (button?.id === 'themeToggle') {
+    toggleTheme()
     return
   }
   if (button?.id === 'glassStart') {
@@ -582,15 +611,9 @@ document.addEventListener('input', (e) => {
 
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
-    if ($('#nav').classList.contains('expanded')) {
-      menu(false)
-      $('#menu').focus()
-      return
-    }
-    toggleLinks(false)
-    if (!glassTray.hidden) {
+    if (glassTray && !glassTray.hidden) {
       tray(false)
-      glassStart.focus()
+      glassStart?.focus()
       return
     }
     if (!$('dialog[open]') && dashboard?.getState().expandedHref) {
@@ -653,41 +676,15 @@ $('.quick').onclick = (e) => {
   query.focus({ preventScroll: true })
 }
 
-$$('[data-icon]').forEach(
-  (el) => (el.outerHTML = icon(el.dataset.icon, el.dataset.icon === 'search' ? 22 : 20)),
-)
-const mobileIcons = ['layers', 'book-open', 'landmark', 'history', 'users', 'map']
-$$('#nav > a').forEach((a, i) =>
-  a.insertAdjacentHTML(
-    'afterbegin',
-    icon(mobileIcons[i]).replace('class="icon"', 'class="icon navIcon"'),
-  ),
-)
-
-// Track whether the hero finder is scrolled out of view: the glass dock blooms into
-// a full search bar while scrolling, and minimizes while scrolling down quickly (like iOS).
-let lastY = scrollY
-let dockTick = false
-addEventListener(
-  'scroll',
-  () => {
-    if (dockTick) return
-    dockTick = true
-    requestAnimationFrame(() => {
-      dockTick = false
-      const y = scrollY
-      const dy = y - lastY
-      if (Math.abs(dy) > 6) {
-        const mini = dy > 0 && y > 520 && !glassDock.contains(document.activeElement) && glassTray.hidden
-        glassDock.classList.toggle('mini', mini)
-        lastY = y
-      }
-      if (y < 40) glassDock.classList.remove('mini')
-    })
-  },
-  { passive: true },
-)
-glassDock?.addEventListener('focusin', () => glassDock.classList.remove('mini'))
+$$('[data-icon]').forEach((el) => {
+  const svg = icon(el.dataset.icon, el.dataset.icon === 'search' ? 22 : 20)
+  if (el.className) {
+    el.innerHTML = svg
+    el.removeAttribute('data-icon')
+  } else {
+    el.outerHTML = svg
+  }
+})
 const finderObs = new IntersectionObserver(
   (entries) => {
     const visible = entries[0]?.isIntersecting ?? true

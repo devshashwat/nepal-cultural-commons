@@ -3,11 +3,11 @@
 // and linked-collection item expands directly inside its own tile in #mosaic.
 
 import { renderReading, archiveStories } from './discovery.js?v=4'
-import { storyResources, renderCommunityMap, movementNotes } from './community-story.js?v=bento2'
+import { storyResources, renderCommunityMap, movementNotes } from './community-story.js?v=bento3'
 import { figures, showFigures } from './figures.js?v=1'
 import { historyDetail } from './journey.js?v=3'
-import { selections, objectNav } from './gallery.js?v=bento2'
-import { readVolume, readingPosition, shareURL, shareDialog, scanURL } from './library.js?v=archive2'
+import { selections, objectNav } from './gallery.js?v=bento3'
+import { readVolume, readingPosition, shareURL, shareDialog, scanURL } from './library.js?v=bento3'
 import { citation } from './citations.js'
 import { chronology, topics } from './catalog.js?v=archive2'
 import { externalLink } from './safety.js'
@@ -66,6 +66,7 @@ export function mountTileDetail(hostEl, targetHref, ctx) {
     onRefreshShelf,
     initialScan = null,
     initialPassage = null,
+    initialOpenReader = false,
     toast,
   } = ctx
 
@@ -283,12 +284,17 @@ export function mountTileDetail(hostEl, targetHref, ctx) {
           ${r.chapters?.length ? `<details class="chapters"><summary>Chapters at the publisher (${r.chapters.length})</summary><ol>${r.chapters.map((x) => `<li>${link(x.title, x.url)}</li>`).join('')}</ol></details>` : ''}
           ${
             related.length
-              ? `<h3>Related tiles</h3><div class="tileRelatedPills">${related
-                  .map(
-                    (a) =>
-                      `<a href="#entry/${e(a.id)}"><strong>${e(a.title)}</strong><small>${e(topics[a.category]?.[2] || '')}</small>${icon('arrow-right', 14)}</a>`,
-                  )
-                  .join('')}</div>`
+              ? `<section class="tileRelatedSection"><h3>Related in the archive</h3><div class="tileRelatedGrid">${related
+                  .map((a) => {
+                    const thumb = a.cover?.file || a.images?.[0]?.file || ''
+                    const catIcon = topics[a.category]?.[1] || 'layers'
+                    return `<a class="tileRelatedCard" href="#entry/${e(a.id)}">
+                      ${thumb ? `<img src="${e(thumb)}" alt="" loading="lazy" decoding="async">` : `<span class="tileRelatedIcon">${icon(catIcon, 20)}</span>`}
+                      <span class="tileRelatedMeta"><small>${e(topics[a.category]?.[2] || 'Entry')}</small><strong>${e(a.title)}</strong></span>
+                      ${icon('arrow-right', 15)}
+                    </a>`
+                  })
+                  .join('')}</div></section>`
               : ''
           }
           <details class="tileSources"><summary>Sources &amp; credits (${r.sources.length})</summary>
@@ -328,11 +334,6 @@ export function mountTileDetail(hostEl, targetHref, ctx) {
         closeInlineReader()
         pane.hidden = true
       }
-      pane.onFullscreenReader = () => {
-        closeInlineReader()
-        pane.hidden = true
-        readVolume(r, icon, scan, passage)
-      }
       grid.classList.add('readerOpen')
       readVolume(r, icon, scan, passage, pane)
       pane.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })
@@ -348,7 +349,7 @@ export function mountTileDetail(hostEl, targetHref, ctx) {
     })
     hostEl.querySelector('.tileDetailBar [data-collapse-tile]')?.addEventListener('click', () => onCollapse?.())
 
-    if (r.reader && (initialScan || initialPassage)) openReader(initialScan, initialPassage)
+    if (r.reader && (initialOpenReader || initialScan || initialPassage)) openReader(initialScan, initialPassage)
     syncPlayer?.()
     syncTime?.()
     syncSaved?.()

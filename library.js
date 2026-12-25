@@ -1,8 +1,8 @@
 import { checkBook } from './safety.js'
 import { openTool } from './dialogs.js?v=notes1'
-import { readBook } from './viewer.js?v=3'
+import { readBook } from './viewer.js?v=bento3'
 import { showScan } from './scan.js?v=books1'
-import { arrangeBooks, readingTools } from './books.js?v=1'
+import { arrangeBooks, readingTools } from './books.js?v=bento3'
 
 const base = new URL('./', import.meta.url)
 // Preserve old hash links and give the shelf and each edition crawlable URLs.
@@ -122,12 +122,11 @@ export function readVolume(r, icon, startScan, passage, host) {
     return reading
   }
   target.classList.add('facsimile')
-  target.innerHTML = `<div class="volumeTop"><strong></strong><a target="_blank" rel="noopener noreferrer" class="readerSource">Source ${icon('arrow-up-right', 16)}</a>${isModal ? '' : `<button type="button" class="popReader" data-fullscreen-reader aria-label="Open reader fullscreen">${icon('focus', 17)} Fullscreen</button>`}<button type="button" class="closeReader" aria-label="Close reader" ${isModal ? 'autofocus' : ''}>${icon('x', 22)}</button></div><div class="scanArea"></div>`
+  target.innerHTML = `<div class="volumeTop"><strong></strong><a target="_blank" rel="noopener noreferrer" class="readerSource">Source ${icon('arrow-up-right', 16)}</a><button type="button" class="closeReader" aria-label="${isModal ? 'Close reader' : 'Back to book details'}" ${isModal ? 'autofocus' : ''}>${isModal ? icon('x', 22) : `${icon('arrow-left', 17)}<span>Details</span>`}</button></div><div class="scanArea"></div>`
   const head = target.querySelector('.volumeTop')
   head.querySelector('strong').textContent = r.title
   head.querySelector('.closeReader').onclick = () =>
     isModal ? target.close() : target.onCloseReader?.()
-  if (!isModal) head.querySelector('.popReader').onclick = () => target.onFullscreenReader?.()
   head.querySelector('a').href = r.readUrl.startsWith('https://zenodo.org/api/')
     ? r.sources[0].url
     : r.readUrl

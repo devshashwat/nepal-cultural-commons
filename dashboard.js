@@ -8,11 +8,11 @@ import { ask, textIndex } from './questions.js?v=1'
 import { explorer, periodsFor, readingList } from './explorer.js?v=1'
 import { figures } from './figures.js?v=1'
 import { collections, getCollections, combine, searchIndex } from './collections.js?v=2'
-import { renderAtlas } from './atlas.js?v=bento2'
-import { selections } from './gallery.js?v=bento2'
-import { readingPosition, scanURL } from './library.js?v=archive2'
-import { createFlipEngine } from './flip.js?v=bento2'
-import { mountTileDetail } from './tile-detail.js?v=bento2'
+import { renderAtlas } from './atlas.js?v=bento3'
+import { selections } from './gallery.js?v=bento3'
+import { readingPosition, scanURL } from './library.js?v=bento3'
+import { createFlipEngine } from './flip.js?v=bento3'
+import { mountTileDetail } from './tile-detail.js?v=bento3'
 
 const number = (n) => n.toLocaleString('en-US')
 const BATCH_SIZE = 24
@@ -22,149 +22,209 @@ const hash = (str) => {
   return h >>> 0
 }
 const clamp01 = (v) => Math.max(0, Math.min(1, v))
-// Lightweight thumbnails for small tiles; full resolution is kept for large and expanded tiles.
+// Lightweight thumbnails for compact & medium tiles (up to 6 cols); full-res for large/expanded tiles.
 const thumbDirs = /^(?:assets\/(?:objects|photos|history)|data\/media)\/[\w.-]+\.webp$/
 function thumbFor(file, span = '') {
   if (!file) return file
   const [w = 12, h = 2] = span.split('x').map(Number)
   if (/^assets\/communities\/[\w.-]+\.webp$/.test(file))
-    return w <= 2 && h <= 1 ? file.replace('communities/', 'communities/thumbs/') : file
-  if (thumbDirs.test(file) && w <= 4) return 'assets/thumbs/' + file.split('/').pop()
+    return w <= 3 && h <= 1 ? file.replace('communities/', 'communities/thumbs/') : file
+  if (thumbDirs.test(file) && w <= 6) return 'assets/thumbs/' + file.split('/').pop()
   return file
 }
 
-// Subjective tile shape: weight, preferred height and width range from meaning,
-// media, text richness and search rank. The packer below turns these into spans.
-function shapeRow(x, idx, { isSearch = false, isHero = false } = {}) {
-  const rank = isSearch ? Math.max(0, 1 - idx / 24) : 0
-  const jitter = (hash(x.href || x.title || '') % 100) / 100
+const spotlightBooks = new Set(['book-landor', 'book-lebon', 'book-hamilton', 'book-brown'])
+const eraNames = [
+  'Ancient & Licchavi',
+  'Early Medieval',
+  'Malla Kingdoms',
+  'Unification & Shah',
+  'Rana Rule & 1951',
+  'Panchayat & Multiparty',
+  'Republic & Constitution',
+  'Contemporary',
+]
+
+// Semantic tile roles mapped strictly onto harmonic 12-column spans (3, 4, 6, 8, 12).
+function roleForRow(x, idx, { isSearch = false, isHero = false } = {}) {
   const textLen = (x.text || '').length
-  const shape = (pref, minW, maxW, weight) => ({ pref, minW, maxW, weight: clamp01(weight) })
-  if (isHero) return shape('tall', 6, 7, 1)
-  if (x.audio != null) return shape('short', 4, 6, 0.4 + jitter * 0.4)
-  if (x.scans?.length || x.passage) return shape('tall', 4, 6, 0.4 + rank * 0.5)
-  if (x.r?.category === 'book' && x.picture) return shape('tall', 2, 3, 0.25 + rank * 0.5 + jitter * 0.35)
-  if (x.story)
-    return x.picture
-      ? shape(jitter > 0.28 ? 'tall' : 'short', 4, 7, 0.5 + rank * 0.4 + jitter * 0.2)
-      : shape('short', 3, 5, 0.5)
-  if (x.g)
-    return x.picture
-      ? shape('any', 3, 6, 0.3 + rank * 0.5 + jitter * 0.35)
-      : shape('short', 2, 4, 0.3)
-  if (x.r?.category === 'artifact') return shape('tall', 2, 4, 0.25 + jitter * 0.55 + rank * 0.4)
-  if (x.r?.category === 'history')
-    return x.picture
-      ? shape('any', 3, 6, 0.35 + jitter * 0.45 + rank * 0.3)
-      : shape('short', 3, 5, 0.3 + jitter * 0.4)
-  if (x.type === 'lineages') return shape('short', 2, 3, 0.2 + jitter * 0.5)
-  if (x.type === 'sources' || x.type === 'studies')
-    return shape(x.picture ? 'any' : 'short', 3, 5, Math.min(1, textLen / 420) + rank * 0.3)
-  if (x.picture) return shape('any', 2, 5, 0.3 + jitter * 0.5 + rank * 0.4)
-  return shape('short', 2, 4, Math.min(1, textLen / 320) * 0.6 + rank * 0.3 + jitter * 0.2)
+  if (isHero) return 'hero'
+  if (x.audio != null) return 'wide'
+  if (x.scans?.length || x.passage) return isSearch && idx <= 2 ? 'feature' : 'study'
+  if (x.story) {
+    if (x.picture && (textLen > 140 || (isSearch && idx <= 2))) return 'feature'
+    return x.picture ? 'study' : 'wide'
+  }
+  if (x.r?.category === 'book' && x.picture) {
+    if (spotlightBooks.has(x.r.id) && (!isSearch || idx <= 3)) return 'feature'
+    return 'edition'
+  }
+  if (x.g) return x.picture ? (isSearch && idx <= 1 ? 'feature' : 'study') : 'compact'
+  if (x.r?.category === 'artifact') return x.picture ? 'edition' : 'compact'
+  if (x.r?.category === 'history') return x.picture ? 'study' : 'compact'
+  if (x.type === 'lineages' || x.type === 'sources' || x.type === 'studies')
+    return x.picture ? 'study' : 'compact'
+  if (x.picture) return isSearch && idx <= 1 ? 'feature' : 'edition'
+  return textLen > 180 ? 'wide' : 'compact'
 }
 
-// Skyline packer: composes 12-column, two-row bands from tall tiles (w×2) and
-// stacked pairs of wide tiles (w×1) so rows tessellate without uniform repetition.
-function packStream(list, seed) {
+// Architectural 12-column Bento band composer:
+// Every full row uses clean harmonic fractions (8+4, 6+6, 6+3+3, 4+4+4, 3+3+3+3)
+// so adjacent tiles share exact horizontal and vertical alignment lines.
+function packStream(list) {
   const out = []
   const queue = list.slice()
-  const LOOK = 7
-  const flexible = (d) => !!d?.pref
+  const LOOK = 8
+  const isFlex = (d) => !!d?.role
   let band = 0
-  let lastW = 0
-  const widths = (d, rem) => {
-    const opts = []
-    for (let w = d.minW; w <= Math.min(d.maxW, rem); w++) if (rem - w !== 1) opts.push(w)
-    return opts
-  }
-  const choose = (d, opts) => {
-    const target = d.minW + (d.maxW - d.minW) * d.weight
-    let best = opts[0]
-    let bestScore = Infinity
-    for (const w of opts) {
-      const noise = (hash(seed + '|' + band + '|' + d.key + '|' + w) % 100) / 100
-      const score = Math.abs(w - target) + noise * 1.3 + (w === lastW ? 0.9 : 0)
-      if (score < bestScore) {
-        bestScore = score
-        best = w
-      }
+
+  const pull = (pred) => {
+    for (let i = 0; i < Math.min(LOOK, queue.length); i++) {
+      if (!isFlex(queue[i])) break
+      if (pred(queue[i])) return queue.splice(i, 1)[0]
     }
-    return best
+    return null
   }
+  const peekShorts = (limit = 4) => {
+    let count = 0
+    for (let i = 0; i < Math.min(limit, queue.length); i++) {
+      if (!isFlex(queue[i])) break
+      if (queue[i].role === 'wide' || queue[i].role === 'compact') count++
+    }
+    return count
+  }
+
   while (queue.length) {
-    if (!flexible(queue[0])) {
+    const head = queue[0]
+    if (!isFlex(head)) {
       out.push(queue.shift())
       continue
     }
-    let rem = 12
-    const slots = []
-    const partners = []
-    while (rem > 0 && flexible(queue[0])) {
-      let pick = -1
-      let w = 0
-      for (let i = 0; i < Math.min(LOOK, queue.length); i++) {
-        if (!flexible(queue[i])) break
-        const opts = widths(queue[i], rem)
-        if (opts.length) {
-          pick = i
-          w = choose(queue[i], opts)
-          break
-        }
-      }
-      if (pick < 0) break
-      const d = queue.splice(pick, 1)[0]
-      const tall = d.pref === 'tall' || (d.pref === 'any' && hash(seed + d.key) % 100 < 55)
-      const slot = { d, w, partner: null }
-      if (tall) d.span = w + 'x2'
-      else {
-        d.span = w + 'x1'
-        let j = -1
-        for (let pass = 0; pass < 2 && j < 0; pass++) {
-          for (let i = 0; i < Math.min(LOOK, queue.length); i++) {
-            const c = queue[i]
-            if (!flexible(c)) break
-            if ((pass || c.pref !== 'tall') && c.minW <= w && c.maxW + 2 >= w) {
-              j = i
-              break
-            }
+
+    if (head.role === 'hero' || head.role === 'feature') {
+      const h = queue.shift()
+      // Give the interactive data explorer 8 columns paired with a 4-col neighbor
+      if (h.key === 'widget-explorer') {
+        const side = pull((d) => d.role === 'study' || d.role === 'edition')
+        if (side) {
+          h.span = '8x2'
+          side.span = '4x2'
+          out.push(h, side)
+        } else {
+          const s1 = pull((d) => d.role === 'wide' || d.role === 'compact')
+          const s2 = pull((d) => d.role === 'wide' || d.role === 'compact')
+          if (s1 && s2) {
+            h.span = '8x2'
+            s1.span = '4x1'
+            s2.span = '4x1'
+            out.push(h, s1, s2)
+          } else {
+            h.span = '12x2'
+            out.push(h)
           }
         }
-        if (j >= 0) {
-          slot.partner = queue.splice(j, 1)[0]
-          slot.partner.span = w + 'x1'
-          partners.push(slot.partner)
-        } else d.span = w + 'x2'
+        band++
+        continue
       }
-      out.push(d)
-      slots.push(slot)
-      rem -= w
-      lastW = w
-    }
-    // Close the band: distribute remaining columns across slots without
-    // stretching a lone trailing tile across the entire 12-column grid.
-    if (rem > 0 && slots.length) {
-      const cap = queue.length > 0 && flexible(queue[0]) ? 12 : null
-      let guard = 0
-      while (rem > 0 && guard++ < 24) {
-        let grew = false
-        for (const s of slots) {
-          const limit = cap ?? Math.min(12, s.d.maxW + 1)
-          if (s.w < limit && rem > 0) {
-            s.w++
-            rem--
-            grew = true
-          }
+
+      // Pair hero/feature (6x2) with stacked short smart tiles when searching
+      if (peekShorts(4) >= 2) {
+        const s1 = pull((d) => d.role === 'wide' || d.role === 'compact')
+        const s2 = pull((d) => d.role === 'wide' || d.role === 'compact')
+        const s3 = peekShorts(2) >= 1 && s2?.role === 'compact' ? pull((d) => d.role === 'compact') : null
+        h.span = '6x2'
+        if (s1 && s2 && s3) {
+          s1.span = '6x1'
+          s2.span = '3x1'
+          s3.span = '3x1'
+          out.push(h, s1, s2, s3)
+        } else {
+          s1.span = '6x1'
+          s2.span = '6x1'
+          out.push(h, s1, s2)
         }
-        if (!grew) break
+        band++
+        continue
       }
-      for (const s of slots) {
-        const h = s.d.span.split('x')[1]
-        s.d.span = s.w + 'x' + h
-        if (s.partner) s.partner.span = s.w + 'x1'
+
+      const pairFeature = pull((d) => d.role === 'feature' || d.role === 'hero')
+      if (pairFeature && pairFeature.key !== 'widget-explorer') {
+        h.span = '6x2'
+        pairFeature.span = '6x2'
+        out.push(h, pairFeature)
+        band++
+        continue
       }
+
+      const e1 = pull((d) => d.role === 'edition' || d.role === 'study')
+      const e2 = e1 && !e1.kind?.includes('objectStudy') ? pull((d) => (d.role === 'edition' || d.role === 'study') && d.kind !== 'objectStudy') : null
+      if (e1 && e2) {
+        h.span = '6x2'
+        e1.span = '3x2'
+        e2.span = '3x2'
+        if (band % 2 === 1) out.push(e1, e2, h)
+        else out.push(h, e1, e2)
+      } else if (e1) {
+        h.span = '6x2'
+        e1.span = '6x2'
+        out.push(h, e1)
+      } else {
+        h.span = h.key.startsWith('about-') ? '6x2' : '6x2'
+        out.push(h)
+      }
+      band++
+      continue
     }
-    out.push(...partners)
+
+    if (head.role === 'wide' || head.role === 'compact') {
+      const a = queue.shift()
+      const maxTake = a.role === 'wide' ? 2 : 4
+      const row = [a]
+      while (row.length < maxTake) {
+        const next = pull((d) => d.role === 'wide' || d.role === 'compact')
+        if (!next) break
+        row.push(next)
+      }
+      if (row.length === 4) {
+        for (const item of row) item.span = '3x1'
+      } else if (row.length === 3) {
+        for (const item of row) item.span = '4x1'
+      } else if (row.length === 2) {
+        for (const item of row) item.span = '6x1'
+      } else {
+        row[0].span = a.role === 'wide' ? '6x1' : '4x1'
+      }
+      out.push(...row)
+      band++
+      continue
+    }
+
+    // Study & Edition runs: alternate crisp 4+4+4 thirds and 3+3+3+3 quartets.
+    const first = queue.shift()
+    const canQuartet =
+      band % 3 === 1 &&
+      first.kind !== 'objectStudy' &&
+      first.role === 'edition'
+    const want = canQuartet ? 4 : 3
+    const row = [first]
+    while (row.length < want) {
+      const next = pull((d) =>
+        (d.role === 'edition' || d.role === 'study') &&
+        (!canQuartet || d.kind !== 'objectStudy'),
+      )
+      if (!next) break
+      row.push(next)
+    }
+    if (row.length === 4) {
+      for (const item of row) item.span = '3x2'
+    } else if (row.length === 3) {
+      for (const item of row) item.span = '4x2'
+    } else if (row.length === 2) {
+      for (const item of row) item.span = '6x2'
+    } else {
+      row[0].span = first.role === 'edition' ? '4x2' : '6x2'
+    }
+    out.push(...row)
     band++
   }
   return out
@@ -314,6 +374,7 @@ export function createDashboard(archive, ui) {
   let expandedHref = null
   let expandedScan = null
   let expandedPassage = null
+  let expandedOpenReader = false
   let expandedCleanup = null
   let atlasCleanup = null
   let readingListCleanup = null
@@ -399,19 +460,24 @@ export function createDashboard(archive, ui) {
   function trackMarkup(i) {
     const clip = archive.clips[i]
     if (!clip) return ''
-    const recId = archive.records.find((r) => r.audio === clip)?.id
+    const rec = archive.records.find((r) => r.audio === clip)
+    const recId = rec?.id
+    const desc = clip.description || rec?.region || clip.author || 'Field recording'
     return `<div class="tileCard trackTileWrap">
       <button type="button" class="trackTile" data-play="${i}" aria-label="Play ${e(clip.title)}">
         <div class="tileBody">
-          <span class="tileTop">${icon('headphones', 16)} Sound archive</span>
-          <strong>${e(i ? clip.title : 'Sarangi')}</strong>
+          <span class="tileTop">${icon('headphones', 15)} Field recording</span>
+          <span class="trackHeading">
+            <strong>${e(i ? clip.title : 'Sarangi')}</strong>
+            <small>${e(desc)}</small>
+          </span>
           <span class="listen"><span class="circle">${icon('play', 16)}</span>
           <svg class="soundWave" viewBox="0 0 230 60" preserveAspectRatio="none" aria-hidden="true">
           ${waveHeights.map((v, n) => `<rect x="${n * 5}" y="${30 - v / 2}" width="2.6" rx="1.3" height="${v}" fill="currentColor"/>`).join('')}</svg>
-          <span>${minutes(clip.duration || clip.duration_seconds)}</span></span>
+          <span class="trackDur">${minutes(clip.duration || clip.duration_seconds)}</span></span>
         </div>
       </button>
-      ${recId ? `<a class="tileContextLink" href="#entry/${e(recId)}" aria-label="Open details for ${e(clip.title)}">${corner}</a>` : ''}
+      ${recId ? `<a class="tileContextLink" href="#entry/${e(recId)}" aria-label="Open details for ${e(clip.title)}" title="Open recording notes">${corner}</a>` : ''}
     </div>`
   }
 
@@ -467,15 +533,20 @@ export function createDashboard(archive, ui) {
       : ''
 
     if (isBook && !isHero && !hasMatchChips) {
+      const authorLine = [x.r.authors?.[0], x.r.year].filter(Boolean).join(' · ')
       return `<div class="tileCard bookTileWrap">
         <a class="bookTile" href="${e(x.href)}">
-          <div class="tileBg bookTileCover"><img src="${e(thumbFor(x.picture, span))}" data-full="${e(x.picture)}" alt="" loading="lazy" decoding="async"></div>
-          <div class="tileBody">
-            <span class="tileTop">${icon('book-open', 14)} ${e(x.r.genre || 'Book')}</span>
-            <span class="tileCaption"><strong>${e(x.title)}</strong><span>${e((x.r.authors?.[0] || '') + (x.r.year ? ' · ' + x.r.year : ''))}</span></span>
+          <div class="bookPedestal">
+            <img src="${e(thumbFor(x.picture, span))}" data-full="${e(x.picture)}" alt="" loading="lazy" decoding="async">
+          </div>
+          <div class="bookMetaFoot">
+            <span class="tileTop">${icon('book-open', 13)} ${e(x.r.genre || 'Edition')}</span>
+            <strong class="bookTitle">${e(x.title)}</strong>
+            <span class="bookAuthor">${e(authorLine)}</span>
           </div>
         </a>
-        <div class="tileCornerTools">${readChip}${bm}</div>
+        ${bm}
+        ${readChip ? `<div class="bookActionBar">${readChip}</div>` : ''}
       </div>`
     }
 
@@ -719,19 +790,50 @@ export function createDashboard(archive, ui) {
   function eraTimelineWidgetMarkup(rows) {
     const bins = periodsFor(rows)
     const max = Math.max(...bins.map((b) => b.events.length), 1)
+    const recentCount = rows.filter((x) => x.r.year >= 2025).length
+    const activeBin = lens === 'history' && eraFilter !== null ? bins[eraFilter] : null
     return `<div class="tileCard widgetTile eraTileCard"><div class="tileBody">
-      <div class="widgetHead"><span class="tileTop">${icon('history', 15)} Events through time · ${number(rows.length)}</span>
-        ${eraFilter !== null ? '<button type="button" class="miniReset" data-era-clear>All periods</button>' : ''}</div>
-      <div class="timeChart" role="group" aria-label="Filter history tiles by period">
+      <div class="eraHeader">
+        <div>
+          <span class="tileTop">${icon('history', 15)} History timeline</span>
+          <h2>Events through time</h2>
+        </div>
+        <div class="eraModePills" role="group" aria-label="Timeline mode">
+          <button type="button" class="chipBtn" data-history-mode="all" aria-pressed="${lens === 'history' && eraFilter === null}">All eras <span>${number(rows.length)}</span></button>
+          <button type="button" class="chipBtn" data-history-mode="recent" aria-pressed="${lens === 'history-recent'}">Recent 2025–26 <span>${number(recentCount)}</span></button>
+        </div>
+      </div>
+      <div class="eraTimeline" role="group" aria-label="Filter history tiles by historical era">
         ${bins
-          .map(
-            (b, i) =>
-              `<button type="button" data-era-filter="${i}" aria-pressed="${eraFilter === i}" ${b.events.length ? '' : 'disabled'}>
-                <svg viewBox="0 0 28 100" preserveAspectRatio="none" aria-hidden="true"><rect class="riseMark" x="0" y="${100 - (100 * b.events.length) / max}" width="28" height="${(100 * b.events.length) / max}" fill="currentColor" rx="3"/></svg>
-                <b>${b.events.length}</b><span>${e(b.title.replace('–', '–'))}</span></button>`,
-          )
+          .map((b, i) => {
+            const pct = b.events.length ? Math.max(12, Math.round((100 * b.events.length) / max)) : 4
+            const selected = lens === 'history' && eraFilter === i
+            return `<button type="button" class="eraCol" data-era-filter="${i}" aria-pressed="${selected}" ${b.events.length ? '' : 'disabled'}>
+              <span class="eraCount">${b.events.length}</span>
+              <span class="eraBarTrack"><span class="eraBarFill" data-era-pct="${Math.round(pct / 5) * 5}"></span></span>
+              <span class="eraNode" aria-hidden="true"></span>
+              <strong class="eraYears">${e(b.title)}</strong>
+              <span class="eraName">${e(eraNames[i] || '')}</span>
+            </button>`
+          })
           .join('')}
       </div>
+      ${
+        activeBin
+          ? `<div class="eraActiveBar"><span>Showing <strong>${e(activeBin.title)} · ${e(eraNames[eraFilter] || '')}</strong> (${activeBin.events.length} dated events)</span><button type="button" class="miniReset" data-era-clear>Show all eras</button></div>`
+          : lens === 'history-recent'
+            ? `<div class="eraActiveBar"><span>Showing <strong>Recent events (2025–2026)</strong> (${recentCount} entries)</span><button type="button" class="miniReset" data-history-mode="all">Show all eras</button></div>`
+            : ''
+      }
+    </div></div>`
+  }
+
+  function soundsControlMarkup(count) {
+    return `<div class="tileCard widgetTile studioControlTile soundStudioHead"><div class="tileBody">
+      <div class="widgetHead">
+        <span class="tileTop">${icon('headphones', 16)} Sound library · ${count} field recordings &amp; instruments</span>
+      </div>
+      <p class="tileHint">Listen directly inside each tile or open the corner arrow for recording notes, instrument context, and license credits.</p>
     </div></div>`
   }
 
@@ -852,10 +954,7 @@ export function createDashboard(archive, ui) {
       {
         key: 'about-guide',
         span: '6x2',
-        pref: 'tall',
-        minW: 4,
-        maxW: 8,
-        weight: 0.5,
+        role: 'feature',
         kind: 'html',
         html: `<div class="tileCard aboutCard"><div class="tileBody">
           <span class="tileTop">${icon('info', 16)} About Nepal Archive</span>
@@ -867,10 +966,7 @@ export function createDashboard(archive, ui) {
       {
         key: 'about-privacy',
         span: '6x2',
-        pref: 'tall',
-        minW: 4,
-        maxW: 8,
-        weight: 0.5,
+        role: 'feature',
         kind: 'html',
         html: `<div class="tileCard aboutCard"><div class="tileBody">
           <span class="tileTop">${icon('archive', 16)} Reading privacy</span>
@@ -882,10 +978,7 @@ export function createDashboard(archive, ui) {
       {
         key: 'about-data',
         span: '6x2',
-        pref: 'tall',
-        minW: 4,
-        maxW: 8,
-        weight: 0.5,
+        role: 'feature',
         kind: 'html',
         html: `<div class="tileCard aboutCard"><div class="tileBody">
           <span class="tileTop">${icon('download', 16)} Open catalogue</span>
@@ -900,10 +993,7 @@ export function createDashboard(archive, ui) {
       {
         key: 'about-credits',
         span: '6x2',
-        pref: 'tall',
-        minW: 4,
-        maxW: 8,
-        weight: 0.5,
+        role: 'feature',
         kind: 'html',
         html: `<div class="tileCard aboutCard"><div class="tileBody">
           <span class="tileTop">${icon('sparkles', 16)} Credits &amp; contributions</span>
@@ -936,24 +1026,19 @@ export function createDashboard(archive, ui) {
   function rowToDescriptor(x, idx, opts = {}) {
     const key = x.audio != null ? `audio-${x.audio}` : x.href
     const isHero = !!opts.isHero
-    const shape = shapeRow(x, idx, { isSearch: !!q, isHero })
-    if (opts.isCompact && !isHero) {
-      shape.pref = 'tall'
-      shape.minW = Math.max(shape.minW, 3)
-      shape.maxW = Math.max(shape.maxW, 6)
-    }
+    const role = roleForRow(x, idx, { isSearch: !!q, isHero })
     return {
       key,
       href: x.href,
       row: x,
-      span: isHero ? '6x2' : assignSpanForRow(x, idx, opts),
-      ...shape,
+      span: isHero ? '6x2' : '4x2',
+      role,
       kind: 'row',
       isHero,
       answerText: opts.answerText || '',
     }
   }
-  const flex = (desc, pref, minW, maxW, weight = 0.5) => ({ ...desc, pref, minW, maxW, weight })
+  const withRole = (desc, role) => ({ ...desc, role })
 
   function dedupeRows(rows) {
     const seen = new Set()
@@ -1006,13 +1091,10 @@ export function createDashboard(archive, ui) {
     if (ready) {
       widgets.push({
         key: 'widget-explorer',
-        span: '6x2',
+        span: '8x2',
         kind: 'widget',
         widgetType: 'explorer',
-        pref: 'tall',
-        minW: 6,
-        maxW: 8,
-        weight: 0.4,
+        role: 'hero',
       })
     }
     for (const [i, studyTuple] of selections.slice(1, 3).entries()) {
@@ -1021,10 +1103,7 @@ export function createDashboard(archive, ui) {
         span: '4x2',
         kind: 'objectStudy',
         studyTuple,
-        pref: 'tall',
-        minW: 4,
-        maxW: 6,
-        weight: (hash(studyTuple[0]) % 100) / 100,
+        role: 'study',
         order: i,
       })
     }
@@ -1060,10 +1139,7 @@ export function createDashboard(archive, ui) {
       out.push({
         key: 'empty-search',
         span: '6x2',
-        pref: 'tall',
-        minW: 4,
-        maxW: 8,
-        weight: 0.5,
+        role: 'feature',
         kind: 'html',
         html: `<div class="tileCard aboutCard"><div class="tileBody">
           <span class="tileTop">${icon('search', 16)} ${ready ? 'No matches' : 'Searching…'}</span>
@@ -1092,12 +1168,12 @@ export function createDashboard(archive, ui) {
 
     // Dynamic smart tiles right beside the top match
     if (counts.length > 1) {
-      out.push(flex({
+      out.push(withRole({
         key: 'search-breakdown',
-        span: '4x1',
+        span: '6x1',
         kind: 'html',
         html: breakdownTileMarkup(counts),
-      }, 'short', 4, 5, 0.3))
+      }, 'wide'))
     }
 
     const g = lookup?.people?.[0]?.g || rows[0]?.g
@@ -1105,7 +1181,7 @@ export function createDashboard(archive, ui) {
       const tables = figures(g, data.directory)
       const districts = tables.find((t) => t.key === 'districts')
       const literacy = tables.find((t) => t.key === 'literacy')
-      out.push(flex({
+      out.push(withRole({
         key: `search-census-${g.id}`,
         span: '3x1',
         kind: 'html',
@@ -1113,47 +1189,44 @@ export function createDashboard(archive, ui) {
           ${g.c.history?.length ? `<div class="tileBg">${graph([...g.c.history.map((h) => h.population), g.c.population], 'wash-g-' + g.id)}</div>` : ''}
           <div class="tileBody"><span class="tileTop">${icon('users', 15)} Census · 2021</span>
           <strong>${number(g.c.population)}</strong><small>${e(g.title)}</small></div></a></div>`,
-      }, 'short', 3, 4, 0.4))
+      }, 'compact'))
       if (districts?.rows?.length) {
-        out.push(flex({
+        out.push(withRole({
           key: `search-districts-${g.id}`,
-          span: '4x1',
+          span: '6x1',
           kind: 'html',
           html: meterTileMarkup('Districts · 2021', districts.rows, 'communities', 'localTile'),
-        }, 'any', 4, 5, 0.6))
+        }, 'wide'))
       }
       if (literacy?.rows?.length) {
-        out.push(flex({
+        out.push(withRole({
           key: `search-literacy-${g.id}`,
-          span: '4x1',
+          span: '6x1',
           kind: 'html',
           html: meterTileMarkup('Literacy · 5+', literacy.rows, 'literacy', 'readingTile'),
-        }, 'short', 4, 5, 0.4))
+        }, 'wide'))
       }
       if (g.route) {
-        out.push(flex({
+        out.push(withRole({
           key: `search-route-${g.id}`,
-          span: '4x1',
+          span: '6x1',
           kind: 'html',
           html: `<div class="tileCard"><a class="textTile routeTile" href="#communities/${e(g.id)}"><div class="tileBody">
             <span class="tileTop">${icon('map', 16)} ${e(g.route[4])}</span>
             <strong>${e(g.route[0])} → ${e(g.route[1])}</strong><small>Open mapped account</small></div></a></div>`,
-        }, 'short', 3, 5, 0.5))
+        }, 'wide'))
       }
       out.push({
         key: 'widget-explorer',
-        span: '6x2',
+        span: '8x2',
         kind: 'widget',
         widgetType: 'explorer',
-        pref: 'tall',
-        minW: 6,
-        maxW: 8,
-        weight: 0.4,
+        role: 'hero',
       })
     } else if (eras.length && (lookup?.intent === 'history' || counts[0]?.[0] === 'history')) {
-      out.push(flex({
+      out.push(withRole({
         key: 'search-eras',
-        span: '4x1',
+        span: '6x1',
         kind: 'html',
         html: meterTileMarkup(
           'Events by period',
@@ -1161,7 +1234,7 @@ export function createDashboard(archive, ui) {
           'history',
           'localTile',
         ),
-      }, 'short', 4, 5, 0.5))
+      }, 'wide'))
     }
 
     if (unique.length > 2 && lookup?.answer && !isCompact) {
@@ -1170,6 +1243,7 @@ export function createDashboard(archive, ui) {
         span: '6x1',
         kind: 'widget',
         widgetType: 'readingList',
+        role: 'wide',
       })
     }
 
@@ -1211,10 +1285,7 @@ export function createDashboard(archive, ui) {
         span: '4x2',
         kind: 'objectStudy',
         studyTuple,
-        pref: 'tall',
-        minW: 4,
-        maxW: 6,
-        weight: (hash(studyTuple[0]) % 100) / 100,
+        role: 'study',
       }))
       const studyIds = new Set(selections.map(([slug]) => 'object-' + slug))
       return [
@@ -1260,7 +1331,7 @@ export function createDashboard(archive, ui) {
           : profiles.filter((x) => (x.g.images[0]?.role || 'context') === communityFilter)
       return [
         { key: 'ctrl-communities', span: '12x1', kind: 'html', html: communitiesControlMarkup() },
-        ...(ready ? [{ key: 'widget-explorer', span: '6x2', kind: 'widget', widgetType: 'explorer', pref: 'tall', minW: 6, maxW: 8, weight: 0.5 }] : []),
+        ...(ready ? [{ key: 'widget-explorer', span: '8x2', kind: 'widget', widgetType: 'explorer', role: 'hero' }] : []),
         ...filtered.map((x, i) => rowToDescriptor(x, i)),
       ]
     }
@@ -1301,26 +1372,23 @@ export function createDashboard(archive, ui) {
           span: '6x2',
           kind: 'html',
           html: readingNoteTileMarkup(note),
-          pref: 'tall',
-          minW: 4,
-          maxW: 8,
-          weight: clamp01(note.finding.length / 600 + note.citations.length * 0.12),
+          role: 'feature',
         })),
       ]
     }
 
     if (lens === 'sounds') {
-      return archive.clips.map((_, i) => ({
-        key: `audio-${i}`,
-        href: '#entry/' + archive.records.find((r) => r.audio === archive.clips[i])?.id,
-        span: '6x1',
-        kind: 'html',
-        html: trackMarkup(i),
-        pref: i % 3 ? 'short' : 'any',
-        minW: 4,
-        maxW: 8,
-        weight: ((archive.clips[i].duration || archive.clips[i].duration_seconds || 60) / 400),
-      }))
+      return [
+        { key: 'ctrl-sounds', span: '12x1', kind: 'html', html: soundsControlMarkup(archive.clips.length) },
+        ...archive.clips.map((_, i) => ({
+          key: `audio-${i}`,
+          href: '#entry/' + archive.records.find((r) => r.audio === archive.clips[i])?.id,
+          span: i === 0 ? '12x1' : '6x1',
+          kind: 'html',
+          html: trackMarkup(i),
+          ...(i === 0 ? {} : { role: 'wide' }),
+        })),
+      ]
     }
 
     if (lens === 'research') {
@@ -1445,6 +1513,7 @@ export function createDashboard(archive, ui) {
           },
           initialScan: expandedScan,
           initialPassage: expandedPassage,
+          initialOpenReader: expandedOpenReader,
           toast,
         })
       }
@@ -1527,10 +1596,7 @@ export function createDashboard(archive, ui) {
 
   function renderWall(animate = true) {
     const before = animate ? flip.capture() : null
-    stream = packStream(
-      buildLensStream(),
-      [lens, q, category, bookGenre, communityFilter, collectionSource, readingSlug, eraFilter].join('|'),
-    )
+    stream = packStream(buildLensStream())
 
     // Ensure the expanded tile descriptor exists in the rendered slice so it never disappears.
     let expandedDesc = null
@@ -1644,7 +1710,7 @@ export function createDashboard(archive, ui) {
 
   function openExpanded(href, opts = {}) {
     if (!href) return
-    if (expandedHref === href && !opts.scan && !opts.passage) {
+    if (expandedHref === href && !opts.scan && !opts.passage && !opts.openReader) {
       const expEl = mosaic.querySelector('.tile.is-expanded')
       expEl?.scrollIntoView({ block: 'start', behavior: canAnimate() ? 'smooth' : 'instant' })
       return
@@ -1655,11 +1721,11 @@ export function createDashboard(archive, ui) {
     expandedHref = href
     expandedScan = opts.scan || null
     expandedPassage = opts.passage || null
+    expandedOpenReader = !!opts.openReader
     renderWall(true)
     const expEl = mosaic.querySelector('.tile.is-expanded')
     if (expEl) {
-      const hdr = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-height')) || 79
-      const targetTop = Math.max(0, expEl.getBoundingClientRect().top + window.scrollY - hdr - 14)
+      const targetTop = Math.max(0, expEl.getBoundingClientRect().top + window.scrollY - 16)
       window.scrollTo({ top: targetTop, behavior: opts.instant || !canAnimate() ? 'instant' : 'smooth' })
       expEl.querySelector('.tileExpanded')?.focus({ preventScroll: true })
     }
@@ -1675,6 +1741,7 @@ export function createDashboard(archive, ui) {
     expandedKey = null
     expandedScan = null
     expandedPassage = null
+    expandedOpenReader = false
     renderWall(true)
     const cardLink = mosaic.querySelector(`.tile a[href="${CSS.escape(oldHref)}"]`)
     if (cardLink) cardLink.focus({ preventScroll: true })
@@ -1734,22 +1801,6 @@ export function createDashboard(archive, ui) {
     clock()
   }
 
-  // Subtle pointer-tracked specular highlight on tiles (composited CSS vars).
-  if (matchMedia('(hover: hover)').matches) {
-    mosaic.addEventListener(
-      'pointermove',
-      (ev) => {
-        if (!canAnimate()) return
-        const tile = ev.target.closest('.tile')
-        if (!tile || tile.classList.contains('is-expanded')) return
-        const r = tile.getBoundingClientRect()
-        tile.style.setProperty('--mx', ((ev.clientX - r.left) / Math.max(1, r.width)) * 100 + '%')
-        tile.style.setProperty('--my', ((ev.clientY - r.top) / Math.max(1, r.height)) * 100 + '%')
-      },
-      { passive: true },
-    )
-  }
-
   // Fall back to the original file if a thumbnail is missing.
   mosaic.addEventListener(
     'error',
@@ -1796,12 +1847,20 @@ export function createDashboard(archive, ui) {
       communityFilter = d.communityFilter
       visibleCount = BATCH_SIZE
       renderWall(true)
+    } else if (d.historyMode) {
+      eraFilter = null
+      const next = d.historyMode === 'recent' ? 'history-recent' : 'history'
+      lens = next
+      visibleCount = BATCH_SIZE
+      renderWall(true)
     } else if (d.eraFilter !== undefined) {
       const idx = Number(d.eraFilter)
+      lens = 'history'
       eraFilter = eraFilter === idx ? null : idx
       visibleCount = BATCH_SIZE
       renderWall(true)
     } else if (b.hasAttribute('data-era-clear')) {
+      lens = 'history'
       eraFilter = null
       visibleCount = BATCH_SIZE
       renderWall(true)
@@ -1809,10 +1868,7 @@ export function createDashboard(archive, ui) {
       setSearchText('', true)
     } else if (d.readInline) {
       ev.stopPropagation()
-      openExpanded('#entry/' + d.readInline, { scan: null, passage: null })
-      setTimeout(() => {
-        mosaic.querySelector('.tile.is-expanded [data-inline-read]')?.click()
-      }, 60)
+      openExpanded('#entry/' + d.readInline, { scan: null, passage: null, openReader: true })
     } else if (d.passageInline) {
       ev.stopPropagation()
       openExpanded('#entry/' + d.passageInline, {
@@ -1859,6 +1915,7 @@ export function createDashboard(archive, ui) {
         expandedCleanup = null
         expandedHref = null
         expandedKey = null
+        expandedOpenReader = false
       }
     }
     if (patch.q !== undefined) q = patch.q.trim()

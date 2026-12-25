@@ -82,7 +82,8 @@ for (const g of groups) {
     assert.ok(['district', 'community', 'context'].includes(m.role), g.id)
     if (m.role === 'district')
       assert.ok(residence.districts[g.c.name][m.district] > 0, g.id)
-    if (collection[g.id]) {
+    if (collection[g.id]?.includes(m)) {
+      if(m.crossBorder) assert.equal(m.role,'context',m.file)
       assert.match(m.file, /^assets\/communities\/[0-9]+\.webp$/)
       assert.ok(m.title && m.description && m.originalTitle && m.changes, g.id)
       assert.ok(!sourceImages.has(m.source) && !photos.has(m.file), m.file)

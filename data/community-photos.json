@@ -101,6 +101,19 @@
   ],
   "bangali": [
     {
+      "role": "context",
+      "title": "Lunch in West Bengal",
+      "description": "Bengali women share a meal at home in West Bengal, India, in April 2013.",
+      "author": "Billjones94",
+      "source": "https://commons.wikimedia.org/wiki/File:Bengali_women_during_lunch_at_noon.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "file": "assets/communities/117612040.webp",
+      "originalTitle": "Bengali women during lunch at noon.jpg",
+      "changes": "resized for web, converted to WebP, metadata removed",
+      "crossBorder": "West Bengal, India"
+    },
+    {
       "role": "district",
       "district": "Sunsari",
       "title": "Dharan Clocktower",
@@ -325,6 +338,19 @@
   ],
   "brahman-tarai": [
     {
+      "role": "context",
+      "title": "A Maithil Brahmin family in Madhubani",
+      "description": "A family portrait at Basuki Bihari North in Madhubani, Bihar, India, April 2026. The photographer identifies this family as Maithil Brahmin, one of the communities of the wider Mithila region.",
+      "author": "Sntshkumar750",
+      "source": "https://commons.wikimedia.org/wiki/File:Maithil_family.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "file": "assets/communities/197050008.webp",
+      "originalTitle": "Maithil family.jpg",
+      "changes": "resized for web, converted to WebP, metadata removed",
+      "crossBorder": "Bihar, India"
+    },
+    {
       "role": "district",
       "district": "Dhanusa",
       "title": "Lateral view of janki mandir of janakpur with lights at night",
@@ -369,6 +395,19 @@
     }
   ],
   "chamar-harijan-ram": [
+    {
+      "role": "context",
+      "title": "A gathering in northern India",
+      "description": "Brenton Thoburn Badley’s 1923 book Hindustan’s Horizons places this photograph alongside a missionary’s account of a gathering of the Chamar community in northern India.",
+      "author": "Photographer unconfirmed, published in Brenton Thoburn Badley’s Hindustan’s Horizons (1923), p. 48. Scan via Internet Archive",
+      "source": "https://commons.wikimedia.org/wiki/File:A_great_gathering_of_Chamars.png",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "file": "assets/communities/120920216.webp",
+      "originalTitle": "A great gathering of Chamars.png",
+      "changes": "resized for web, converted to WebP, metadata removed",
+      "crossBorder": "Northern India"
+    },
     {
       "role": "district",
       "district": "Siraha",
@@ -497,6 +536,18 @@
   ],
   "dalit": [
     {
+      "role": "community",
+      "title": "Clearing a road in southern Nepal",
+      "description": "Villagers clear a road in a settlement in southern Nepal, February 2020. The photographer describes it as a Dalit community without naming a particular group.",
+      "author": "Jared.xox",
+      "source": "https://commons.wikimedia.org/wiki/File:Southern_Nepal.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "file": "assets/communities/86705307.webp",
+      "originalTitle": "Southern Nepal.jpg",
+      "changes": "resized for web, converted to WebP, metadata removed"
+    },
+    {
       "role": "context",
       "title": "Legislative Parliament of Nepal",
       "description": "The Constituent Assembly building on the evening of 20 September 2015. Article 40 of the constitution adopted that year sets out Dalit rights.",
@@ -510,6 +561,18 @@
     }
   ],
   "danuwar": [
+    {
+      "role": "community",
+      "title": "Danuwar children in Kavrepalanchok",
+      "description": "Danuwar children stand outside a house in Debibhumi Baluwa, Kavrepalanchok. Photographer Krish Dulal shared the image in 2012.",
+      "author": "Krish Dulal",
+      "source": "https://commons.wikimedia.org/wiki/File:Danuwar_Children.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "file": "assets/communities/22090700.webp",
+      "originalTitle": "Danuwar Children.jpg",
+      "changes": "resized for web, converted to WebP, metadata removed"
+    },
     {
       "role": "district",
       "district": "Sindhuli",
@@ -715,6 +778,19 @@
   ],
   "dusadh-pasawan-pasi": [
     {
+      "role": "context",
+      "title": "A portrait from Eastern Bengal in the 1860s",
+      "description": "Old Indian Photos dates this portrait to the 1860s in Eastern Bengal and uses the spelling Dosadh. Dusadh is one of three names grouped together in Nepal’s census.",
+      "author": "Photographer unknown, British Library, via Old Indian Photos",
+      "source": "https://commons.wikimedia.org/wiki/File:Dosadh_man_in_bengal_1860.jpg",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "file": "assets/communities/94804254.webp",
+      "originalTitle": "Dosadh man in bengal 1860.jpg",
+      "changes": "resized for web, converted to WebP, metadata removed",
+      "crossBorder": "Eastern Bengal, British India"
+    },
+    {
       "role": "district",
       "district": "Sarlahi",
       "title": "A view of Malangwa 2014-06-01 11-45",
@@ -775,6 +851,19 @@
   ],
   "gondh-gond": [
     {
+      "role": "context",
+      "title": "A Gussadi dancer at Jainoor",
+      "description": "A Gond performer at the Dandari festival in Jainoor, Telangana, India, October 2024.",
+      "author": "Pdp79892 (original photograph), I.Mahesh (derivative work)",
+      "source": "https://commons.wikimedia.org/wiki/File:Closeup_at_Gussadi_dance_performer.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "file": "assets/communities/176173666.webp",
+      "originalTitle": "Closeup at Gussadi dance performer.jpg",
+      "changes": "resized for web, converted to WebP, metadata removed",
+      "crossBorder": "Telangana, India"
+    },
+    {
       "role": "district",
       "district": "Parsa",
       "title": "Border Bridge between North Bihar, India, and Birgunj, Nepal",
@@ -834,6 +923,18 @@
     }
   ],
   "hayu": [
+    {
+      "role": "community",
+      "title": "A Hayu ceremony for Vayu Upchhungmi Rani",
+      "description": "Participants gather beneath a tree for worship of Vayu Upchhungmi Rani, also called Hayu Devi. Krishna Gopal Hayu photographed the ceremony in 2018.",
+      "author": "Krishna Gopal Hayu",
+      "source": "https://commons.wikimedia.org/wiki/File:Hayu_Dashain_Devi_Puja.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "file": "assets/communities/69444687.webp",
+      "originalTitle": "Hayu Dashain Devi Puja.jpg",
+      "changes": "resized for web, converted to WebP, metadata removed"
+    },
     {
       "role": "district",
       "district": "Sindhuli",
@@ -1117,6 +1218,19 @@
   ],
   "koiri-kushwaha": [
     {
+      "role": "context",
+      "title": "Chhath on the Noon River",
+      "description": "Women gather on the riverbank in Bihar, India, during Chhath in November 2019. Photographer Heba Aisha identifies the participants as Koeri, also called Kushwaha.",
+      "author": "Heba Aisha",
+      "source": "https://commons.wikimedia.org/wiki/File:Koeri_women_celebrating_Chhath.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "file": "assets/communities/94175665.webp",
+      "originalTitle": "Koeri women celebrating Chhath.jpg",
+      "changes": "resized for web, converted to WebP, metadata removed",
+      "crossBorder": "Bihar, India"
+    },
+    {
       "role": "district",
       "district": "Sarlahi",
       "title": "Bagmati Canal",
@@ -1162,6 +1276,18 @@
   ],
   "kumal": [
     {
+      "role": "community",
+      "title": "Working at a potter’s wheel",
+      "description": "A Kumal potter shapes clay at a low wheel in a photograph by Nabin Mukhiya Kumal, April 2019.",
+      "author": "Nabin Mukhiya Kumal",
+      "source": "https://commons.wikimedia.org/wiki/File:Kumal_making_clay_pot_using_traditional_wheel_.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "file": "assets/communities/78060781.webp",
+      "originalTitle": "Kumal making clay pot using traditional wheel .jpg",
+      "changes": "resized for web, converted to WebP, metadata removed"
+    },
+    {
       "role": "district",
       "district": "Chitawan",
       "title": "Beautiful river chitwan",
@@ -1176,6 +1302,19 @@
     }
   ],
   "kumhar": [
+    {
+      "role": "context",
+      "title": "Turning a pot in Sahangi",
+      "description": "A Kumhar farmer shapes a clay vessel in Sahangi, Bihar, India, in May 2023.",
+      "author": "Shivaamm 2098",
+      "source": "https://commons.wikimedia.org/wiki/File:A_person_From_Kumhar_Caste_Doing_His_Work.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "file": "assets/communities/168562667.webp",
+      "originalTitle": "A person From Kumhar Caste Doing His Work.jpg",
+      "changes": "resized for web, converted to WebP, metadata removed",
+      "crossBorder": "Bihar, India"
+    },
     {
       "role": "district",
       "district": "Rautahat",
@@ -1262,6 +1401,19 @@
   ],
   "lepcha": [
     {
+      "role": "context",
+      "title": "Muk Zek Ding Rum Faat at Reyong",
+      "description": "People gather beneath the trees in Reyong, Kalimpong, India, in February 2024 for a Lepcha celebration marking the season of new growth.",
+      "author": "PansanLepcha",
+      "source": "https://commons.wikimedia.org/wiki/File:Muk_Zek_Ding_Rum_Faat.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "file": "assets/communities/186760367.webp",
+      "originalTitle": "Muk Zek Ding Rum Faat.jpg",
+      "changes": "resized for web, converted to WebP, metadata removed",
+      "crossBorder": "Kalimpong, India"
+    },
+    {
       "role": "community",
       "title": "The ritual of Lut Fee Shyong Among the Lepchas of Kalimpong",
       "description": "Materials prepared for Lut Fee Shyong in Kalimpong, India. This is a view of Lepcha ritual practice across the border.",
@@ -1286,6 +1438,20 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
       "file": "assets/communities/57047723.webp",
       "originalTitle": "Sankhuwasabha, Nepal - panoramio (3).jpg",
+      "changes": "resized for web, converted to WebP, metadata removed"
+    }
+  ],
+  "lhopa": [
+    {
+      "role": "community",
+      "title": "Yartung riders leaving Ghami",
+      "description": "Horsemen leave Ghami in Upper Mustang for the Yartung festival in 2019. The photographer uses the spelling Lhoba in an account of the local celebration.",
+      "author": "RiverMountainPhoto",
+      "source": "https://commons.wikimedia.org/wiki/File:Horsemen_ride_during_Yartung_Festival.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "file": "assets/communities/87413068.webp",
+      "originalTitle": "Horsemen ride during Yartung Festival.jpg",
       "changes": "resized for web, converted to WebP, metadata removed"
     }
   ],
@@ -1322,6 +1488,18 @@
   "loharung": [
     {
       "role": "community",
+      "title": "Lohorung women at Tundikhel",
+      "description": "Two women in traditional dress at Tundikhel, Nepal, in 2009. The photographer uses the spelling Lohorung.",
+      "author": "Ashishlohorung",
+      "source": "https://commons.wikimedia.org/wiki/File:Lohorung_women_in_traditional_costume,_Tudhikhel_Nepal.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "file": "assets/communities/29879571.webp",
+      "originalTitle": "Lohorung women in traditional costume, Tudhikhel Nepal.jpg",
+      "changes": "resized for web, converted to WebP, metadata removed"
+    },
+    {
+      "role": "community",
       "title": "Fried chicken, Lohorung food",
       "description": "Fried chicken, photographed by Ashishlohorung as an example of Lohorung food.",
       "author": "Ashishlohorung",
@@ -1334,6 +1512,18 @@
     }
   ],
   "majhi": [
+    {
+      "role": "community",
+      "title": "Majhi dress",
+      "description": "Two children pose outdoors in March 2020. The photographer identifies their clothing as Majhi cultural dress and gives no location.",
+      "author": "Ozonesn",
+      "source": "https://commons.wikimedia.org/wiki/File:Boy_and_Girl_in_Majhi_Cultural_Dress.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "file": "assets/communities/138749638.webp",
+      "originalTitle": "Boy and Girl in Majhi Cultural Dress.jpg",
+      "changes": "resized for web, converted to WebP, metadata removed"
+    },
     {
       "role": "district",
       "district": "Sindhuli",
@@ -1350,6 +1540,19 @@
   ],
   "mali": [
     {
+      "role": "context",
+      "title": "A portrait from western India",
+      "description": "William Johnson’s collection Photographs of Western India includes this group portrait, dated about 1855–62. The library catalogues the men as Mali, written “Mallees” in the original caption.",
+      "author": "William Johnson, Photographs of Western India, vol. I. Southern Methodist University, Central University Libraries, DeGolyer Library",
+      "source": "https://commons.wikimedia.org/wiki/File:Mallees,_or_Gardeners_(9805808934).jpg",
+      "license": "No known copyright restrictions",
+      "licenseUrl": "https://www.flickr.com/commons/usage/",
+      "file": "assets/communities/37135825.webp",
+      "originalTitle": "Mallees, or Gardeners (9805808934).jpg",
+      "changes": "resized for web, converted to WebP, metadata removed",
+      "crossBorder": "Western India"
+    },
+    {
       "role": "district",
       "district": "Mahottari",
       "title": "Jaleshwar Mahadev at Jaleshwar, Janakpur",
@@ -1364,6 +1567,19 @@
     }
   ],
   "mallaha": [
+    {
+      "role": "context",
+      "title": "A fish market in Bihar",
+      "description": "Heba Aisha identifies the people in this photograph from a fish market in Bihar, India, in December 2020 as Mallah.",
+      "author": "Heba Aisha",
+      "source": "https://commons.wikimedia.org/wiki/File:Mallah_people_in_a_fish_market.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "file": "assets/communities/97325947.webp",
+      "originalTitle": "Mallah people in a fish market.jpg",
+      "changes": "resized for web, converted to WebP, metadata removed",
+      "crossBorder": "Bihar, India"
+    },
     {
       "role": "district",
       "district": "Sarlahi",
@@ -1406,6 +1622,19 @@
   ],
   "marwadi": [
     {
+      "role": "context",
+      "title": "A Marwari couple in a 1908 publication",
+      "description": "The North India chapter of Women of All Nations identifies the sitters as a Marwari husband and wife. The caption gives no precise location for the portrait.",
+      "author": "Photographer uncredited, Women of All Nations, vol. IV (1908), p. 598, Robarts Library, University of Toronto. Scan via Internet Archive Book Images",
+      "source": "https://commons.wikimedia.org/wiki/File:Marwadi_Husband_and_Wife_in_Traditional_Attire_Rajasthan_India.jpg",
+      "license": "No known copyright restrictions",
+      "licenseUrl": "https://www.flickr.com/commons/usage/",
+      "file": "assets/communities/39502249.webp",
+      "originalTitle": "Marwadi Husband and Wife in Traditional Attire Rajasthan India.jpg",
+      "changes": "resized for web, converted to WebP, metadata removed",
+      "crossBorder": "India"
+    },
+    {
       "role": "district",
       "district": "Morang",
       "title": "Biratnagar market-2200",
@@ -1420,6 +1649,19 @@
     }
   ],
   "meche": [
+    {
+      "role": "context",
+      "title": "A group portrait from Goalpara",
+      "description": "T. E. Emerson photographed this group in Goalpara district, Assam, India. Sidney Endle’s 1911 book The Kacháris calls the sitters “Meches” in its list of illustrations.",
+      "author": "T. E. Emerson, published in Sidney Endle’s The Kacháris (1911), opposite p. 5. Scan via Internet Archive Book Images",
+      "source": "https://commons.wikimedia.org/wiki/File:The_Kach%C3%A1ris_(1911)_(14764313365).jpg",
+      "license": "No known copyright restrictions",
+      "licenseUrl": "https://www.flickr.com/commons/usage/",
+      "file": "assets/communities/44153745.webp",
+      "originalTitle": "The Kacháris (1911) (14764313365).jpg",
+      "changes": "resized for web, converted to WebP, metadata removed",
+      "crossBorder": "Assam, India"
+    },
     {
       "role": "district",
       "district": "Jhapa",
@@ -1481,6 +1723,19 @@
   ],
   "munda": [
     {
+      "role": "context",
+      "title": "A painted wall at Isko",
+      "description": "A Munda man sits in front of a wall decorated with Sohrai painting at Isko village in Hazaribagh, Jharkhand, India, September 2025.",
+      "author": "Kingshuk Mondal",
+      "source": "https://commons.wikimedia.org/wiki/File:A_Munda_tribesman_sitting_in_front_of_wall_decorated_with_Munda_style_Sohrai_Painting_at_Isko_Village,_Hazaribagh.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "file": "assets/communities/177684580.webp",
+      "originalTitle": "A Munda tribesman sitting in front of wall decorated with Munda style Sohrai Painting at Isko Village, Hazaribagh.jpg",
+      "changes": "resized for web, converted to WebP, metadata removed",
+      "crossBorder": "Jharkhand, India"
+    },
+    {
       "role": "community",
       "title": "Birsa Munda, photograph in Roy (1912-72)",
       "description": "Birsa Munda, a leader of the movement in Chota Nagpur, India, discussed in this history. Late nineteenth century, photographer unknown.",
@@ -1494,6 +1749,18 @@
     }
   ],
   "musahar": [
+    {
+      "role": "community",
+      "title": "Gathering ferns near Sauraha",
+      "description": "Musahar women gather ferns in the Bagmara buffer zone near Sauraha, Chitwan, November 2017.",
+      "author": "Jason Houston for USAID",
+      "source": "https://commons.wikimedia.org/wiki/File:USAID_Measuring_Impact_Conservation_Enterprise_Retrospective_(Nepal;_National_Trust_for_Nature_Conservation)_(40255748932).jpg",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "file": "assets/communities/70822307.webp",
+      "originalTitle": "USAID Measuring Impact Conservation Enterprise Retrospective (Nepal; National Trust for Nature Conservation) (40255748932).jpg",
+      "changes": "resized for web, converted to WebP, metadata removed"
+    },
     {
       "role": "community",
       "title": "Rooftops of the integrated model Musahar settlement, photographed in April 2017",
@@ -1653,6 +1920,19 @@
   ],
   "punjabi-sikh": [
     {
+      "role": "context",
+      "title": "A Sikh woman in Punjab",
+      "description": "A studio portrait from the Toor Collection, dated to the 1870s. The collection identifies the sitter as a Sikh woman in Punjab, before the partition of the region.",
+      "author": "Unknown photographer, Toor Collection of Sikh Art",
+      "source": "https://commons.wikimedia.org/wiki/File:A_Sikh_woman,_Punjab_(1870%27s)_01.jpg",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "file": "assets/communities/126607415.webp",
+      "originalTitle": "A Sikh woman, Punjab (1870's) 01.jpg",
+      "changes": "resized for web, converted to WebP, metadata removed",
+      "crossBorder": "Punjab, British India"
+    },
+    {
       "role": "district",
       "district": "Banke",
       "title": "Nepalgunj market 01",
@@ -1697,6 +1977,18 @@
   ],
   "rajdhob": [
     {
+      "role": "community",
+      "title": "Rajdhov Diwas in Saptari",
+      "description": "A gathering under a patterned canopy at Birendra Bazar, Saptari, in January 2020. The photographer calls this annual Vasant Panchami event Rajdhov Diwas.",
+      "author": "Subhmanish",
+      "source": "https://commons.wikimedia.org/wiki/File:Rajdhov_Diwas.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "file": "assets/communities/87831480.webp",
+      "originalTitle": "Rajdhov Diwas.jpg",
+      "changes": "resized for web, converted to WebP, metadata removed"
+    },
+    {
       "role": "district",
       "district": "Saptari",
       "title": "Devdhar, Saptari",
@@ -1726,6 +2018,19 @@
   ],
   "rajput": [
     {
+      "role": "context",
+      "title": "A village portrait in Rajasthan",
+      "description": "A Rajput woman photographed in her village in Rajasthan, India, December 2020. Photographer Sumana Palle draws attention to her arm bands and nose ring.",
+      "author": "Sumana Palle",
+      "source": "https://commons.wikimedia.org/wiki/File:Rajput_Woman_in_Rajasthan.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "file": "assets/communities/130211566.webp",
+      "originalTitle": "Rajput Woman in Rajasthan.jpg",
+      "changes": "resized for web, converted to WebP, metadata removed",
+      "crossBorder": "Rajasthan, India"
+    },
+    {
       "role": "district",
       "district": "Parsa",
       "title": "The customs building in Birgunj",
@@ -1740,6 +2045,18 @@
     }
   ],
   "rana-tharu": [
+    {
+      "role": "community",
+      "title": "Setting out to fish in southwest Nepal",
+      "description": "Rana Tharu women carry fishing nets through tall grass in southwest Nepal, May 2004.",
+      "author": "Yves Picq http://veton.picq.fr/",
+      "source": "https://commons.wikimedia.org/wiki/File:N%C3%A9pal_rana_tharu1818a.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "file": "assets/communities/2858061.webp",
+      "originalTitle": "Népal rana tharu1818a.jpg",
+      "changes": "resized for web, converted to WebP, metadata removed"
+    },
     {
       "role": "community",
       "title": "Rana Tharu House",
@@ -1987,6 +2304,18 @@
   "thakuri": [
     {
       "role": "context",
+      "title": "A shrine associated with Sigana",
+      "description": "Two people sit before a shrine. The photographer describes the history of the Uchai Thakuri of Sigana, Nepal, without identifying the participants.",
+      "author": "Anmol.Malla",
+      "source": "https://commons.wikimedia.org/wiki/File:Uchai-sigana1.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "file": "assets/communities/159787654.webp",
+      "originalTitle": "Uchai-sigana1.jpg",
+      "changes": "resized for web, converted to WebP, metadata removed"
+    },
+    {
+      "role": "context",
       "title": "Kings Palace Gorkha Nepal",
       "description": "The palace in Gorkha. The historical account of Thakuri rulers cited here discusses the rise of hill principalities.",
       "author": "Adrian Sulc",
@@ -2111,6 +2440,19 @@
     }
   ],
   "yadav": [
+    {
+      "role": "context",
+      "title": "Grazing cattle near Patna",
+      "description": "A Yadav man tends cattle in a village near Patna in Bihar, India. Heba Aisha photographed the scene in April 2021.",
+      "author": "Heba Aisha",
+      "source": "https://commons.wikimedia.org/wiki/File:An_old_man_from_Yadav_caste_in_north_Bihar.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "file": "assets/communities/103066304.webp",
+      "originalTitle": "An old man from Yadav caste in north Bihar.jpg",
+      "changes": "resized for web, converted to WebP, metadata removed",
+      "crossBorder": "Bihar, India"
+    },
     {
       "role": "district",
       "district": "Siraha",

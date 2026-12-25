@@ -1,7 +1,7 @@
 // Offline release checks for the illustrated history and the searchable chronology.
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync } from 'node:fs'
-import { getArchive, searchRecords, chronology } from '../catalog.js?v=immersive1'
+import { getArchive, searchRecords, chronology } from '../catalog.js?v=archive2'
 import { chapters, historyDetail } from '../journey.js'
 import { snippet } from '../discovery.js'
 import { externalLink } from '../safety.js'
@@ -51,7 +51,7 @@ for (const {id,historyNote:note} of essays) {
 const pos = id => events.findIndex(r=>r.id===id)
 assert.equal(pos(chapters[0].start),0)
 let count = 0
-const models = new Set()
+const charts = new Set()
 for (const [i,ch] of chapters.entries()) {
   const boundary = id=>events.findIndex(r=>r.year>=events[pos(id)].year)
   const start = boundary(ch.start), end = chapters[i+1] ? boundary(chapters[i+1].start) : events.length
@@ -61,8 +61,8 @@ for (const [i,ch] of chapters.entries()) {
     assert.ok(title && caption && pos(id)>prior && pos(id)<end,id)
     prior = pos(id)
     if(key) {
-      assert.ok(existsSync('assets/models/'+key+'.webp'),key)
-      models.add(key)
+      assert.ok(['broadcast','september','election'].includes(key),key)
+      charts.add(key)
     }
     const photo = records.find(r=>r.id===(context || id)).images[0]
     assert.ok(key || photo,id)
@@ -83,4 +83,4 @@ assert.ok(searchRecords(events,'Mukherji').some(r=>r.id==='history-tilaurakot'))
 assert.ok(searchRecords(events,'mushroom farming').some(r=>r.id==='history-kamaiya'))
 const early = events[0]
 assert.match(snippet({r:early,text:early.description},'Mukherji'), /Mukherji/)
-console.log(essays.length,'accounts,',extra.length,'additional events,', dates,'dated notes,',count,'scenes and',models.size,'illustrated models checked.')
+console.log(essays.length,'accounts,',extra.length,'additional events,', dates,'dated notes,',count,'scenes and',charts.size,'data panels checked.')

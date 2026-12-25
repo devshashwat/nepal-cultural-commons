@@ -1,5 +1,5 @@
-import { load, normalize, topics, indexedText } from './catalog.js?v=immersive1'
-import { directory } from './communities.js?v=5'
+import { load, normalize, topics, indexedText } from './catalog.js?v=archive2'
+import { directory } from './communities.js?v=6'
 import { combine, getCollections, collections, recordPath } from './collections.js?v=2'
 import { externalLink } from './safety.js'
 
@@ -10,7 +10,7 @@ export const labels = {
 }
 const shelf = { community:'people', language:'languages', book:'books', artifact:'heritage',
   music:'sound', place:'places', history:'history', research:'studies' }
-const fold = (text) => normalize(text).replace(/ँ|ङ्(?=[क-घ])/gu,'ं').replace(/[’']/g,'')
+export const fold = (text) => normalize(text).replace(/ँ|ङ्(?=[क-घ])/gu,'ं').replace(/[’']/g,'')
   .replace(/[^\p{L}\p{N}\p{M}]+/gu,' ').trim()
 const title = (x) => fold(x.title)
 const list = (items) => (items || []).join(' ')
@@ -68,9 +68,13 @@ async function build(archive) {
     const profile = add({
       href:'#communities/'+g.id,type:'people',label:'Community history',title:g.title,ne:g.ne,
       picture:g.images[0]?.file, tags:g.terms, g,
-      context:g.images[0]?.role === 'district' ? 'District view' : g.images[0]?.role === 'context' ? 'Historical context' : '',
+      context:g.images[0]?.crossBorder || (g.images[0]?.role === 'district' ? 'District view' : g.images[0]?.role === 'context' ? 'Historical context' : ''),
       text:g.intro || g.note?.origins || g.origins,
-      detail:[g.origins,g.context?.text,g.note?.origins,g.c?.population,...g.timeline.map((t) => t.date+' '+t.text)].join(' '),
+      detail:[g.origins,g.context?.text,g.note?.origins,g.c?.population,g.intro,
+        g.route && [g.route[0],g.route[1],g.route[4],g.route[5]].join(' '),
+        ...(g.c?Object.keys(data.residence.districts[g.c.name]):[]),
+        ...g.images.map(m=>m.description+' '+m.author), ...g.sources.map(s=>s.label),
+        ...g.timeline.map((t) => t.date+' '+t.text)].join(' '),
     })
     profiles.set(g.id,profile)
     for (const s of g.studies) add({
@@ -113,7 +117,7 @@ async function build(archive) {
   for (const [index,r] of archive.clips.entries()) add({
     href:'#entry/'+archive.records.find((x) => x.audio === r).id, title:r.title, label:'Recording', type:'sound',text:r.description || r.title, tags:r.author, audio:index,
   })
-  return {rows, essays, profiles, entries, illustrated, byHref:new Map(rows.filter((x) => x.audio == null).map((x) => [x.href,x]))}
+  return {rows, essays, profiles, entries, illustrated, directory:data, byHref:new Map(rows.filter((x) => x.audio == null).map((x) => [x.href,x]))}
 }
 export function searchAll(rows,query) {
   const q = fold(query.replace(/^https?:\/\/(?:dx\.)?doi\.org\//i,''))
@@ -138,6 +142,7 @@ export function searchAll(rows,query) {
 
 // Show the matching article in the issue preview, with the full index on its page.
 export function snippet(row, query) {
+  if(row.excerpt) return row.excerpt
   const note = row.r?.historyNote
   if (note && query) {
     const terms = fold(query).split(' ')

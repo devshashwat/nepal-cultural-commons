@@ -45,13 +45,14 @@
     <link rel="stylesheet" href="readings.css?v=notes1" />
     <link rel="stylesheet" href="communities.css?v=4" />
     <link rel="stylesheet" href="discover.css?v=2" />
-    <link rel="stylesheet" href="journey.css?v=1" />
+    <link rel="stylesheet" href="journey.css?v=2" />
     <link rel="stylesheet" href="directory.css?v=1" />
-    <link rel="stylesheet" href="community-story.css?v=1" />
+    <link rel="stylesheet" href="community-story.css?v=2" />
     <link rel="stylesheet" href="gallery.css?v=1" />
     <link rel="stylesheet" href="motion.css?v=1" />
     <link rel="stylesheet" href="books.css?v=1" />
-    <script type="module" src="app.js?v=immersive1"></script>
+    <link rel="stylesheet" href="explorer.css?v=1" />
+    <script type="module" src="app.js?v=archive2"></script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -125,14 +126,15 @@
           <h1>Discover <em>Nepal</em></h1>
           <form role="search" id="search">
             <span data-icon="search"></span>
-            <input type="search" id="query" aria-label="Search the archive in English or Nepali" placeholder="Search in English or Nepali…" enterkeyhint="search" autocomplete="off" spellcheck="false">
+            <input type="search" id="query" aria-label="Search the archive in English or Nepali" placeholder="Ask in English or Nepali…" enterkeyhint="search" autocomplete="off" spellcheck="false">
             <button id="erase" type="button" aria-label="Clear search" hidden><span data-icon="x"></span></button>
             <button class="go" aria-label="Show all results"><span data-icon="arrow-right"></span></button>
           </form>
           <div class="quick" role="group" aria-label="Suggested searches">
-            <button>Newar</button><button>Kathmandu</button><button>Dashain</button><button lang="ne">मादल</button>
+            <button>Tharu origins</button><button>Everest</button><button lang="ne">मादल</button>
           </div>
-          <button id="matchCount" hidden></button>
+          <div id="instant" hidden></div>
+          <div class="answerActions"><button id="matchCount" hidden></button><button id="openChart" hidden>Explore data</button></div>
           <span id="announce" role="status" class="visuallyHidden"></span>
         </div>
         <div id="mosaic"></div>

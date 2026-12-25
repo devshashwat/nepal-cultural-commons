@@ -77,7 +77,7 @@ The additional [early chronology](data/chronicle-early.json) and [modern chronol
 
 ## Homepage and previews
 
-All photographs and historical illustrations on the current site come from credited collection material. The layout uses responsive crops and shading behind text. The illustrated landscape and [study models](miniatures.js) in History and Communities are new, interpretive illustrations built with code. The models of Nyatapola and Boudhanath draw on the archive’s [photographs](data/media.json) of Taumadhi Square and Boudhanath. The Tilaurakot gateway, mountain settlement, hillside terraces, high valley, riverside, ballot box, writing desk and radio are imagined scenes. Regional models do not identify or represent a specific family or establish ancestry. The [still images](assets/models) are renders of these same models for devices without WebGL. None of the models are measured reconstructions.
+All photographs and historical illustrations on the current site come from credited collection material. The layout uses responsive crops and shading behind text. The introductory mountain landscape in History is a two-dimensional illustration drawn with code. The photograph of Taumadhi Square links to the Nyatapola entry.
 
 | Placement | Image | Credit and terms |
 | --- | --- | --- |
@@ -88,6 +88,8 @@ All photographs and historical illustrations on the current site come from credi
 | History | [Reis in Nepâl](https://www.gutenberg.org/ebooks/16102), page 37 | 1887 engraving, tinted by the layout, public domain in the United States |
 | Living culture | [Tharu Mahila.jpg](https://commons.wikimedia.org/wiki/File:Tharu_Mahila.jpg) | Punya at ne.wikipedia, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
 | Sound library | [Nepali sarangi](https://commons.wikimedia.org/wiki/File:Nepali_sarangi.jpg) | Bishwo Ghimire, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+
+New community photographs have individual captions, locations, authors, source links, rights statements and processing notes in [community-photos.json](data/community-photos.json). Cross-border photographs are regional context. Historical descriptions may use names assigned by collectors. A public-domain or open licence does not imply consent for promotional use.
 
 The rotating tiles reuse the credited Tamu Lhosar, Devi Nach and Peacock Window images in [photos.json](data/photos.json), the Patan, Pokhara and Janakpur photographs in [media.json](data/media.json) and the Cleveland Museum of Art’s open-access [Vasudhara](https://www.clevelandart.org/art/1947.493) image. For each search result, follow the tile to its record for the source. The sarangi performance is credited in [audio.json](data/audio.json).
 
@@ -108,7 +110,7 @@ The following manifests contain individual Wikimedia Commons source links, title
 
 ## Map and interface
 
-- [Three.js](https://github.com/mrdoob/three.js/tree/r180), r180, is bundled locally for the illustrated history under the [MIT license](assets/three/LICENSE). The [release checks](tools/vendor-checks.json) record the npm package integrity and the digests of the bundled module and license. The ES module was tree-shaken and minified with esbuild 0.25.12.
+
 
 - Administrative outlines in [geography.json](data/geography.json) come from the Survey Department of Nepal and UN Resident Coordinator’s Office in Nepal, [Nepal COD-AB v01 via OCHA HDX](https://data.humdata.org/dataset/cod-ab-npl), [CC BY 3.0 IGO](https://creativecommons.org/licenses/by/3.0/igo/). Nepal Cultural Commons selected attributes, simplified polygons, reduced precision and added labels. The profile maps also reproject district outlines, show regional census counts where available, and illustrate travel accounts with approximate arcs. Census figures come from Nepal’s [National Statistics Office](https://censusresults.nsonepal.gov.np/), including [Internal Migration in Nepal (2025), Figure 4.5 and Annex 9](https://censusresults.nsonepal.gov.np/files/result-folder/Internal%20Migration%20in%20Nepal%20Report.pdf). The [province tile](assets/provinces.svg) projects the same simplified boundaries into a seven-colour diagram. No endorsement is implied. Rivers and shaded relief derive from [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/), public domain.
 - [PDF.js](https://github.com/mozilla/pdf.js), distributed as `pdfjs-dist` 6.5.438, powers the scan reader. The local module and worker use the [Apache 2.0 license](assets/pdfjs/LICENSE). Retain the additional license files for [character maps](assets/pdfjs/cmaps/LICENSE), [ICC profiles](assets/pdfjs/iccs/LICENSE), [standard fonts](assets/pdfjs/standard_fonts) and [WebAssembly components](assets/pdfjs/wasm).

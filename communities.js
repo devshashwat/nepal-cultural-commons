@@ -1,4 +1,5 @@
-import { load, normalize } from './catalog.js?v=live1'
+import { routes } from './accounts.js?v=1'
+import { load, normalize } from './catalog.js?v=archive2'
 import { externalLink } from './safety.js'
 
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, '')
@@ -34,10 +35,11 @@ export function directory(archive) {
 }
 
 async function build(archive) {
-  const [census, residence, settlements, enumeration, collection, literacy, portraits, linked, volumes, research] = await Promise.all([
+  const [census, residence, settlements, enumeration, collection, literacy, portraits, linked, volumes, research, originsA, originsB, migration] = await Promise.all([
     ...['census', 'residence', 'settlements', 'enumeration', 'community-photos', 'community-literacy', 'portrait-albums', 'community-links'].map(load),
     Promise.all(stories.map((s) => load(s + '-histories'))),
     Promise.all(contemporary.map((s) => load('contemporary-' + s))),
+    load('origins-a'),load('origins-b'),load('migration'),
   ])
   const groups = new Map()
   const images = new Map(archive.records.flatMap((r) => r.images)
@@ -70,13 +72,33 @@ async function build(archive) {
       g.studies = notes.sort((a,b) => b.year - a.year)
     }
   }
+  const supplements={...originsA,...originsB}
   for (const g of groups.values()) {
+    const article=supplements[g.id]
+    g.route=routes[g.id]
+    if (article) {
+      const refs=article.sources.map(source=>{
+        if(!bookPage.test(source.url)) externalLink(source.url)
+        const n=g.sources.findIndex(s=>s.url===source.url && s.label===source.label)
+        return n>=0 ? n+1 : g.sources.push(source)
+      })
+      g.originNote=article.text
+      g.origins+='\n\n'+article.text+' '+refs.map(n=>'['+n+']').join(' ')
+      if(article.route) g.route=[...article.route.slice(0,6),refs[article.route[6]-1]]
+    }
+    if(g.c) g.migrants=migration[g.c.name]
+
     const original = photos[g.id]?.map((key) => images.get(key)) || g.record?.images || []
-    g.images = collection[g.id] || original.map((m) => ({
+    const prior = original.map((m) => ({
       ...m, role: contextPhotos.has(m.file.split('/').pop().split('.')[0]) ? 'context' : 'community',
     }))
-    if (g.id === 'khas-arya')
-      g.images[0].description += ' The valley was a centre of the medieval Khas kingdom. The modern electoral category covers several communities with different histories.'
+    const additions=collection[g.id]||[]
+    g.images=[...additions,...prior.filter(m=>!additions.some(n=>n.file===m.file||n.source===m.source))]
+    // A cross-border picture supplements the photographs from Nepal.
+    if (g.images[0]?.crossBorder && g.images.some(m=>m.role==='community'))
+      g.images.sort((a,b)=>Number(b.role==='community')-Number(a.role==='community'))
+    if (g.id === 'khas-arya' && prior.length)
+      prior[0].description += ' The valley was a centre of the medieval Khas kingdom. The modern electoral category covers several communities with different histories.'
     g.terms = fold([g.title, g.ne, g.c?.name, g.c?.ne, g.note?.ne, g.region, g.record?.region,
       ...(g.aliases || []), ...(g.c?.history.map((h) => h.name) || []), ...(g.record?.tags || []),
     ].join(' '))
@@ -187,7 +209,7 @@ export function renderCommunities(main, id, data, ui) {
   }
   const photo = (m,i) => `<figure class="peoplePhoto">
     <button data-photo="${i}" aria-label="Enlarge ${e(m.title)}"><img src="${e(m.file)}" alt="${e(m.description)}" ${i?'loading="lazy"':''}>${icon('focus')}</button>
-    <figcaption><strong>${photoLabels[m.role]}</strong> ${e(m.description)}${districtCaption(m)} ${credit(m)}</figcaption></figure>`
+    <figcaption><strong>${m.crossBorder?e(m.crossBorder)+' · Regional context':photoLabels[m.role]}</strong> ${e(m.description)}${districtCaption(m)} ${credit(m)}</figcaption></figure>`
   if (!entry) {
     main.innerHTML = `<div class="peopleHead">
       <div class="eyebrow"><span></span>Community histories</div>
@@ -198,7 +220,7 @@ export function renderCommunities(main, id, data, ui) {
       ${id ? '<p>We couldn’t find that profile. Try another name below.</p>' : ''}
       </div>
       <div class="peopleTools"><label class="smallsearch">${icon('search')}<input type="search" id="peopleQuery" aria-label="Find a community in English or Nepali" placeholder="Search names in English or Nepali…" autocomplete="off"></label>
-      <select aria-label="Filter communities" id="peopleFilter"><option value="all">All profiles</option><option value="community">Photos of community life</option><option value="context">Context photographs</option><option value="district">District views</option><option value="census">2021 census</option><option value="other">Beyond census labels</option></select></div>
+      <select aria-label="Filter communities" id="peopleFilter"><option value="all">All profiles</option><option value="crossBorder">Cross-border photographs</option><option value="account">Mapped accounts</option><option value="community">Photos of community life</option><option value="context">Context photographs</option><option value="district">District views</option><option value="census">2021 census</option><option value="other">Beyond census labels</option></select></div>
       <div class="peopleSpot">${featured.map((key) => {
         const g = byId.get(key)
         const m = g.images[0]
@@ -206,7 +228,7 @@ export function renderCommunities(main, id, data, ui) {
           <span lang="ne">${e(g.ne)}</span><strong>${e(g.title)}</strong>${icon('arrow-up-right',18)}</a>`
       }).join('')}</div>
       <div class="peopleCount"><h2>Community directory</h2><span role="status"></span></div>
-      <p class="peopleIntro">All 142 census categories appear here alongside histories of communities and broader identities such as Khas Arya. Some histories begin with oral traditions or early documents. Others begin with census records. Filter by the first photograph to find scenes of community life, historical subjects or district views.</p>
+      <p class="peopleIntro">All 142 census categories appear here alongside histories of communities and broader identities such as Khas Arya. Some histories begin with oral traditions or early documents. Others begin with census records. Filter by the lead photograph to find scenes of community life, historical subjects or district views. Cross-border photographs show their own locations. A mapped account may concern a single family, a trade route or a tradition.</p>
       <div class="peopleShortcuts"><a href="#communities/khas-arya">Khas Arya</a> · <a href="#communities/dalit">Dalit histories</a> · <a href="#communities/maithil">Maithil</a> · <a href="#readings">Community readings</a></div>
       <div class="personList"></div>${methodology}`
     const input = main.querySelector('#peopleQuery')
@@ -215,7 +237,7 @@ export function renderCommunities(main, id, data, ui) {
     const update = () => {
       const view = filter.value
       const visible = findGroups(groups,input.value).filter((g) =>
-        view === 'all' || view === g.images[0].role
+        view === 'all' || view === g.images[0].role || (view==='account' && g.route) || (view==='crossBorder' && g.images.some(m=>m.crossBorder))
         || (view === 'census' && g.c) || (view === 'other' && !g.c))
       const searching = view !== 'all' || !!input.value.trim()
       for (const section of main.querySelectorAll('.peopleSpot, .peopleShortcuts, .peopleIntro'))
@@ -224,7 +246,7 @@ export function renderCommunities(main, id, data, ui) {
       list.innerHTML = visible.map((g) => `<a href="${href(g)}">
         <img src="${e(thumb(g.images[0]))}" width="72" height="72" loading="lazy" decoding="async" alt=""><span><strong>${e(g.title)}</strong>
         <span lang="ne">${e(g.ne)}</span>
-        <small>${g.timeline.length} timeline entries · ${photoLabels[g.images[0].role]}</small></span>${icon('arrow-right',17)}</a>`).join('') ||
+        <small>${g.route?'Mapped account':g.timeline.length+' timeline entries'} · ${e(g.images[0].crossBorder||photoLabels[g.images[0].role])}</small></span>${icon('arrow-right',17)}</a>`).join('') ||
         '<p>No profiles match. <button type="button">Clear search and filters</button></p>'
       list.querySelector('button')?.addEventListener('click', () => {
         input.value = ''

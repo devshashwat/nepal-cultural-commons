@@ -3,10 +3,10 @@
 // and linked-collection item expands directly inside its own tile in #mosaic.
 
 import { renderReading, archiveStories } from './discovery.js?v=4'
-import { storyResources, renderCommunityMap, movementNotes } from './community-story.js?v=2'
+import { storyResources, renderCommunityMap, movementNotes } from './community-story.js?v=bento2'
 import { figures, showFigures } from './figures.js?v=1'
 import { historyDetail } from './journey.js?v=3'
-import { selections, objectNav } from './gallery.js?v=1'
+import { selections, objectNav } from './gallery.js?v=bento2'
 import { readVolume, readingPosition, shareURL, shareDialog, scanURL } from './library.js?v=archive2'
 import { citation } from './citations.js'
 import { chronology, topics } from './catalog.js?v=archive2'

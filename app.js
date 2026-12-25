@@ -1,10 +1,10 @@
 // Unified Live Bento Tile application controller for Nepal Archive.
 // Everything renders, searches, morphs, reads, maps, and expands within the live tile grid.
 
-import { createDashboard } from './dashboard.js?v=5'
+import { createDashboard } from './dashboard.js?v=bento2'
 import { citation, ris } from './citations.js'
 import { handleToolNavigation } from './dialogs.js?v=notes1'
-import { inspectImage } from './viewer.js?v=3'
+import { inspectImage } from './viewer.js?v=bento2'
 import {
   shareURL,
   shareDialog,

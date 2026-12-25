@@ -72,6 +72,10 @@ function prepareSearch(records) {
   }
 }
 
+export function indexedText(record) {
+  return searchIndex.get(record)?.text || record.search
+}
+
 export function searchRecords(records, query, rank = true) {
   if (!query.trim()) return records.slice()
   const raw = query.trim().replace(/[“”]/gu, '"').replace(/^https?:\/\/(?:dx\.)?doi\.org\//i, '')
@@ -280,6 +284,7 @@ export async function getArchive() {
     })
   }
   const gallery = {
+    Kathmandu: ['basantapur','stupa'],
     Ghandruk: ['ghandruk'],
     Newar: ['newar'],
     Tharu: ['tharu', 'mokha', 'tharu-food'],

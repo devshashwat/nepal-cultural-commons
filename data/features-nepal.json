@@ -1,0 +1,151 @@
+[
+  {
+    "id": "everest",
+    "title": "Mount Everest",
+    "ne": "सगरमाथा",
+    "topic": "Geography",
+    "summary": "How Nepal and China came to agree on a height of 8,848.86 metres for the summit of Sagarmatha.",
+    "image": "assets/photos/everest.jpg",
+    "tags": [
+      "Mount Everest",
+      "Khumbu",
+      "Sagarmatha",
+      "Himalaya",
+      "Himalayas",
+      "Chomolungma",
+      "mountain",
+      "8848",
+      "8,848.86 m",
+      "सगरमाथा"
+    ],
+    "text": "When Nepal and China announced the height of Everest in December 2020, part of the agreement concerned what to measure. Should the highest point be the rock or the snow that covers it? The two countries included the snow cap and announced a figure of 8,848.86 metres above sea level. [1]\n\nThe measurements came from two different expeditions. A Nepali survey team carried equipment to the summit in 2019. A Chinese team followed in 2020. The earlier figure of 8,848 metres used in Nepal had come from an Indian survey in the 1950s. Comparing those numbers alone cannot tell us how far the mountain itself has moved. The survey methods changed too. [1] [2]\n\nReaching that point with instruments depended on a long history of climbing from the south. Before Tenzing Norgay reached the summit with Edmund Hillary on 29 May 1953, he had already taken part in six Everest expeditions. [3]",
+    "sources": [
+      {
+        "label": "BBC News · Mount Everest is two feet taller, China and Nepal announce, 8 December 2020",
+        "url": "https://www.bbc.com/news/world-asia-55218443"
+      },
+      {
+        "label": "National Geographic · A new height for Mount Everest, December 2020",
+        "url": "https://www.nationalgeographic.com/science/article/new-height-of-mount-everest-announced-by-china-and-nepal/"
+      },
+      {
+        "label": "Encyclopaedia Britannica · Tenzing Norgay",
+        "url": "https://www.britannica.com/biography/Tenzing-Norgay"
+      }
+    ],
+    "related": [
+      "Tenzing Norgay and Edmund Hillary reach the summit",
+      "Sherpa"
+    ]
+  },
+  {
+    "id": "population",
+    "title": "Nepal’s population",
+    "topic": "Census",
+    "ne": "नेपालको जनसङ्ख्या",
+    "summary": "The 2021 census counted 29,164,578 people. See how the national count has changed since 1911.",
+    "tags": [
+      "people",
+      "national population",
+      "demography",
+      "नेपाल",
+      "statistics",
+      "census 2021",
+      "जनगणना"
+    ],
+    "series": [
+      [
+        "1911",
+        5638749
+      ],
+      [
+        "1920",
+        5573788
+      ],
+      [
+        "1930",
+        5532574
+      ],
+      [
+        "1941",
+        6283649
+      ],
+      [
+        "1952/54",
+        8256625
+      ],
+      [
+        "1961",
+        9412996
+      ],
+      [
+        "1971",
+        11555983
+      ],
+      [
+        "1981",
+        15022839
+      ],
+      [
+        "1991",
+        18491097
+      ],
+      [
+        "2001",
+        23151423
+      ],
+      [
+        "2011",
+        26494504
+      ],
+      [
+        "2021",
+        29164578
+      ]
+    ],
+    "text": "The first figure in Nepal’s historical census series is 5,638,749 people in 1911. The next two counts were slightly lower. By 1971, the reported population had more than doubled relative to 1911. These figures come from censuses taken at different intervals, with changing methods of enumeration. The 1952/54 count alone spanned several years. [1]\n\nThe 2011 census counted 26,494,504 residents. By 2021 the figure had risen by 2,670,074. The 142 named categories in the archive’s community directory account for 29,016,847 people. The national total also includes people in the remaining categories, including foreign nationals and people whose caste or ethnicity was not stated. [1] [2]",
+    "sources": [
+      {
+        "label": "Central Bureau of Statistics · National Report 2011, vol. I, historical census series",
+        "url": "https://unstats.un.org/unsD/demographic/sources/census/wphc/Nepal/Nepal-Census-2011-Vol1.pdf"
+      },
+      {
+        "label": "National Statistics Office, 2021 national report, section 2.1 and Annex 1, pp. 37–40",
+        "url": "https://censusresults.nsonepal.gov.np/files/result-folder/Caste%20Ethnicity_report_NPHC_2021.pdf"
+      }
+    ]
+  },
+  {
+    "id": "languages",
+    "title": "Languages of Nepal",
+    "ne": "नेपालका भाषाहरू",
+    "topic": "Languages",
+    "summary": "Nepal recorded 124 mother tongues in 2021. A closer look at how the census counts languages.",
+    "tags": [
+      "Bhojpuri",
+      "mother tongue",
+      "Nepali",
+      "Maithili",
+      "Tamang",
+      "Tharu",
+      "language",
+      "124",
+      "भाषा"
+    ],
+    "text": "The number of mother tongues in the published tables rose from 123 in 2011 to 124 in 2021. A net increase of one hides a much larger change in how people’s answers were recorded. The two lists share 111 names. Thirteen entries joined the list, while twelve foreign languages with small reported speaker counts were grouped together. [1]\n\nThe five largest returns in 2021 were Nepali (13,084,457), Maithili (3,222,389), Bhojpuri (1,820,795), Tharu (1,714,091) and Tamang (1,423,075). These are answers to the mother tongue question. They cannot tell us how many people use a language in a classroom, in trade or as an additional language at home. [1]",
+    "sources": [
+      {
+        "label": "National Statistics Office · 2021 national report, section 2.2, table 11",
+        "url": "https://censusresults.nsonepal.gov.np/files/result-folder/Caste%20Ethnicity_report_NPHC_2021.pdf"
+      }
+    ],
+    "related": [
+      "Nepali",
+      "Maithili",
+      "Bhojpuri",
+      "Tharu",
+      "Tamang",
+      "Nepali Sign Language"
+    ]
+  }
+]

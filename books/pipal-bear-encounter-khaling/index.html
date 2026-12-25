@@ -44,7 +44,8 @@
     <link rel="stylesheet" href="library.css" />
     <link rel="stylesheet" href="readings.css?v=notes1" />
     <link rel="stylesheet" href="communities.css?v=4" />
-    <script type="module" src="app.js?v=collections1"></script>
+    <link rel="stylesheet" href="discover.css?v=1" />
+    <script type="module" src="app.js?v=live1"></script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -65,6 +66,7 @@
               More <span data-icon="chevron-down"></span>
             </button>
             <div id="links" hidden>
+              <a href="#stories"><span data-icon="book-open-text"></span>Archive stories</a>
               <a href="#all"><span data-icon="layers"></span>All entries</a>
               <a href="#culture"><span data-icon="users"></span>Living culture</a>
               <a href="#readings"><span data-icon="book-open"></span>Community readings</a>
@@ -77,6 +79,7 @@
           </div>
         </nav>
         <div class="tools">
+          <button id="cycle" aria-label="Pause rotating tiles" hidden></button>
           <button id="find" aria-label="Search entire archive" title="Search entire archive">
             <span data-icon="search"></span>
           </button>
@@ -109,41 +112,24 @@
       <a href="#saved"><span data-icon="bookmark"></span>Saved<b class="savedDot" hidden></b></a>
     </div>
     <main id="main" tabindex="-1">
-      <section id="hero">
-        <img
-          id="panorama"
-          alt="Prayer flags radiate from Boudhanath Stupa in Kathmandu at sunset."
-          fetchpriority="high"
-        />
-        <script src="start.js"></script>
-        <div class="wrap landscape">
-          <div class="intro">
-            <div class="eyebrow"><span></span>Open digital archive</div>
-            <h1>Nepal’s history<br />&amp; <em>heritage</em></h1>
-            <p>
-              Explore rare books, museum artifacts and stories<br class="wide" />
-              from communities across Nepal.
-            </p>
-            <form role="search" id="search">
-              <span data-icon="search"></span>
-              <input
-                type="search"
-                id="query"
-                aria-label="Search the archive in English or Nepali"
-                placeholder="Search the archive…"
-                enterkeyhint="search"
-                autocomplete="off"
-              />
-              <button class="go" aria-label="Show search results">
-                <span data-icon="arrow-right"></span>
-              </button>
-            </form>
+      <section id="discovery" aria-label="Explore the archive">
+        <script src="start.js?v=live1"></script>
+        <div class="finder">
+          <div class="crest" aria-hidden="true"><img src="assets/mark.svg" alt=""></div>
+          <h1>Discover <em>Nepal</em></h1>
+          <form role="search" id="search">
+            <span data-icon="search"></span>
+            <input type="search" id="query" aria-label="Search the archive in English or Nepali" placeholder="Search in English or Nepali…" enterkeyhint="search" autocomplete="off" spellcheck="false">
+            <button id="erase" type="button" aria-label="Clear search" hidden><span data-icon="x"></span></button>
+            <button class="go" aria-label="Show all results"><span data-icon="arrow-right"></span></button>
+          </form>
+          <div class="quick" role="group" aria-label="Suggested searches">
+            <button>Newar</button><button>Kathmandu</button><button>Dashain</button><button lang="ne">मादल</button>
           </div>
-          <a class="scene" href="#entry/Q889902"
-            ><span data-icon="map-pin"></span>Boudhanath<span class="city">, Kathmandu</span
-            ><span data-icon="arrow-up-right"></span
-          ></a>
+          <button id="matchCount" hidden></button>
+          <span id="announce" role="status" class="visuallyHidden"></span>
         </div>
+        <div id="mosaic"></div>
       </section>
       <div class="wrap" id="content">
         <p class="loading" role="status">Opening the archive…</p>

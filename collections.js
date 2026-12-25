@@ -1,5 +1,13 @@
-import { load, normalize } from './catalog.js?v=search1'
+import { load, normalize } from './catalog.js?v=live1'
 import { externalLink } from './safety.js'
+
+// Derive a stable, local catalogue address from the source and its title.
+// The release checks reject collisions so changes to sort order never move a record.
+export function recordPath(x) {
+  let id = 5381
+  for (const c of x.url+'|'+x.title) id = (Math.imul(id,33) ^ c.codePointAt(0)) >>> 0
+  return '#record/'+x.key+'-'+id.toString(36)
+}
 
 export const collections = {
   heritage: {
@@ -29,13 +37,17 @@ let pending
 export function getCollections() {
   if (!pending) pending = Promise.all(Object.entries(collections).map(async ([key, info]) => {
     const items = await load('index-' + key)
-    return items.map((x) => {
+    const result = []
+    for (const x of items) {
+      // Yield regularly while folding large catalogues so search stays interactive.
+      if (result.length % 250 === 0 && globalThis.scheduler?.yield) await scheduler.yield()
       externalLink(x.url)
       if (x.original) externalLink(x.original)
       if (x.image && !/^assets\/heritage\/[a-zA-Z0-9_-]+(?:\.[a-zA-Z0-9_-]+)*\.jpg$/.test(x.image)) throw new Error('Invalid thumbnail')
-      return { ...x, key, terms: fold([x.title, x.ne, x.date, x.description, x.kind, info.name,
-        ...x.tags || [], ...x.groups || []].join(' ')), titleKey: fold(x.title), neKey: fold(x.ne || '') }
-    })
+      result.push({ ...x, key, terms: fold([x.title, x.ne, x.date, x.description, x.kind, info.name,
+        ...x.tags || [], ...x.groups || []].join(' ')), titleKey: fold(x.title), neKey: fold(x.ne || '') })
+    }
+    return result
   })).catch((err) => {
     pending = null
     throw err
@@ -144,7 +156,7 @@ export function renderCollections(main, volumes, { escape: e, icon, link, inspec
         <img loading="lazy" src="${e(x.image)}" alt="${e(x.title)}">${icon('focus',18)}</button>` : ''}
       <div class="indexBody">
       <small>${e(c.name)}${x.shared ? ' / Archive Nepal' : ''} · ${e(x.kind)}</small>
-      <h3>${e(x.title)}</h3>
+      <h3><a href="${recordPath(x)}">${e(x.title)}</a></h3>
       ${x.ne ? `<div lang="ne">${e(x.ne)}</div>` : ''}
       ${x.date ? `<b>${e(x.date)}</b>` : ''}
       <p>${e(x.description)}</p>
@@ -152,7 +164,7 @@ export function renderCollections(main, volumes, { escape: e, icon, link, inspec
       ${x.weak ? '<p class="indexCaution">Possible connection to Nepal. Check the institution’s notes.</p>' : ''}
       ${x.album ? '<p class="indexCaution">Historical catalogue label. The sitters’ own descriptions are unknown.</p>' : ''}
       ${x.notice ? '<p class="indexCaution">See the catalogue for a repatriation notice.</p>' : ''}
-      <div class="indexLinks">${link(x.lookup ? 'Find in catalogue' : open[x.key],x.url)}
+      <div class="indexLinks"><a href="${recordPath(x)}">Explore record ${icon('arrow-right',15)}</a>${link(x.lookup ? 'Find in catalogue' : open[x.key],x.url)}
       ${x.original ? link(original,x.original) : ''}
       ${(x.groups || []).map((id) => `<a href="#communities/${e(id)}">${e(id[0].toUpperCase() + id.slice(1).replaceAll('-',' '))} history ${icon('arrow-right',15)}</a>`).join('')}</div>
       </div></article>`

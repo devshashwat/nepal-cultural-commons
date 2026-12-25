@@ -12,11 +12,11 @@
 #discovery {
   --pad:clamp(16px,1.55vw,27px);
   --gap:clamp(12px,1.08vw,19px);
-  margin:clamp(18px,2.8vh,34px) auto 0;
+  margin:clamp(18px,2.4vh,30px) auto 0;
   display:grid;
   grid-template-columns:repeat(12,minmax(0,1fr));
-  grid-template-rows:repeat(4,minmax(0,1fr));
-  height:clamp(594px,calc(100svh - 133px),min(66vw,980px));
+  grid-auto-rows:minmax(180px,auto);
+  grid-auto-flow:dense;
   gap:var(--gap);
 }
 #mosaic { display:contents }
@@ -204,7 +204,7 @@
   .bar .tools { min-width:140px; gap:14px }
 }
 @media(max-height:785px) and (min-width:781px) {
-  #discovery { --pad:16px; --gap:13px; margin-top:16px; height:clamp(594px,calc(100svh - 113px),700px) }
+  #discovery { --pad:16px; --gap:13px; margin-top:14px }
   .finder h1 { font-size:min(5.45vw,78px) }
   .tile .populationTile strong, .tile .lingua strong { font-size:min(3.85vw,47px) }
   .script .populationTile strong { font-size:min(2.65vw,38px) }
@@ -276,9 +276,7 @@
   .barTile .tileTop { padding:0 }
   .tile .barTile { gap:5px }
   .script .populationTile strong { font-size:clamp(24px,7vw,44px) }
-  .hasQuery .tile:not(.peak,.trend,.temple,.script), .hasQuery .asideTile { display:none }
-  .hasQuery .tile.peak { grid-area:2/1/3/2 }
-  .hasQuery .tile.temple { grid-area:3/1/4/2 }
+  .hasQuery .asideTile { display:none }
   .hasQuery .tile .tileCaption strong,.hasQuery .tile .textTile strong { font-size:clamp(18px,4.85vw,28px); -webkit-line-clamp:2 }
   .hasQuery .tile .textTile small { -webkit-line-clamp:1 }
   .hasQuery .tile:has(>.textTile) .corner { display:none }

@@ -14,10 +14,17 @@ export const topics = {
   place: ['Places', 'map-pin', 'Place'],
   research: ['Research', 'book-open', 'Research'],
 }
-export const load = async (name) => {
+export const load = async (name, attempt = 0) => {
   if (!/^(?:text\/)?[a-z0-9-]+$/.test(name)) throw new Error('Invalid collection name')
   const res = await fetch('data/' + name + '.json' + (name === 'community-photos' ? '?v=people2' : name === 'books' ? '?v=secure1' : name === 'history-images' ? '?v=journey1' : ''))
-  if (!res.ok) throw new Error('Failed to load ' + name)
+  if (!res.ok) {
+    // Retry transient errors with backoff: bursts of tile images can briefly throttle connections.
+    if (attempt < 4 && res.status !== 404) {
+      await new Promise((done) => setTimeout(done, [300, 650, 1100, 1600][attempt]))
+      return load(name, attempt + 1)
+    }
+    throw new Error('Failed to load ' + name)
+  }
   return res.json()
 }
 const basic = (text) => text.normalize('NFC').toLowerCase().trim().replace(/\s+/g, ' ')

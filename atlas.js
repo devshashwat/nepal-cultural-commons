@@ -21,7 +21,7 @@ const element = (tag, text, cls) => {
 const icon = (name, size = 19) =>
   `<svg class="icon" width="${size}" height="${size}" aria-hidden="true"><use href="assets/icons.svg#${name}"/></svg>`
 
-export function renderAtlas(container, records) {
+export function renderAtlas(container, records, opts = {}) {
   const root = element('section', '', 'atlas')
   root.innerHTML = `
     <div class="atlas-head">
@@ -136,8 +136,17 @@ export function renderAtlas(container, records) {
   }
   find('.atlas-skip').onclick = () => inView.focus()
   let map, observer, visibility, pendingPop, pendingClose, disposed
-  const leaflet = import('./assets/map/leaflet.js').then(
-    () => import('./assets/map/leaflet.markercluster.js'),
+  const importOnce = () =>
+    import('./assets/map/leaflet.js').then(() => import('./assets/map/leaflet.markercluster.js'))
+  const leaflet = importOnce().catch(
+    () =>
+      new Promise((done) => setTimeout(done, 500)).then(() =>
+        window.L
+          ? import('./assets/map/leaflet.markercluster.js?retry=1')
+          : import('./assets/map/leaflet.js?retry=1').then(() =>
+              import('./assets/map/leaflet.markercluster.js?retry=1'),
+            ),
+      ),
   )
   Promise.all([load('geography'), leaflet])
     .then(([geo]) => {
@@ -350,6 +359,10 @@ export function renderAtlas(container, records) {
             : 'Try another place or province.'
           list.append(element('li', hint, 'atlas-empty'))
         }
+        opts.onVisibleRecords?.(
+          new Set(visible.map((e) => e.record.id)),
+          Boolean(normalize(field.value) || select.value || inView.checked),
+        )
       }
       function update() {
         dismiss()

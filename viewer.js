@@ -123,10 +123,13 @@ export function inspectImage(m) {
   }
 }
 
-export async function readBook(r,passage) {
+export async function readBook(r, passage, host = reader) {
+  const isModal = host === reader
+  const q = (s) => host.querySelector(s)
+  const active = () => (isModal ? reader.open : host.isConnected)
   const key = 'nepal.read.' + r.id
-  reader.innerHTML = `<div class="readerhead">
-   <div class="bookbar"><strong></strong><button autofocus aria-label="Close reader">${icon('x')}</button></div>
+  host.innerHTML = `<div class="readerhead">
+   <div class="bookbar"><strong></strong>${isModal ? '' : `<button type="button" class="popReader" data-fullscreen-reader aria-label="Open reader fullscreen">${icon('focus')} Fullscreen</button>`}<button type="button" class="closeReader" ${isModal ? 'autofocus ' : ''}aria-label="Close reader">${icon('x')}</button></div>
    <div id="readtools">
     <div class="fields"><select aria-label="Go to section" disabled></select>
      <label>${icon('search')}<input type="search" autocomplete="off" placeholder="Find in book" aria-label="Find in book" enterkeyhint="search" disabled></label>
@@ -138,15 +141,16 @@ export async function readBook(r,passage) {
   </div>
   <div class="paper" tabindex="0" role="region" aria-label="Book text"><article>Opening book…</article></div>
   <div id="progress"><button aria-label="Previous section" disabled>${icon('chevron-left')} Previous</button><span role="status"></span><button aria-label="Next section" disabled>Next ${icon('chevron-right')}</button></div>`
-  $('.bookbar strong').textContent = r.title
-  $('.bookbar button').onclick = () => reader.close()
-  openTool(reader)
-  const paper = $('.paper'),
-    article = $('article'),
-    sel = $('select'),
-    query = $('input'),
-    status = $('[role=status]'),
-    progress = $('#progress')
+  q('.bookbar strong').textContent = r.title
+  q('.bookbar .closeReader').onclick = () => (isModal ? reader.close() : host.onCloseReader?.())
+  if (!isModal) q('.bookbar .popReader').onclick = () => host.onFullscreenReader?.()
+  if (isModal) openTool(reader)
+  const paper = q('.paper'),
+    article = q('article'),
+    sel = q('select'),
+    query = q('input'),
+    status = q('[role=status]'),
+    progress = q('#progress')
   let data
   try {
     data = await load('text/' + r.reader)
@@ -157,9 +161,9 @@ export async function readBook(r,passage) {
       'Could not load this edition. Close the reader to open the source edition.'
     return
   }
-  if (!reader.open || !paper.isConnected) return
-  const [smaller, bigger] = reader.querySelectorAll('#readtools button')
-  const [prev, next] = reader.querySelectorAll('#progress button')
+  if (!active() || !paper.isConnected) return
+  const [smaller, bigger] = host.querySelectorAll('#readtools button')
+  const [prev, next] = host.querySelectorAll('#progress button')
   let size = 20,
     section = 0,
     fraction = 0,
@@ -192,7 +196,7 @@ export async function readBook(r,passage) {
   }
   const distance = () => Math.max(0, paper.scrollHeight - paper.clientHeight)
   function remember() {
-    if (searchMode || !reader.open || !paper.isConnected) return
+    if (searchMode || !active() || !paper.isConnected) return
     const y = paper.scrollTop,
       extent = distance()
     fraction = clamp(y / Math.max(1, extent), 0, 1)
@@ -211,7 +215,7 @@ export async function readBook(r,passage) {
     store()
   }
   function restore() {
-    if (searchMode || !reader.open || !paper.isConnected) return
+    if (searchMode || !active() || !paper.isConnected) return
     const el = article.children[anchor?.index]
     paper.scrollTop =
       el && fraction > 0 && fraction < 1
@@ -341,7 +345,7 @@ export async function readBook(r,passage) {
       count > 100 ? `First 100 of ${count}` : `${count} match${count === 1 ? '' : 'es'}`
     if (!count) article.append(create('p', 'Try another term or an older spelling.'))
   }
-  reader.onkeydown = (e) => {
+  host.onkeydown = (e) => {
     if (e.ctrlKey || e.metaKey || e.altKey) return
     if (e.key === 'Escape' && searchMode) {
       e.preventDefault()
@@ -354,7 +358,7 @@ export async function readBook(r,passage) {
     } else if (e.key === 'Enter' && e.target === query) {
       e.preventDefault()
       query.blur()
-      $('.passage')?.focus()
+      q('.passage')?.focus()
     }
   }
   if (passage && Number.isSafeInteger(passage[0]) && Number.isSafeInteger(passage[1]) &&
@@ -369,11 +373,11 @@ export async function readBook(r,passage) {
   const watcher = new ResizeObserver(restore)
   watcher.observe(article)
   watcher.observe(paper)
-  reader.addEventListener(
+  host.addEventListener(
     'close',
     () => {
       watcher.disconnect()
-      reader.onkeydown = null
+      host.onkeydown = null
     },
     { once: true },
   )

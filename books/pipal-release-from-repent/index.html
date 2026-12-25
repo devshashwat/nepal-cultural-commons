@@ -87,8 +87,7 @@
           </div>
         </nav>
         <div class="tools">
-          <button id="cycle" aria-label="Pause rotating tiles" hidden></button>
-          <button id="find" aria-label="Search entire archive" title="Search entire archive">
+          <button id="find" aria-label="Focus tile search" title="Search live tiles">
             <span data-icon="search"></span>
           </button>
           <a href="#saved" id="savedLink" aria-label="Saved entries"
@@ -112,16 +111,46 @@
         </div>
       </div>
     </header>
-    <div class="dock" role="navigation" aria-label="Quick access">
-      <a href="#explore"><span data-icon="layers"></span>Explore</a>
-      <a href="#books"><span data-icon="book-open"></span>Books</a>
-      <a href="#artifacts"><span data-icon="landmark"></span>Artifacts</a>
-      <a href="#history"><span data-icon="history"></span>History</a>
-      <a href="#saved"><span data-icon="bookmark"></span>Saved<b class="savedDot" hidden></b></a>
+    <div id="glassDock" class="glassDock" role="navigation" aria-label="Start and search">
+      <div id="glassTray" class="glassTray" hidden>
+        <a href="#explore"><span data-icon="tiles"></span>Explore</a>
+        <a href="#books"><span data-icon="book-open"></span>Books</a>
+        <a href="#artifacts"><span data-icon="landmark"></span>Artifacts</a>
+        <a href="#history"><span data-icon="history"></span>History</a>
+        <a href="#communities"><span data-icon="users"></span>Communities</a>
+        <a href="#atlas"><span data-icon="map"></span>Map</a>
+        <a href="#stories"><span data-icon="book-open-text"></span>Stories</a>
+        <a href="#readings"><span data-icon="scroll-text"></span>Readings</a>
+        <a href="#sounds"><span data-icon="headphones"></span>Sounds</a>
+        <a href="#research"><span data-icon="library"></span>Research</a>
+        <a href="#collections"><span data-icon="layers"></span>Collections</a>
+        <a href="#culture"><span data-icon="flower"></span>Culture</a>
+        <a href="#all"><span data-icon="list"></span>All entries</a>
+        <a href="#saved"><span data-icon="bookmark"></span>Saved<b class="savedDot" hidden></b></a>
+        <a href="#sources"><span data-icon="archive"></span>Sources</a>
+        <a href="#about"><span data-icon="info"></span>About</a>
+      </div>
+      <div class="glassBar">
+        <button type="button" id="glassStart" class="glassStart" aria-expanded="false" aria-controls="glassTray" aria-label="Start · all lenses" title="Start"><img src="assets/mark.svg" alt="" width="22" height="22" /><span class="glassStartLabel">Start</span></button>
+        <form role="search" id="glassSearch" class="glassSearch" aria-label="Search live tiles">
+          <span data-icon="search"></span>
+          <input type="search" id="glassQuery" aria-label="Search live tiles in English or Nepali" placeholder="Ask or filter live tiles…" enterkeyhint="search" autocomplete="off" spellcheck="false" />
+          <button type="button" id="glassErase" aria-label="Clear search" hidden><span data-icon="x"></span></button>
+        </form>
+        <div class="glassLenses" role="group" aria-label="Lenses">
+          <a href="#explore" title="Explore"><span data-icon="tiles"></span><span class="glassLabel">Explore</span></a>
+          <a href="#books" title="Books"><span data-icon="book-open"></span><span class="glassLabel">Books</span></a>
+          <a href="#artifacts" title="Artifacts"><span data-icon="landmark"></span><span class="glassLabel">Artifacts</span></a>
+          <a href="#history" title="History"><span data-icon="history"></span><span class="glassLabel">History</span></a>
+          <a href="#communities" title="Communities"><span data-icon="users"></span><span class="glassLabel">Communities</span></a>
+          <a href="#atlas" title="Map"><span data-icon="map"></span><span class="glassLabel">Map</span></a>
+        </div>
+        <button type="button" id="cycle" class="glassLive" aria-label="Pause live tiles" hidden></button>
+        <button type="button" id="glassTop" class="glassTop" aria-label="Back to top" title="Back to top"><span data-icon="chevron-down"></span></button>
+      </div>
     </div>
-    <nav class="chapterRail" id="chapterRail" aria-label="Sections"></nav>
     <main id="main" tabindex="-1">
-      <section id="discovery" aria-label="Explore the archive">
+      <section id="discovery" class="tileWall exploreIdle" aria-label="Explore the archive">
         <script src="start.js?v=live1"></script>
         <div class="finder">
           <div class="crest" aria-hidden="true"><img src="assets/mark.svg" alt=""></div>
@@ -130,22 +159,25 @@
             <span data-icon="search"></span>
             <input type="search" id="query" aria-label="Search the archive in English or Nepali" placeholder="Ask in English or Nepali…" enterkeyhint="search" autocomplete="off" spellcheck="false">
             <button id="erase" type="button" aria-label="Clear search" hidden><span data-icon="x"></span></button>
-            <button class="go" aria-label="Show all results"><span data-icon="arrow-right"></span></button>
+            <button class="go" aria-label="Explore matching tiles"><span data-icon="arrow-right"></span></button>
           </form>
           <div class="quick" role="group" aria-label="Suggested searches">
             <button>Tharu origins</button><button>Everest</button><button lang="ne">मादल</button>
           </div>
+          <div id="tileFacets" class="liveFacets" hidden></div>
           <div id="instant" hidden></div>
           <div class="answerActions"><button id="matchCount" hidden></button><button id="openChart" hidden>Explore data</button></div>
           <span id="announce" role="status" class="visuallyHidden"></span>
         </div>
         <div id="mosaic"></div>
+        <div id="tileGhostLayer" aria-hidden="true"></div>
       </section>
-      <div class="wrap pageBody explore" id="content">
-        <p class="loading" role="status">Opening the archive…</p>
+      <div class="wrap tileStatus" id="content">
+        <div id="tileSentinel" aria-hidden="true"></div>
+        <button type="button" id="loadMoreTiles" class="moreLive" hidden></button>
+        <p class="loading" id="bootLoading" role="status">Opening the archive…</p>
         <noscript><h2>Release From Repent</h2><p>The Limbu Literature Development Association · 2001</p><p>A Limbu reader about regret and relief, credited to the Limbu Literature Development Association.</p><a href="https://archivenepal.s3.amazonaws.com/digitalhimalaya/collections/journals/mtpp/pdf/Release_From_Repent.pdf">Open source edition</a></noscript>
       </div>
-      <div id="chapters"></div>
     </main>
     <footer>
       <div class="wrap">
@@ -158,7 +190,6 @@
     </footer>
     <dialog id="sharing" aria-label="Share a link"></dialog>
     <dialog id="entry" aria-labelledby="entrytitle"></dialog>
-    <dialog id="detail" aria-label="Archive story and community history"></dialog>
     <dialog id="viewer" aria-label="Enlarged image"></dialog>
     <dialog id="reader" aria-label="Book reader"></dialog>
     <dialog id="filters" aria-labelledby="filtertitle"></dialog>

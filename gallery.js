@@ -1,5 +1,5 @@
 // Each close-up is a position within the original open-access museum photograph.
-const selections=[
+export const selections=[
   ['met-78187','Bhairava','How did a gilded face become part of a festival in the streets of Kathmandu?',[
     [50,82,'The mouth','At Indra Jatra a tube through the mouth carried beer to devotees, who received it as a blessing.'],
     [49,44,'The third eye','The vertical eye above the brows marks this fierce form of Shiva. Look for the fine coils of the surrounding metalwork.'],

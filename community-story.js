@@ -108,6 +108,8 @@ function mapping(box,entry,data,areas,counts,e){
   draw()
 }
 
+export { mapping as renderCommunityMap }
+
 export function movementNotes(g,data,counts,{escape:e,link}){
   const account=g.route
   const khas=g.id==='khas-arya'

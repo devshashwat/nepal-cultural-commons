@@ -110,32 +110,35 @@ export function refreshShelf(books) {
   row.scrollTop = 0
 }
 
-export function readVolume(r, icon, startScan, passage) {
+export function readVolume(r, icon, startScan, passage, host) {
   checkBook(r)
-  const reader = document.querySelector('#reader')
-  reader.classList.remove('readingFocus', 'facsimile')
-  delete reader.dataset.tone
+  const target = host || document.querySelector('#reader')
+  const isModal = !host
+  target.classList.remove('readingFocus', 'facsimile')
+  delete target.dataset.tone
   if (r.text) {
-    const reading = readBook(r,passage)
-    readingTools(reader, r)
+    const reading = readBook(r, passage, target)
+    readingTools(target, r)
     return reading
   }
-  reader.classList.add('facsimile')
-  reader.innerHTML = `<div class="volumeTop"><strong></strong><a target="_blank" rel="noopener noreferrer" class="readerSource">Source ${icon('arrow-up-right', 16)}</a><button aria-label="Close reader" autofocus>${icon('x', 22)}</button></div><div class="scanArea"></div>`
-  const head = reader.querySelector('.volumeTop')
+  target.classList.add('facsimile')
+  target.innerHTML = `<div class="volumeTop"><strong></strong><a target="_blank" rel="noopener noreferrer" class="readerSource">Source ${icon('arrow-up-right', 16)}</a>${isModal ? '' : `<button type="button" class="popReader" data-fullscreen-reader aria-label="Open reader fullscreen">${icon('focus', 17)} Fullscreen</button>`}<button type="button" class="closeReader" aria-label="Close reader" ${isModal ? 'autofocus' : ''}>${icon('x', 22)}</button></div><div class="scanArea"></div>`
+  const head = target.querySelector('.volumeTop')
   head.querySelector('strong').textContent = r.title
-  head.querySelector('button').onclick = () => reader.close()
+  head.querySelector('.closeReader').onclick = () =>
+    isModal ? target.close() : target.onCloseReader?.()
+  if (!isModal) head.querySelector('.popReader').onclick = () => target.onFullscreenReader?.()
   head.querySelector('a').href = r.readUrl.startsWith('https://zenodo.org/api/')
     ? r.sources[0].url
     : r.readUrl
-  openTool(reader, startScan ? scanURL(r, startScan) : undefined)
-  reader.addEventListener('close', function cleanup() {
+  if (isModal) openTool(target, startScan ? scanURL(r, startScan) : undefined)
+  target.addEventListener('close', function cleanup() {
     // A fast Forward can reopen the reader before the previous close event fires.
-    if (reader.open && head.isConnected) return
-    reader.removeEventListener('close', cleanup)
-    if (reader.open) return
-    reader.classList.remove('facsimile')
-    reader.replaceChildren()
+    if (isModal && target.open && head.isConnected) return
+    target.removeEventListener('close', cleanup)
+    if (isModal && target.open) return
+    target.classList.remove('facsimile')
+    target.replaceChildren()
   })
   if (r.frame) {
     const frame = document.createElement('iframe')
@@ -149,10 +152,10 @@ export function readVolume(r, icon, startScan, passage) {
     frame.referrerPolicy = 'no-referrer'
     frame.src = r.frame + '#main-content'
     frame.title = r.title + ' · University of California Press'
-    reader.querySelector('.scanArea').append(frame, loading)
+    target.querySelector('.scanArea').append(frame, loading)
   } else {
-    readingTools(reader, r)
-    showScan(reader, r, icon, startScan)
+    readingTools(target, r)
+    showScan(target, r, icon, startScan)
   }
 }
 

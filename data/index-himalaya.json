@@ -1,0 +1,711 @@
+[
+  {
+    "title": "The Thak Archive",
+    "kind": "Fieldwork",
+    "description": "Alan Macfarlane and Sarah Harrison linked repeated household surveys in a Gurung village in Kaski to over 3,000 photographs and more than 100 hours of film. The collection guide explains how to trace change across visits.",
+    "url": "https://www.digitalhimalaya.com/collections/thakarchive/",
+    "date": "From 1969",
+    "tags": [
+      "ethnography",
+      "village census",
+      "social change"
+    ],
+    "groups": [
+      "gurung"
+    ]
+  },
+  {
+    "title": "The Thangmi Archive",
+    "kind": "Fieldwork",
+    "description": "Mark Turin and Sara Shneiderman describe their fieldwork in Dolakha and Sindhupalchok. The guide brings together language records, field notes, press clippings and photographs, with links to a dictionary and ritual films.",
+    "url": "https://www.digitalhimalaya.com/collections/thangmiarchive/",
+    "date": "From 1997",
+    "tags": [
+      "Thami",
+      "ethnography",
+      "language"
+    ],
+    "groups": [
+      "thami"
+    ]
+  },
+  {
+    "title": "Christopher Dugan’s photographs of Thak",
+    "kind": "Photographs",
+    "description": "A village slideshow credited to Christopher Dugan in the Thak Archive. The original page uses a legacy movie player that may no longer display the photographs.",
+    "url": "https://www.digitalhimalaya.com/collections/thakarchive/thakslideshow.php",
+    "date": "1999",
+    "tags": [
+      "Kaski",
+      "Gurung",
+      "village life"
+    ],
+    "groups": [
+      "gurung"
+    ]
+  },
+  {
+    "title": "The Fürer-Haimendorf Collection",
+    "kind": "Fieldwork",
+    "description": "Guide to Christoph von Fürer-Haimendorf’s Himalayan films, including The Land of the Gurkhas and the silent Nepal footage from Among the Sherpas. Some links to Cambridge’s former video service are offline.",
+    "url": "https://www.digitalhimalaya.com/collections/haimendorf/",
+    "date": "1930s–1980s",
+    "tags": [
+      "anthropology",
+      "Sherpa",
+      "field films"
+    ],
+    "groups": [
+      "sherpa"
+    ]
+  },
+  {
+    "title": "Gato in The Land of the Gurkhas",
+    "kind": "Field films",
+    "description": "Catalogue page for a silent excerpt showing Gurung girls in trance. The archive pairs this sequence with the 1990 recording in Yangjakot so the two accounts of the ritual can be compared. Legacy player.",
+    "url": "https://www.digitalhimalaya.com/collections/haimendorf/haimendorffilm02.php",
+    "date": "1957",
+    "tags": [
+      "Christoph von Fürer-Haimendorf",
+      "Gurung",
+      "ritual"
+    ],
+    "groups": [
+      "gurung"
+    ]
+  },
+  {
+    "title": "Gato in Yangjakot",
+    "kind": "Field films",
+    "description": "Alan Macfarlane’s recording of a performance by Gurung girls in Kaski. The caption links back to the earlier scene filmed by Christoph von Fürer-Haimendorf in 1957. Legacy player.",
+    "url": "https://www.digitalhimalaya.com/collections/thakarchive/ritual/thakfilms08.php",
+    "date": "1990",
+    "tags": [
+      "Thak Archive",
+      "ritual",
+      "Gurung"
+    ],
+    "groups": [
+      "gurung"
+    ]
+  },
+  {
+    "title": "Rituals in Thak and Yangjakot",
+    "kind": "Field films",
+    "description": "Six catalogue entries cover lamas, lay and shamanic drumming, butter lamps at a death ritual, offerings at a village ceremony and a gato performance. The clips use an older video format.",
+    "url": "https://www.digitalhimalaya.com/collections/thakarchive/ritual/",
+    "date": "1990 and 1995",
+    "tags": [
+      "Kaski",
+      "Gurung",
+      "Thak Archive"
+    ],
+    "groups": [
+      "gurung"
+    ]
+  },
+  {
+    "title": "Rice production in Thak",
+    "kind": "Field films",
+    "description": "Alan Macfarlane and Judith Pettigrew follow Dil Maya Gurung from planting to a meal. Four sections separate the interviews and successive stages of cultivation. The guide also dates the switch from analogue tape to digital video.",
+    "url": "https://www.digitalhimalaya.com/collections/thakarchive/rice/",
+    "date": "1990–2001",
+    "tags": [
+      "agriculture",
+      "Kaski",
+      "Thak Archive"
+    ],
+    "groups": [
+      "gurung"
+    ]
+  },
+  {
+    "title": "Harvesting rice in Thak",
+    "kind": "Field films",
+    "description": "The harvest sequence includes drying, winnowing, threshing and carrying straw. Use the links at the foot of the page to move from fieldwork to food preparation. Legacy player.",
+    "url": "https://www.digitalhimalaya.com/collections/thakarchive/rice/harvesting.php",
+    "date": "1990–2001",
+    "tags": [
+      "agriculture",
+      "Kaski",
+      "Thak Archive"
+    ],
+    "groups": [
+      "gurung"
+    ]
+  },
+  {
+    "title": "Thangmi ritual and oral narrative",
+    "kind": "Field films",
+    "description": "Five captions identify the speakers and practices recorded by Mark Turin and Sara Shneiderman. Rana Bahadur recounts part of an origin narrative, while other sequences document healing in Damarang and the making of flour effigies in Kodari.",
+    "url": "https://www.digitalhimalaya.com/collections/thangmiarchive/thangmifilm.php",
+    "date": "From 1997",
+    "tags": [
+      "Thami",
+      "Dolakha",
+      "Sindhupalchok",
+      "oral history"
+    ],
+    "groups": [
+      "thami"
+    ]
+  },
+  {
+    "title": "Nepali–Thami–English dictionary",
+    "kind": "Language",
+    "description": "A trilingual reference linked from the Thangmi Archive. The direct link opens the dictionary PDF, a companion to the field recordings from northeastern Nepal.",
+    "url": "https://www.digitalhimalaya.com/projectteam/turin/downloads/nepali_thami_dictionary.pdf",
+    "tags": [
+      "Thangmi",
+      "lexicography",
+      "language"
+    ],
+    "groups": [
+      "thami"
+    ]
+  },
+  {
+    "title": "Thangmi songs in the Himalayan audio catalogue",
+    "kind": "Audio",
+    "description": "Look for Reng Patangko in this regional index, which lists Thangmi songs from Nepal alongside recordings from Bhutan, Tibet and China. The original Cambridge recording link is offline.",
+    "url": "https://www.digitalhimalaya.com/collections/music/",
+    "tags": [
+      "music",
+      "Thami",
+      "Reng Patangko"
+    ],
+    "groups": [
+      "thami"
+    ]
+  },
+  {
+    "title": "Nepal district maps",
+    "kind": "Maps",
+    "description": "Choose a district and combine rivers, settlements, elevation and roads. Ken Bauer and Travis Durfee adapted Kabindra Joshi’s GIS layers to the former 75-district boundaries.",
+    "url": "https://www.digitalhimalaya.com/collections/maps/nepalmaps/",
+    "tags": [
+      "GIS",
+      "cartography",
+      "administrative boundaries"
+    ]
+  },
+  {
+    "title": "Illustrated Atlas of the Himalaya",
+    "kind": "Maps",
+    "description": "David Zurick and Julsun Pacheco’s numbered map sheets connect physical geography with politics, livelihoods and culture. The route maps include two sheets on the Everest trek.",
+    "url": "https://www.digitalhimalaya.com/collections/maps/iah/",
+    "tags": [
+      "cartography",
+      "Everest",
+      "trekking"
+    ]
+  },
+  {
+    "title": "Himalaya Atlas of Aerial Panoramas",
+    "kind": "Maps",
+    "description": "Selected computer-generated views from William A. Bowen’s first volume. The Dhaulagiri panorama is part of a series that renders Himalayan terrain from above.",
+    "url": "https://www.digitalhimalaya.com/collections/maps/himalayaatlas/",
+    "tags": [
+      "relief",
+      "Dhaulagiri",
+      "geography"
+    ]
+  },
+  {
+    "title": "Nepal’s 2001 census by village",
+    "kind": "Census",
+    "description": "The project explains how it reorganised Central Bureau of Statistics data from the national census CD into tables for over 3,900 Village Development Committees across the former 75 districts.",
+    "url": "https://www.digitalhimalaya.com/collections/nepalcensus/",
+    "date": "2001",
+    "tags": [
+      "VDC",
+      "demography",
+      "statistics"
+    ]
+  },
+  {
+    "title": "Village Development Committee census selector",
+    "kind": "Census",
+    "description": "Historical query form for locating a village and choosing topics such as literacy, marital status or economic activity. The original export service may no longer respond.",
+    "url": "https://www.digitalhimalaya.com/collections/nepalcensus/form.php",
+    "date": "2001",
+    "tags": [
+      "VDC",
+      "population",
+      "statistics"
+    ]
+  },
+  {
+    "title": "Birds of Nepal, the Inskipp collection",
+    "kind": "Fieldwork",
+    "description": "Tim and Carol Inskipp assembled published and unpublished records of birds in Nepal. The collection history describes 440 unpublished reports, most dating from 1975 to 1999.",
+    "url": "https://www.digitalhimalaya.com/collections/birdsofnepal/",
+    "tags": [
+      "ornithology",
+      "biodiversity",
+      "field reports"
+    ]
+  },
+  {
+    "title": "Unpublished Nepal bird reports",
+    "kind": "Fieldwork",
+    "description": "A bibliography arranged by author with dates, survey locations and report lengths. Entries include surveys of raptors in Upper Mustang and the Cheer Pheasant in the lower Kali Gandaki.",
+    "url": "https://www.digitalhimalaya.com/collections/birdsofnepal/bon.html",
+    "date": "Updated 2012",
+    "tags": [
+      "ornithology",
+      "Inskipp",
+      "Mustang",
+      "conservation"
+    ]
+  },
+  {
+    "title": "The Way of the Road",
+    "kind": "Documentaries",
+    "description": "Tamang residents of northern Nepal weigh the prospects of a new road to the Tibetan border. The trailer page describes how Ben and Cosmo Campbell combined local accounts of travel and trade with debate over livelihoods.",
+    "url": "https://www.digitalhimalaya.com/collections/films/wayroad/",
+    "date": "Screened 2009",
+    "tags": [
+      "trade",
+      "Tibet",
+      "roads"
+    ],
+    "groups": [
+      "tamang"
+    ]
+  },
+  {
+    "title": "Hidden Treasure of Bön",
+    "kind": "Documentaries",
+    "description": "A 2008 expedition to identify Tibetan manuscripts in a Mustang cave leads scholar-monk Geshe Gelek Jinpa to temples, former settlements and households in Lubrak where Bön remains a living tradition.",
+    "url": "https://www.digitalhimalaya.com/collections/films/hiddentreasure/",
+    "tags": [
+      "Mustang",
+      "religion",
+      "manuscripts",
+      "Bon"
+    ]
+  },
+  {
+    "title": "Glance of Genius",
+    "kind": "Documentaries",
+    "description": "Tristram Riley-Smith’s film traces Brian Houghton Hodgson’s years at the British Residency in Kathmandu. The synopsis describes his donation of nearly 100 bound volumes of documents to the British Library.",
+    "url": "https://www.digitalhimalaya.com/collections/films/glancegenius/",
+    "date": "1983",
+    "tags": [
+      "Kathmandu",
+      "Hodgson",
+      "diplomacy"
+    ]
+  },
+  {
+    "title": "A Tribute to Christoph and Betty von Fürer-Haimendorf",
+    "kind": "Documentaries",
+    "description": "Mark Turin’s portrait of the couple places research among Sherpa communities in Nepal alongside their work in northeast India and Betty’s bibliography of South Asian anthropology.",
+    "url": "https://www.digitalhimalaya.com/collections/films/tribute/",
+    "date": "1996",
+    "tags": [
+      "ethnography",
+      "Sherpa",
+      "fieldwork"
+    ],
+    "groups": [
+      "sherpa"
+    ]
+  },
+  {
+    "title": "Punam",
+    "kind": "Documentaries",
+    "description": "A trailer introduces nine-year-old Punam Tamang in Bhaktapur. Lucian and Nataša Muntean follow the care of her younger siblings and the cost of going to school for her friends.",
+    "url": "https://www.digitalhimalaya.com/collections/films/punam/",
+    "date": "2005",
+    "tags": [
+      "education",
+      "childhood",
+      "Bhaktapur"
+    ]
+  },
+  {
+    "title": "Journey of a Red Fridge",
+    "kind": "Documentaries",
+    "description": "Hari Rai, a student and porter, carries a refrigerator down a mountain to help pay his tuition and living expenses. Digital Himalaya catalogues the trailer for the 52-minute documentary.",
+    "url": "https://www.digitalhimalaya.com/collections/films/redfridge/",
+    "date": "2007",
+    "tags": [
+      "education",
+      "porters",
+      "labour"
+    ]
+  },
+  {
+    "title": "Returned: Child Soldiers of Nepal’s Maoist Army",
+    "kind": "Documentaries",
+    "description": "Trailer for a documentary written by Bob Koenig and Brandon Kohrt. Four former child soldiers describe recruitment into armed groups and the difficulties of returning to civilian life.",
+    "url": "https://www.digitalhimalaya.com/collections/films/returned/",
+    "tags": [
+      "conflict",
+      "childhood",
+      "reintegration"
+    ]
+  },
+  {
+    "title": "I Will Find You",
+    "kind": "Documentaries",
+    "description": "Krishna, Sunamati and Jitman search for loved ones who disappeared during Nepal’s civil war. The synopsis follows the three as they demand answers about other missing people as well.",
+    "url": "https://www.digitalhimalaya.com/collections/films/iwillfindyou/",
+    "date": "2011",
+    "tags": [
+      "disappearances",
+      "conflict",
+      "justice"
+    ]
+  },
+  {
+    "title": "Hindu-Vidyapeeth schools",
+    "kind": "Documentaries",
+    "description": "Ed King interviews founder Chintamani Yogi about the growth of an educational charity. The production notes identify filming in Lalitpur and Ghorahi in the run-up to its 25th anniversary.",
+    "url": "https://www.digitalhimalaya.com/collections/films/hvp/",
+    "date": "2009",
+    "tags": [
+      "education",
+      "Dang",
+      "Lalitpur"
+    ]
+  },
+  {
+    "title": "Voices of Nepal",
+    "kind": "Documentaries",
+    "description": "Sushil Mainali’s documentary records Nepali human rights defenders ahead of Nepal’s first Universal Periodic Review in Geneva. The British Embassy in Kathmandu commissioned the film.",
+    "url": "https://www.digitalhimalaya.com/collections/films/voices/",
+    "tags": [
+      "human rights",
+      "United Nations"
+    ]
+  },
+  {
+    "title": "Gochali",
+    "kind": "Journals",
+    "description": "Founded in Dang in 1972, this Tharu-language magazine takes its name from the word for friend. The editors brought together writing on language, cultural practice and rights. The index uses Bikram Sambat dates.",
+    "url": "https://www.digitalhimalaya.com/collections/journals/gochali/",
+    "date": "Founded 1972",
+    "tags": [
+      "Dang",
+      "Tharu language",
+      "rights"
+    ],
+    "groups": [
+      "tharu"
+    ]
+  },
+  {
+    "title": "Isilim",
+    "kind": "Journals",
+    "description": "The Dumi Kirat Rai Funsikim publishes this magazine on Dumi language and culture. Its title refers to a chestnut bud. The catalogue lists issues by number and Bikram Sambat year.",
+    "url": "https://www.digitalhimalaya.com/collections/journals/isilim/",
+    "date": "2056–2077 BS",
+    "tags": [
+      "Kirat Rai",
+      "Dumi",
+      "language"
+    ],
+    "groups": [
+      "rai"
+    ]
+  },
+  {
+    "title": "Nepalese Linguistics",
+    "kind": "Journals",
+    "description": "The Linguistic Society of Nepal’s journal includes research reports, reviews and articles on Himalayan languages. The volume list begins with the November 1980 issue and includes a combined volume for numbers 5–8.",
+    "url": "https://www.digitalhimalaya.com/collections/journals/nepling/",
+    "date": "1980–2019",
+    "tags": [
+      "linguistics",
+      "languages"
+    ]
+  },
+  {
+    "title": "Nepalese Translation",
+    "kind": "Journals",
+    "description": "The first two volumes of the Society of Translators Nepal’s journal offer peer-reviewed research on translation in Nepal. Both issues are dated September.",
+    "url": "https://www.digitalhimalaya.com/collections/journals/nt/",
+    "date": "2017–2018",
+    "tags": [
+      "translation studies",
+      "language"
+    ]
+  },
+  {
+    "title": "Kailash – Journal of Himalayan Studies",
+    "kind": "Journals",
+    "description": "Ratna Pustak Bhandar printed this Kathmandu journal on rice paper. The expanded article index includes Ben Campbell on Tamang celebrations, Gisèle Krauskopff’s Tharu bibliography and Michael Muhlich on women among the Sherpa, all in volume 17.",
+    "url": "https://www.digitalhimalaya.com/collections/journals/kailash/nonjavascript.php",
+    "tags": [
+      "Kathmandu",
+      "Himalayan studies"
+    ],
+    "groups": [
+      "tamang",
+      "tharu",
+      "sherpa"
+    ],
+    "date": "1973–2000"
+  },
+  {
+    "title": "Contributions to Nepalese Studies",
+    "kind": "Journals",
+    "description": "Digital Himalaya describes digitising volumes 1–33 of the multidisciplinary journal published by the Centre for Nepal and Asian Studies at Tribhuvan University.",
+    "url": "https://www.digitalhimalaya.com/collections/journals/contributions/",
+    "tags": [
+      "CNAS",
+      "Kathmandu",
+      "Tribhuvan University"
+    ]
+  },
+  {
+    "title": "Occasional Papers in Sociology and Anthropology",
+    "kind": "Journals",
+    "description": "Tribhuvan University’s eleven-volume series is indexed by article. Volume 11 includes Keshav Kumar Shrestha’s study of Rajbanshis in Jhapa, a study of Magar knowledge in Tanahu and research on the wintergreen trade in Dolakha.",
+    "url": "https://www.digitalhimalaya.com/collections/journals/opsa/nonjavascript.php",
+    "date": "1987–2009",
+    "tags": [
+      "Tribhuvan University",
+      "sociology",
+      "anthropology"
+    ],
+    "groups": [
+      "rajbansi",
+      "magar"
+    ]
+  },
+  {
+    "title": "Pūrṇimā",
+    "kind": "Journals",
+    "description": "A Kathmandu quarterly founded in 1964 by the Saṃśodhana-maṇḍala for original research on Nepali history and Sanskrit. The catalogue lists scans by volume and issue, starting with the first number.",
+    "url": "https://www.digitalhimalaya.com/collections/journals/purnima/",
+    "date": "Founded 1964",
+    "tags": [
+      "Purnima",
+      "history",
+      "Sanskrit"
+    ]
+  },
+  {
+    "title": "Postal Himal",
+    "kind": "Journals",
+    "description": "The Nepal and Tibet Study Circle’s quarterly follows stamps and postal history. The archive includes an early 1974 number, a separate index and later issues covering neighbouring Himalayan regions as well.",
+    "url": "https://www.digitalhimalaya.com/collections/journals/postalhimal/",
+    "date": "1974–2020",
+    "tags": [
+      "philately",
+      "postal history",
+      "Tibet"
+    ]
+  },
+  {
+    "title": "European Bulletin of Himalayan Research",
+    "kind": "Journals",
+    "description": "The expanded index for Richard Burghart’s bulletin lists articles and reviews by issue. Nepal topics include Kamal Adhikari on forestry, Laura Kunreuther on household archives and a study of life beside a People’s Liberation Army cantonment in the far west.",
+    "url": "https://www.digitalhimalaya.com/collections/journals/ebhr/nonjavascript.php",
+    "date": "1991–2020",
+    "tags": [
+      "EBHR",
+      "Himalayan studies"
+    ]
+  },
+  {
+    "title": "Himalayan Journal of Sciences",
+    "kind": "Journals",
+    "description": "The journal covers natural and cultural systems across the Himalayan region. The issue list includes separate contents pages and a special issue for 2008.",
+    "url": "https://www.digitalhimalaya.com/collections/journals/hjs/",
+    "date": "2003–2010",
+    "tags": [
+      "ecology",
+      "science",
+      "Himalayas"
+    ]
+  },
+  {
+    "title": "Shikshak Monthly",
+    "kind": "Journals",
+    "description": "The Himal Association in Kathmandu launched this Nepali-language journal for teachers, particularly those in government schools. The issue index pairs Gregorian and Bikram Sambat dates.",
+    "url": "https://www.digitalhimalaya.com/collections/journals/shikshak/",
+    "date": "2008–2013",
+    "tags": [
+      "education",
+      "teaching",
+      "Nepali"
+    ]
+  },
+  {
+    "title": "Martin Chautari Policy Briefs",
+    "kind": "Reports",
+    "description": "Fifteen numbered briefs from Kathmandu cover issues ranging from the Constituent Assembly process to universal connectivity. The index separates English and Nepali editions.",
+    "url": "https://www.digitalhimalaya.com/collections/journals/mcpb/",
+    "date": "2009–2015",
+    "tags": [
+      "policy",
+      "constitution",
+      "communications"
+    ]
+  },
+  {
+    "title": "Center for Constitutional Dialogue",
+    "kind": "Reports",
+    "description": "A guide to the centre’s support for Nepal’s Constituent Assembly, including training for members, expert seminars and a bilingual bulletin on constitution building.",
+    "url": "https://www.digitalhimalaya.com/collections/journals/ccd/",
+    "tags": [
+      "UNDP",
+      "constitution",
+      "public participation"
+    ]
+  },
+  {
+    "title": "The Carter Center in Nepal",
+    "kind": "Reports",
+    "description": "This collection note explains the centre’s involvement in Nepal, including observation of the 2008 Constituent Assembly elections, and introduces its English and Nepali reports and statements.",
+    "url": "https://www.digitalhimalaya.com/collections/journals/cartercenter/",
+    "tags": [
+      "elections",
+      "peace process",
+      "Constituent Assembly"
+    ]
+  },
+  {
+    "title": "Himal",
+    "kind": "Press & magazines",
+    "description": "Kanak Mani Dixit’s English-language magazine examined Himalayan development and the environment. The Kathmandu digitisation project lists the pilot number from May 1987 and the issues that preceded Himal Southasian.",
+    "url": "https://www.digitalhimalaya.com/collections/journals/himal/",
+    "date": "1987–1995",
+    "tags": [
+      "environment",
+      "development",
+      "Himal Association"
+    ]
+  },
+  {
+    "title": "Himal Southasian",
+    "kind": "Press & magazines",
+    "description": "The Lalitpur-based Southasia Trust published this regional magazine. The catalogue picks up at volume 9 in March 1996, when the magazine’s focus broadened from the Himalayas to South Asia.",
+    "url": "https://www.digitalhimalaya.com/collections/journals/hsa/",
+    "date": "1996–2007",
+    "tags": [
+      "Lalitpur",
+      "South Asia",
+      "Kanak Mani Dixit"
+    ]
+  },
+  {
+    "title": "Sharada",
+    "kind": "Press & magazines",
+    "description": "Sharada Malla founded this literary magazine in 1935. This catalogue covers the new series that Shanta Malla launched decades after publication of the original series stopped.",
+    "url": "https://www.digitalhimalaya.com/collections/journals/sharada/",
+    "date": "Revived 2007",
+    "tags": [
+      "Nepali literature",
+      "publishing"
+    ]
+  },
+  {
+    "title": "Read",
+    "kind": "Press & magazines",
+    "description": "The FinePrint Book Club of Kathmandu produced this quarterly. The archive lists its introductory issue separately from five numbered editions, including the April–June 2009 number.",
+    "url": "https://www.digitalhimalaya.com/collections/journals/read/",
+    "date": "Numbered issues 2007–2009",
+    "tags": [
+      "books",
+      "literature",
+      "Kathmandu"
+    ]
+  },
+  {
+    "title": "Mulyankan",
+    "kind": "Press & magazines",
+    "description": "This Nepali-language monthly carried debates on democracy, republicanism and socialism. Its archive organises issues by publication code alongside dates in the Bikram Sambat calendar.",
+    "url": "https://www.digitalhimalaya.com/collections/journals/mulyankan/",
+    "date": "From 1992",
+    "tags": [
+      "politics",
+      "Nepali",
+      "democracy"
+    ]
+  },
+  {
+    "title": "Nation Weekly",
+    "kind": "Press & magazines",
+    "description": "The index documents the short run of Mirror Media’s English-language weekly in Nepal, beginning in April 2004. The publisher’s numbering helps identify gaps in the available issues.",
+    "url": "https://www.digitalhimalaya.com/collections/journals/nation/",
+    "date": "2004–2005",
+    "tags": [
+      "English",
+      "weekly press"
+    ]
+  },
+  {
+    "title": "Samaya",
+    "kind": "Press & magazines",
+    "description": "The index lists back issues of the Friday weekly edited by Yubaraj Ghimire. The dated entries cover parts of volumes two and three, from issue 99 to issue 153.",
+    "url": "https://www.digitalhimalaya.com/collections/journals/samaya/",
+    "date": "2006–2007",
+    "tags": [
+      "weekly press",
+      "Bhrukuti Publications"
+    ]
+  },
+  {
+    "title": "Newsfront",
+    "kind": "Press & magazines",
+    "description": "A dated issue list starting with number 000 for 23–29 January 2007 and running to number 065 in May 2008. Each entry gives a week of coverage and a file size.",
+    "url": "https://www.digitalhimalaya.com/collections/journals/newsfront/",
+    "date": "2007–2008",
+    "tags": [
+      "weekly press",
+      "news"
+    ]
+  },
+  {
+    "title": "Saptahik",
+    "kind": "Press & magazines",
+    "description": "Selected Friday editions of the Kantipur Publications weekly. The archive lists volume, issue number and date, with entries from April 2006 to May 2020.",
+    "url": "https://www.digitalhimalaya.com/collections/journals/saptahik/",
+    "date": "2006–2020",
+    "tags": [
+      "Kantipur",
+      "weekly press"
+    ]
+  },
+  {
+    "title": "Spotlight",
+    "kind": "Press & magazines",
+    "description": "The archive sketches the national news magazine’s early changes of editor and publication schedule. Its dated issue list begins in December 2000, almost a decade after the magazine was founded.",
+    "url": "https://www.digitalhimalaya.com/collections/journals/spotlight/",
+    "date": "2000–2014",
+    "tags": [
+      "national news",
+      "journalism"
+    ]
+  },
+  {
+    "title": "Hot Nepal",
+    "kind": "Press & magazines",
+    "description": "A Nepali-language monthly edited by Byakul Pathak. The collection begins with the October 2013 debut and covers cinema, fashion, motoring and other aspects of popular culture.",
+    "url": "https://www.digitalhimalaya.com/collections/journals/hotnepal/",
+    "date": "2013–2016",
+    "tags": [
+      "cinema",
+      "fashion",
+      "popular culture"
+    ]
+  },
+  {
+    "title": "Nepali Aawaz",
+    "kind": "Press & magazines",
+    "description": "Published in New York and distributed free of charge, this fortnightly offers a diaspora perspective on politics, entertainment and sport. The catalogue separates the two publication years.",
+    "url": "https://www.digitalhimalaya.com/collections/journals/nepaliaawaz/",
+    "date": "2005–2006",
+    "tags": [
+      "diaspora",
+      "New York",
+      "Nepali press"
+    ]
+  }
+]

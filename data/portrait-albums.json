@@ -1,0 +1,116 @@
+{
+  "sunuwar": [
+    {
+      "title": "Portrait of an unknown man from the Sunuwar tribe of Nepal",
+      "file": "assets/heritage/rijks-200630606.jpg",
+      "url": "https://www.rijksmuseum.nl/en/collection/RP-F-2001-7-1122B-3",
+      "accession": "RP-F-2001-7-1122B-3"
+    },
+    {
+      "title": "Portrait of an unknown woman from the Sunuwar tribe of Nepal",
+      "file": "assets/heritage/rijks-200630609.jpg",
+      "url": "https://www.rijksmuseum.nl/en/collection/RP-F-2001-7-1122B-4",
+      "accession": "RP-F-2001-7-1122B-4"
+    },
+    {
+      "title": "An unknown family on the street in front of houses from the Sunuwar tribe of Nepal",
+      "file": "assets/heritage/rijks-200630610.jpg",
+      "url": "https://www.rijksmuseum.nl/en/collection/RP-F-2001-7-1122B-5",
+      "accession": "RP-F-2001-7-1122B-5"
+    }
+  ],
+  "limbu": [
+    {
+      "title": "Portrait of an unknown man from the Limbu tribe of Nepal",
+      "file": "assets/heritage/rijks-200630611.jpg",
+      "url": "https://www.rijksmuseum.nl/en/collection/RP-F-2001-7-1122B-6",
+      "accession": "RP-F-2001-7-1122B-6"
+    },
+    {
+      "title": "Portrait of unknown woman from the Limbu tribe of Nepal",
+      "file": "assets/heritage/rijks-200630613.jpg",
+      "url": "https://www.rijksmuseum.nl/en/collection/RP-F-2001-7-1122B-7",
+      "accession": "RP-F-2001-7-1122B-7"
+    },
+    {
+      "title": "Three sitting people from the Limbu tribe of Nepal",
+      "file": "assets/heritage/rijks-200630614.jpg",
+      "url": "https://www.rijksmuseum.nl/en/collection/RP-F-2001-7-1122B-8",
+      "accession": "RP-F-2001-7-1122B-8"
+    },
+    {
+      "title": "Portrait of five warriors in battle gear with weapons from the Limbu tribe of Nepal",
+      "file": "assets/heritage/rijks-200630617.jpg",
+      "url": "https://www.rijksmuseum.nl/en/collection/RP-F-2001-7-1122B-9",
+      "accession": "RP-F-2001-7-1122B-9"
+    }
+  ],
+  "magar": [
+    {
+      "title": "Portrait of an unknown man from the Magar community of Nepal",
+      "file": "assets/heritage/rijks-200630620.jpg",
+      "url": "https://www.rijksmuseum.nl/en/collection/RP-F-2001-7-1122B-10",
+      "accession": "RP-F-2001-7-1122B-10"
+    },
+    {
+      "title": "Portrait of eight warriors from the Magar community of Nepal",
+      "file": "assets/heritage/rijks-200630624.jpg",
+      "url": "https://www.rijksmuseum.nl/en/collection/RP-F-2001-7-1122B-11",
+      "accession": "RP-F-2001-7-1122B-11"
+    }
+  ],
+  "gurung": [
+    {
+      "title": "Portrait of an unknown man from the Gurung community of Nepal",
+      "file": "assets/heritage/rijks-200630627.jpg",
+      "url": "https://www.rijksmuseum.nl/en/collection/RP-F-2001-7-1122B-12",
+      "accession": "RP-F-2001-7-1122B-12"
+    },
+    {
+      "title": "Three unknown men from the Gurung community of Nepal",
+      "file": "assets/heritage/rijks-200630629.jpg",
+      "url": "https://www.rijksmuseum.nl/en/collection/RP-F-2001-7-1122B-13",
+      "accession": "RP-F-2001-7-1122B-13"
+    },
+    {
+      "title": "Portrait of ten warriors from the Gurung community of Nepal",
+      "file": "assets/heritage/rijks-200630632.jpg",
+      "url": "https://www.rijksmuseum.nl/en/collection/RP-F-2001-7-1122B-14",
+      "accession": "RP-F-2001-7-1122B-14"
+    }
+  ],
+  "khas": [
+    {
+      "title": "Portrait of an unknown man from the Khas community of Nepal",
+      "file": "assets/heritage/rijks-200630635.jpg",
+      "url": "https://www.rijksmuseum.nl/en/collection/RP-F-2001-7-1122B-15",
+      "accession": "RP-F-2001-7-1122B-15"
+    },
+    {
+      "title": "Two unknown men on the ground with agricultural tools from the Khas community of Nepal",
+      "file": "assets/heritage/rijks-200630638.jpg",
+      "url": "https://www.rijksmuseum.nl/en/collection/RP-F-2001-7-1122B-16",
+      "accession": "RP-F-2001-7-1122B-16"
+    }
+  ],
+  "newar": [
+    {
+      "title": "Portrait of an unknown man from the Newar community of Nepal",
+      "file": "assets/heritage/rijks-200630643.jpg",
+      "url": "https://www.rijksmuseum.nl/en/collection/RP-F-2001-7-1122B-17",
+      "accession": "RP-F-2001-7-1122B-17"
+    },
+    {
+      "title": "Three unknown men sitting on the ground from the Newar community of Nepal",
+      "file": "assets/heritage/rijks-200630647.jpg",
+      "url": "https://www.rijksmuseum.nl/en/collection/RP-F-2001-7-1122B-18",
+      "accession": "RP-F-2001-7-1122B-18"
+    },
+    {
+      "title": "Portrait of six men from the Newar community of Nepal",
+      "file": "assets/heritage/rijks-200630650.jpg",
+      "url": "https://www.rijksmuseum.nl/en/collection/RP-F-2001-7-1122B-19",
+      "accession": "RP-F-2001-7-1122B-19"
+    }
+  ]
+}

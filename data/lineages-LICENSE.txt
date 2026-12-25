@@ -1,0 +1,37 @@
+Source and attribution for index-lineages.json
+
+Cast in Nepal, maintained by rishav-dahal on GitHub
+https://github.com/rishav-dahal/cast-in-Nepal/tree/8e48be46092e693c24cf29508af8d20dfc010c92
+
+Nepal Archive indexes selected fields from data/surnames.json and two
+additional names from raw_source.txt. The descriptions are editorial
+summaries. Each entry links to its source at the revision above. The
+catalogue's labels and associations have not been independently verified
+and cannot establish anyone's identity or ancestry.
+
+The upstream README.md declares the project MIT-licensed. Its linked
+LICENSE file is absent at this revision. The copyright notice below comes
+from the footer of index.html. The standard MIT text follows, as published
+at https://opensource.org/license/mit.
+
+© 2026 Castes, Surnames & Gotras of Nepal Archive. Built for cultural documentation & research.
+
+MIT License
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the “Software”), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.

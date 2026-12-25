@@ -208,3 +208,79 @@
 .profileJump button { min-height:34px; color:var(--red); font-weight:580; font-size:14px; border-bottom:1px solid #dcc2a4 }
 .profileJump button:hover { border-color:var(--red) }
 .profileGrid h2 { scroll-margin-top:100px }
+
+/* Linked catalogues and portrait albums */
+.indexPromo { display:grid; grid-template-columns:1.1fr 1fr; align-items:center; gap:26px; background:#f2ebdb; border-radius:12px; padding:clamp(18px,3vw,34px); margin:22px 0 }
+.indexPromo>span:first-child { display:grid; gap:10px; line-height:1.5 }
+.indexPromo strong { font:510 clamp(30px,3vw,44px)/1.1 var(--serif); letter-spacing:-.03em }
+.indexPromo small,.indexPromo b { color:var(--red); font-weight:650 }
+.indexPromo small { font-size:12px; letter-spacing:.15em; text-transform:uppercase }
+.indexPromo:hover b,.collections a:hover,.albumSection a:hover { text-decoration:underline; text-underline-offset:4px }
+.indexStrip { display:grid; grid-template-columns:repeat(3,1fr); gap:9px }
+.indexStrip img { width:100%; height:clamp(140px,14vw,194px); object-fit:cover; border-radius:6px }
+.albumSection p,.indexEntry p,#collectionNote p { font-size:15px; line-height:1.58; margin:8px 0; color:#565248 }
+.albumPages { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin:16px 0 }
+.albumPages button,.albumPages img { width:100% }
+.albumPages img { border-radius:4px }
+.albumPages figcaption { margin-top:5px; font-size:13px }
+.collections .eyebrow,.collections a,.indexTools button,.indexPages button { color:var(--red) }
+.collectionChoices { display:grid; grid-template-columns:.7fr repeat(4,minmax(0,1fr)); gap:9px; margin:24px 0 14px }
+.collectionChoices button { display:flex; flex-direction:column; justify-content:center; border:1px solid var(--line); text-align:left; border-radius:9px; padding:16px; background:#fffcf7; line-height:1.4 }
+.collectionChoices strong { font-size:16px; font-weight:620 }
+.collectionChoices span { font-size:13px; margin-top:6px; color:var(--muted) }
+.collectionChoices button:hover { border-color:var(--red) }
+.collectionChoices button[aria-pressed=true] { border-color:#782716; background:#872f20; color:#fff }
+.collectionChoices button[aria-pressed=true] span { color:#fbe7d4 }
+#collectionNote { max-width:90ch }
+.indexTools .smallsearch { min-width:min(260px,100%) }
+.indexTools select { max-width:240px; min-width:0; text-overflow:ellipsis }
+.indexTools button,.indexPages button { font-size:15px; font-weight:600; min-height:42px }
+.collections .peopleCount h2 { scroll-margin-top:100px }
+.indexList { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin:18px 0 24px }
+.indexEntry { border-radius:12px; overflow:hidden; border:1px solid var(--line); background:#fffdf8; display:flex; flex-direction:column; overflow-wrap:anywhere }
+.indexBody { padding:20px; display:flex; flex:1; flex-direction:column }
+.indexEntry small { font-size:13px; line-height:1.45; font-weight:550; color:var(--muted) }
+.indexEntry h3 { font:540 clamp(22px,2vw,28px)/1.19 var(--serif); letter-spacing:-.025em; margin:10px 0 5px }
+.indexEntry [lang=ne] { color:var(--red); font:500 19px/1.45 Noto }
+.indexEntry b { color:var(--red); font-size:14px; font-weight:600; margin-top:6px }
+.indexEntry p.indexCaution { font-size:14px; padding-left:10px; border-left:2px solid #dbbd97 }
+.indexImage { display:grid; place-items:center; width:100%; position:relative; background:#eee8dc }
+.indexImage img { height:220px; width:100%; object-fit:contain }
+.indexImage svg { position:absolute; bottom:10px; right:10px; color:#fff; background:#20150cb5; border-radius:50%; padding:7px; height:32px; width:32px }
+.indexLinks { display:flex; flex-wrap:wrap; gap:6px 16px; margin-top:auto; padding-top:14px }
+.indexLinks a { display:inline-flex; font-size:14px; align-items:center; gap:4px; font-weight:600; min-height:30px }
+.indexLinks a[href^="#"]::first-letter { text-transform:uppercase }
+.indexPages { display:flex; align-items:center; justify-content:center; gap:clamp(12px,4vw,40px); margin:18px auto 32px; font-size:14px; font-variant-numeric:tabular-nums }
+.indexPages button:disabled { opacity:.55; cursor:default }
+#indexMatches { overflow-wrap:anywhere; margin-bottom:8px }
+@media(max-width:1000px) {
+ .collectionChoices { grid-template-columns:repeat(2,minmax(0,1fr)) }
+ .collectionChoices button { padding:12px }
+ .collectionChoices button:first-child { grid-column:1/-1; flex-direction:row; justify-content:space-between; align-items:center }
+ .collectionChoices button:first-child span { margin:0 }
+ .indexList { grid-template-columns:repeat(2,minmax(0,1fr)) }
+}
+@media(max-width:760px) {
+ .indexPromo { grid-template-columns:minmax(0,1fr); gap:16px }
+ .indexStrip img { height:120px }
+ .indexTools { grid-template-columns:repeat(2,minmax(0,1fr)) }
+ .indexTools .smallsearch,.indexTools select { grid-column:1/-1; max-width:none }
+ .indexTools button { justify-self:end; font-size:14px }
+ .collectionChoices { gap:7px; margin-top:18px }
+ .collectionChoices button { padding:10px }
+ .collectionChoices strong { font-size:14px }
+ .collectionChoices span { font-size:12px; margin-top:3px }
+ #collectionNote p { font-size:14px }
+ .indexEntry .indexBody { padding:16px }
+ .collections .peopleHead h1 { font-size:clamp(32px,8vw,38px) }
+}
+@media(max-width:610px) {
+ .indexList { grid-template-columns:minmax(0,1fr) }
+ .indexPages button { font-size:14px }
+}
+.profileItem { padding:12px 0; border-top:1px solid var(--line) }
+.profileItem small { margin:0 0 4px }
+.profileItem a { font-weight:600; line-height:1.6 }
+.profileItem p { margin:5px 0 0; font-size:16px; line-height:1.6 }
+.profileLinks .scopeNote[open] summary { margin-bottom:14px }
+.profileLinks + .readingMore { margin:-14px 0 22px }

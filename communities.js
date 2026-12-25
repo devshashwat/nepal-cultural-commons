@@ -1,4 +1,4 @@
-import { load, normalize } from './catalog.js?v=search1'
+import { load, normalize } from './catalog.js?v=live1'
 import { externalLink } from './safety.js'
 
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, '')

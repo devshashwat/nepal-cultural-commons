@@ -1,6 +1,16 @@
 # Nepal Archive
 
-[Nepal Archive](https://devshashwat.github.io/nepal-cultural-commons/) is an independent, open-source collection about the peoples, languages, history and cultural life of Nepal. Search 475 records in English or Nepali, save entries, copy citations or [download the catalogue](https://devshashwat.github.io/nepal-cultural-commons/#about).
+[Nepal Archive](https://devshashwat.github.io/nepal-cultural-commons/) is an independent, open-source collection about the peoples, languages, history and cultural life of Nepal. Search 6,488 records in English or Nepali, save entries from the core catalogue, copy citations or [download its 475 entries](https://devshashwat.github.io/nepal-cultural-commons/#about).
+
+## [Discover Nepal](https://devshashwat.github.io/nepal-cultural-commons/)
+
+Start typing to change the tiles, compare counts by record type and explore related photographs, books and recordings. For a community with a census series, the small chart opens the source table in its profile. Press Enter for the full results or Escape to restore the featured tiles. The Live tiles control pauses the rotation. System preferences for reduced motion turn off fades and automatic rotation by default. The search runs in your browser against the published catalogue. The figures keep their original dates.
+
+- [Archive stories](https://devshashwat.github.io/nepal-cultural-commons/#stories) contains 63 original introductions with citations, from the measurement of Everest to kinship terms, fieldwork, museum collections and repatriation. Related histories link back to the stories.
+- All 5,491 combined records from the four catalogues have local pages. Search includes accession, medium, credit and provenance fields where recorded for 2,121 museum objects.
+- The search also indexes 20,999 headings within 1,462 journal, magazine and newspaper issues. Try **Sukra Sagar Shrestha** to find issues by contributor. Each result leads to its issue page with selected titles, contributors and page references where available. Holdings overlap across catalogues. The count describes searchable records and includes separate descriptions of the same subject.
+
+Run `node tools/check-discovery.mjs` to check the search index, permalinks, reading templates, images and references. The release checks include this test.
 
 ## [Linked collections](https://devshashwat.github.io/nepal-cultural-commons/collections/)
 
@@ -69,7 +79,7 @@ To share the collection, choose **Share library** and copy the link or open X or
 
 The collection is selective. Profiles and spellings still need community and specialist review. Entries present examples from particular places and sources. Avoid inferring an individual’s ethnicity from a place, language, instrument or image.
 
-The homepage features Bijay Chaurasia Photography’s 2016 panorama of Boudhanath. See [image credits and licenses](NOTICE.md#homepage-and-previews) for the banner, collection tiles and social previews. No AI-generated imagery is used.
+The homepage features Ralf Kayser’s morning view of Everest and Bijay Chaurasia Photography’s 2016 panorama of Boudhanath. See [image credits and licenses](NOTICE.md#homepage-and-previews) for the live tiles, collection covers and social previews. No AI-generated imagery is used.
 
 ## Security and privacy
 

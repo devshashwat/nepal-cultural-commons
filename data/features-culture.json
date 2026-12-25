@@ -1,0 +1,636 @@
+[
+  {
+    "id": "culture-rana",
+    "title": "Three records under Rana",
+    "ne": "राणा र रानाका तीन अभिलेख",
+    "topic": "Names",
+    "summary": "A single Roman spelling brings up three different catalogue entries and two Devanagari forms.",
+    "text": "Look up Rana in Cast in Nepal and three adjacent records appear. All three print both राणा and राना. In one spelling the middle consonant is ण, in the other it is न. The Roman heading leaves that difference invisible. Because each record gives both spellings, there is no basis here for pairing either one with a particular record. [1]\n\nThe next difference lies in the fields. One entry gives Kashyap, another Tharu Clan / Thar, and a third Magarat Thar. Under Thapa, two entries both read थापा, yet one lists three gotra names and the other uses Magarat Thar. Even an exact match in both scripts leaves alternatives open. Keep the record number with any quotation so a reader can find the same entry. [1][2]",
+    "sources": [
+      {
+        "label": "Cast in Nepal, surnames.json, records 522–524 (8e48be46)",
+        "url": "https://github.com/rishav-dahal/cast-in-Nepal/blob/8e48be46092e693c24cf29508af8d20dfc010c92/data/surnames.json#L10423-L10471"
+      },
+      {
+        "label": "Cast in Nepal, surnames.json, records 654–655 (8e48be46)",
+        "url": "https://github.com/rishav-dahal/cast-in-Nepal/blob/8e48be46092e693c24cf29508af8d20dfc010c92/data/surnames.json#L13063-L13091"
+      }
+    ],
+    "tags": [
+      "Rana",
+      "राणा",
+      "राना",
+      "Thapa",
+      "surname",
+      "thar"
+    ],
+    "related": [
+      "Rana",
+      "Thapa",
+      "Tharu Clan",
+      "Magarat Thar"
+    ]
+  },
+  {
+    "id": "culture-spellings",
+    "title": "Five ways to find Timilsina",
+    "ne": "तिमिल्सिनाका विभिन्न हिज्जे",
+    "topic": "Names",
+    "summary": "Spelling variants can share a record, and one script can distinguish more forms than the other.",
+    "text": "Record 667 puts Timilsina, Timalsina, Timilsena, Timalsena and Timsina under one heading. Try following the vowels across the first four forms, then look at the shorter fifth form, तिम्सिना. The catalogue supplies five spellings in each script. Record 682 takes another approach, pairing both Upreti and Uprety with a single उप्रेती. [1][2]\n\nA slash can also lead into a second record. Roka and Rokaya appear together twice, once with Rokka and once with Rokaha. A search for Rokka alone therefore misses a neighbouring entry that shares two of its terms. For a family document, preserve its spelling in the transcription and use the additional forms as search terms. The list gives no history of which spelling came first. [3]",
+    "sources": [
+      {
+        "label": "Cast in Nepal, surnames.json, record 667 (8e48be46)",
+        "url": "https://github.com/rishav-dahal/cast-in-Nepal/blob/8e48be46092e693c24cf29508af8d20dfc010c92/data/surnames.json#L13323-L13331"
+      },
+      {
+        "label": "Cast in Nepal, surnames.json, record 682 (8e48be46)",
+        "url": "https://github.com/rishav-dahal/cast-in-Nepal/blob/8e48be46092e693c24cf29508af8d20dfc010c92/data/surnames.json#L13623-L13631"
+      },
+      {
+        "label": "Cast in Nepal, surnames.json, records 544–545 (8e48be46)",
+        "url": "https://github.com/rishav-dahal/cast-in-Nepal/blob/8e48be46092e693c24cf29508af8d20dfc010c92/data/surnames.json#L10863-L10891"
+      }
+    ],
+    "tags": [
+      "Timilsina",
+      "Timalsena",
+      "Timsina",
+      "Rokka",
+      "Uprety",
+      "Devanagari",
+      "transliteration"
+    ],
+    "related": [
+      "Timilsina / Timalsina / Timilsena / Timalsena / Timsina",
+      "Upreti/Uprety",
+      "Roka/Rokaya/Rokka",
+      "Rokaha/Roka/Rokaya"
+    ]
+  },
+  {
+    "id": "culture-gotra-pravara",
+    "title": "Reading gotra and pravara side by side",
+    "ne": "गोत्र र प्रवर",
+    "topic": "Names",
+    "summary": "Three catalogue entries show how a heading, a list of names and an alternative reading can coexist.",
+    "text": "Cast in Nepal places two fields next to one another. In record 1 the gotra is Kaudinya. The pravara field is headed Tryarshi and names Maitravaruna, Kaudinya and Vasishtha. Kaudinya appears in both places. Record 128 gives Vatsa as the gotra, then lists five names under Pancharshi, beginning with Bhargava and ending with Jamadagnya. Vatsa itself is absent from that list. [1][2]\n\nRecord 64 complicates the pattern. Its gotra is printed as Bashista and its pravara gives two alternatives, “Ekarshi or Tryarshi”, followed by Vasishtha and Mitravaruna. The entry leaves the relationship between the alternatives and the two names unexplained. A faithful note keeps the word “or” and both spellings. Choosing a single alternative would add a judgment the catalogue never makes. [3]",
+    "sources": [
+      {
+        "label": "Cast in Nepal, surnames.json, record 1 (8e48be46)",
+        "url": "https://github.com/rishav-dahal/cast-in-Nepal/blob/8e48be46092e693c24cf29508af8d20dfc010c92/data/surnames.json#L3-L11"
+      },
+      {
+        "label": "Cast in Nepal, surnames.json, record 128 (8e48be46)",
+        "url": "https://github.com/rishav-dahal/cast-in-Nepal/blob/8e48be46092e693c24cf29508af8d20dfc010c92/data/surnames.json#L2543-L2551"
+      },
+      {
+        "label": "Cast in Nepal, surnames.json, record 64 (8e48be46)",
+        "url": "https://github.com/rishav-dahal/cast-in-Nepal/blob/8e48be46092e693c24cf29508af8d20dfc010c92/data/surnames.json#L1263-L1271"
+      }
+    ],
+    "tags": [
+      "gotra",
+      "pravara",
+      "गोत्र",
+      "प्रवर",
+      "Acharya",
+      "Dahal",
+      "Bhattarai"
+    ],
+    "related": [
+      "Kaudinya",
+      "Vatsa",
+      "Bashista",
+      "Tryarshi",
+      "Ekarshi",
+      "Pancharshi"
+    ]
+  },
+  {
+    "id": "culture-guthi",
+    "title": "Who keeps a festival going?",
+    "ne": "गुठी र जात्रा",
+    "topic": "Institutions",
+    "summary": "A guthi can organise people, obligations and resources for the recurring work of a festival.",
+    "text": "Who takes responsibility for bringing a festival chariot back into the streets each year? In a study of Newar organisations in the Kathmandu Valley, Jyoti Tandukar distinguishes Dewali Guthi, Si Guthi and other community associations. Each has its own procedures. The thakali leads the association, and members take on duties according to their positions. [1]\n\nSalik Ram Subedi describes another part of the arrangement. Land grants could support the upkeep of temples and the conduct of ceremonies. The work of a guthi could extend from caring for buildings to organising worship and processions. A festival has a material history as well as a ritual calendar. [2]\n\nCast in Nepal puts “Guthi / Clan Lineage” in a single field. In the studies above, the word opens a much wider question about who holds responsibility, how it is shared and what resources make it possible. [1][2][3]",
+    "sources": [
+      {
+        "label": "Jyoti Tandukar, “Guthi Tradition in the Newar Society: A Functional Approach,” Voice of Culture (2022), pp. 78–89",
+        "url": "https://www.nepjol.info/index.php/voc/article/view/49881"
+      },
+      {
+        "label": "Salik Ram Subedi, “Contributions of Guthi System for the Protection of Heritage,” Journal of Advanced College of Engineering and Management (2022), pp. 133–145",
+        "url": "https://www.nepjol.info/index.php/JACEM/article/view/47771"
+      },
+      {
+        "label": "Cast in Nepal, surnames.json, Guthi example (8e48be46)",
+        "url": "https://github.com/rishav-dahal/cast-in-Nepal/blob/8e48be46092e693c24cf29508af8d20dfc010c92/data/surnames.json#L127-L132"
+      }
+    ],
+    "tags": [
+      "guthi",
+      "Dewali",
+      "Si Guthi",
+      "jatra",
+      "Kathmandu Valley",
+      "endowments"
+    ],
+    "groups": [
+      "newar"
+    ],
+    "related": [
+      "Guthi",
+      "Digu Dya"
+    ]
+  },
+  {
+    "id": "culture-tamba",
+    "title": "A genealogy sung with a damphu",
+    "ne": "ताम्बा र डम्फु",
+    "topic": "Oral history",
+    "summary": "Anju Tamang reads a collection of songs for the roles of the singer, the document and the instrument.",
+    "text": "In Santabir Lama’s Tamba Kaiten, genealogy is something a person can sing. Anju Tamang describes the tamba as a historian and poet whose repertoire includes accounts of human origins, rituals and everyday activities. Her study focuses on material from central Nepal. The songs appear as whai, also transcribed hvai. Kaiten refers to the document that preserves them. [1]\n\nTamang asks what happens if the damphu is treated as part of the telling. A written collection preserves words, but the beat of the damphu helps the singer turn those words into a performance for others. A reader following a genealogy through the book encounters one part of that event. [1]\n\nCast in Nepal uses Tamba in a field about ancestral spirits. That short phrase alone gives little indication of the human role described in the study. A search for the same word leads to two distinct uses worth keeping separate. [2][1]",
+    "sources": [
+      {
+        "label": "Anju Tamang, “Tamba and Damphu in Tambakaiten as the Network of Tamang and Songs,” Journal of Tikapur Multiple Campus (2023), pp. 37–47",
+        "url": "https://www.nepjol.info/index.php/JoTMC/article/view/56302"
+      },
+      {
+        "label": "Cast in Nepal, surnames.json, Tamba example (8e48be46)",
+        "url": "https://github.com/rishav-dahal/cast-in-Nepal/blob/8e48be46092e693c24cf29508af8d20dfc010c92/data/surnames.json#L192"
+      }
+    ],
+    "tags": [
+      "Tamba Kaiten",
+      "whai",
+      "hvai",
+      "Tamang",
+      "damphu",
+      "Santabir Lama",
+      "genealogy"
+    ],
+    "groups": [
+      "tamang"
+    ],
+    "related": [
+      "Tamba"
+    ]
+  },
+  {
+    "id": "culture-yongya",
+    "title": "Three accounts of the name Yongya",
+    "ne": "योङ्या नामका कथा",
+    "topic": "Oral history",
+    "summary": "Yakthung oral traditions connect the same name to a remembered ancestor, a valley and a stream.",
+    "text": "Where does the name Yongya come from? Birman Yongya records several answers. One account links the name to descendants of Tellara Lahadanghan. Another points to the Yangma Valley in Taplejung. A third associates it with the Yungwa Khola in Onyem, a place central to the clan’s history in Panchthar. The study draws on interviews with elders, ritual practitioners and clan members. [1]\n\nPlace names have stories of their own. In one account of Onyem, a guard and a princess flee from Sikkim. The place where they tether their horse acquires a name explained through Yakthung words for a horse and the act of fastening it. [1]\n\nThese stories help explain why a listener might hear a family history in the name of a stream. The accounts preserve different connections to the landscape. They leave the historical derivation of Yongya open. [1]",
+    "sources": [
+      {
+        "label": "Birman Yongya, “Yongya Manggena Mundhum: Orality, Lineage, and Yakthung Identity,” Voice of History (2025), pp. 11–27",
+        "url": "https://www.nepjol.info/index.php/VOH/article/view/87278"
+      }
+    ],
+    "tags": [
+      "Yongya",
+      "Yakthung",
+      "Limbu",
+      "Manggena Mundhum",
+      "Panchthar",
+      "Onyem",
+      "Yangma"
+    ],
+    "groups": [
+      "limbu"
+    ],
+    "related": [
+      "Kirat Mundhum"
+    ]
+  },
+  {
+    "id": "culture-mundhum-speech",
+    "title": "Why a ritual phrase can take longer to say",
+    "ne": "मुन्धुमको भाषा",
+    "topic": "Language",
+    "summary": "Paired words, repetition and gestures of respect shape the language of Yakthung Mundhum recitation.",
+    "text": "A speaker familiar with everyday Limbu can still find a Mundhum recitation difficult to follow. Mohan Kumar Tumbahang points to older vocabulary as one reason. His study of written sources also finds differences in the sounds, sentence patterns and style of this ritual poetry. Knowing the meaning of each familiar word takes the listener only part of the way. [1]\n\nRamesh Kumar Limbu draws attention to how pairs of words and parallel phrases can convey respect. In one of his examples, a request is expanded to evoke a person folding their hands. The expression gives the listener a gesture to imagine along with the action of asking. [2]\n\nLimbu treats the interpretation of particular expressions as work to check with knowledgeable speakers and practitioners. For an archive, that makes the speaker’s explanation of a phrase valuable alongside its transcription and translation. [2]",
+    "sources": [
+      {
+        "label": "Mohan Kumar Tumbahang, “Linguistic Features of Limbu Mundhum,” JODEM: Journal of Language and Literature (2020), pp. 110–124",
+        "url": "https://www.nepjol.info/index.php/jodem/article/view/34812"
+      },
+      {
+        "label": "Ramesh Kumar Limbu, “Honorifics, Identity and Preservation in the Yakthung/Limbu Mundhum,” Nepalese Linguistics (2026), pp. 80–91",
+        "url": "https://www.nepjol.info/index.php/lsnj/article/view/101963"
+      }
+    ],
+    "tags": [
+      "Mundhum",
+      "Yakthung Paan",
+      "honorifics",
+      "oral poetry",
+      "Limbu"
+    ],
+    "groups": [
+      "limbu"
+    ],
+    "related": [
+      "Kirat Mundhum"
+    ]
+  },
+  {
+    "id": "culture-hearth",
+    "title": "Where ancestors sit in a three-stone hearth",
+    "ne": "तीन चुला र पितृ",
+    "topic": "Kinship",
+    "summary": "Two studies describe how three household stones bring different generations into the same space.",
+    "text": "Shanti Devi Rai describes a household shrine where family members remember the dead and speak words of thanks. Three stones form the Suptulung. In Rai’s account, the people around the hearth learn about their responsibilities to each other through oral rites that take place there throughout a lifetime. [1]\n\nIn an ethnography of Bantawa Rai households, Bishnu Magar records the name Shamkhalung for the hearth. Magar gives the names Papalung and Mamalung for stones associated with paternal and maternal ancestors. The third, Ramilung, represents wider social and spiritual ties. The account draws on narrative interviews and observation. [2]\n\nCast in Nepal calls Suptulung a set of three sacred hearth stones. That short description leaves out the voices at the hearth and the particular names of the stones in the Bantawa account. [3][1][2]",
+    "sources": [
+      {
+        "label": "Shanti Devi Rai, “Suptulung as indigenous knowledge of Kirat Rai people,” Siddhajyoti Interdisciplinary Journal (2020), pp. 139–147",
+        "url": "https://www.nepjol.info/index.php/sij/article/view/34928"
+      },
+      {
+        "label": "Bishnu Magar, “Ethnography of Tin Chula (three stoned hearth) System: An Indigenous Cultural Heritage of Bantawa Rai Clan,” New Journey (2026), pp. 1–28",
+        "url": "https://www.nepjol.info/index.php/njumc/article/view/99933"
+      },
+      {
+        "label": "Cast in Nepal, surnames.json, Suptulung example (8e48be46)",
+        "url": "https://github.com/rishav-dahal/cast-in-Nepal/blob/8e48be46092e693c24cf29508af8d20dfc010c92/data/surnames.json#L307-L312"
+      }
+    ],
+    "tags": [
+      "Suptulung",
+      "Bantawa",
+      "Tin Chula",
+      "Shamkhalung",
+      "Mundum",
+      "ancestral hearth"
+    ],
+    "groups": [
+      "bantawa",
+      "rai"
+    ],
+    "related": [
+      "Suptulung",
+      "Sumnima-Paruhang"
+    ]
+  },
+  {
+    "id": "culture-aayabya-kyap",
+    "title": "Two copper pots in a wedding procession",
+    "ne": "खालिङ विवाहका तामाका भाँडा",
+    "topic": "Kinship",
+    "summary": "A Khaling wedding account follows two copper vessels from a carrying basket to their formal acceptance.",
+    "text": "In a wedding procession documented by Bina Khaling Rai, two younger brothers of the groom carried different responsibilities. One carried the couple’s child. Another carried two copper pots called Aayabya Kyap, packed in a doko. Musicians led the procession with drums and the sound of the sanai. [1]\n\nAt the other end of the journey, the groom’s party presented the vessels and other offerings to the purkha on the bride’s side. Their acceptance marked the start of the final rites. The author reads the handover as a public acknowledgement of ties between the families. Who carried the pots and who received them mattered as much as their material. [1]\n\nRai observed ceremonies and spoke with ritual specialists in ward 3 of Mapyadudhakoshi in Solukhumbu. The sequence comes from that fieldwork and gives a local example of how people make a new relationship visible. [1]",
+    "sources": [
+      {
+        "label": "Bina Khaling Rai, “Aayabya Kyap: The Symbolic Heart of Khaling Rai Marriage and Kinship,” Journal of Nepalese Studies (2025), pp. 154–163",
+        "url": "https://www.nepjol.info/index.php/jofns/article/view/88192"
+      }
+    ],
+    "tags": [
+      "Khaling Rai",
+      "Aayabya Kyap",
+      "doko",
+      "copper",
+      "Solukhumbu",
+      "kinship"
+    ],
+    "groups": [
+      "khaling",
+      "rai"
+    ]
+  },
+  {
+    "id": "culture-nachhung",
+    "title": "Choosing a place for Sakela",
+    "ne": "साकेला थान र नाछुङ",
+    "topic": "Ritual",
+    "summary": "One Chamling account distinguishes a ritual specialist’s dream from a community’s confirmation of a sacred site.",
+    "text": "How does a particular place become a Sakela Than? In an account recorded in Khotang by Puspa Raj Rai, a Chamling ritual specialist known as a Nachhung sees the location in a dream. One participant describes a bird’s feather, called Washep, travelling to the spot through the power of the Mundhum. Members of the community then confirm the site together. [1]\n\nThe story distributes authority across several steps. The dream points to a place, the feather figures in the telling of its selection, and other people recognise the site together. Rai also describes the Nachhung’s participation in feasts and household rites. A title translated simply as “priest” gives little sense of how much the role depends on the response of others. [1]",
+    "sources": [
+      {
+        "label": "Puspa Raj Rai, “Functions of Nachhung (Shaman) in the Chamling Rai in Eastern Nepal,” Patan Pragya (2020), pp. 230–242",
+        "url": "https://www.nepjol.info/index.php/pragya/article/view/35247"
+      }
+    ],
+    "tags": [
+      "Chamling",
+      "Nachhung",
+      "Sakela Than",
+      "Sakawa",
+      "Washep",
+      "oral tradition"
+    ],
+    "groups": [
+      "chamling",
+      "rai"
+    ]
+  },
+  {
+    "id": "culture-maghi",
+    "title": "Rice cakes, visiting and a new year in Patalganga",
+    "ne": "पातलगङ्गामा माघी",
+    "topic": "Festivals",
+    "summary": "A village study in Surkhet follows the preparation of dhikri and visits between relatives during Maghi.",
+    "text": "The work of Maghi begins before the new year arrives. In Patalganga, in ward 9 of Birendranagar, Jagat Raj Pathak describes households soaking and pounding rice for dhikri, a cake steamed for the festival. Sticky Anadi rice also goes into a special preparation of jad during Poush, the preceding month. [1]\n\nFood moves between households. Pathak describes an offering called Nisrau for married sisters and daughters. In another part of the celebration, dancers visit houses and householders lay money on a mat. The sequence brings together several kinds of exchange, from a gift with a particular relative in mind to hospitality for a group of performers. [1]\n\nPathak spoke with elders, ritual performers and other Tharu residents. His account gives the preparations a particular home in Surkhet. Other places can have their own schedules and names for the festivities. [1]",
+    "sources": [
+      {
+        "label": "Jagat Raj Pathak, “The Sociological Perspective on Maghi Festival as the New Year of the Tharu Community,” NPRC Journal of Multidisciplinary Research (2024), pp. 92–104",
+        "url": "https://nepjol.info/index.php/nprcjmr/article/view/70087"
+      }
+    ],
+    "tags": [
+      "Maghi",
+      "Tharu",
+      "Dhikri",
+      "Nisrau",
+      "Patalganga",
+      "Birendranagar",
+      "Surkhet"
+    ],
+    "groups": [
+      "tharu"
+    ],
+    "related": [
+      "Tharu Clan"
+    ]
+  },
+  {
+    "id": "culture-pung",
+    "title": "The wooden cup that travelled",
+    "ne": "पुङ र काठको ठेकी",
+    "topic": "Kinship",
+    "summary": "A study of Gurung families records what people carried from home when celebrating Pung abroad.",
+    "text": "Shanti Gurung describes Pung as a way for two families to acknowledge a wedding agreement. Her participants recall millet wine served in a wooden vessel called a theki. Other objects also travel between households. A small bamboo basket called a Perungo or Perakhu carries selroti and fish to the bride’s home. [1]\n\nWhat happens when millet wine is hard to find? One account in the study describes families abroad substituting another drink for millet wine while bringing the wooden cup from their hometown. The container proved more difficult to replace than its contents. [1]\n\nGurung interviewed and observed people from Gorkha and Lamjung living in Kathmandu. The account of travel shows one way a ritual could change as families moved, without assuming that every household made the same choice. [1]",
+    "sources": [
+      {
+        "label": "Shanti Gurung, “Pung Practices among the Gurung – An Anthropological Perspective,” Shahid Kirti Multidisciplinary Journal (2023), pp. 44–56",
+        "url": "https://nepjol.info/index.php/skmj/article/view/60501"
+      }
+    ],
+    "tags": [
+      "Gurung",
+      "Pung",
+      "theki",
+      "Gorkha",
+      "Lamjung",
+      "migration",
+      "Kathmandu"
+    ],
+    "groups": [
+      "gurung"
+    ],
+    "related": [
+      "Tamu Clan"
+    ]
+  },
+  {
+    "id": "culture-sikles",
+    "title": "A first haircut and a new set of clothes",
+    "ne": "सिक्लेसमा कपाल काट्ने र पोसाक दिने संस्कार",
+    "topic": "Kinship",
+    "summary": "In Sikles, two childhood ceremonies change how relatives speak to and treat a young person.",
+    "text": "A first haircut for a boy and a first set of women’s clothing for a girl mark a change in social standing in Pol Bahadur Gurung’s study of Sikles. He calls the ceremonies Khyaper Lapa and Nkyuee Chol Peepa. Among the garments he describes are a cholo and a long skirt called Nkyui. A specialist, the Pae’ndi, chooses the day for the new clothes. [1]\n\nGurung observed the ceremonies and interviewed participants. He writes from experience in his own family as well. His account follows gifts of clothing and money from the people gathered around a child. In his interpretation each gift carries a relationship with its giver, and the people present begin to recognise new responsibilities for the young person in household and agricultural work. [1]",
+    "sources": [
+      {
+        "label": "Pol Bahadur Gurung, “Haircut and Dress Giving Rituals of the Gurungs of Sikles Village,” Research Nepal Journal of Development Studies (2022), pp. 36–46",
+        "url": "https://www.nepjol.info/index.php/rnjds/article/view/45951"
+      }
+    ],
+    "tags": [
+      "Sikles",
+      "Gurung",
+      "Khyaper Lapa",
+      "Nkyuee Chol Peepa",
+      "dress",
+      "haircut"
+    ],
+    "groups": [
+      "gurung"
+    ],
+    "related": [
+      "Tamu Clan"
+    ]
+  },
+  {
+    "id": "culture-syarga",
+    "title": "Learning a dance in memory of the dead",
+    "ne": "दिवङ्गतको सम्झनामा स्यर्गा नाच",
+    "topic": "Performance",
+    "summary": "In Gorkha, younger performers learn Syarga by watching and listening at successive funeral rites.",
+    "text": "At a rite in Gorkha, Shanti Gurung watched a large circle of dancers move to drums, cymbals and singing. With breaks for food, the dancing lasted from sunrise until after sunset. In her account Syarga and Klepri dances form part of a longer sequence of rites, known as Pae or Arghum, for someone who has died. Participants describe helping the departed reach an ancestral home. [1]\n\nHow do people learn a performance that lasts much of a day? Gurung describes younger musicians watching and listening to elders at successive ceremonies. She also records a local change in who danced. A form remembered as performed by men came to include women as well. Her study draws on seven funeral observances and interviews with dancers and ritual specialists in Gorkha. [1]",
+    "sources": [
+      {
+        "label": "Shanti Gurung, “Dances in the Name of the Dead: Syarga and Ghyapri/Klepri Rituals Among Gurungs,” Social Inquiry: Journal of Social Science Research (2022), pp. 8–23",
+        "url": "https://www.nepjol.info/index.php/sijssr/article/view/64804"
+      }
+    ],
+    "tags": [
+      "Syarga",
+      "Klepri",
+      "Ghyapri",
+      "Pae",
+      "Arghum",
+      "Gorkha",
+      "Gurung"
+    ],
+    "groups": [
+      "gurung"
+    ],
+    "related": [
+      "Tamu Clan"
+    ]
+  },
+  {
+    "id": "culture-jhakro",
+    "title": "A ladder made from jhakro",
+    "ne": "झाक्रोको भर्‍याङ",
+    "topic": "Ritual",
+    "summary": "A shrub used in two Magar rituals in Baglung connects places for offerings with ideas about ancestors.",
+    "text": "Prakash Prasad Sapkota describes jhakro as a shrub with a distinctive smell. In one funeral account from Baglung, small branches support offerings of rice and ghee beside a ladder made from the same plant. Participants describe the ladder as a way for the soul of the deceased to join the ancestors. [1]\n\nA ladder appears again in the author’s account of kulpuja, worship of a family’s ancestral deity in Langaun. Here it joins the two levels of a small ritual hut. Leaves form part of the structure, and a place for the deity is prepared near the ladder. [2]\n\nFollowing the shrub across the two accounts reveals something a list of ritual plants would miss. Its branches can hold an offering, join two levels of a structure and give physical form to a journey described by participants. [1][2]",
+    "sources": [
+      {
+        "label": "Prakash Prasad Sapkota, “The Ritual Use of Jhakro in Magar Community,” Dhaulagiri Journal of Sociology and Anthropology (2010), pp. 223–234",
+        "url": "https://www.nepjol.info/index.php/DSAJ/article/view/4522"
+      },
+      {
+        "label": "Prakash Prasad Sapkota, “Kulpuja: A Ritual and Behavior of Magar,” Dhaulagiri Journal of Sociology and Anthropology (2011), pp. 235–246",
+        "url": "https://www.nepjol.info/index.php/DSAJ/article/view/6366"
+      }
+    ],
+    "tags": [
+      "jhakro",
+      "kulpuja",
+      "Magar",
+      "ancestors",
+      "Baglung",
+      "Langaun",
+      "plants"
+    ],
+    "groups": [
+      "magar"
+    ],
+    "related": [
+      "Magarat Thar"
+    ]
+  },
+  {
+    "id": "culture-hanuman",
+    "title": "How a dancer becomes Hanuman in Baglung",
+    "ne": "बागलुङको हनुमान नाच",
+    "topic": "Performance",
+    "summary": "Costume makers, musicians and paired dancers bring a procession through the streets of Baglung.",
+    "text": "A stick of simali wood and fibres from maize form the tail. A crown, forehead mark, garlands and bells around the legs complete the figure. Shyam Prasad Sharma’s account of the Hanuman dance in Baglung pays close attention to how Newar performers prepare before moving into the streets. [1]\n\nOnce ready, the dancers assemble in pairs. Sharma singles out the pairs at the front and back of the procession. At the opening step, called Dholhaya, performers bend forward in sequence. The sticks, the sounds of the musicians and the spacing of people in the procession all help a spectator follow the action. [1]\n\nThe dancers strike their wooden sticks against those of their partners. For someone following the procession, the sound makes a pair’s movements audible even when other people in the street block the view. [1]",
+    "sources": [
+      {
+        "label": "Shyam Prasad Sharma, “Hanuman Dance: A cultural identity of Newar in Baglung,” Pragnya Sarathi प्रज्ञा-सारथि (2024), pp. 14–22",
+        "url": "https://www.nepjol.info/index.php/ps/article/view/64834"
+      }
+    ],
+    "tags": [
+      "Baglung",
+      "Hanuman",
+      "Dholhaya",
+      "Newar",
+      "dance",
+      "procession"
+    ],
+    "groups": [
+      "newar"
+    ]
+  },
+  {
+    "id": "culture-masto",
+    "title": "Masto between field and classroom",
+    "ne": "बझाङको मस्टो परम्परा",
+    "topic": "Ritual",
+    "summary": "Rajendra Bahadur Khati asks how younger people in Bajhang learn about Masto as farming and schooling occupy different parts of their lives.",
+    "text": "Cast in Nepal often places Masto alongside several other names in its field for family deities. Rajendra Bahadur Khati’s study in Bajhang follows the name into the farming year. He describes Khas farmers seeking a blessing for their land and guidance before planting crops and bringing in the harvest. Communal ceremonies give neighbours an occasion to take part together. [1][2]\n\nKhati draws on interviews, published work and his own experiences. He reports that younger people encounter little of this tradition at school and argues for a place for it in local education. His proposal raises a question for anyone recording the tradition. Would a lesson name the deity alone, or would it also explain when people gather and what work they are about to begin? [1]",
+    "sources": [
+      {
+        "label": "Rajendra Bahadur Khati, “Masto Knowledge System in Bajhang,” Journal of Jayaprithvi Multiple Campus (2025), pp. 114–120",
+        "url": "https://www.nepjol.info/index.php/jjmc2/article/view/81443"
+      },
+      {
+        "label": "Cast in Nepal, surnames.json, Masto example (8e48be46)",
+        "url": "https://github.com/rishav-dahal/cast-in-Nepal/blob/8e48be46092e693c24cf29508af8d20dfc010c92/data/surnames.json#L32"
+      }
+    ],
+    "tags": [
+      "Masto",
+      "Bajhang",
+      "Khas",
+      "education",
+      "farming",
+      "harvest"
+    ],
+    "groups": [
+      "khas"
+    ],
+    "related": [
+      "Masto"
+    ]
+  },
+  {
+    "id": "culture-ruichen",
+    "title": "Eighteen names in a Tamang song",
+    "ne": "तामाङ गीतमा अठार नाम",
+    "topic": "Names",
+    "summary": "A song in Tamba Kaiten links clan names to places and accounts of migration.",
+    "text": "Anju Tamang identifies a song called Ruichen Chyopge laa whai in Santabir Lama’s Tamba Kaiten. In the explanation she draws from A. W. Macdonald, chen means “name” and cyopge means “eighteen”. Tamang uses rui for a clan and describes accounts of how different groups came to settle in particular places. [1]\n\nThe text also lists places where different rui are said to have established palaces and settled. The song offers a way to remember people and places together. The number eighteen belongs to this account and cannot tell us how many clan names people use today. [1]\n\nA search in Cast in Nepal turns up the related spelling Rhu, paired with Thar. Under Lama alone the catalogue prints three different headings, only one of which gives “Rhu / Thar”. To trace a name further, it helps to bring the wording of the song and the place it recalls into the search. [2][3]",
+    "sources": [
+      {
+        "label": "Anju Tamang, “Tamba and Damphu in Tambakaiten as the Network of Tamang and Songs,” Journal of Tikapur Multiple Campus (2023), pp. 37–47",
+        "url": "https://www.nepjol.info/index.php/JoTMC/article/view/56302"
+      },
+      {
+        "label": "Cast in Nepal, surnames.json, Rhu example (8e48be46)",
+        "url": "https://github.com/rishav-dahal/cast-in-Nepal/blob/8e48be46092e693c24cf29508af8d20dfc010c92/data/surnames.json#L187-L190"
+      },
+      {
+        "label": "Cast in Nepal, surnames.json, records 344–346 (8e48be46)",
+        "url": "https://github.com/rishav-dahal/cast-in-Nepal/blob/8e48be46092e693c24cf29508af8d20dfc010c92/data/surnames.json#L6863-L6911"
+      }
+    ],
+    "tags": [
+      "Rui",
+      "Ruichen Chyopge",
+      "Tamba Kaiten",
+      "Tamang",
+      "thar",
+      "oral genealogy",
+      "Lama"
+    ],
+    "groups": [
+      "tamang"
+    ],
+    "related": [
+      "Rhu",
+      "Thar",
+      "Lama",
+      "Tamba"
+    ]
+  },
+  {
+    "id": "culture-nwaran",
+    "title": "Who gives a name in Khotang?",
+    "ne": "खोटाङमा नामकरण",
+    "topic": "Names",
+    "summary": "Chamling accounts distinguish the changing role of a ritual specialist at a birth from the work of establishing a new household.",
+    "text": "In wards 2 and 3 of Diprung Chuichumma in Khotang, Puspa Raj Rai recorded accounts of nwaran, a naming ceremony held five or six days after a birth. An informant remembered a time when a ritual specialist called a Nachhung helped choose a name and announce the birth. By the time of the study, families could hold the ceremony without that specialist. [1]\n\nA house could also acquire a name. Rai describes relatives and neighbours gathering as a Nachhung consecrates three stones for a new hearth. The author links the installation of Mochhama, a household deity, with the recognition of a house’s cultural name. The specialist still had a central role in this work. [1]\n\nThe contrast matters when tracing a family history. A person remembering a naming ceremony and a neighbour recalling the establishment of a house could describe different roles for the same specialist, even within the same village. [1]",
+    "sources": [
+      {
+        "label": "Puspa Raj Rai, “Functions of Nachhung (Shaman) in the Chamling Rai in Eastern Nepal,” Patan Pragya (2020), pp. 230–242",
+        "url": "https://www.nepjol.info/index.php/pragya/article/view/35247"
+      }
+    ],
+    "tags": [
+      "Nwaran",
+      "Khotang",
+      "Chamling",
+      "naming",
+      "Nachhung",
+      "Mochhama",
+      "Diprung Chuichumma"
+    ],
+    "groups": [
+      "chamling",
+      "rai"
+    ]
+  },
+  {
+    "id": "culture-digu-dya",
+    "title": "A family shrine and a neighbourhood association",
+    "ne": "दिगु द्यः र टोल गुठी",
+    "topic": "Institutions",
+    "summary": "The purpose of a Newar guthi helps explain who gathers for its work.",
+    "text": "In one Cast in Nepal record, Digu Dya appears in a field for a family deity, while Guthi appears in a field for lineage. Salik Ram Subedi’s survey of the Kathmandu Valley connects these terms more precisely. He uses the spelling Digu Dyo Guthi for a group of family members who gather for the worship of a lineage deity. [1][2]\n\nA locality guthi, written Tva or Twa in the study, brings the neighbourhood into view. Subedi also describes associations organised for particular activities. Members of a Nasaguthi worship Nasadyah, associated with music and dance, then gather for a feast, sing, play instruments and dance. [2]\n\nFor someone reading an old reference to a guthi, the most useful clue may be the activity named beside it. A worship gathering, a neighbourhood duty and a musical association can all appear under that same broad word. [2]",
+    "sources": [
+      {
+        "label": "Cast in Nepal, surnames.json, Digu Dya example (8e48be46)",
+        "url": "https://github.com/rishav-dahal/cast-in-Nepal/blob/8e48be46092e693c24cf29508af8d20dfc010c92/data/surnames.json#L127-L132"
+      },
+      {
+        "label": "Salik Ram Subedi, “Contributions of Guthi System for the Protection of Heritage,” Journal of Advanced College of Engineering and Management (2022), pp. 133–145",
+        "url": "https://www.nepjol.info/index.php/JACEM/article/view/47771"
+      }
+    ],
+    "tags": [
+      "Digu Dya",
+      "Digu Dyo",
+      "Tva Guthi",
+      "Twa Guthi",
+      "Nasaguthi",
+      "Nasadyah",
+      "Newar"
+    ],
+    "groups": [
+      "newar"
+    ],
+    "related": [
+      "Digu Dya",
+      "Guthi"
+    ]
+  }
+]

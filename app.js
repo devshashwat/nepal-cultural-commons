@@ -1,3 +1,5 @@
+import { createDashboard } from './dashboard.js?v=1'
+import { archiveStories, discovery, renderReading } from './discovery.js?v=1'
 import { citation, ris } from './citations.js'
 import { openTool, handleToolNavigation } from './dialogs.js?v=notes1'
 import { inspectImage } from './viewer.js?v=resume1'
@@ -11,7 +13,7 @@ import {
   routeURL,
   scanURL,
 } from './library.js?v=collections1'
-import { getArchive, normalize, searchRecords, topics } from './catalog.js?v=search1'
+import { getArchive, normalize, searchRecords, topics } from './catalog.js?v=live1'
 
 const $ = (s) => document.querySelector(s)
 const $$ = (s) => Array.from(document.querySelectorAll(s))
@@ -34,6 +36,7 @@ const minutes = (s) => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).pad
 const waveform = [4, 9, 13, 6, 16, 23, 11, 5, 12, 19, 9, 6, 12, 22, 17, 8, 14, 6, 4]
   .map((h) => `<i class="bar-${h}"></i>`)
   .join('')
+let dashboard
 let archive,
   page,
   atlasCleanup,
@@ -417,6 +420,7 @@ function homepage() {
   main.innerHTML = `<section id="welcome">
  <div class="shelfTitle"><h2>Explore collections</h2><a href="#all">View all entries ${icon('arrow-right', 18)}</a></div>
  <div class="portals">${tiles}</div>
+ <a class="storiesPromo" href="#stories"><span>${icon('book-open-text',26)} Archive stories</span> <span>63 stories about fieldwork, family traditions and museum objects</span> ${icon('arrow-right',20)}</a>
  <a class="peopleFeature" href="#communities">
    <span><small>Community histories</small><strong>Peoples of Nepal</strong>
    <span>Explore 153 illustrated histories, from origin accounts to contemporary anthropology.</span>
@@ -581,22 +585,12 @@ function clearFilters() {
 }
 function homeSearch() {
   if (page !== 'explore' || !$('#welcome')) return
-  const show = !!query.value.trim() || current !== 'all' || !stateIsDefault()
-  if (show && !player.paused) stop()
-  $('#hero').classList.toggle('searching', show)
+  const show = !!query.value.trim()
+  if (!player.paused) stop()
   $('#welcome').hidden = show
   $('#hits').hidden = !show
-  if (!show) {
-    options = defaults()
-    current = 'all'
-    $('#hits').replaceChildren()
-    saveBrowse()
-    return
-  }
-  if (!$('#results')) {
-    window.scrollTo(0, 0)
-    controls()
-  } else resetLimit()
+  dashboard.update(query.value)
+  saveBrowse()
 }
 function timelineEvent(r) {
   return `<article class="moment"><div class="date">${escape(r.date)}</div><a href="#entry/${r.id}" class="open">${r.images.length ? artwork(r) : ''}<div><h3>${escape(r.title)}</h3><p>${escape(r.description)}</p><small>Read story ${icon('arrow-right', 15)}</small></div></a>${bookmark(r)}</article>`
@@ -672,7 +666,7 @@ function showResults() {
   suggestions.pending = update
   if (raw && ['all', 'explore', 'culture'].includes(page) && ['all', 'community'].includes(current)) {
     const term = raw
-    import('./communities.js?v=4').then(async ({ directory, findGroups }) => {
+    import('./communities.js?v=5').then(async ({ directory, findGroups }) => {
       const data = await directory(archive)
       if (!suggestions.isConnected || suggestions.pending !== update) return
       const matches = findGroups(data.groups, term)
@@ -941,6 +935,7 @@ function about() {
  <p>Start with <a href="#books">books</a>, <a href="#artifacts">museum collections</a>, the <a href="#history">timeline</a>, a <a href="#entry/Q1277626">community</a>, listen to the <a href="#sounds">sound library</a> or follow a place on the <a href="#atlas">map</a>. Try a word in English or Nepali, such as <a href="#entry/Q6726202">मादल</a>. Entries link to sources and to related records.</p>
  <p>The <a href="#communities">community directory</a> covers all 142 named census categories and additional histories. The main catalogue includes ${archive.records.filter((r) => r.category === 'community').length} cultural profiles, ${archive.records.filter((r) => r.category === 'language').length} language and script guides, and ${archive.records.filter((r) => r.doi).length} scholarly citations. Many topics and perspectives are still missing. These editorial introductions await community and specialist review. A location refers to the example discussed. It does not define the boundaries of a community or the reach of a language.</p>
  <p>The <a href="#collections">linked collections</a> index brings together records from Cast in Nepal, Nepal Heritage Catalogue, Digital Himalaya and Archive Nepal. Its source credits and reuse terms apply separately. Museum previews on the home page come from the Metropolitan Museum of Art and Rijksmuseum via Nepal Heritage Catalogue.</p>
+ <p>Read our <a href="#stories">archive stories</a>. The mountain photograph is ${link('Mount Everest morning','https://commons.wikimedia.org/wiki/File:Mount_Everest_morning.jpg')} by Ralf Kayser, ${link('CC BY 2.0','https://creativecommons.org/licenses/by/2.0/')}, shown at reduced size. The miniature map uses the same ${link('province boundaries','https://data.humdata.org/dataset/cod-ab-npl')} as the <a href="#atlas">atlas</a>. Population and language figures follow the cited Nepal census reports.</p>
  <h2>Reading privacy</h2>
  <p>This site has no accounts or analytics. Your browser stores saved titles and reading positions on this device. Other people using this browser profile can see them. GitHub Pages serves the site. When you open an externally hosted edition, its host receives your IP address and the request for that edition. Sharing links take you to a separate service.</p>
  <p><button id="forgetReading">Clear saved entries and reading progress</button></p>
@@ -988,7 +983,7 @@ function sources() {
       'Source directory',
       'Collections, publications and research tools for exploring Nepal. Each provider sets its own access and reuse terms.',
     ) +
-    `<a href="#collections" class="readingMore">Search all four linked collections ${icon('arrow-right',16)}</a><div class="directory">${archive.sources.map((s) => `<article><h3>${link(s.name, s.url)}</h3><p>${escape(s.coverage)}</p><small>${escape(s.license)}</small></article>`).join('')}</div>`
+    `<a href="#collections" class="readingMore">Search all four linked collections ${icon('arrow-right',16)}</a><div class="directory">${archive.sources.map((s) => `<article><h3><a href="#record/source-${escape(s.id)}">${escape(s.name)} ${icon('arrow-right',16)}</a></h3><p>${escape(s.coverage)}</p><small>${escape(s.license)}</small><p>${link('Visit source',s.url)}</p></article>`).join('')}</div>`
 }
 
 function saveBrowse() {
@@ -1009,6 +1004,7 @@ function saveBrowse() {
     onsite: !!$('#onsite')?.checked,
     topics: $('#categories')?.scrollLeft || 0,
     shelf: $('.shelf')?.scrollLeft || 0,
+    live: page === 'explore' ? dashboard?.state() : undefined,
     y: window.scrollY,
   }
   try {
@@ -1042,6 +1038,7 @@ function restoreBrowse() {
     onsite: state.onsite === true,
     topics: position(state.topics),
     shelf: position(state.shelf),
+    live: state.live,
     y: position(state.y),
   }
 }
@@ -1078,6 +1075,7 @@ async function route() {
   const entryPath = path === 'entry' || path.startsWith('entry/')
   const item = entryPath ? record(path.slice(6)) : undefined
   const target = entryPath && !item ? 'explore'
+    : /^(stories|record|study)\//.test(path) ? 'stories'
     : path.startsWith('communities/') ? 'communities'
     : path.startsWith('readings/') ? 'readings' : path
   const scanParam = new URLSearchParams(location.search).get('scan')
@@ -1113,7 +1111,7 @@ async function route() {
     entry.close()
     focusFrom?.focus?.({ preventScroll: true })
     document.title = pageTitle()
-    if (page === (target || 'explore') && page !== 'readings' && page !== 'communities') {
+    if (page === (target || 'explore') && page !== 'readings' && page !== 'communities' && page !== 'stories') {
       syncTime()
       return
     }
@@ -1122,7 +1120,7 @@ async function route() {
   atlasCleanup = null
   page = item
     ? basePage(item)
-    : [...Object.keys(libraryNames), 'atlas', 'sounds', 'about', 'sources', 'readings', 'communities', 'collections'].includes(
+    : [...Object.keys(libraryNames), 'atlas', 'sounds', 'about', 'sources', 'readings', 'communities', 'collections', 'stories'].includes(
           target,
         )
       ? target
@@ -1134,8 +1132,10 @@ async function route() {
   limit = back?.limit || 12
   query.value = page === 'explore' ? back?.search || '' : ''
   document.title = pageTitle()
-  $('#hero').classList.remove('searching')
-  $('#hero').hidden = page !== 'explore'
+  if (page !== 'explore') dashboard?.suspend()
+  $('#discovery').hidden = page !== 'explore'
+  $('#cycle').hidden = page !== 'explore'
+  document.body.classList.toggle('onHome',page === 'explore')
   main.className = 'wrap ' + page
   $$('header a,.dock a').forEach((a) => {
     if (a.hash === '#' + page) a.setAttribute('aria-current', 'page')
@@ -1145,13 +1145,26 @@ async function route() {
   window.scrollTo(0, 0)
   if (page === 'explore') {
     homepage()
-    if (!$('#panorama').hasAttribute('src')) $('#panorama').src = 'data/media/stupa.webp'
+    dashboard ||= createDashboard(archive, { icon, escape, link, syncPlayer, minutes, bookmark, syncSaved, saveBrowse })
+    dashboard.attach($('#hits'), query.value, back)
     if (back?.shelf) $('.shelf').scrollLeft = back.shelf
-    if (query.value || current !== 'all' || !stateIsDefault()) homeSearch()
+    $('#welcome').hidden = !!query.value.trim()
+    $('#hits').hidden = !query.value.trim()
+  } else if (page === 'stories') {
+    main.innerHTML = '<p class="loading" role="status">Opening the archive…</p>'
+    try {
+      const data = await discovery(archive)
+      if (currentRoute().slice(1) !== path) return
+      renderReading(main,path,data,{ escape, icon, link, inspectImage })
+      document.title = main.querySelector('h1').textContent + ' · Nepal Archive'
+    } catch (error) {
+      console.error(error)
+      if (page === 'stories') main.innerHTML = '<div class="empty"><h1>Unable to open this record</h1><a href="#explore">Search the archive</a></div>'
+    }
   } else if (page === 'collections') {
     main.innerHTML = '<p class="loading" role="status">Opening linked collections…</p>'
     try {
-      const { getCollections, renderCollections } = await import('./collections.js?v=1')
+      const { getCollections, renderCollections } = await import('./collections.js?v=2')
       const volumes = await getCollections()
       if (page !== 'collections') return
       renderCollections(main, volumes, { escape, icon, link, inspectImage, routeURL })
@@ -1163,10 +1176,19 @@ async function route() {
   } else if (page === 'communities') {
     main.innerHTML = '<p class="loading" role="status">Opening community histories…</p>'
     try {
-      const { renderCommunities, directory } = await import('./communities.js?v=4')
+      const { renderCommunities, directory } = await import('./communities.js?v=5')
       const data = await directory(archive)
       if (currentRoute().slice(1) !== path) return
-      renderCommunities(main, path.split('/')[1], data, { escape, icon, inspectImage, credit, routeURL, toast })
+      const id = path.split('/')[1]
+      renderCommunities(main, id, data, { escape, icon, inspectImage, credit, routeURL, toast })
+      const research = main.querySelector('.profileStudies')
+      if (research) archiveStories().then((all) => {
+        if (!research.isConnected) return
+        const stories = all.filter((s) => s.groups?.includes(id))
+        if (stories.length) research.insertAdjacentHTML('afterend',
+          `<section><h2>Archive stories</h2>${stories.map((s) => `<p><a href="#stories/${escape(s.id)}">${escape(s.title)} ${icon('arrow-right',16)}</a></p>`).join('')}</section>`)
+      }).catch(() => {}) // Profiles are also readable with just the core collection.
+
       document.title = main.querySelector('h1').textContent + ' · Nepal Archive'
     } catch (error) {
       console.error(error)
@@ -1358,7 +1380,7 @@ document.addEventListener('keydown', (e) => {
     e.target.tagName !== 'INPUT'
   ) {
     e.preventDefault()
-    if ($('#peopleQuery')) $('#peopleQuery').focus()
+    if ($('#indexSearch') || $('#studyQuery') || $('#essaySearch') || $('#peopleQuery')) ($('#indexSearch') || $('#studyQuery') || $('#essaySearch') || $('#peopleQuery')).focus()
     else if ($('#local')) $('#local').focus()
     else {
       if (page !== 'explore') {
@@ -1373,24 +1395,34 @@ document.addEventListener('keydown', (e) => {
 $('#search').onsubmit = (e) => {
   e.preventDefault()
   if (!query.value.trim() && current === 'all' && stateIsDefault()) {
-    location.hash = 'all'
+    history.pushState(null,'',routeURL('#all'))
+    route()
     return
   }
-  homeSearch()
   query.blur()
-  window.scrollTo(0, 0)
+  dashboard?.reveal()
 }
 query.oninput = homeSearch
-query.placeholder = 'Search in English or Nepali…'
-$('#search').insertAdjacentHTML('afterend', `
-  <div class="examples" role="group" aria-label="Example searches">
-    Try <button>Newar</button><button lang="ne">मादल</button><button>Woodcarving</button>
-  </div>`)
-$('.examples').onclick = (e) => {
+query.onkeydown = (event) => {
+  if (event.key === 'Escape' && !event.isComposing && query.value) {
+    event.preventDefault()
+    $('#erase').click()
+  }
+}
+$('#erase').onclick = () => {
+  query.value = ''
+  homeSearch()
+  query.focus({preventScroll:true})
+}
+$('#matchCount').onclick = () => {
+  if (dashboard?.hasResults()) dashboard.reveal()
+  else $('#erase').click()
+}
+$('.quick').onclick = (e) => {
   if (!e.target.matches('button')) return
   query.value = e.target.textContent
   homeSearch()
-  $('#resultTitle')?.focus({ preventScroll: true })
+  query.focus({preventScroll:true})
 }
 $$('[data-icon]').forEach(
   (el) => (el.outerHTML = icon(el.dataset.icon, el.dataset.icon === 'search' ? 22 : 20)),

@@ -70,6 +70,7 @@ for (const step of [
   ['tools/check-search.mjs'],
   ['tools/check-communities.mjs'],
   ['tools/check-collections.mjs'],
+  ['tools/check-discovery.mjs'],
   ['tools/share-pages.mjs', '--check'],
   ['tools/pin-scans.mjs', '--check'],
 ]) {

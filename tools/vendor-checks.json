@@ -230,5 +230,13 @@
       "assets/map/MarkerCluster.css": "614dea0a98ff3f4ead74f04918f6b1d1b9ba435c25b5fc23b21a394d1e3e4d87",
       "assets/map/leaflet.markercluster.js": "b1ef34ccee0fb36d856ff4719c759046a0e14293dbbf9d531d969735481168bc"
     }
+  },
+  "three": {
+    "version": "0.180.0",
+    "integrity": "sha512-o+qycAMZrh+TsE01GqWUxUIKR1AL0S8pq7zDkYOQw8GqfX8b8VoCKYUoHbhiX5j+7hr8XsuHDVU6+gkQJQKg9w==",
+    "files": {
+      "assets/three/LICENSE": "bfe119ea4fd413f5f7ca3fcd63adb0c4a073ed39daa2fe7d3e6b769e21272601",
+      "assets/three/three.js": "f66f8c1d4f8f38af9a3ac0145dbd114902c167bcef98be367685f9e61982be6f"
+    }
   }
 }

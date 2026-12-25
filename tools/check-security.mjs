@@ -15,7 +15,7 @@ for (const pkg of Object.values(suppliers)) {
     files.add(path)
   }
 }
-for (const root of ['assets/map', 'assets/pdfjs']) {
+for (const root of ['assets/map', 'assets/pdfjs', 'assets/three']) {
   for (const item of readdirSync(root, { recursive: true })) {
     if (/\.(js|mjs|css|wasm|bcmap)$/.test(item)) assert.ok(files.has(root + '/' + item), item)
   }
@@ -45,7 +45,7 @@ assert.match(read('library.js'), /setAttribute\('sandbox', ''\)/)
 for (const path of ['assets/mark.svg', 'assets/icons.svg']) {
   assert.doesNotMatch(read(path), /<(?:script|foreignObject)\b|\son\w+=|\bhref=["'](?!#)/i, path)
 }
-for (const file of ['index.html', 'app.js', 'library.js']) {
+for (const file of ['index.html', 'app.js', 'library.js', 'journey.js']) {
   for (const tag of read(file).matchAll(/<a\b[^>]*target="_blank"[^>]*>/g))
     assert.match(tag[0], /rel="noopener noreferrer"/)
 }
@@ -68,6 +68,7 @@ console.log(files.size, 'vendor files, document policy, links and reader boundar
 for (const step of [
   ['check.mjs'],
   ['tools/check-search.mjs'],
+  ['tools/check-journey.mjs'],
   ['tools/check-communities.mjs'],
   ['tools/check-collections.mjs'],
   ['tools/check-discovery.mjs'],

@@ -367,3 +367,37 @@
   .hasQuery .tile:is(.peak,.gold) .tileCaption strong { -webkit-line-clamp:2 }
   .hasQuery .tile .tileCaption strong { font-size:clamp(18px,4.85vw,28px) }
 }
+
+/* Stagger the waves without changing the grid. Freeze the target on hover or focus. */
+.hasQuery .tile:not(.asideTile) {
+  --lift:clamp(2px,.26vw,3.8px);
+  animation:tileDrift var(--period,6.4s) ease-in-out var(--phase,0s) infinite;
+}
+.hasQuery .tile:nth-child(even) { animation-direction:reverse; --period:7.2s; --phase:.16s }
+.hasQuery .tile:nth-child(3n) { --period:5.8s; --phase:.38s }
+.hasQuery .tile:nth-child(4n+1) { --period:7.7s; --phase:.24s }
+.hasQuery .tile:nth-child(5n) { --period:6.8s; --phase:.52s }
+@keyframes tileDrift {
+  0% { transform:none; animation-timing-function:cubic-bezier(.33,.52,.64,1) }
+  25% { transform:translate3d(.65px,calc(-1 * var(--lift)),0) }
+  75% { transform:translate3d(-.65px,var(--lift),0); animation-timing-function:cubic-bezier(.36,0,.67,.48) }
+  100% { transform:none }
+}
+#discovery:not(.motionOn) .tile,
+#discovery:not(.motionOn) .soundWave rect,
+#discovery .tile:focus-within { animation-play-state:paused }
+@media(hover:hover) {
+  #discovery .tile:hover { animation-play-state:paused }
+}
+.tile > [inert] { pointer-events:none }
+.boardPhoto.missingPhoto { background:linear-gradient(120deg,#385b59,#31505d) }
+.tile img.waiting, .liveResults img.waiting { opacity:0 }
+.motionOn .resultLink>img { transition:opacity .28s ease-out }
+@media(prefers-reduced-motion:no-preference) {
+  .motionOn .liveResults .arriving:not(:focus-within) { opacity:.55; transform:translateY(10px) }
+}
+.motionOn .boardPhoto img { transition:opacity .38s ease-out, transform 1s cubic-bezier(.18,.7,.25,1) }
+.motionOn .country img { transition:opacity .38s ease-out, transform .4s }
+@media(prefers-reduced-motion:reduce) {
+  .hasQuery .tile { animation:none }
+}

@@ -12,6 +12,16 @@ Start typing to change the tiles, compare counts by record type and explore rela
 
 Run `node tools/check-discovery.mjs` to check the search index, permalinks, reading templates, images and references. The release checks include this test.
 
+## [Visual history](https://devshashwat.github.io/nepal-cultural-commons/#history)
+
+Follow the chapters by scrolling, using the numbered stops or stepping through with the arrows. Drag a model horizontally or use the turn buttons. Open the photograph for a closer look. The [event index](https://devshashwat.github.io/nepal-cultural-commons/#history/index) and the homepage search include dated notes from the longer accounts. Try **Mukherji** or **mushroom farming**. Use **Live tiles** to pause motion in search. System reduced-motion settings also disable drift and scroll animation.
+
+Run `node tools/check-journey.mjs` to check event coverage, citation numbers, dates, images and models. The local Three.js bundle is loaded only in the visual history. It uses esbuild 0.25.12 with `--bundle --format=esm --minify` on the following entry point, with trailing spaces and tabs stripped from each output line. The package and file checksums are in `tools/vendor-checks.json`.
+
+```js
+export { WebGLRenderer, Scene, OrthographicCamera, BufferGeometry, Float32BufferAttribute, MeshLambertMaterial, Mesh, Color, DirectionalLight, HemisphereLight, DoubleSide, PCFShadowMap, Vector3, IcosahedronGeometry } from 'three'
+```
+
 ## [Linked collections](https://devshashwat.github.io/nepal-cultural-commons/collections/)
 
 The separate index brings together 5,491 entries from four catalogues. Search by title, English or Nepali name, year, accession number or keyword. A link to a filtered page preserves the source, query, type, subcollection, image filter and page number.
@@ -73,7 +83,7 @@ To share the collection, choose **Share library** and copy the link or open X or
 | Collection | What to explore |
 | --- | --- |
 | [Artifacts](https://devshashwat.github.io/nepal-cultural-commons/#artifacts) | 64 museum records from Cleveland and The Met. Inspect 65 photographs at full screen, search materials and accession numbers, and follow links to museum records. |
-| [History](https://devshashwat.github.io/nepal-cultural-commons/#history) | 46 sourced accounts spanning the sixth century BCE to 2018. Select a period or step through events in order. |
+| [History](https://devshashwat.github.io/nepal-cultural-commons/#history) | Seven illustrated chapters with 20 scenes and five interactive models. The [event index](https://devshashwat.github.io/nepal-cultural-commons/#history/index) covers 46 events from the sixth century BCE to 2018, with 121 dated notes including follow-ups through December 2026. |
 | [Living culture](https://devshashwat.github.io/nepal-cultural-commons/#culture) | 26 community profiles, 25 language and script guides, music and dance, festivals, food, crafts and places. Listen to [five music recordings](https://devshashwat.github.io/nepal-cultural-commons/#sounds) and two spoken place names or browse [the map](https://devshashwat.github.io/nepal-cultural-commons/#atlas). |
 | [Research](https://devshashwat.github.io/nepal-cultural-commons/#research) | 70 scholarly citations with DOI links and a separate guide to 21 volumes of the *Regmi Research Series* from 1969 to 1989. |
 

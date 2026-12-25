@@ -1,4 +1,4 @@
-import { catalogueRows, discovery, labels, searchAll, snippet } from './discovery.js?v=1'
+import { catalogueRows, discovery, labels, searchAll, snippet } from './discovery.js?v=2'
 
 const number = (n) => n.toLocaleString('en-US')
 const symbol = { books:'book-open', heritage:'landmark', places:'map-pin', people:'users',
@@ -38,23 +38,63 @@ export function createDashboard(archive,ui) {
     slots.set(name,tile)
   }
   const corner = icon('arrow-up-right',18)
+  const motion = () => playing && !reduce.matches && !board.hidden
+  const active = new Set()
+  function animate(node, frames, options, done) {
+    const effect = node.animate(frames,options)
+    active.add(effect)
+    effect.onfinish = effect.oncancel = () => {
+      active.delete(effect)
+      done?.()
+    }
+  }
+  function settle() {
+    for (const effect of active) effect.finish()
+  }
   function paint(name,markup) {
     const box = slots.get(name)
     if (box.markup === markup) return
     box.markup = markup
-    const temp = document.createElement('template')
-    temp.innerHTML = markup
-    const el = temp.content.firstElementChild
+    const container = document.createElement('div')
+    container.innerHTML = markup
+    const el = container.firstElementChild
     const last = box.lastElementChild
-    while (box.firstElementChild && box.firstElementChild !== last) box.firstElementChild.remove()
-    box.append(el)
-    if (!reduce.matches && last && !board.hidden) {
+    const focused = box.matches(':focus-within')
+    if (last) {
       last.inert = true
       last.setAttribute('aria-hidden','true')
-      const fading = last.animate([{opacity:1},{opacity:0}],{ duration:260,fill:'forwards' })
-      fading.onfinish = () => last.remove()
-      el.animate([{opacity:0},{opacity:1}],{duration:275,easing:'ease-out'})
-    } else last?.remove()
+    }
+    // Leave the outgoing layer opaque until the new one fully covers it.
+    // Interruptions can fade over a blend without snapping to either endpoint.
+    const show = () => {
+      if (box.pending !== el) return
+      box.pending = null
+      if (!last || !motion() || focused || box.inert) {
+        box.replaceChildren(el)
+      } else {
+        box.append(el)
+        animate(el,[{opacity:0},{opacity:1}],{duration:390,easing:'cubic-bezier(.28,.08,.22,1)'},() => last.remove())
+      }
+      if (focused) el.focus({preventScroll:true})
+    }
+    box.pending = el
+    const img = el.querySelector('img')
+    if (!img) return show()
+    // A slow connection must never leave the new result inaccessible.
+    // After a short grace period show its text, then fade in the photo.
+    img.classList.add('waiting')
+    const wait = last && !focused && !box.inert && !board.hidden
+    const deadline = wait ? setTimeout(show,240) : undefined
+    if (!wait) show()
+    img.decode().then(() => {
+      img.classList.remove('waiting')
+    },() => {
+      img.remove()
+      el.classList.add('missingPhoto')
+    }).then(() => {
+      clearTimeout(deadline)
+      show()
+    })
   }
   const photo = ([,image,name,description,href,i,kind]) => `<a class="boardPhoto" href="${e(href)}">
     <img src="${e(image)}" alt="" decoding="async">
@@ -95,12 +135,19 @@ export function createDashboard(archive,ui) {
   initial.set('audio',track(0))
   function clock() {
     clearInterval(timer)
-    cycle.hidden = board.hidden || !!q
+    cycle.hidden = board.hidden
     if (cycle.hidden) return
-    cycle.setAttribute('aria-label',playing ? 'Pause rotating tiles' : 'Resume rotating tiles')
-    cycle.title = cycle.getAttribute('aria-label')
+    board.classList.toggle('motionOn',motion())
+    host.classList.toggle('motionOn',motion())
+    if (!motion()) settle()
+    cycle.disabled = !!q && reduce.matches
+    const action = playing ? 'Pause' : 'Resume'
+    const label = cycle.disabled ? 'Motion off by device preference'
+      : action + (q ? ' search animations' : ' rotating tiles')
+    cycle.setAttribute('aria-label',label)
+    cycle.title = label
     cycle.innerHTML = '<span></span>Live tiles ' + icon(playing ? 'pause' : 'play',13)
-    cycle.classList.toggle('running',playing)
+    cycle.classList.toggle('running',playing && !cycle.disabled)
     if (playing && !q) timer = setInterval(() => {
       if (board.hidden || document.hidden || $('dialog[open]') || scrollY > 200) return
       const r = alternatives[round % alternatives.length]
@@ -110,7 +157,10 @@ export function createDashboard(archive,ui) {
     },12000)
   }
   cycle.onclick = () => { playing = !playing; clock() }
-  reduce.onchange = () => { if (reduce.matches) {playing=false; clock()} }
+  reduce.onchange = () => {
+    if (reduce.matches) playing = false
+    clock()
+  }
   const countFor = (items) => {
     const counts = new Map()
     for (const x of items) counts.set(x.type,(counts.get(x.type) || 0)+1)
@@ -169,28 +219,67 @@ export function createDashboard(archive,ui) {
     for (const key of cells) {
       if (!next.has(key) && matches.length) next.set(key,resultTile(matches.shift()))
       const node = slots.get(key)
-      node.classList.toggle('asideTile',!next.has(key))
+      if (!next.has(key) && node.matches(':focus-within')) $('#query').focus({preventScroll:true})
+      node.inert = !next.has(key)
+      node.classList.toggle('asideTile',node.inert)
       paint(key,next.get(key) || initial.get(key))
     }
     syncPlayer()
   }
-  function results() {
+  // Stagger only cards reaching the viewport. Infinite motion is reserved for
+  // the mosaic, so a long list remains still and readable while scrolling.
+  const entrances = new IntersectionObserver((entries) => {
+    let stagger = 0
+    for (const {target:card,isIntersecting} of entries) {
+      if (!isIntersecting) continue
+      entrances.unobserve(card)
+      card.classList.remove('arriving')
+      if (!card.isConnected || !motion() || card.matches(':focus-within')) continue
+      animate(card,[
+        { opacity:.55, transform:'translateY(10px)', easing:'cubic-bezier(.2,.62,.32,1)' },
+        { opacity:1, transform:'translateY(-1.6px)', offset:.65, easing:'ease-in-out' },
+        { opacity:1, transform:'none' },
+      ],{duration:540,delay:Math.min(stagger++ * 36,180),fill:'backwards'})
+    }
+  },{rootMargin:'0px 0px 24px'})
+  function results(start = 0) {
     if (!host?.isConnected || !q) return
     const rows = category==='all' ? found : found.filter((x) => x.type===category)
     const facets = [['all',found.length], ...countFor(found)]
-    host.innerHTML = `<div class="resultsTitle"><h2 id="resultTitle" tabindex="-1">${found.length ? 'Search results' : ready ? 'No results found' : 'Searching…'}</h2>
+    if (!start) {
+      entrances.disconnect()
+      host.innerHTML = `<div class="resultsTitle"><h2 id="resultTitle" tabindex="-1">${found.length ? 'Search results' : ready ? 'No results found' : 'Searching…'}</h2>
       <button data-top>${icon('search',16)} Edit search</button></div>
       ${failed ? '<p>Some collections could not load. <button data-retry>Retry search</button></p>' : ''}
       ${found.length ? `<div class="liveFacets">${facets.map(([k,n]) => `<button data-facet="${k}" aria-pressed="${k===category}">${e(labels[k])} <span>${number(n)}</span></button>`).join('')}</div>`
         : ready ? '<p>Try a shorter name or a different spelling. You can also explore the <a href="#stories">archive stories</a> or <a href="#communities">community histories</a>.</p>' : ''}
-      <div class="liveResults">${rows.slice(0,count).map((x) => `<article>
+      <div class="liveResults"></div>
+      ${rows.length>count ? `<button class="moreLive" data-next>Show more ${icon('chevron-down',16)}</button>` : ''}`
+    } else if (rows.length <= count) host.querySelector('[data-next]')?.remove()
+    const list = host.querySelector('.liveResults')
+    const page = rows.slice(start,count)
+    list.insertAdjacentHTML('beforeend',page.map((x) => `<article>
         <a href="${e(x.href)}" class="resultLink">
         ${x.picture ? `<img src="${e(x.picture)}" loading="lazy" alt="">` : `<span class="noPic">${icon(symbol[x.type],26)}</span>`}
         <span><small>${e(x.g ? 'Community history' : x.r?.category==='community' ? 'Community guide' : x.item ? x.label : labels[x.type])}${x.context ? ' · '+e(x.context) : ''}${x.date ? ' · '+e(x.date) : ''}</small>
         <strong>${e(x.title)}</strong>${x.ne ? `<span lang="ne">${e(x.ne)}</span>` : ''}
         <span class="snippet">${e(snippet(x,q).slice(0,235))}</span></span></a>
-        ${x.r ? bookmark(x.r) : ''}</article>`).join('')}</div>
-      ${rows.length>count ? `<button class="moreLive" data-next>Show more ${icon('chevron-down',16)}</button>` : ''}`
+        ${x.r ? bookmark(x.r) : ''}</article>`).join(''))
+    page.forEach((x,i) => {
+      const card = list.children[start+i]
+      const img = card.querySelector('img')
+      if (img) {
+        if (!img.complete) img.classList.add('waiting')
+        img.onload = () => img.classList.remove('waiting')
+        img.onerror = () => {
+          img.outerHTML = `<span class="noPic">${icon(symbol[x.type],26)}</span>`
+        }
+      }
+      if (!reduce.matches) {
+        card.classList.add('arriving')
+        entrances.observe(card)
+      }
+    })
     syncSaved()
   }
   function reveal() {
@@ -214,7 +303,7 @@ export function createDashboard(archive,ui) {
     } else if (b.hasAttribute('data-next')) {
       const old = count
       count+=18
-      results()
+      results(old)
       host.querySelectorAll('.resultLink')[old]?.focus({preventScroll:true})
     } else if (b.hasAttribute('data-retry')) hydrate()
     saveBrowse()
@@ -230,7 +319,11 @@ export function createDashboard(archive,ui) {
     clock()
     found = q ? searchAll(data.rows,q) : []
     if (!q) {
-      for (const box of slots.values()) box.classList.remove('asideTile')
+      for (const box of slots.values()) {
+        box.inert = false
+        box.classList.remove('asideTile')
+      }
+      entrances.disconnect()
       host.replaceChildren()
       $('#announce').textContent = ''
     } else {
@@ -255,7 +348,12 @@ export function createDashboard(archive,ui) {
     })
   }
   hydrate()
-  return {update, reveal, hasResults:() => !ready || found.length > 0, suspend:() => clearInterval(timer), state:() => ({category,count}),attach(el,raw,back) {
+  function suspend() {
+    clearInterval(timer)
+    entrances.disconnect()
+    settle()
+  }
+  return {update, reveal, suspend, hasResults:() => !ready || found.length > 0, state:() => ({category,count}),attach(el,raw,back) {
     host=el
     host.onclick=handle
     update(raw,back?.live)

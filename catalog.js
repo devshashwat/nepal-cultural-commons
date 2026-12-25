@@ -1,4 +1,4 @@
-import { validateCatalogue } from './safety.js'
+import { externalLink, validateCatalogue } from './safety.js'
 
 // Topic order also determines the order of the browse controls.
 export const topics = {
@@ -16,7 +16,7 @@ export const topics = {
 }
 export const load = async (name) => {
   if (!/^(?:text\/)?[a-z0-9-]+$/.test(name)) throw new Error('Invalid collection name')
-  const res = await fetch('data/' + name + '.json' + (name === 'books' ? '?v=secure1' : ''))
+  const res = await fetch('data/' + name + '.json' + (name === 'books' ? '?v=secure1' : name === 'history-images' ? '?v=journey1' : ''))
   if (!res.ok) throw new Error('Failed to load ' + name)
   return res.json()
 }
@@ -135,7 +135,7 @@ export async function getArchive() {
     books,
     artifacts,
     events,
-    historyImages,
+    historyImages, earlyHistory, modernHistory,
     regmi,
     readings,
   ] = await Promise.all(
@@ -154,7 +154,7 @@ export async function getArchive() {
       'books',
       'artifacts',
       'history',
-      'history-images',
+      'history-images', 'history-early', 'history-modern',
       'regmi',
       'readings',
     ].map(load),
@@ -271,14 +271,17 @@ export async function getArchive() {
     })
   }
   for (const a of artifacts) records.push({ ...a, category: 'artifact' })
+  const notes = new Map([...earlyHistory,...modernHistory].map(n=>[n.id,n]))
   for (const e of events) {
+    const historyNote = notes.get(e.id)
+    for (const s of historyNote.sources) externalLink(s.url)
     const image =
       historyImages.find((m) => m.event === e.id) ||
       images.find((m) => m.id && m.id === historyArt[e.id])
     const previous = legacy.find((r) => r.id === e.id)
     records.push({
       ...e,
-      category: 'history',
+      category: 'history', historyNote,
       ne: e.ne || previous?.name_ne,
       images: image ? [image] : [],
     })
@@ -380,6 +383,8 @@ export async function getArchive() {
         r.ne,
         r.description,
         r.descriptionNe,
+        r.historyNote?.text,
+        r.historyNote?.details.map(d=>d.date+' '+d.text).join(' '),
         r.category,
         topics[r.category][0],
         r.region,

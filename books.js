@@ -19,7 +19,7 @@ const selections = [
 ]
 let featured = 0
 const icon = (name, size = 18) =>
-  `<svg aria-hidden="true" class="icon" width="${size}" height="${size}"><use href="assets/icons.svg#${name}"/></svg>`
+  `<svg aria-hidden="true" class="icon" width="${size}" height="${size}"><use href="assets/icons.svg?v=bento3#${name}"/></svg>`
 
 function spotlight(books) {
   const editions = selections
@@ -103,7 +103,7 @@ export function arrangeBooks(shelf, books, positions) {
 // Preferences last for the current visit. Reading positions stay with each
 // edition and use the same local storage keys as before.
 const papers = ['paper', 'sepia', 'night']
-let tone = 0
+let tone = null
 export function readingTools(reader, book) {
   const text = Boolean(book.text)
   const header = reader.querySelector(text ? '.readerhead' : '.volumeTop')
@@ -120,13 +120,16 @@ export function readingTools(reader, book) {
     reader.querySelector('#progress button:last-of-type').title = 'Next section (→)'
     const theme = document.createElement('button')
     theme.className = 'readingTone'
+    const currentTone = () =>
+      tone !== null ? tone : document.documentElement.dataset.resolvedTheme === 'dark' ? 2 : 0
     const setPaper = () => {
-      reader.dataset.tone = papers[tone]
-      theme.title = `Switch to ${papers[(tone + 1) % papers.length]} · current theme: ${papers[tone]}`
+      const idx = currentTone()
+      reader.dataset.tone = papers[idx]
+      theme.title = `Switch to ${papers[(idx + 1) % papers.length]} · current theme: ${papers[idx]}`
       theme.setAttribute('aria-label', theme.title)
     }
     theme.onclick = () => {
-      tone = (tone + 1) % papers.length
+      tone = (currentTone() + 1) % papers.length
       setPaper()
     }
     setPaper()

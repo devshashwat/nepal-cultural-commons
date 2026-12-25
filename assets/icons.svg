@@ -274,4 +274,11 @@
 <symbol id="flower" viewBox="0 0 24 24"><path d="M12 20c-6.5 0-10-4-10-10 6.5 0 10 5 10 10zm0 0c6.5 0 10-4 10-10-6.5 0-10 5-10 10zm-5-9q.5-5 5-9 4.5 4 5 9M4 21h16"/></symbol>
 <symbol id="flags" viewBox="0 0 24 24"><path d="M2 6q10 5 20 0M3 7l1 9 5-7 3 10 3-10 5 7 1-9"/></symbol>
 <symbol id="headphones" viewBox="0 0 24 24"><path d="M3 16v-4a9 9 0 0118 0v4"/><rect x="3" y="13" width="5" height="8" rx="2"/><rect x="16" y="13" width="5" height="8" rx="2"/></symbol>
+<symbol viewBox="0 0 24 24" id="sun">
+  <circle cx="12" cy="12" r="4" />
+  <path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+</symbol>
+<symbol viewBox="0 0 24 24" id="moon">
+  <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+</symbol>
 </svg>

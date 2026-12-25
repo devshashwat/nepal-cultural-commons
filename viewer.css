@@ -1,10 +1,10 @@
 /* Reading and magnification tools stay in reach on phones and landscape screens. */
 #viewer button,
-#reader button {
+:is(#reader, .tileReader) button {
   touch-action: manipulation;
 }
 #viewer,
-#reader {
+:is(#reader, .tileReader) {
   --gutter: clamp(12px, 3vw, 26px);
   padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
   padding-block: env(safe-area-inset-top) env(safe-area-inset-bottom);
@@ -19,8 +19,8 @@
   margin-right: auto;
 }
 #viewer .lightbar button,
-#reader .readerhead button,
-#reader #progress button {
+:is(#reader, .tileReader) .readerhead button,
+:is(#reader, .tileReader) #progress button {
   min-width: 44px;
   min-height: 44px;
   padding: 6px;
@@ -70,22 +70,22 @@
   height: auto;
   -webkit-touch-callout: none;
 }
-#reader .readerhead {
+:is(#reader, .tileReader) .readerhead {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto auto;
   gap: 8px 12px;
   align-items: center;
   padding: 10px var(--gutter) 14px;
 }
-#reader .bookbar,
-#reader #readtools {
+:is(#reader, .tileReader) .bookbar,
+:is(#reader, .tileReader) #readtools {
   display: contents;
 }
-#reader .bookbar strong {
+:is(#reader, .tileReader) .bookbar strong {
   grid-area: 1/1;
   font: 550 21px/1.2 var(--serif);
 }
-#reader .bookbar button {
+:is(#reader, .tileReader) .bookbar button {
   grid-area: 1/3;
   border-radius: 50%;
 }
@@ -93,11 +93,11 @@
   grid-area: 1/2;
   background: #71634412;
 }
-#reader .type-controls button {
+:is(#reader, .tileReader) .type-controls button {
   background: transparent;
   border-radius: 50%;
 }
-#reader .type-controls:before {
+:is(#reader, .tileReader) .type-controls:before {
   content: '';
   order: 1;
   width: 1px;
@@ -107,7 +107,7 @@
 .type-controls button:last-child {
   order: 2;
 }
-#reader .fields {
+:is(#reader, .tileReader) .fields {
   grid-area: 2/1/3/-1;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -126,47 +126,47 @@
   color: var(--muted);
   pointer-events: none;
 }
-#reader #readtools select,
-#reader #readtools input {
+:is(#reader, .tileReader) #readtools select,
+:is(#reader, .tileReader) #readtools input {
   width: 100%;
   height: 44px;
   padding-inline: 10px;
   font-size: 16px;
   text-overflow: ellipsis;
 }
-#reader #readtools input {
+:is(#reader, .tileReader) #readtools input {
   padding-left: 33px;
 }
-#reader #readtools input::placeholder {
+:is(#reader, .tileReader) #readtools input::placeholder {
   color: var(--muted);
   opacity: 1;
 }
-#reader .paper {
+:is(#reader, .tileReader) .paper {
   position: relative;
   min-height: 0;
   overflow-anchor: none;
 }
-#reader .paper:focus-visible {
+:is(#reader, .tileReader) .paper:focus-visible {
   outline-offset: -3px;
 }
-#reader .paper article {
+:is(#reader, .tileReader) .paper article {
   padding-block: 24px 44px;
 }
-#reader .paper h2 {
+:is(#reader, .tileReader) .paper h2 {
   text-wrap: balance;
   line-height: 1.14;
   margin-bottom: 0.7em;
 }
-#reader .paper aside {
+:is(#reader, .tileReader) .paper aside {
   margin-bottom: 20px;
 }
-#reader .plate {
+:is(#reader, .tileReader) .plate {
   max-width: 100%;
   display: block;
   margin: 1em auto 1.4em;
   cursor: zoom-in;
 }
-#reader .plate img {
+:is(#reader, .tileReader) .plate img {
   height: auto;
   margin: 0 auto;
   border: 1px solid var(--line);
@@ -177,19 +177,19 @@
   color: var(--muted);
   margin-top: 8px;
 }
-#reader .passage {
+:is(#reader, .tileReader) .passage {
   width: 100%;
   line-height: 1.5;
 }
-#reader .matched {
+:is(#reader, .tileReader) .matched {
   background: #fff4dd;
   box-shadow: -3px 0 #b46a29;
   padding-inline: 6px;
 }
-#reader .matched mark {
+:is(#reader, .tileReader) .matched mark {
   background: #ffc568;
 }
-#reader #progress {
+:is(#reader, .tileReader) #progress {
   padding: 6px var(--gutter);
   flex: none;
   gap: 4px;
@@ -198,7 +198,7 @@
   text-align: center;
   font-variant-numeric: tabular-nums;
 }
-#reader #progress:not(.search-mode):before {
+:is(#reader, .tileReader) #progress:not(.search-mode):before {
   content: '';
   position: absolute;
   background: var(--red);
@@ -207,7 +207,7 @@
   width: var(--position, 0);
   height: 2px;
 }
-#reader #progress button {
+:is(#reader, .tileReader) #progress button {
   gap: 3px;
   color: var(--red);
   font-weight: 600;
@@ -215,10 +215,10 @@
   background: transparent;
   border-radius: 8px;
 }
-#reader #progress button:hover:enabled {
+:is(#reader, .tileReader) #progress button:hover:enabled {
   background: #71634412;
 }
-#reader #progress.search-mode button:last-child {
+:is(#reader, .tileReader) #progress.search-mode button:last-child {
   display: none;
 }
 @media (max-width: 760px), (max-height: 480px) {
@@ -227,24 +227,24 @@
     height: 100dvh;
     border-radius: 0;
   }
-  #reader .readerhead {
+  :is(#reader, .tileReader) .readerhead {
     padding-block: 6px 10px;
     gap: 6px;
   }
-  #reader .bookbar strong {
+  :is(#reader, .tileReader) .bookbar strong {
     font-size: 17px;
     white-space: normal;
     display: -webkit-box;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
   }
-  #reader .fields {
+  :is(#reader, .tileReader) .fields {
     gap: 8px;
   }
-  #reader .paper article {
+  :is(#reader, .tileReader) .paper article {
     padding-block: 20px 40px;
   }
-  #reader #progress {
+  :is(#reader, .tileReader) #progress {
     padding-block: 4px;
   }
 }
@@ -270,31 +270,31 @@
   }
 }
 @media (max-width: 360px) {
-  #reader .fields svg {
+  :is(#reader, .tileReader) .fields svg {
     display: none;
   }
-  #reader #readtools input {
+  :is(#reader, .tileReader) #readtools input {
     padding-left: 9px;
   }
-  #reader #progress button {
+  :is(#reader, .tileReader) #progress button {
     font-size: 14px;
     padding-inline: 2px;
     gap: 1px;
   }
-  #reader #progress {
+  :is(#reader, .tileReader) #progress {
     font-size: 13px;
   }
 }
 @media (max-height: 480px) and (min-width: 480px) {
-  #reader .bookbar strong {
+  :is(#reader, .tileReader) .bookbar strong {
     display: none;
   }
-  #reader .fields {
+  :is(#reader, .tileReader) .fields {
     grid-area: 1/1;
   }
-  #reader .readerhead,
+  :is(#reader, .tileReader) .readerhead,
   #viewer .lightbar,
-  #reader #progress {
+  :is(#reader, .tileReader) #progress {
     padding-block: 3px;
   }
 }

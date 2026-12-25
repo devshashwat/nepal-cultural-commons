@@ -11,7 +11,7 @@ const create = (tag, text = '') => {
   return el
 }
 const icon = (name) =>
-  `<svg aria-hidden="true" class="icon" width="20" height="20"><use href="assets/icons.svg#${name}"/></svg>`
+  `<svg aria-hidden="true" class="icon" width="20" height="20"><use href="assets/icons.svg?v=bento3#${name}"/></svg>`
 const clamp = (n, min, max) => Math.max(min, Math.min(max, n))
 
 export function inspectImage(m) {
@@ -129,7 +129,7 @@ export async function readBook(r, passage, host = reader) {
   const active = () => (isModal ? reader.open : host.isConnected)
   const key = 'nepal.read.' + r.id
   host.innerHTML = `<div class="readerhead">
-   <div class="bookbar"><strong></strong>${isModal ? '' : `<button type="button" class="popReader" data-fullscreen-reader aria-label="Open reader fullscreen">${icon('focus')} Fullscreen</button>`}<button type="button" class="closeReader" ${isModal ? 'autofocus ' : ''}aria-label="Close reader">${icon('x')}</button></div>
+   <div class="bookbar"><strong></strong><button type="button" class="closeReader" ${isModal ? 'autofocus ' : ''}aria-label="${isModal ? 'Close reader' : 'Back to book details'}">${isModal ? icon('x') : `${icon('arrow-left')}<span>Details</span>`}</button></div>
    <div id="readtools">
     <div class="fields"><select aria-label="Go to section" disabled></select>
      <label>${icon('search')}<input type="search" autocomplete="off" placeholder="Find in book" aria-label="Find in book" enterkeyhint="search" disabled></label>
@@ -143,7 +143,6 @@ export async function readBook(r, passage, host = reader) {
   <div id="progress"><button aria-label="Previous section" disabled>${icon('chevron-left')} Previous</button><span role="status"></span><button aria-label="Next section" disabled>Next ${icon('chevron-right')}</button></div>`
   q('.bookbar strong').textContent = r.title
   q('.bookbar .closeReader').onclick = () => (isModal ? reader.close() : host.onCloseReader?.())
-  if (!isModal) q('.bookbar .popReader').onclick = () => host.onFullscreenReader?.()
   if (isModal) openTool(reader)
   const paper = q('.paper'),
     article = q('article'),

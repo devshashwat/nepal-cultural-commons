@@ -422,7 +422,7 @@
 }
 
 /* A quiet continuous page with fixed controls, plus a separate surface for scans. */
-#reader {
+:is(#reader, .tileReader) {
   --sheet: #fffdf7;
   --bar: #f7f3e9;
   --desk: #e9e4d9;
@@ -435,7 +435,7 @@
 #reader::backdrop {
   background: #1a1813b8;
 }
-#reader[data-tone="sepia"] {
+:is(#reader, .tileReader)[data-tone="sepia"] {
   --sheet: #f4e4c2;
   --bar: #efdbb3;
   --desk: #dfcfac;
@@ -444,7 +444,7 @@
   --ink: #3f2b1d;
   --reader-accent: #823021;
 }
-#reader[data-tone="night"] {
+:is(#reader, .tileReader)[data-tone="night"] {
   --sheet: #222729;
   --bar: #1b1f21;
   --desk: #13191a;
@@ -455,26 +455,26 @@
   --control: #fffbef10;
   color-scheme: dark;
 }
-#reader .readerhead {
+:is(#reader, .tileReader) .readerhead {
   grid-template-columns: minmax(0, 1fr) auto auto auto;
   gap: 8px 10px;
 }
-#reader .bookbar button {
+:is(#reader, .tileReader) .bookbar button {
   grid-area: 1/4;
   background: var(--control);
 }
-#reader .readingTools {
+:is(#reader, .tileReader) .readingTools {
   display: flex;
   align-items: center;
   grid-area: 1/3;
   gap: 3px;
 }
-#reader .readingTools button {
+:is(#reader, .tileReader) .readingTools button {
   padding: 0;
   background: transparent;
   border-radius: 50%;
 }
-#reader .readingTone::before {
+:is(#reader, .tileReader) .readingTone::before {
   content: '';
   width: 17px;
   height: 17px;
@@ -482,30 +482,30 @@
   background: linear-gradient(90deg, var(--ink) 50%, transparent 50%);
   border: 1.5px solid var(--ink);
 }
-#reader .type-controls {
+:is(#reader, .tileReader) .type-controls {
   background: var(--control);
 }
-#reader .type-controls button {
+:is(#reader, .tileReader) .type-controls button {
   color: var(--ink);
   font: 570 19px var(--serif);
 }
-#reader .readingTools button[aria-pressed="true"],
-#reader .scanTools button[aria-pressed="true"],
-#reader button:not(:disabled):hover {
+:is(#reader, .tileReader) .readingTools button[aria-pressed="true"],
+:is(#reader, .tileReader) .scanTools button[aria-pressed="true"],
+:is(#reader, .tileReader) button:not(:disabled):hover {
   color: var(--reader-accent);
   background-color: var(--control);
 }
-#reader #readtools select,
-#reader #readtools input {
+:is(#reader, .tileReader) #readtools select,
+:is(#reader, .tileReader) #readtools input {
   border-radius: 9px;
   background: var(--sheet);
 }
-#reader .paper {
+:is(#reader, .tileReader) .paper {
   background: var(--desk);
   outline-color: var(--reader-accent);
   scrollbar-color: var(--muted) var(--bar);
 }
-#reader .paper article {
+:is(#reader, .tileReader) .paper article {
   --edge: clamp(20px, 6vw, 76px);
   padding: clamp(22px, 3vw, 44px) var(--edge) 64px;
   min-height: 100%;
@@ -514,106 +514,112 @@
   box-shadow: 0 0 35px #2716000c;
   line-height: 1.68;
 }
-#reader .paper aside {
+:is(#reader, .tileReader) .paper aside {
   font-size: 13px;
   text-wrap: pretty;
   line-height: 1.6;
   margin: 0 0 1.8em;
   padding-bottom: 15px;
 }
-#reader .paper h2 {
+:is(#reader, .tileReader) .paper h2 {
   color: var(--ink);
   font-size: 1.86em;
   font-weight: 520;
   letter-spacing: -.028em;
   text-align: center;
 }
-#reader .paper aside + h2::after {
+:is(#reader, .tileReader) .paper aside + h2::after {
   content: '';
   display: block;
   width: 60px;
   border-bottom: 2px solid var(--reader-accent);
   margin: .6em auto 1em;
 }
-#reader .paper h3 {
+:is(#reader, .tileReader) .paper h3 {
   font-size: 1.26em;
   line-height: 1.34;
   margin: 1.4em 0 .6em;
 }
-#reader .paper p {hyphens: auto}
-#reader .paper aside + h2 + p:not(.matched):has(+ p)::first-letter {
+:is(#reader, .tileReader) .paper p {hyphens: auto}
+:is(#reader, .tileReader) .paper aside + h2 + p:not(.matched):has(+ p)::first-letter {
   font-size: 3.1em;
   line-height: .9;
   padding: .12em .09em 0 0;
   float: left;
   color: var(--reader-accent);
 }
-#reader .paper .plate img {
+:is(#reader, .tileReader) .paper .plate img {
   max-height: 63dvh;
   box-shadow: 2px 6px 18px #20150314;
 }
-#reader .paper .plate span {
+:is(#reader, .tileReader) .paper .plate span {
   font: italic 500 .85em/1.4 var(--serif);
   margin: .8em auto 0;
   text-wrap: balance;
 }
-#reader .paper .matched,
-#reader .paper mark {
+:is(#reader, .tileReader) .paper .matched,
+:is(#reader, .tileReader) .paper mark {
   color: #39200e;
 }
-#reader .passage b,
-#reader #progress button { color: var(--reader-accent) }
-#reader #progress:not(.search-mode)::before {
+:is(#reader, .tileReader) .passage b,
+:is(#reader, .tileReader) #progress button { color: var(--reader-accent) }
+:is(#reader, .tileReader) #progress:not(.search-mode)::before {
   height: 3px;
   background: var(--reader-accent);
 }
-#reader #progress, #reader .pager {
+:is(#reader, .tileReader) #progress, :is(#reader, .tileReader) .pager {
   background: var(--bar);
 }
-#reader #progress span {line-height: 1.24}
+:is(#reader, .tileReader) #progress span {line-height: 1.24}
 #reader.readingFocus {
   width: 100%;
   height: 100dvh;
   border-radius: 0;
+}
+.tileReader.readingFocus {
+  min-height: 84svh;
+  max-height: 88svh;
+}
+:is(#reader, .tileReader).readingFocus {
   --bar: var(--sheet);
   --desk: var(--sheet);
 }
-#reader.readingFocus .type-controls, #reader.readingFocus .fields,
-#reader.readingFocus .scanTools, #reader.readingFocus .readingTone {
+:is(#reader, .tileReader).readingFocus .type-controls, :is(#reader, .tileReader).readingFocus .fields,
+:is(#reader, .tileReader).readingFocus .scanTools, :is(#reader, .tileReader).readingFocus .readingTone {
   display: none;
 }
-#reader.readingFocus .paper article {
+:is(#reader, .tileReader).readingFocus .paper article {
   box-shadow: none;
 }
-#reader.readingFocus .readerhead {
+:is(#reader, .tileReader).readingFocus .readerhead {
   padding-block: 2px;
 }
-#reader.readingFocus .bookbar strong {
+:is(#reader, .tileReader).readingFocus .bookbar strong {
   font-size: 16px;
   font-weight: 460;
   color: var(--muted);
 }
-#reader .scanFrame {
+:is(#reader, .tileReader) .scanFrame {
   display: flex;
   flex-direction: column;
   padding-block: 8px;
   background: #dedbd1;
 }
-#reader .scanFrame canvas {
+:is(#reader, .tileReader) .scanFrame canvas {
   flex: none;
   box-shadow: 0 2px 10px #130d0126;
 }
-#reader .scanTools {
+:is(#reader, .tileReader) .scanTools {
   background: var(--sheet);
 }
-#reader .scanTools [data-whole] {
+:is(#reader, .tileReader) .scanTools [data-whole] {
   padding-inline: 10px;
 }
-#reader .pager {
+:is(#reader, .tileReader) .pager {
   position: relative;
   padding-top: 12px;
 }
-#reader .pager .pageSlider {
+:is(#reader, .tileReader) .pager .pageSlider {
   position: absolute;
   inset: -10px 0 auto;
   display: block;
@@ -628,7 +634,7 @@
   border: none;
   accent-color: var(--red);
 }
-#reader .pager .pageSlider::-webkit-slider-thumb {
+:is(#reader, .tileReader) .pager .pageSlider::-webkit-slider-thumb {
   appearance: none;
   height: 15px;
   width: 15px;
@@ -637,11 +643,11 @@
   border: 2px solid white;
   box-shadow: 0 1px 5px #0003;
 }
-#reader .pager .pageSlider::-moz-range-thumb {
+:is(#reader, .tileReader) .pager .pageSlider::-moz-range-thumb {
   background: var(--red);
   border: 2px solid white;
 }
-#reader .pager .pageSlider:disabled {visibility: hidden}
+:is(#reader, .tileReader) .pager .pageSlider:disabled {visibility: hidden}
 @media (min-width: 761px) and (min-height: 501px) {
   #reader:not(.facsimile, .readingFocus) {
     width: min(96%, 1050px);
@@ -649,56 +655,56 @@
   }
 }
 @media (max-width: 760px) {
-  #reader .readerhead {
+  :is(#reader, .tileReader) .readerhead {
     gap: 6px 5px;
     padding-inline: 12px;
   }
-  #reader .bookbar strong {
+  :is(#reader, .tileReader) .bookbar strong {
     font-size: 16px;
   }
-  #reader .readingTools {gap: 0}
-  #reader .volumeTop {gap: 3px}
-  #reader .scanTools [data-whole] {padding-inline: 0}
-  #reader .paper h2 {font-size: 1.55em}
+  :is(#reader, .tileReader) .readingTools {gap: 0}
+  :is(#reader, .tileReader) .volumeTop {gap: 3px}
+  :is(#reader, .tileReader) .scanTools [data-whole] {padding-inline: 0}
+  :is(#reader, .tileReader) .paper h2 {font-size: 1.55em}
 }
 @media (max-width: 540px) {
-  #reader .readerhead {
+  :is(#reader, .tileReader) .readerhead {
     grid-template-columns: minmax(0, 1fr) auto auto;
     gap: 5px;
     padding-block: 3px 9px;
   }
-  #reader .bookbar button {grid-area: 1/3}
-  #reader .readingTools {grid-area: 1/2}
-  #reader .type-controls {grid-area: 2/2/3/4; justify-self: end}
-  #reader .fields {grid-area: 2/1/3/2; display: contents}
-  #reader .fields select {grid-area: 2/1/3/2}
-  #reader .fields label {grid-area: 3/1/4/-1; min-width: 0}
-  #reader .paper aside {font-size: 12px}
-  #reader .scanTools .divider {display: none}
-  #reader .scanTools small {max-width: none; min-width: 0}
-  #reader .scanTools {padding-inline: 3px 10px}
-  #reader .volumeTop strong {font-size: 15px}
+  :is(#reader, .tileReader) .bookbar button {grid-area: 1/3}
+  :is(#reader, .tileReader) .readingTools {grid-area: 1/2}
+  :is(#reader, .tileReader) .type-controls {grid-area: 2/2/3/4; justify-self: end}
+  :is(#reader, .tileReader) .fields {grid-area: 2/1/3/2; display: contents}
+  :is(#reader, .tileReader) .fields select {grid-area: 2/1/3/2}
+  :is(#reader, .tileReader) .fields label {grid-area: 3/1/4/-1; min-width: 0}
+  :is(#reader, .tileReader) .paper aside {font-size: 12px}
+  :is(#reader, .tileReader) .scanTools .divider {display: none}
+  :is(#reader, .tileReader) .scanTools small {max-width: none; min-width: 0}
+  :is(#reader, .tileReader) .scanTools {padding-inline: 3px 10px}
+  :is(#reader, .tileReader) .volumeTop strong {font-size: 15px}
 }
 @media (max-height: 500px) {
-  #reader .scanArea .scanTools {
+  :is(#reader, .tileReader) .scanArea .scanTools {
     right: 179px;
     background: transparent;
   }
-  #reader .volumeTop strong {max-width: calc(100% - 410px)}
-  #reader .scanTools [data-whole] span {display: none}
-  #reader .volumeTop {gap: 6px}
-  #reader .readerhead {gap: 4px}
-  #reader.readingFocus .bookbar strong {display: block}
+  :is(#reader, .tileReader) .volumeTop strong {max-width: calc(100% - 410px)}
+  :is(#reader, .tileReader) .scanTools [data-whole] span {display: none}
+  :is(#reader, .tileReader) .volumeTop {gap: 6px}
+  :is(#reader, .tileReader) .readerhead {gap: 4px}
+  :is(#reader, .tileReader).readingFocus .bookbar strong {display: block}
 }
 @media (max-height: 500px) and (max-width: 540px) {
-  #reader .scanArea .scanTools {position: static; background: var(--sheet)}
-  #reader .volumeTop strong {max-width: none}
+  :is(#reader, .tileReader) .scanArea .scanTools {position: static; background: var(--sheet)}
+  :is(#reader, .tileReader) .volumeTop strong {max-width: none}
 }
 @media (prefers-reduced-motion: no-preference) {
-  #reader .paper aside + h2 {
+  :is(#reader, .tileReader) .paper aside + h2 {
     animation: bookEnter .3s ease-out;
   }
-  #reader .scanFrame:has(canvas) + .scanStatus:not(:has(button)) {
+  :is(#reader, .tileReader) .scanFrame:has(canvas) + .scanStatus:not(:has(button)) {
     animation: scanWait .18s .22s backwards;
   }
   @keyframes scanWait {

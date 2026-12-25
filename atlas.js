@@ -19,7 +19,7 @@ const element = (tag, text, cls) => {
 }
 
 const icon = (name, size = 19) =>
-  `<svg class="icon" width="${size}" height="${size}" aria-hidden="true"><use href="assets/icons.svg#${name}"/></svg>`
+  `<svg class="icon" width="${size}" height="${size}" aria-hidden="true"><use href="assets/icons.svg?v=bento3#${name}"/></svg>`
 
 export function renderAtlas(container, records, opts = {}) {
   const root = element('section', '', 'atlas')

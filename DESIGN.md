@@ -36,7 +36,9 @@ Use DM Sans and Newsreader with the local Noto Devanagari faces. Choose the toke
 
 ## Live search
 
-- The main field and the dock share one query. Let composition finish before searching. Pressing Enter flushes the timer. A late scan-index response can fill the cache, but only the newest query can update the view.
+- Keep one search form and one input. [The dock](dock.js) measures the form before the layout changes and animates its transform into the reserved space. Typing keeps the field in place. Pressing Enter submits immediately. Let composition finish before searching. A late scan-index response can fill the cache, but only the newest query can update the view.
+- Provide Explore, Books, Communities, Browse and Saved on the home screen. When the field takes up the dock, move any shortcuts that no longer fit into Browse. On phones, shrink the dock to the magnifying glass on a downward scroll. Bring it back on an upward scroll or tap. Preserve access through the keyboard.
+- An explicit **Ask next** selection creates a browser history entry. Keep the search text out of shared URLs. Link each reading to its own sources. Display page labels and scan numbers separately.
 - In [response.js](response.js), place the complete answer before fading in short groups of words. This reserves space for the answer and its controls. See [web.dev on layout shifts](https://web.dev/articles/optimize-cls). Keep Devanagari characters together. Announce the result count once it changes through the [status region](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html).
 - Respect the [reduced motion setting](https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html) and the Live toggle. No one has to wait for animation to finish before reading or opening a source.
 - Use the same census year for text and bars. When a record is a search excerpt, label it **Top match**. An unsupported date cannot justify switching to a different census. A chart of matching record types is labelled separately.
@@ -44,4 +46,4 @@ Use DM Sans and Newsreader with the local Noto Devanagari faces. Choose the toke
 
 ## Review a change
 
-Run [the browser checks](tools/check-ui.py) and `node tools/check-security.mjs`. Inspect a narrow phone, a tablet, and a wide screen in both colour schemes. Try **थारूको जनसंख्या कति छ?**, **Gurung vs Magar population 2011**, a long book title and a query without matches. Open a source, follow a citation and return with Back. Check keyboard focus and repeat with reduced motion enabled.
+Run [the browser checks](tools/check-ui.py) and `node tools/check-security.mjs`. Run `python tools/check-ui.py --matrix` for Chromium, WebKit and Firefox at four widths. Inspect a narrow phone, a tablet, and a wide screen in both colour schemes. Try **थारूको जनसंख्या कति छ?**, **Gurung vs Magar population 2011**, a long book title and a query without matches. Open a source, follow a citation and return with Back. Check keyboard focus and repeat with reduced motion enabled.

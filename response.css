@@ -1,0 +1,127 @@
+/* Continuation of the answer, kept separate from the full catalogue grid. */
+#instant {
+  row-gap: var(--pad);
+}
+.answerCopy:not(:has(+ .answerVisual)),
+.answerContext {
+  grid-column: 1 / -1;
+}
+.answerBar {
+  grid-template-columns: min(43%, max(6.75rem, 29%)) minmax(0, 1fr) auto;
+}
+.answerContext {
+  border-top: 1px solid var(--line);
+  padding-top: var(--pad);
+  display: grid;
+  gap: var(--tile-gap);
+}
+.answerFindings {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 3vw, 3rem);
+}
+.answerFindings article {
+  max-width: 70ch;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.answerFindings h4 {
+  margin: 0;
+  font: 560 var(--type-card) / 1.2 var(--serif);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.answerFindings h4 .icon {
+  color: var(--red);
+}
+.answerFindings p {
+  color: var(--ink-soft);
+  line-height: 1.6;
+}
+.answerCitations,
+.answerPrompts {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.25rem var(--tile-gap);
+  font-size: var(--type-meta);
+}
+.answerCitations {
+  margin-top: auto;
+  padding-top: 0.25rem;
+}
+.answerCitations a {
+  display: flex;
+  align-items: center;
+  min-height: var(--control);
+  gap: 0.5rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.answerCitations img {
+  object-fit: contain;
+}
+.answerCitations small {
+  display: block;
+  color: var(--muted);
+  font-weight: 450;
+}
+.answerPrompts {
+  gap: 0 var(--pad);
+  color: var(--muted);
+}
+.answerPrompts button {
+  justify-content: flex-start;
+  text-align: left;
+  min-height: var(--control);
+  font-weight: 600;
+  color: var(--ink);
+}
+.answerPrompts button .icon {
+  color: var(--red);
+}
+.answerContext :is(a, button):hover {
+  color: var(--red);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+#answerPanel {
+  transform-origin: center top;
+}
+#answerPanel[inert] {
+  overflow: hidden;
+}
+.dismissPanel {
+  float: right;
+  height: var(--control);
+  width: var(--control);
+  margin: 0 0 0.5rem 0.5rem;
+  border-radius: 50%;
+  background: var(--surface-2);
+}
+.dismissPanel:hover {
+  color: var(--red);
+}
+.sourcePanel h3 {
+  min-height: var(--control);
+  margin-bottom: var(--tile-gap);
+}
+@media (max-width: 600px) {
+  #answerPanel .scopeHeader {
+    display: block;
+  }
+  #answerPanel .scopeSwitch {
+    clear: both;
+    margin-top: var(--tile-gap);
+  }
+}
+@media (max-width: 860px) {
+  .answerFindings {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .answerPrompts {
+    display: grid;
+    justify-items: start;
+  }
+}

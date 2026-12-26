@@ -38,7 +38,7 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="style.css?v=flow1" />
+    <link rel="stylesheet" href="style.css?v=glide1" />
     <link rel="stylesheet" href="atlas.css?v=flow1" />
     <link rel="stylesheet" href="viewer.css?v=flow1" />
     <link rel="stylesheet" href="library.css?v=flow1" />
@@ -46,74 +46,181 @@
     <link rel="stylesheet" href="communities.css?v=flow1" />
     <link rel="stylesheet" href="community-story.css?v=flow1" />
     <link rel="stylesheet" href="books.css?v=flow1" />
-    <link rel="stylesheet" href="explorer.css?v=flow2" />
-    <link rel="stylesheet" href="onepage.css?v=flow1" />
-    <script type="module" src="app.js?v=flow2"></script>
+    <link rel="stylesheet" href="explorer.css?v=glide1" />
+    <link rel="stylesheet" href="onepage.css?v=glide1" />
+    <link rel="stylesheet" href="response.css?v=glide1" />
+    <script type="module" src="app.js?v=glide1"></script>
   </head>
   <body>
     <script src="start.js?v=flow1"></script>
     <a class="skip" href="#main">Skip to content</a>
-    <div id="glassDock" class="glassDock" role="navigation" aria-label="Archive navigation and search">
-      <div id="glassTray" class="glassTray" hidden>
-        <div class="glassTrayHead">
-          <span class="glassTrayBrand"><img src="assets/mark.svg" alt="" width="24" height="24" />Nepal Archive</span>
-          <a class="glassTrayGit" href="https://github.com/devshashwat/nepal-cultural-commons/tree/gh-pages" target="_blank" rel="noopener noreferrer">GitHub</a>
-        </div>
-        <div class="glassTrayGrid">
-          <a href="#explore"><span data-icon="tiles"></span>Explore</a>
-          <a href="#books"><span data-icon="book-open"></span>Books</a>
-          <a href="#artifacts"><span data-icon="landmark"></span>Artifacts</a>
-          <a href="#history"><span data-icon="history"></span>History</a>
-          <a href="#communities"><span data-icon="users"></span>Communities</a>
-          <a href="#atlas"><span data-icon="map"></span>Map</a>
-          <a href="#stories"><span data-icon="book-open-text"></span>Stories</a>
-          <a href="#readings"><span data-icon="scroll-text"></span>Readings</a>
-          <a href="#sounds"><span data-icon="headphones"></span>Sounds</a>
-          <a href="#research"><span data-icon="library"></span>Research</a>
-          <a href="#collections"><span data-icon="layers"></span>Collections</a>
-          <a href="#culture"><span data-icon="flower"></span>Culture</a>
-          <a href="#all"><span data-icon="list"></span>All entries</a>
-          <a href="#saved"><span data-icon="bookmark"></span>Saved<b class="savedDot" hidden></b></a>
-          <a href="#sources"><span data-icon="archive"></span>Sources</a>
-          <a href="#about"><span data-icon="info"></span>About</a>
-        </div>
-      </div>
+    <nav class="glassDock" aria-label="Archive" id="glassDock">
+      <button type="button" id="resumeSearch" aria-label="Show search and navigation">
+        <span data-icon="search"></span>
+      </button>
       <div class="glassBar">
-        <button type="button" id="glassStart" class="glassStart" aria-expanded="false" aria-controls="glassTray" aria-label="Browse the archive" title="Browse the archive">
-          <img src="assets/mark.svg" alt="" width="22" height="22" /><span class="glassStartLabel">Start</span>
+        <span class="dockSurface" aria-hidden="true"></span>
+        <a class="homeLink" href="#explore">
+          <img src="assets/mark.svg" alt="" width="23" height="23" />
+          <span>Explore</span>
+        </a>
+        <a class="direct" href="#books">
+          <span data-icon="book-open"></span>
+          <span>Books</span>
+        </a>
+        <a class="direct" href="#communities">
+          <span data-icon="users"></span>
+          <span>Communities</span>
+        </a>
+        <button
+          type="button"
+          id="glassStart"
+          aria-expanded="false"
+          aria-controls="glassTray"
+          aria-label="Browse the archive"
+        >
+          <span data-icon="tiles"></span>
+          <span>Browse</span>
         </button>
-        <div class="glassLenses" role="group" aria-label="Primary lenses">
-          <a href="#explore" title="Explore"><span data-icon="tiles"></span><span class="glassLabel">Explore</span></a>
-          <a href="#books" title="Books"><span data-icon="book-open"></span><span class="glassLabel">Books</span></a>
-          <a href="#artifacts" title="Artifacts"><span data-icon="landmark"></span><span class="glassLabel">Artifacts</span></a>
-          <a href="#history" title="History"><span data-icon="history"></span><span class="glassLabel">History</span></a>
-          <a href="#communities" title="Communities"><span data-icon="users"></span><span class="glassLabel">Communities</span></a>
-          <a href="#atlas" title="Map"><span data-icon="map"></span><span class="glassLabel">Map</span></a>
+        <span id="fieldSeat" aria-hidden="true"></span>
+        <a id="savedLink" href="#saved">
+          <span data-icon="bookmark"></span>
+          <span>Saved</span>
+          <b id="savedCount"></b>
+        </a>
+      </div>
+      <div id="glassTray" class="glassTray" aria-labelledby="browseTitle" role="group" hidden>
+        <header>
+          <h2 id="browseTitle">Browse the archive</h2>
+          <button type="button" data-dismiss aria-label="Close menu"><span data-icon="x"></span></button>
+        </header>
+        <div class="smallShortcuts">
+          <a href="#explore">
+            <span data-icon="tiles"></span>
+            Explore
+          </a>
+          <a href="#books">
+            <span data-icon="book-open"></span>
+            Books
+          </a>
+          <a href="#communities">
+            <span data-icon="users"></span>
+            Communities
+          </a>
+          <a href="#saved">
+            <span data-icon="bookmark"></span>
+            Saved
+            <b class="savedDot" hidden></b>
+          </a>
         </div>
-        <form role="search" id="glassSearch" class="glassSearch" aria-label="Search the archive">
-          <span data-icon="search"></span>
-          <input type="search" id="glassQuery" aria-label="Search the archive in English or Nepali" placeholder="Search archive…" enterkeyhint="search" autocomplete="off" spellcheck="false" />
-          <button type="button" id="glassErase" aria-label="Clear search" hidden><span data-icon="x"></span></button>
-        </form>
-        <div class="glassTools">
-          <a href="#saved" id="savedLink" class="glassToolBtn" aria-label="Saved entries" title="Saved entries"><span data-icon="bookmark"></span><b id="savedCount"></b></a>
-          <button type="button" id="themeToggle" class="glassToolBtn" aria-label="Switch color theme" title="Toggle dark or light mode"><span class="themeSun"><svg aria-hidden="true" class="icon" width="18" height="18" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span><span class="themeMoon"><svg aria-hidden="true" class="icon" width="18" height="18" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span></button>
-          <button type="button" id="cycle" class="glassToolBtn glassLive" aria-label="Pause live tiles" hidden></button>
-          <button type="button" id="glassTop" class="glassToolBtn glassTop" aria-label="Back to top" title="Back to top"><span data-icon="chevron-down"></span></button>
+        <div class="groups">
+          <section>
+            <h3>Read &amp; listen</h3>
+            <div>
+              <a href="#readings">
+                <span data-icon="scroll-text"></span>
+                Readings
+              </a>
+              <a href="#stories">
+                <span data-icon="book-open-text"></span>
+                Stories
+              </a>
+              <a href="#research">
+                <span data-icon="library"></span>
+                Research
+              </a>
+              <a href="#sounds">
+                <span data-icon="headphones"></span>
+                Sounds
+              </a>
+            </div>
+          </section>
+          <section>
+            <h3>Explore Nepal</h3>
+            <div>
+              <a href="#history">
+                <span data-icon="history"></span>
+                History
+              </a>
+              <a href="#artifacts">
+                <span data-icon="landmark"></span>
+                Artifacts
+              </a>
+              <a href="#atlas">
+                <span data-icon="map"></span>
+                Map
+              </a>
+              <a href="#culture">
+                <span data-icon="flower"></span>
+                Living culture
+              </a>
+            </div>
+          </section>
+          <section>
+            <h3>Catalogues</h3>
+            <div>
+              <a href="#all">
+                <span data-icon="list"></span>
+                Curated entries
+              </a>
+              <a href="#collections">
+                <span data-icon="layers"></span>
+                Partner collections
+              </a>
+            </div>
+          </section>
+        </div>
+        <div class="panelEnd">
+          <a href="#sources">
+            <span data-icon="archive"></span>
+            Sources
+          </a>
+          <a href="#about">
+            <span data-icon="info"></span>
+            About
+          </a>
+          <button
+            type="button"
+            id="cycle"
+            class="glassToolBtn glassLive"
+            aria-label="Pause live tiles"
+            hidden
+          ></button>
+          <button
+            type="button"
+            id="themeToggle"
+            class="glassToolBtn"
+            aria-label="Switch color theme"
+            title="Toggle dark or light mode"
+          >
+            <span class="themeSun">
+              <svg aria-hidden="true" class="icon" width="18" height="18" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="4" />
+                <path
+                  d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+                />
+              </svg>
+            </span>
+            <span class="themeMoon">
+              <svg aria-hidden="true" class="icon" width="18" height="18" viewBox="0 0 24 24">
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+              </svg>
+            </span>
+          </button>
         </div>
       </div>
-    </div>
+    </nav>
     <main id="main" tabindex="-1">
       <section id="discovery" class="tileWall exploreIdle" aria-label="Explore the archive">
         <div class="finder">
           <div class="crest" aria-hidden="true"><img src="assets/mark.svg" alt=""></div>
           <h1>Discover <em>Nepal</em></h1>
-          <form role="search" id="search">
+          <div id="searchHome"><form role="search" id="search">
             <span data-icon="search"></span>
             <input type="search" id="query" aria-label="Search the archive in English or Nepali" placeholder="Ask in English or Nepali…" enterkeyhint="search" autocomplete="off" spellcheck="false">
             <button id="erase" type="button" aria-label="Clear search" hidden><span data-icon="x"></span></button>
             <button class="go" aria-label="Show search results"><span data-icon="arrow-right"></span></button>
-          </form>
+          </form></div>
           <div class="quick" role="group" aria-label="Suggested searches">
             <button>Tharu origins</button><button>Everest</button><button lang="ne">मादल</button>
           </div>

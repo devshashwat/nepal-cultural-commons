@@ -4,9 +4,11 @@
 
 ## [Discover Nepal](https://devshashwat.github.io/nepal-cultural-commons/)
 
-Type in the main search box or in the bottom bar. The two fields stay in sync. The answer appears above the ranked records. **Top match** identifies a catalogue excerpt. Population and literacy answers include a date, and comparison charts use the same year as the text. **Explore data** opens the dashboard. Use the result filters to narrow the list, or select a bar in **Results by type**.
+Type in the search box to see answers as you write. Press **Enter** to move the same field to the bottom of the screen. On a phone, the bar shrinks to a search button as you scroll down. Tap it to type or scroll up to bring back the bar. Clear the query to return to the starting layout.
 
-Press **Enter** to move focus to the response, **Escape** to clear an active search field and **/** to focus search. The **Live** control pauses motion. The site respects your device’s reduced motion preference. Search runs locally. The Back button restores the previous view without putting search text in a shared link.
+**Top match** identifies a catalogue excerpt. Population and literacy answers include a date, and comparison charts use the same year as the text. **Explore data** opens the dashboard. **Related reading** shows additional findings and links to the relevant records or scanned pages when available. Choose an **Ask next** suggestion to continue and use Back to revisit the previous answer. Use the result filters to narrow the list, or select a bar in **Results by type**.
+
+Press **Escape** to clear an active search field and **/** to focus search. The **Live** control inside **Browse** pauses motion. The site respects your device’s reduced motion preference. Search runs locally. The Back button restores the previous view without putting search text in a shared link.
 
 - [Archive stories](https://devshashwat.github.io/nepal-cultural-commons/#stories) contains 63 original introductions with citations, from the measurement of Everest to kinship terms, fieldwork, museum collections and repatriation. Related histories link back to the stories.
 - All 5,491 combined records from the four catalogues have local pages. Search includes accession, medium, credit and provenance fields where recorded for 2,121 museum objects.

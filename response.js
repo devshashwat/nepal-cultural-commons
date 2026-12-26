@@ -1,15 +1,127 @@
-import { labels } from './discovery.js?v=flow1'
+import { fold, labels } from './discovery.js?v=flow1'
 import { figures, percent } from './figures.js?v=1'
 import { explorer, readingList, sourcePicks } from './explorer.js?v=flow1'
+import { scanURL } from './library.js?v=flow1'
 const format = (n) => n.toLocaleString('en-US')
+const spring = 'cubic-bezier(.22,1.18,.36,1)'
+
+// For a comparison give both communities a voice. Each finding comes from a
+// page-checked reading or its own study, never an inference from OCR matches.
+function related(lookup, picks) {
+  const { people, answer } = lookup
+  if (people.length) {
+    const rows = people.map(({ g }) => {
+      const notes = g.record?.readings?.filter((note) => note?.finding) || []
+      if (notes.length)
+        return notes.map((note) => ({
+          title: note.title,
+          text: note.finding,
+          citations: note.citations,
+        }))
+      return (g.studies || [])
+        .slice(0, 2)
+        .map(
+          (study, i) =>
+            study?.text && {
+              title: study.title,
+              text: study.text,
+              href: `#study/${g.id}/${i}`,
+            },
+        )
+        .filter(Boolean)
+    })
+    return rows.length === 1 ? rows[0].slice(0, 2) : rows.map(([first]) => first).filter(Boolean)
+  }
+  const seen = new Set([answer.x.title, answer.text])
+  const findings = []
+  for (const { x, text } of picks) {
+    if (
+      !text ||
+      x.href === answer.x.href ||
+      seen.has(x.title) ||
+      seen.has(text) ||
+      x.title === text
+    )
+      continue
+    seen.add(x.title)
+    seen.add(text)
+    findings.push({ title: x.title, href: x.href, text })
+    if (findings.length === 2) break
+  }
+  return findings
+}
+
+// Prefer a complete sentence to an arbitrary cutoff in a longer excerpt.
+function excerpt(text) {
+  if (text.length <= 220) return text
+  const prefix = text.slice(0, 220)
+  const sentence = prefix.match(/^.{60,}[.!?।](?=\s)/su)
+  return sentence ? sentence[0] : prefix.replace(/\s+\S*$/u, '') + '…'
+}
+
+// Suggest only supported local searches. Use the same community names as the
+// question index, including Nepali names when the visitor used Devanagari.
+function prompts(lookup, q, counts, ne) {
+  const { people, intent, filtered, terms } = lookup
+  if (people.length) {
+    const names = people
+      .map((x) => (ne && x.ne) || x.title.split(' (')[0])
+      .join(ne ? ' र ' : ' vs ')
+    const choices = []
+    const single = people.length === 1
+    if (people.every((x) => x.g.c)) {
+      if (intent !== 'place')
+        choices.push(
+          ne
+            ? names + 'को बसोबास कहाँ छ?'
+            : single
+              ? `Where do ${names} people live?`
+              : names + ' by district',
+        )
+      if (intent !== 'population' && (intent || single))
+        choices.push(
+          ne
+            ? names + 'को जनसंख्या कति छ?'
+            : single
+              ? `How many ${names} people live in Nepal?`
+              : names + ' population',
+        )
+      if (intent !== 'literacy')
+        choices.push(
+          ne
+            ? names + 'को साक्षरता दर कति छ?'
+            : single
+              ? `What is the ${names} literacy rate?`
+              : names + ' literacy',
+        )
+    }
+    if (intent !== 'history') choices.push(ne ? names + 'को इतिहास' : names + ' history')
+    if (intent !== 'origin' && intent) choices.push(ne ? names + 'को उत्पत्ति' : names + ' origins')
+    return choices.slice(0, 2)
+  }
+  if (filtered || !terms || terms.length > 44 || fold(terms) !== fold(q) || /["“”]/.test(q))
+    return []
+  const topics = ne
+    ? { books: 'पुस्तक', history: 'इतिहास', studies: 'अनुसन्धान', heritage: 'पुरावस्तु' }
+    : {
+        books: 'Books on',
+        history: 'History of',
+        studies: 'Research on',
+        heritage: 'Artifacts from',
+      }
+  return Object.keys(topics)
+    .filter((type) => counts.some(([key]) => key === type))
+    .slice(0, 2)
+    .map((type) => topics[type] + ' ' + terms)
+}
 
 // Lay out the complete answer before revealing it. Never split a Devanagari
 // grapheme, shift the controls, or announce a stream of partial words.
-function reveal(el, text, animate) {
+function reveal(el, text = '', animate, delay = 0) {
   el.textContent = text
   if (!animate || !text) return
   const parts = text.match(/\S+\s*/gu) || []
-  const group = Math.max(1, Math.ceil(parts.length / 26))
+  const group = Math.max(1, Math.ceil(parts.length / 18))
   const words = []
   for (let i = 0; i < parts.length; i += group) {
     const span = document.createElement('span')
@@ -20,7 +132,7 @@ function reveal(el, text, animate) {
   words.forEach((part, i) =>
     part.animate([{ opacity: 0 }, { opacity: 1 }], {
       duration: 165,
-      delay: i * 27,
+      delay: delay + i * 23,
       fill: 'backwards',
     }),
   )
@@ -29,31 +141,56 @@ function reveal(el, text, animate) {
 export function createResponse(host, ui, canAnimate, selectType) {
   const { escape: e, icon } = ui
   let signature = ''
+  let contextKey = ''
   let detail = ''
   let closeList
+  let panelMotion
   let active
   const panel = document.querySelector('#answerPanel')
 
-  function closePanel() {
+  function closePanel(restore = false) {
+    panelMotion?.cancel()
+    panelMotion = null
     closeList?.()
     closeList = undefined
-    panel.hidden = true
-    panel.replaceChildren()
+    const trigger = host.querySelector('[data-panel][aria-expanded="true"]')
     detail = ''
-    for (const el of host.querySelectorAll('[aria-controls="answerPanel"]'))
-      el.setAttribute('aria-expanded', 'false')
+    trigger?.setAttribute('aria-expanded', 'false')
+    if (restore && trigger) {
+      trigger.focus({ preventScroll: true })
+      trigger.scrollIntoView({ block: 'nearest', behavior: canAnimate() ? 'smooth' : 'instant' })
+    }
+    const hide = () => {
+      panel.hidden = true
+      panel.replaceChildren()
+    }
+    if (!restore || !canAnimate()) return hide()
+    panel.inert = true
+    const exit = panel.animate(
+      [
+        { transform: 'none', opacity: 1, height: panel.offsetHeight + 'px' },
+        { transform: 'translateY(-6px) scale(.985)', opacity: 0, height: '0px' },
+      ],
+      { duration: 175, easing: 'cubic-bezier(.4,0,.7,.25)' },
+    )
+    panelMotion = exit
+    exit.onfinish = exit.oncancel = () => {
+      // A fresh query or a different panel can interrupt this exit.
+      if (panelMotion === exit) hide()
+    }
   }
 
   function showPanel(key) {
-    const repeat = key === detail
+    if (key === detail) return closePanel(true)
     closePanel()
-    if (repeat || !active) return
+    if (!active) return
     const { q, lookup, data } = active
     detail = key
+    panel.inert = false
     panel.hidden = false
     host.querySelector(`[data-panel="${key}"]`).setAttribute('aria-expanded', 'true')
     if (key === 'sources') {
-      panel.innerHTML = `<div class="sourcePanel"><div class="aiControls"></div><div class="sourcePicks"></div></div>`
+      panel.innerHTML = `<div class="sourcePanel"><h3 class="tileTop">${icon('book-open', 16)} Read across sources</h3><div class="aiControls"></div><div class="sourcePicks"></div></div>`
       closeList = readingList(panel, q, lookup, ui)
     } else {
       panel.innerHTML = '<div class="explorerTileBody"></div>'
@@ -67,17 +204,32 @@ export function createResponse(host, ui, canAnimate, selectType) {
         selectType,
       )
     }
+    const dismiss = document.createElement('button')
+    dismiss.type = 'button'
+    dismiss.className = 'dismissPanel'
+    dismiss.setAttribute('aria-label', 'Close ' + (key === 'sources' ? 'sources' : 'data'))
+    dismiss.innerHTML = icon('x', 18)
+    dismiss.onclick = () => closePanel(true)
+    panel.prepend(dismiss)
+    dismiss.focus({ preventScroll: true })
     if (canAnimate())
-      panel.animate(
+      panelMotion = panel.animate(
         [
-          { opacity: 0, transform: 'translateY(6px)' },
+          { opacity: 0, transform: 'translateY(-8px) scale(.985)' },
           { opacity: 1, transform: 'none' },
         ],
-        { duration: 220 },
+        { duration: 300, easing: spring },
       )
     if (panel.getBoundingClientRect().bottom > window.innerHeight - 76)
       panel.scrollIntoView({ block: 'start', behavior: canAnimate() ? 'smooth' : 'instant' })
   }
+
+  panel.addEventListener('keydown', (ev) => {
+    if (ev.key === 'Escape' && !ev.isComposing && ev.target.tagName !== 'SELECT') {
+      ev.stopPropagation()
+      closePanel(true)
+    }
+  })
 
   host.addEventListener('click', (ev) => {
     const b = ev.target.closest('button')
@@ -149,12 +301,71 @@ export function createResponse(host, ui, canAnimate, selectType) {
     return ''
   }
 
+  function citation(c, data) {
+    const book = data.entries.get('book-' + c.book).r
+    const page = c.page ? 'p. ' + c.page : c.section
+    const author = c.by || book.authors[0]
+    const label = `${author} ${page} · Scan ${c.scan}, ${book.title}`
+    return `<a href="${e(scanURL(book, c.scan))}" data-edition="${e(book.id)}" data-scan="${c.scan}" title="${e(book.title)}" aria-label="${e(label)}">
+      <img src="${e(book.cover.file)}" alt="" width="26" height="36" loading="lazy">
+      <span>${e(author)} <small>${e(page)} · Scan ${c.scan}</small></span>
+    </a>`
+  }
+
+  function showContext(q, lookup, data, counts, picks) {
+    const ne = /\p{Script=Devanagari}/u.test(q)
+    const rows = related(lookup, picks)
+    const next = prompts(lookup, q, counts, ne)
+    // A late index shard should not restart a reveal or replace a focused link.
+    const key = JSON.stringify([rows, next, ne])
+    if (contextKey === key) return
+    contextKey = key
+    host.querySelector('.answerContext')?.remove()
+    if (!rows.length && !next.length) return
+    const context = document.createElement('div')
+    context.className = 'answerContext'
+    const lang = ne ? 'ne' : 'en'
+    const finding = ({ title, href, citations }) => `<article>
+      <h4>${href ? `<a href="${e(href)}">${e(title)} ${icon('arrow-up-right', 16)}</a>` : e(title)}</h4>
+      <p></p>
+      ${citations ? `<div class="answerCitations">${citations.map((c) => citation(c, data)).join('')}</div>` : ''}
+    </article>`
+    context.innerHTML = `${
+      rows.length
+        ? `<h3 class="tileTop" lang="${lang}">${icon('book-open-text', 16)}${ne ? 'सम्बन्धित सामग्री' : 'Related reading'}</h3>
+      <div class="answerFindings">${rows.map(finding).join('')}</div>`
+        : ''
+    }
+      ${
+        next.length
+          ? `<div class="answerPrompts" lang="${lang}"><strong>${ne ? 'थप खोज्नुहोस्' : 'Ask next'}</strong>
+      ${next.map((term) => `<button type="button" data-search-term="${e(term)}">${icon('arrow-right', 16)} ${e(term)}</button>`).join('')}</div>`
+          : ''
+      }`
+    host.append(context)
+    const animate = canAnimate()
+    context.querySelectorAll('article').forEach((article, i) => {
+      const { text, citations } = rows[i]
+      const delay = 175 + i * 150
+      if (animate)
+        article.animate(
+          [
+            { opacity: 0, transform: 'translateY(7px)' },
+            { opacity: 1, transform: 'none' },
+          ],
+          { duration: 260, delay, easing: spring, fill: 'backwards' },
+        )
+      reveal(article.querySelector('p'), citations ? text : excerpt(text), animate, delay + 40)
+    })
+  }
+
   function update(q, lookup, data, counts, ready, failed, searching) {
     const answer = lookup?.answer
     const { x, text, source, parts, isExcerpt } = answer || {}
     const n = lookup?.found.length || 0
     const waiting = (!ready && !failed) || (!n && searching)
-    const showSources = ready && n > 1 && sourcePicks(lookup).length > 1
+    const picks = ready && n > 1 ? sourcePicks(lookup) : []
+    const showSources = picks.length > 1
     const key = JSON.stringify([
       x?.href,
       text,
@@ -183,13 +394,17 @@ export function createResponse(host, ui, canAnimate, selectType) {
       const current = host.querySelector('.answerVisual')
       if (current?.dataset.kind === 'breakdown' && !current.contains(document.activeElement))
         current.innerHTML = visual
+      if (ready) showContext(q, lookup, data, counts, picks)
       return
     }
     signature = key
+    contextKey = ''
     closePanel()
     host.hidden = false
     const title = parts ? parts.map((p) => p.x.title).join(' & ') : x.title
-    const byline = isExcerpt ? 'Top match' : source || 'From the archive'
+    const byline = isExcerpt
+      ? ['Top match', source].filter(Boolean).join(' · ')
+      : source || 'From the archive'
     const refs = parts || [answer]
 
     const tool = (key, title, symbol) =>
@@ -207,13 +422,14 @@ export function createResponse(host, ui, canAnimate, selectType) {
     ${visual ? `<div class="answerVisual" data-kind="${visual.includes('data-type') ? 'breakdown' : 'context'}">${visual}</div>` : ''}`
     const animate = canAnimate()
     host.querySelectorAll('.answerText').forEach((p, i) => {
-      reveal(p, refs[i].text, animate)
+      reveal(p, refs[i].text, animate, i * 115)
       if (parts) {
         const name = document.createElement('strong')
         name.textContent = refs[i].x.title
         p.prepend(name)
       }
     })
+    if (ready) showContext(q, lookup, data, counts, picks)
     if (animate) {
       host.querySelector('.answerVisual')?.animate(
         [
@@ -222,16 +438,14 @@ export function createResponse(host, ui, canAnimate, selectType) {
         ],
         { duration: 310, delay: 140, fill: 'backwards' },
       )
-      host
-        .querySelectorAll('.barValue')
-        .forEach((rect, i) =>
-          rect.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], {
-            duration: 390,
-            delay: 180 + i * 40,
-            fill: 'backwards',
-            easing: 'ease-out',
-          }),
-        )
+      host.querySelectorAll('.barValue').forEach((rect, i) =>
+        rect.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], {
+          duration: 390,
+          delay: 180 + i * 40,
+          fill: 'backwards',
+          easing: 'ease-out',
+        }),
+      )
     }
   }
   return { update, closePanel }

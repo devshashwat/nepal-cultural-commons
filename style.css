@@ -53,7 +53,7 @@
   --glass-bg-solid: rgba(252, 249, 243, 0.96);
   --glass-border: rgba(255, 255, 255, 0.76);
   --glass-ring: rgba(94, 72, 46, 0.14);
-  --glass-input-bg: rgba(255, 255, 255, 0.72);
+
   --glass-hover: rgba(255, 255, 255, 0.88);
   --glass-active-bg: #ffffff;
 }
@@ -81,7 +81,7 @@ html[data-theme='dark'] {
   --glass-bg-solid: rgba(22, 25, 31, 0.96);
   --glass-border: rgba(255, 255, 255, 0.14);
   --glass-ring: rgba(0, 0, 0, 0.45);
-  --glass-input-bg: rgba(255, 255, 255, 0.08);
+
   --glass-hover: rgba(255, 255, 255, 0.12);
   --glass-active-bg: rgba(255, 255, 255, 0.16);
   --positive: #80d7be;
@@ -516,20 +516,29 @@ html[data-resolved-theme='dark'] .themeMoon {
 }
 
 /* Navigation dock */
+:root {
+  --dock-bottom: calc(max(14px, env(safe-area-inset-bottom, 0px)) + var(--lift, 0px));
+}
+.dockSurface {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  z-index: -1;
+}
 .glassDock {
   position: fixed;
   left: 50%;
-  bottom: max(16px, calc(env(safe-area-inset-bottom, 0px) + 10px));
+  bottom: var(--dock-bottom);
   transform: translate3d(-50%, 0, 0);
   z-index: 40;
   width: max-content;
-  max-width: calc(100vw - 24px);
+  max-width: calc(100% - 1rem);
   pointer-events: none;
 }
-.glassBar,
+.dockSurface,
+#resumeSearch,
 .glassTray {
   pointer-events: auto;
-  position: relative;
   isolation: isolate;
   background: var(--glass-bg);
   -webkit-backdrop-filter: blur(24px) saturate(1.85);
@@ -542,7 +551,8 @@ html[data-resolved-theme='dark'] .themeMoon {
     0 4px 12px rgba(0, 0, 0, 0.12);
 }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .glassBar,
+  .dockSurface,
+  #resumeSearch,
   .glassTray {
     background: var(--glass-bg-solid);
   }
@@ -550,135 +560,12 @@ html[data-resolved-theme='dark'] .themeMoon {
 .glassBar {
   display: flex;
   align-items: center;
-  gap: 4px;
-  height: 58px;
-  padding: 6px;
-  border-radius: 999px;
-}
-.glassStart {
-  flex: none;
-  height: 44px;
-  padding: 0 14px 0 10px;
-  border-radius: 999px;
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font: 650 var(--type-meta) / 1 var(--sans);
-  color: var(--ink);
-  white-space: nowrap;
-  background: var(--glass-active-bg);
-  box-shadow:
-    0 1px 4px rgba(0, 0, 0, 0.12),
-    inset 0 0 0 1px var(--glass-border);
-  transition:
-    color 0.16s ease,
-    box-shadow 0.16s ease;
-}
-.glassStart img {
-  width: 22px;
-  height: 22px;
-  flex: none;
-}
-.glassStart:hover,
-.glassStart[aria-expanded='true'] {
-  color: var(--red);
-  box-shadow:
-    0 0 0 2px var(--red),
-    0 2px 8px rgba(0, 0, 0, 0.16);
-}
-.glassLenses {
-  display: flex;
-  align-items: center;
+  isolation: isolate;
+  position: relative;
+  pointer-events: auto;
   gap: 2px;
-  flex: none;
-}
-.glassLenses a {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  height: 42px;
-  padding: 0 12px;
+  padding: 7px;
   border-radius: 999px;
-  color: var(--ink-soft);
-  font: 600 var(--type-meta) / 1 var(--sans);
-  white-space: nowrap;
-  transition:
-    background-color 0.16s ease,
-    color 0.16s ease;
-}
-.glassLenses a:hover {
-  background: var(--glass-hover);
-  color: var(--ink);
-}
-.glassLenses a[aria-current='true'] {
-  background: var(--glass-active-bg);
-  color: var(--red);
-  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.12);
-}
-.glassLenses a .icon {
-  width: 17px;
-  height: 17px;
-}
-.glassSearch {
-  flex: none;
-  width: 210px;
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  height: 42px;
-  padding: 0 8px 0 12px;
-  margin-inline: 2px;
-  border-radius: 999px;
-  background: var(--glass-input-bg);
-  box-shadow: inset 0 0 0 1px var(--glass-ring);
-  transition:
-    box-shadow 0.16s ease,
-    background-color 0.16s ease;
-}
-.glassSearch:focus-within {
-  box-shadow: inset 0 0 0 2px var(--red);
-  background: var(--surface);
-}
-.glassSearch > .icon {
-  flex: none;
-  width: 16px;
-  height: 16px;
-  color: var(--muted);
-}
-.glassSearch input {
-  flex: 1;
-  min-width: 0;
-  border: 0;
-  outline: none;
-  padding: 0;
-  background: transparent;
-  font: 520 var(--type-meta) / 1.2 var(--sans);
-  color: var(--ink);
-}
-.glassSearch input::placeholder {
-  color: var(--muted);
-  opacity: 1;
-}
-.glassSearch input::-webkit-search-cancel-button {
-  display: none;
-}
-.glassSearch button {
-  flex: none;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  color: var(--muted);
-  background: var(--surface-2);
-}
-.glassTools {
-  display: flex;
-  align-items: center;
-  gap: 2px;
-  flex: none;
 }
 .glassToolBtn {
   position: relative;
@@ -687,7 +574,7 @@ html[data-resolved-theme='dark'] .themeMoon {
   align-items: center;
   justify-content: center;
   gap: 6px;
-  height: 42px;
+  height: 40px;
   min-width: 40px;
   padding: 0 9px;
   border-radius: 999px;
@@ -702,15 +589,14 @@ html[data-resolved-theme='dark'] .themeMoon {
   background: var(--glass-hover);
   color: var(--ink);
 }
-.glassToolBtn[aria-current='true'] {
-  background: var(--glass-active-bg);
-  color: var(--red);
-}
 .glassToolBtn .icon {
   width: 18px;
   height: 18px;
 }
 #savedLink #savedCount {
+  position: absolute;
+  right: 0;
+  top: 0;
   min-width: 16px;
   height: 16px;
   padding: 0 4px;
@@ -723,12 +609,8 @@ html[data-resolved-theme='dark'] .themeMoon {
 #savedLink #savedCount:empty {
   display: none;
 }
-#cycle.glassLive {
-  padding: 0 10px;
-  font-size: var(--type-label);
-  gap: 6px;
-}
 #cycle.glassLive .liveDot {
+  flex: none;
   width: 8px;
   height: 8px;
   border-radius: 50%;
@@ -737,20 +619,6 @@ html[data-resolved-theme='dark'] .themeMoon {
 #cycle.glassLive.running .liveDot {
   background: #1f9d6f;
   box-shadow: 0 0 0 3px rgba(31, 157, 111, 0.25);
-}
-#cycle.glassLive .glassLabel {
-  width: auto;
-  height: auto;
-  background: none;
-  box-shadow: none;
-  border-radius: 0;
-}
-.glassTop {
-  width: 40px;
-  padding: 0;
-}
-.glassTop .icon {
-  transform: rotate(180deg);
 }
 .glassDock .savedDot {
   display: inline-block;
@@ -765,143 +633,389 @@ html[data-resolved-theme='dark'] .themeMoon {
   display: none;
 }
 
-/* Start tray sheet */
+/* Browse panel */
 .glassTray {
   position: absolute;
   left: 50%;
   bottom: calc(100% + 12px);
-  width: min(560px, calc(100vw - 24px));
-  max-height: calc(100dvh - 7rem - env(safe-area-inset-bottom));
   overflow: auto;
-  padding: 14px;
-  border-radius: 26px;
   transform: translateX(-50%);
   transform-origin: 50% 100%;
 }
-.glassTray:not([hidden]) {
-  animation: trayIn 0.22s var(--tile-ease);
+
+#searchHome {
+  width: min(100%, 38rem);
+  min-height: 3.625rem;
 }
-@keyframes trayIn {
-  from {
-    opacity: 0;
-    transform: translateX(-50%) translateY(10px) scale(0.97);
-  }
+.exploreIdle:not(.hasExpanded) #searchHome {
+  max-width: 35rem;
+  min-height: 4rem;
 }
-.glassTrayHead {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 6px 10px;
-  margin-bottom: 10px;
-  border-bottom: 1px solid var(--line);
+#discovery.draft {
+  grid-template-rows: repeat(3, var(--tile-row));
 }
-.glassTrayBrand {
+.draft .quick {
+  visibility: hidden;
+}
+.showAnswer #discovery.hasQuery #searchHome {
+  width: 0;
+  min-height: 0;
+}
+.showAnswer .finder {
+  gap: 0;
+  justify-content: center;
+}
+.showAnswer .finder h1 {
+  font-size: var(--type-section);
+}
+.glassBar > a,
+.glassBar button {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  font: 600 var(--type-prose) / 1 var(--serif);
-  color: var(--ink);
-}
-.glassTrayGit {
+  justify-content: center;
+  gap: 0.45rem;
+  border-radius: 2rem;
+  position: relative;
+  min-height: 44px;
+  padding: 0 0.95rem;
+  white-space: nowrap;
   font: 600 var(--type-meta) / 1 var(--sans);
-  color: var(--muted);
-  padding: 6px 10px;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-}
-.glassTrayGit:hover {
-  color: var(--red);
-  border-color: var(--red);
-}
-.glassTrayGrid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 4px;
-}
-.glassTrayGrid a {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  padding: 11px 6px;
-  border-radius: 16px;
   color: var(--ink-soft);
-  font: 600 var(--type-label) / 1.15 var(--sans);
-  text-align: center;
-  transition:
-    background-color 0.16s ease,
-    color 0.16s ease;
 }
-.glassTrayGrid a:hover {
-  background: var(--glass-hover);
-  color: var(--ink);
+.glassBar .icon {
+  width: 18px;
+  height: 18px;
 }
-.glassTrayGrid a[aria-current='true'] {
+.glassBar a:is(:hover, [aria-current]),
+.glassBar button:is(:hover, [aria-expanded='true']) {
+  box-shadow: var(--shadow-sm);
   background: var(--glass-active-bg);
   color: var(--red);
 }
-
-@media (max-width: 1180px) {
-  .glassLenses .glassLabel {
+#fieldSeat {
+  display: none;
+}
+.floating #fieldSeat {
+  display: block;
+  width: clamp(18rem, 34vw, 32rem);
+  height: 46px;
+  margin-inline: 4px;
+  min-width: 0;
+}
+.floating #discovery #search {
+  z-index: 41;
+  position: fixed;
+  min-height: 0;
+  height: 46px;
+  max-width: none;
+  gap: 0.55rem;
+  background: var(--surface);
+  padding: 3px 3px 3px 14px;
+}
+.floating #discovery #search .go {
+  width: 38px;
+  height: 38px;
+}
+.floating #search > .icon {
+  width: 18px;
+  height: 18px;
+}
+.floating #erase {
+  width: 26px;
+  height: 38px;
+}
+#glassDock .glassTray {
+  border-radius: 1.5rem;
+  background: var(--glass-bg-solid);
+  width: min(32rem, calc(100vw - 2rem));
+  padding: 1.15rem 1.25rem 0.7rem;
+  max-height: calc(100dvh - 7rem - var(--lift, 0px));
+  overscroll-behavior: contain;
+}
+.glassTray header,
+.panelEnd,
+.glassTray h3,
+.smallShortcuts {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.glassTray header {
+  justify-content: space-between;
+  padding-bottom: 0.45rem;
+}
+.glassTray header h2 {
+  font-size: 1.625rem;
+}
+.glassTray header button {
+  display: grid;
+  place-items: center;
+  background: var(--surface-2);
+  color: var(--ink-soft);
+  height: 36px;
+  width: 36px;
+  border-radius: 50%;
+}
+.glassTray header button .icon {
+  width: 17px;
+}
+.glassTray header button:hover {
+  color: var(--red);
+}
+.groups section,
+.panelEnd {
+  border-top: 1px solid var(--line);
+}
+.groups section {
+  padding: 0.8rem 0 0.5rem;
+}
+.groups section h3 {
+  font: 700 var(--type-label) / 1.5 var(--sans);
+  color: var(--red);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 0.375rem;
+}
+.groups section > div,
+.glassTray .smallShortcuts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.125rem 0.375rem;
+}
+.groups a,
+.glassTray .smallShortcuts a,
+.panelEnd a {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 42px;
+  font: 560 var(--type-meta) / 1.3 var(--sans);
+  padding: 0.5rem;
+  border-radius: 0.75rem;
+}
+.groups a .icon,
+.smallShortcuts a .icon {
+  color: var(--muted);
+  height: 18px;
+  width: 18px;
+}
+.glassTray a:is(:hover, [aria-current]) {
+  color: var(--red);
+  background: var(--accent-soft);
+}
+.glassTray a:is(:hover, [aria-current]) .icon {
+  color: var(--red);
+}
+.glassTray .smallShortcuts {
+  display: none;
+  padding-bottom: 0.75rem;
+}
+.glassTray .panelEnd {
+  padding-top: 0.5rem;
+  gap: 0.25rem;
+  flex-wrap: wrap;
+}
+.panelEnd #cycle.glassLive {
+  margin-left: auto;
+  width: auto;
+  gap: 0.5rem;
+  padding-inline: 0.5rem;
+}
+.panelEnd #cycle:disabled .liveDot {
+  display: none;
+}
+.glassBar a:hover:not([aria-current]),
+.glassBar button:hover:not([aria-expanded='true']) {
+  box-shadow: none;
+  background: var(--glass-hover);
+}
+.panelEnd a {
+  color: var(--muted);
+}
+.panelEnd a .icon {
+  display: none;
+}
+@media (max-width: 1099px) {
+  #discovery.draft {
+    grid-template-rows: none;
+  }
+  #discovery.draft [data-kind='hero'] {
     display: none;
   }
-  .glassLenses a {
-    width: 40px;
-    padding: 0;
+  .draft .quick {
+    display: none !important;
   }
-  .glassSearch {
-    width: 185px;
-  }
-  #cycle.glassLive .glassLabel {
+  .floating .glassBar .direct {
     display: none;
   }
-  #cycle.glassLive {
-    width: 38px;
-    min-width: 38px;
-    padding: 0;
+  .floating .glassTray .smallShortcuts {
+    display: grid;
+  }
+  .floating .smallShortcuts :is([href='#explore'], [href='#saved']) {
+    display: none;
+  }
+  .floating #fieldSeat {
+    width: clamp(17rem, 45vw, 25rem);
   }
 }
-@media (max-width: 780px) {
-  .glassDock {
-    width: calc(100vw - 18px);
-    max-width: none;
-  }
-  .glassBar {
-    height: 54px;
+@media (max-width: 680px) {
+  #glassDock .glassBar {
+    justify-content: space-evenly;
     padding: 5px;
-    gap: 3px;
+    gap: 0;
   }
-  .glassLenses {
-    display: none;
+  #glassDock {
+    width: min(28rem, calc(100% - 1rem));
   }
-  .glassStart {
-    height: 42px;
-    padding: 0 10px 0 8px;
-  }
-  .glassStartLabel {
-    display: none;
-  }
-  .glassSearch {
-    flex: 1 1 auto;
-    width: auto;
-    min-width: 0;
-    height: 40px;
-  }
-  .glassToolBtn {
-    min-width: 36px;
-    width: 36px;
-    height: 40px;
-    padding: 0;
-  }
-  .glassTop {
-    width: 34px;
-    min-width: 34px;
-  }
+  #glassDock .glassBar > a,
+  #glassStart,
   #savedLink {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    padding: 0 0.55rem;
+    min-height: 48px;
+    font-size: 0.75rem;
+    min-width: 0;
+    line-height: 1.1;
+  }
+  #glassDock .glassBar .homeLink img {
+    width: 19px;
+    height: 19px;
+  }
+  #glassDock .glassBar .icon {
+    width: 19px;
+    height: 19px;
+  }
+  #glassDock .glassTray {
+    max-height: calc(100dvh - 5.5rem - var(--dock-bottom));
+    width: calc(100vw - 2rem);
+    padding: 1rem;
+  }
+  #glassDock .glassTray .groups a,
+  .smallShortcuts a {
+    min-height: 44px;
+    padding-inline: 0.25rem;
+  }
+  .floating #glassDock {
+    width: calc(100% - 1rem);
+  }
+  .floating #glassDock .glassBar > a {
     display: none;
   }
-  .glassTrayGrid a {
-    font-size: var(--type-label);
-    padding: 10px 2px;
+  .floating #glassDock #fieldSeat {
+    width: auto;
+    flex: 1;
+    margin: 0;
+  }
+  .floating #glassDock #glassStart {
+    flex: none;
+    padding: 0 0.625rem;
+  }
+  .floating #glassDock .glassTray .smallShortcuts {
+    display: grid;
+  }
+  .floating #glassDock .smallShortcuts a:is([href='#explore'], [href='#saved']) {
+    display: flex;
+  }
+  .floating #discovery #search {
+    padding-left: 0.7rem;
+    gap: 0.375rem;
+  }
+  .floating #discovery #search:has(#erase:not([hidden])) > .icon {
+    display: none;
+  }
+  #discovery.exploreIdle:not(.hasExpanded) #searchHome {
+    min-height: 3.625rem;
+  }
+}
+@media (max-width: 420px) {
+  #glassDock .glassBar > *:not(#fieldSeat) {
+    padding-inline: 0.35rem;
+    font-size: 0.6875rem;
+  }
+  #glassDock .glassTray {
+    padding: 0.75rem;
+  }
+  .panelEnd a {
+    padding-inline: 0.25rem;
+  }
+}
+@media (max-width: 355px) {
+  #glassDock .glassBar > *:not(#fieldSeat) {
+    padding-inline: 0.18rem;
+    letter-spacing: -0.025em;
+  }
+  .floating #discovery #search > .icon {
+    display: none;
+  }
+  .glassTray .groups a,
+  .glassTray .smallShortcuts a {
+    gap: 0.25rem;
+    font-size: 0.8125rem;
+  }
+  #glassDock .panelEnd .glassLabel {
+    display: none;
+  }
+}
+
+/* Keep the tap target available without covering a whole line of reading. */
+#resumeSearch {
+  position: absolute;
+  right: 0.5rem;
+  bottom: 0;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(5px) scale(0.72);
+}
+.compactDock #resumeSearch {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+.compactDock .glassBar,
+.compactDock #discovery #search {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(16px) scale(0.92);
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:has(#cycle.running) {
+    --unfold: cubic-bezier(0.22, 1.18, 0.36, 1);
+    --dock-motion: opacity 0.18s, transform 0.3s var(--unfold);
+  }
+  #resumeSearch,
+  .glassBar,
+  .floating #discovery #search {
+    transition: var(--dock-motion, none);
+  }
+  /* Keep the closing controls visible during their exit. On reveal the input
+     must be focusable immediately within the tap that opens the keyboard. */
+  html.compactDock:has(#cycle.running) :is(.glassBar, #discovery #search),
+  html:not(.compactDock):has(#cycle.running) #resumeSearch {
+    transition:
+      var(--dock-motion),
+      visibility 0s 0.18s;
+  }
+  .glassBar :is(a, button),
+  .glassTray :is(a, button),
+  .go,
+  .quick button {
+    transition:
+      transform 0.23s var(--unfold, ease),
+      background-color 0.16s,
+      color 0.16s;
+  }
+  html:has(#cycle.running) :is(.glassBar, .glassTray, .quick) :is(a, button):active,
+  html:has(#cycle.running) :is(.go, #resumeSearch):active {
+    transform: scale(0.95);
   }
 }

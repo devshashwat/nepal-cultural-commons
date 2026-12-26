@@ -1,4 +1,5 @@
-import { createDashboard } from './dashboard.js?v=flow2'
+import { createDock } from './dock.js?v=glide1'
+import { createDashboard } from './dashboard.js?v=glide1'
 import { citation, ris } from './citations.js'
 import { handleToolNavigation } from './dialogs.js?v=notes1'
 import { inspectImage } from './viewer.js?v=flow1'
@@ -8,10 +9,8 @@ import { getArchive, normalize } from './catalog.js?v=archive2'
 const $ = (s) => document.querySelector(s)
 const $$ = (s) => Array.from(document.querySelectorAll(s))
 const query = $('#query')
-const glassQuery = $('#glassQuery')
-const glassErase = $('#glassErase')
-const glassTray = $('#glassTray')
-const glassStart = $('#glassStart')
+const dock = createDock()
+const erase = $('#erase')
 const player = $('#player')
 const github = 'https://github.com/devshashwat/nepal-cultural-commons'
 
@@ -411,7 +410,7 @@ function handleRouteChange(change = {}) {
   if (change.expandedHref !== undefined) {
     if (!change.expandedHref && history.state?.fromArchive) {
       history.back()
-      return
+      return true
     }
     const scanRec =
       change.scan && change.expandedHref?.startsWith('#entry/')
@@ -439,7 +438,7 @@ function handleRouteChange(change = {}) {
 function applyLens(nextLens, { push = false, instant = false, colSource, readSlug } = {}) {
   clearTimeout(inputTimer)
   if (push) remember()
-  syncFields('')
+  restoreSearch('')
   const patch = {
     lens: nextLens,
     q: '',
@@ -463,7 +462,7 @@ function applyLens(nextLens, { push = false, instant = false, colSource, readSlu
   if (!instant) {
     window.scrollTo({
       top: 0,
-      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+      behavior: dock.motion() ? 'smooth' : 'instant',
     })
   }
 }
@@ -471,7 +470,8 @@ function applyLens(nextLens, { push = false, instant = false, colSource, readSlu
 // Keep private search text in the current history entry, never in shared URLs.
 function remember() {
   if (!dashboard || history.state?.tool) return
-  history.replaceState({ ...history.state, view: dashboard.getState(), y: window.scrollY }, '')
+  const view = { ...dashboard.getState(), draft: !dock.committed }
+  history.replaceState({ ...history.state, view, y: window.scrollY }, '')
 }
 
 function routeFromLocation({ instant = false } = {}) {
@@ -483,7 +483,7 @@ function routeFromLocation({ instant = false } = {}) {
   if (parsed.kind === 'expand') {
     const next = restored?.lens || history.state?.lens || parsed.lens || state.lens
     if (state.lens !== next || (restored && state.q !== restored.q)) {
-      syncFields(restored?.q || '')
+      restoreSearch(restored?.q || '', restored?.draft)
       dashboard.update({
         ...restored,
         lens: next,
@@ -492,33 +492,31 @@ function routeFromLocation({ instant = false } = {}) {
         animate: false,
       })
     }
-    dashboard.openExpanded(parsed.href, { scan: parsed.scan, instant: true, push: false })
+    dashboard.openExpanded(parsed.href, {
+      scan: parsed.scan,
+      instant,
+      push: false,
+      restoreY: history.state?.y,
+    })
     updateActiveNav(next)
     updateTitle(next, parsed.href)
   } else {
     const next = parsed.lens
     const text = restored?.q ?? (instant ? query.value : '')
-    syncFields(text)
+    restoreSearch(text, restored?.draft)
     dashboard.update({
       ...restored,
       lens: next,
       q: text,
       readingSlug: parsed.readingSlug,
       collectionSource: parsed.collectionSource,
+      restoreY: instant ? undefined : (history.state?.y ?? 0),
       resetLimit: true,
       animate: false,
     })
     updateActiveNav(next)
     updateTitle(next, null)
   }
-  if (!instant && (parsed.kind !== 'expand' || history.state?.y != null))
-    window.scrollTo({ top: history.state?.y || 0, behavior: 'instant' })
-}
-
-function tray(open) {
-  if (!glassTray) return
-  glassTray.hidden = !open
-  glassStart?.setAttribute('aria-expanded', open)
 }
 
 const schemeQuery = matchMedia('(prefers-color-scheme: dark)')
@@ -576,66 +574,82 @@ window.addEventListener('storage', (ev) => {
 syncThemeUI()
 
 let inputTimer
-function syncFields(val, source) {
-  if (source !== query) query.value = val
-  if (source !== glassQuery) glassQuery.value = val
-  $('#erase').hidden = glassErase.hidden = !val
+function restoreSearch(value, draft = false) {
+  dock.prepare(!!value.trim() && !draft)
+  if (query.value !== value) query.value = value
+  erase.hidden = !value
 }
 
-function runSearch(val, source, submit = false) {
+function runSearch(value, submit = false) {
   clearTimeout(inputTimer)
-  syncFields(val, source)
+  const text = value.trim()
+  const committed = !!text && (submit || dock.floating)
+  const moved = committed !== dock.committed
+  dock.prepare(committed)
+  if (query.value !== value) query.value = value
+  erase.hidden = !value
   if (!dashboard) return
   const state = dashboard.getState()
-  if (state.q !== val.trim() || state.expandedHref) {
+  if (committed || !text) window.scrollTo({ top: 0, behavior: 'instant' })
+  if (state.q !== text || state.expandedHref) {
     if (state.expandedHref)
       history.pushState({ lens: state.lens }, '', routeURL(lensHash(state.lens)))
-    dashboard.update({ q: val, resetLimit: true })
+    else if (history.state?.view && history.state.view.q !== text) {
+      // Forget the previous query if a restored answer is edited or cleared.
+      const { view, y, ...current } = history.state
+      history.replaceState(current, '')
+    }
+    dashboard.update({
+      q: value,
+      resetLimit: true,
+      ...(state.expandedHref && { lens: state.lens }),
+    })
     updateTitle(state.lens, null)
-  }
-  if (source === glassQuery || submit || !source || window.scrollY > 100)
-    window.scrollTo({ top: 0, behavior: 'instant' })
+  } else if (moved) {
+    dashboard.update({ layoutOnly: true })
+  } else dock.place()
   if (submit) {
     const answer = $('#instant:not([hidden])') || $('#tileFacets:not([hidden])')
-    if (answer) answer.focus({ preventScroll: true })
+    answer?.focus({ preventScroll: true })
   }
-}
-function searchFor(val) {
-  runSearch(val, null)
-  query.focus({ preventScroll: true })
 }
 
-for (const input of [query, glassQuery]) {
-  const queue = () => {
-    clearTimeout(inputTimer)
-    syncFields(input.value, input)
-    if (!input.value.trim()) runSearch('', input)
-    else inputTimer = setTimeout(() => runSearch(input.value, input), 130)
+function searchFor(value, followup = false) {
+  // One Back step for an explicit follow-up, never one for each keystroke.
+  if (followup) {
+    remember()
+    history.pushState({ lens: dashboard.getState().lens }, '')
   }
-  input.addEventListener('compositionstart', () => clearTimeout(inputTimer))
-  input.addEventListener('compositionend', queue)
-  input.addEventListener('input', (event) => {
-    if (!event.isComposing) queue()
-  })
-  input.form.onsubmit = (event) => {
-    event.preventDefault()
-    if (input.value.trim()) runSearch(input.value, input, true)
-    else input.focus()
-  }
-  const clear = () => {
-    runSearch('', null)
-    input.focus({ preventScroll: true })
-  }
-  input.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && !event.isComposing && input.value) {
-      event.preventDefault()
-      event.stopPropagation()
-      clear()
-    }
-  })
-  const erase = input === query ? $('#erase') : glassErase
-  erase.onclick = clear
+  runSearch(value, !!value)
+  if (followup) remember()
+  if (!value) dock.focus()
 }
+
+function queueSearch() {
+  clearTimeout(inputTimer)
+  erase.hidden = !query.value
+  if (!query.value.trim()) runSearch('')
+  else inputTimer = setTimeout(() => runSearch(query.value), 130)
+}
+query.addEventListener('compositionstart', () => clearTimeout(inputTimer))
+query.addEventListener('compositionend', queueSearch)
+query.addEventListener('input', (event) => {
+  if (!event.isComposing) queueSearch()
+})
+query.form.onsubmit = (event) => {
+  event.preventDefault()
+  if (query.value.trim()) runSearch(query.value, true)
+  else dock.focus()
+}
+query.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && !event.isComposing && query.value) {
+    event.preventDefault()
+    event.stopPropagation()
+    searchFor('')
+  }
+})
+erase.onclick = () => searchFor('')
+
 $('.quick').onclick = (ev) => {
   const b = ev.target.closest('button')
   if (b) searchFor(b.textContent)
@@ -652,20 +666,6 @@ document.addEventListener('click', (e) => {
     toggleTheme()
     return
   }
-  if (button?.id === 'glassStart') {
-    tray(glassTray.hidden)
-    return
-  }
-  if (button?.id === 'glassTop') {
-    tray(false)
-    window.scrollTo({
-      top: 0,
-      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
-    })
-    return
-  }
-  if (!e.target.closest('#glassTray')) tray(false)
-  else if (e.target.closest('a')) tray(false)
   if (button?.dataset.share) {
     shareDialog(record(button.dataset.share) || button.dataset.share, icon)
     return
@@ -689,7 +689,10 @@ document.addEventListener('click', (e) => {
   if (a.dataset.scan && a.dataset.edition) {
     e.preventDefault()
     e.stopPropagation()
-    dashboard?.openExpanded('#entry/' + a.dataset.edition, { scan: Number(a.dataset.scan) })
+    dashboard?.openExpanded('#entry/' + a.dataset.edition, {
+      scan: Number(a.dataset.scan),
+      trigger: a,
+    })
     return
   }
 
@@ -698,7 +701,7 @@ document.addEventListener('click', (e) => {
   e.preventDefault()
   const parsed = parseTileRoute(dest)
   if (parsed.kind === 'expand') {
-    dashboard?.openExpanded(parsed.href, { scan: parsed.scan, push: true })
+    dashboard?.openExpanded(parsed.href, { scan: parsed.scan, push: true, trigger: a })
     return
   }
   if (
@@ -706,7 +709,7 @@ document.addEventListener('click', (e) => {
     dashboard.getState().lens === 'explore' &&
     !dashboard.getState().expandedHref
   ) {
-    if (query.value) runSearch('', null)
+    if (query.value) runSearch('')
     dashboard.revealTop()
     return
   }
@@ -725,11 +728,6 @@ document.addEventListener('input', (e) => {
 document.addEventListener('keydown', (e) => {
   if (e.isComposing) return
   if (e.key === 'Escape') {
-    if (glassTray && !glassTray.hidden) {
-      tray(false)
-      glassStart?.focus()
-      return
-    }
     if (!$('dialog[open]') && dashboard?.getState().expandedHref) {
       dashboard.collapseExpanded()
       return
@@ -744,8 +742,7 @@ document.addEventListener('keydown', (e) => {
     !['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)
   ) {
     e.preventDefault()
-    if (query.getBoundingClientRect().bottom > 0) query.focus()
-    else glassQuery.focus()
+    dock.focus()
   }
 })
 
@@ -786,6 +783,8 @@ getArchive()
       onSavedExport: handleSavedExport,
       onAboutAction: handleAboutAction,
       onRouteChange: handleRouteChange,
+      placeSearch: dock.place,
+      isDraft: () => !dock.committed,
       searchFor,
       remember,
       toast,

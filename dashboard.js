@@ -2,12 +2,12 @@ import { catalogueRows, discovery, fold, labels, snippet } from './discovery.js?
 import { load } from './catalog.js?v=archive2'
 import { ask, textIndex } from './questions.js?v=flow1'
 import { explorer, periodsFor } from './explorer.js?v=flow1'
-import { createResponse } from './response.js?v=flow1'
+import { createResponse } from './response.js?v=glide1'
 import { collections } from './collections.js?v=flow1'
 import { renderAtlas } from './atlas.js?v=flow1'
 import { selections } from './gallery.js?v=flow1'
 import { readingPosition, scanURL } from './library.js?v=flow1'
-import { mountTileDetail } from './tile-detail.js?v=flow1'
+import { mountTileDetail } from './tile-detail.js?v=glide1'
 
 const number = (n) => n.toLocaleString('en-US')
 const BATCH_SIZE = 24
@@ -1199,12 +1199,15 @@ export function createDashboard(archive, ui) {
 
   function renderWall(animate = true) {
     stream = buildLensStream()
-    const idle = !q && lens === 'explore'
+    // Preserve the opening layout and caret while the reader is still typing.
+    const draft = !!q && ui.isDraft() && !expandedHref && lens === 'explore'
+    board.classList.toggle('draft', draft)
+    const idle = (!q || draft) && lens === 'explore'
     board.classList.toggle('hasQuery', !!q)
     board.classList.toggle('exploreIdle', idle)
     board.classList.toggle('hasExpanded', !!expandedHref)
     board.dataset.lens = lens
-    const name = q ? 'Search' : lensLabels[lens]
+    const name = q && !draft ? 'Search' : lensLabels[lens]
     const heading = board.querySelector('h1')
     if (heading.dataset.name !== name) {
       heading.dataset.name = name
@@ -1214,6 +1217,15 @@ export function createDashboard(archive, ui) {
     // Results follow their ranking, including across batch boundaries. Expanding
     // a deep link never requires mounting all records between here and its rank.
     const slice = stream.slice(0, visibleCount)
+    if (draft) {
+      slice.unshift(
+        ...heroNames.slice(0, 6).map((heroName) => ({
+          key: 'hero-' + heroName,
+          heroName,
+          kind: 'hero',
+        })),
+      )
+    }
     if (expandedHref) {
       const index = slice.findIndex((d) => d.href === expandedHref)
       const expanded = { key: 'expanded-inline', kind: 'expanded' }
@@ -1243,6 +1255,7 @@ export function createDashboard(archive, ui) {
     syncPlayer()
     syncTime()
     clock()
+    ui.placeSearch()
   }
 
   function appendNextBatch(size = BATCH_SIZE) {
@@ -1273,10 +1286,58 @@ export function createDashboard(archive, ui) {
   sentinelObserver.observe(sentinel)
   loadMoreBtn.onclick = () => appendNextBatch(BATCH_SIZE)
 
+  // Capture the old viewport before changing the grid and restoring scroll.
+  // Navigation can interrupt a transition even before its update callback runs.
+  let recordTransition
+  let spring
+  function moveRecord(direction, render) {
+    spring?.cancel()
+    spring = null
+    recordTransition?.skipTransition()
+    recordTransition = null
+    const root = document.documentElement
+    delete root.dataset.recordMotion
+    if (!direction || !canAnimate() || !document.startViewTransition) {
+      render()
+      return
+    }
+    root.dataset.recordMotion = direction
+    const transition = document.startViewTransition(() => {
+      if (recordTransition === transition) render()
+    })
+    recordTransition = transition
+    transition.finished.finally(() => {
+      if (transition !== recordTransition) return
+      recordTransition = null
+      delete root.dataset.recordMotion
+    })
+  }
+
+  // Animate after scrolling so the transform cannot change the scroll target.
+  function settleRecord(tile, opening) {
+    if (!canAnimate()) return
+    spring = tile.animate(
+      [
+        { transform: opening ? 'translateY(20px) scale(.96)' : 'translateY(7px) scale(.97)' },
+        { transform: 'translateY(-2px) scale(1.008)', offset: 0.6 },
+        { transform: 'none' },
+      ],
+      { duration: 350, easing: 'ease-out' },
+    )
+    spring.onfinish = () => {
+      spring = null
+    }
+  }
+
   function openExpanded(href, opts = {}) {
     if (!href) return
+    moveRecord(!opts.instant && 'open', () => showRecord(href, opts))
+  }
+
+  function showRecord(href, opts) {
+    const previousHref = expandedHref
     if (opts.push !== false) ui.remember()
-    if (!expandedHref) prevFocusedBeforeExpand = document.activeElement
+    if (!expandedHref) prevFocusedBeforeExpand = opts.trigger || document.activeElement
     expandedCleanup?.()
     expandedCleanup = null
     expandedHref = href
@@ -1287,14 +1348,18 @@ export function createDashboard(archive, ui) {
     if (old) old.dataset.expandedHref = ''
     renderWall(false)
     const exp = tileNodes.get('expanded-inline')
-    exp.scrollIntoView({
-      block: 'start',
-      behavior: opts.instant || !canAnimate() ? 'instant' : 'smooth',
-    })
+    if (opts.restoreY != null) window.scrollTo({ top: opts.restoreY, behavior: 'instant' })
+    else exp.scrollIntoView({ block: 'start', behavior: 'instant' })
+    const previousLink =
+      opts.restoreY != null &&
+      previousHref &&
+      exp.querySelector(`a[href="${CSS.escape(previousHref)}"]`)
     const focus =
+      previousLink ||
       exp.querySelector('.tileReader:not([hidden]) .closeReader') ||
       exp.querySelector('.tileExpanded')
     focus?.focus({ preventScroll: true })
+    if (!opts.instant && opts.restoreY == null) settleRecord(exp, true)
     if (opts.push !== false) onRouteChange({ expandedHref: href, scan: expandedScan })
   }
 
@@ -1307,20 +1372,43 @@ export function createDashboard(archive, ui) {
     expandedOpenReader = false
   }
 
-  function collapseExpanded(opts = {}) {
-    if (!expandedHref) return
-    const oldHref = expandedHref
-    clearExpansion()
-    if (q) search(false)
-    else renderWall(false)
-    const link = mosaic.querySelector(`.tile a[href="${CSS.escape(oldHref)}"]`)
-    const target = prevFocusedBeforeExpand?.isConnected ? prevFocusedBeforeExpand : link
-    if (target && target !== document.body) {
-      target.focus({ preventScroll: true })
-      target.scrollIntoView({ block: 'nearest', behavior: 'instant' })
-    }
+  function returnToRecord(href) {
+    const source = prevFocusedBeforeExpand
     prevFocusedBeforeExpand = null
-    if (opts.push !== false) onRouteChange({ expandedHref: null })
+    // A result can share a URL with the answer above it. Find its own
+    // replacement first, including a Read button or an exact scan link.
+    const key = source?.closest('.tile')?.dataset.key
+    const host = tileNodes.get(key) || board
+    const attr = ['href', 'data-read-inline', 'data-passage-inline'].find((name) =>
+      source?.hasAttribute(name),
+    )
+    const target =
+      (source?.isConnected && source !== document.body && source) ||
+      (attr && host.querySelector(`[${attr}="${CSS.escape(source.getAttribute(attr))}"]`)) ||
+      host.querySelector(`a[href="${CSS.escape(href)}"]`)
+    if (!target) {
+      $('#main').focus({ preventScroll: true })
+      return
+    }
+    target.focus({ preventScroll: true })
+    const tile = target.closest('.tile') || target
+    const bounds = tile.getBoundingClientRect()
+    if (bounds.bottom < 0 || bounds.top > innerHeight)
+      tile.scrollIntoView({ block: 'center', behavior: 'instant' })
+    settleRecord(tile, false)
+  }
+
+  function collapseExpanded() {
+    if (!expandedHref) return
+    // Back and Close share one render, including nested links between records.
+    if (onRouteChange({ expandedHref: null })) return
+    moveRecord('close', () => {
+      const oldHref = expandedHref
+      clearExpansion()
+      if (q) search(false)
+      else renderWall(false)
+      returnToRecord(oldHref)
+    })
   }
 
   function clock() {
@@ -1374,11 +1462,16 @@ export function createDashboard(archive, ui) {
   }
   cycle.onclick = () => {
     playing = !playing
+    if (!playing) {
+      spring?.cancel()
+      recordTransition?.skipTransition()
+    }
     clock()
   }
   reduce.onchange = () => {
     if (reduce.matches) {
       playing = false
+      recordTransition?.skipTransition()
       board.getAnimations({ subtree: true }).forEach((animation) => animation.cancel())
     }
     clock()
@@ -1437,13 +1530,14 @@ export function createDashboard(archive, ui) {
       visibleCount = BATCH_SIZE
       renderWall(true)
     } else if (b.hasAttribute('data-clear-search') || d.searchTerm) {
-      ui.searchFor(d.searchTerm || '')
+      ui.searchFor(d.searchTerm || '', !!b.closest('.answerPrompts'))
     } else if (d.readInline) {
       ev.stopPropagation()
-      openExpanded('#entry/' + d.readInline, { scan: null, passage: null, openReader: true })
+      openExpanded('#entry/' + d.readInline, { openReader: true, trigger: b })
     } else if (d.passageInline) {
       ev.stopPropagation()
       openExpanded('#entry/' + d.passageInline, {
+        trigger: b,
         passage: [Number(d.section), Number(d.block)],
       })
     } else if (b.hasAttribute('data-export-cite')) {
@@ -1526,19 +1620,19 @@ export function createDashboard(archive, ui) {
   }
 
   function update(patch = {}) {
+    if (patch.layoutOnly) return renderWall(false)
+    const closing = expandedHref && patch.restoreY != null
+    moveRecord(closing && 'close', () => {
+      const oldHref = expandedHref
+      applyUpdate(patch)
+      if (patch.restoreY != null) window.scrollTo({ top: patch.restoreY, behavior: 'instant' })
+      if (closing) returnToRecord(oldHref)
+    })
+  }
+
+  function applyUpdate(patch) {
     const nextQ = patch.q === undefined ? q : patch.q.trim()
     const changed = nextQ !== q
-    const moving =
-      changed &&
-      lens === 'explore' &&
-      !expandedHref &&
-      window.scrollY === 0 &&
-      Boolean(q) !== Boolean(nextQ) &&
-      canAnimate() &&
-      patch.animate !== false &&
-      document.activeElement === $('#query')
-    const form = moving && $('#search')
-    const before = form && form.getBoundingClientRect()
     if (changed || patch.lens !== undefined) {
       if (expandedHref) clearExpansion()
       category = 'all'
@@ -1558,18 +1652,6 @@ export function createDashboard(archive, ui) {
     if (patch.resetLimit) visibleCount = BATCH_SIZE
     if (patch.limit) visibleCount = Math.max(BATCH_SIZE, Math.min(data.rows.length, patch.limit))
     search(patch.animate !== false)
-    if (form) {
-      form.getAnimations().forEach((animation) => {
-        if (animation.id === 'finder') animation.cancel()
-      })
-      const after = form.getBoundingClientRect()
-      const offset = `translate(${before.left - after.left}px,${before.top - after.top}px) scaleX(${before.width / after.width})`
-      form.animate([{ transform: offset }, { transform: 'none' }], {
-        id: 'finder',
-        duration: 260,
-        easing: 'cubic-bezier(.2,.7,.25,1)',
-      })
-    }
   }
 
   async function hydrate() {

@@ -430,7 +430,7 @@
 #search {
   position: relative;
   z-index: 4;
-  transform-origin: left center;
+  transform-origin: center;
   display: flex;
   align-items: center;
   gap: 0.75rem;
@@ -459,8 +459,7 @@
   padding: 0;
   font-size: var(--type-body);
 }
-#query::placeholder,
-.glassSearch input::placeholder {
+#query::placeholder {
   color: var(--muted);
 }
 #erase {
@@ -1917,5 +1916,49 @@
   .tileCommunityHero,
   .tileStudioPanel {
     padding: var(--pad);
+  }
+}
+
+.tile.is-expanded {
+  transform-origin: center top;
+}
+
+/* Fade the old layout while the selected record settles into place. */
+@media (prefers-reduced-motion: no-preference) {
+  html[data-record-motion]::view-transition {
+    pointer-events: none;
+  }
+  html[data-record-motion]::view-transition-group(root) {
+    animation-duration: 150ms;
+  }
+  html[data-record-motion]::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+  html[data-record-motion]::view-transition-old(root) {
+    z-index: 1;
+    animation: recordFade 150ms ease-out both;
+    mix-blend-mode: normal;
+  }
+  html[data-record-motion='close'] .tile.is-expanded {
+    view-transition-name: record;
+  }
+  html[data-record-motion='close']::view-transition-old(record) {
+    transform-origin: center top;
+    animation: recordClose 205ms ease-in-out both;
+  }
+}
+@keyframes recordFade {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes recordClose {
+  25% {
+    transform: translateY(-3px) scale(1.004);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(18px) scale(0.95);
   }
 }

@@ -172,6 +172,8 @@ button.answerBar:focus-visible {
 .facetMenu {
   display: none;
   position: relative;
+  /* The native select can exceed its visible label in WebKit. */
+  overflow: hidden;
   max-width: 62%;
   font-size: var(--type-meta);
   font-weight: 600;
@@ -187,6 +189,7 @@ button.answerBar:focus-visible {
   display: flex;
 }
 .facetMenu select {
+  min-width: 0;
   position: absolute;
   inset: 0;
   opacity: 0;
@@ -237,11 +240,6 @@ button.answerBar:focus-visible {
   }
   .facetMenu .icon:first-child {
     display: none;
-  }
-}
-@media (max-width: 780px) {
-  .glassSearch input {
-    font-size: var(--type-body);
   }
 }
 

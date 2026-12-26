@@ -47,9 +47,12 @@ def fits(page):
 
 
 def visit(page, url):
-    # Let the four local book indexes finish before the next navigation.
-    # WebKit can report interrupted fetches as cross-origin errors on teardown.
-    page.goto(url, wait_until="networkidle", timeout=45000)
+    # Discovery loads transcriptions sequentially. Parsing a volume can take
+    # longer than the browser's network-idle interval on a busy machine.
+    with page.expect_response("**/data/text/lebon.json", timeout=45000) as last_book:
+        page.goto(url, wait_until="domcontentloaded", timeout=45000)
+    assert last_book.value.ok
+    assert last_book.value.body()
 
 
 def search(page, base):
@@ -182,7 +185,9 @@ def run(browser, base, width, height):
     page = browser.new_page(viewport={"width": width, "height": height},
                             is_mobile=width < 1100 and engine != "firefox",
                             has_touch=width < 1100, service_workers="block")
-    page.route("**/*", lambda r: r.continue_() if r.request.url.startswith(base) else r.abort())
+    # Keep local asset requests on the browser's normal network path.
+    page.route(re.compile(r"^https?://(?!" + re.escape(base.split("://")[1]) + ")"),
+               lambda route: route.abort())
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.on("response", lambda r: errors.append(f"{r.status} {r.url}") if r.status >= 400 else None)
     expect.set_options(timeout=20000)

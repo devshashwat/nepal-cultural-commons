@@ -9,8 +9,11 @@ try {
     document.documentElement.dataset.theme = stored
   }
 } catch {
-  // Ignore storage restrictions; system color-scheme still applies via CSS.
+  // Ignore storage restrictions; use the system preference.
 }
+document.documentElement.dataset.resolvedTheme =
+  document.documentElement.dataset.theme ||
+  (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
 if (document.documentElement.dataset.shelf || (location.hash && location.hash !== '#explore')) {
   document.body.classList.add('openingRoute')
 }

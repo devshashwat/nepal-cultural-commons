@@ -4,13 +4,15 @@
 
 ## [Discover Nepal](https://devshashwat.github.io/nepal-cultural-commons/)
 
-Start typing to change the tiles, compare counts by record type and explore related photographs, books and recordings. For a community with a census series, the small chart opens the source table in its profile. Press Enter for the full results or Escape to restore the featured tiles. The Live tiles control pauses the rotation. System preferences for reduced motion turn off fades and automatic rotation by default. The search runs in your browser against the published catalogue. The figures keep their original dates.
+Type in the main search box or in the bottom bar. The two fields stay in sync. The answer appears above the ranked records. **Top match** identifies a catalogue excerpt. Population and literacy answers include a date, and comparison charts use the same year as the text. **Explore data** opens the dashboard. Use the result filters to narrow the list, or select a bar in **Results by type**.
+
+Press **Enter** to move focus to the response, **Escape** to clear an active search field and **/** to focus search. The **Live** control pauses motion. The site respects your device’s reduced motion preference. Search runs locally. The Back button restores the previous view without putting search text in a shared link.
 
 - [Archive stories](https://devshashwat.github.io/nepal-cultural-commons/#stories) contains 63 original introductions with citations, from the measurement of Everest to kinship terms, fieldwork, museum collections and repatriation. Related histories link back to the stories.
 - All 5,491 combined records from the four catalogues have local pages. Search includes accession, medium, credit and provenance fields where recorded for 2,121 museum objects.
 - The search also indexes 20,999 headings within 1,462 journal, magazine and newspaper issues. Try **Sukra Sagar Shrestha** to find issues by contributor. Each result leads to its issue page with selected titles, contributors and page references where available. Holdings overlap across catalogues. The count describes searchable records and includes separate descriptions of the same subject.
 
-Try **Tharu origins**, **Gurung vs Magar**, **थारूको जनसंख्या कति छ?** or **Recent events**. Compare the 2021 population, literacy and internal migration tables, explore a timeline by chapter, or open a collection straight from its bar. **Read across sources** brings together excerpts. On browsers offering the built-in LanguageModel API, an optional local model can select two or three relevant excerpts from ten candidates. The browser may need to download a model first. Only validated record numbers are accepted from the model. The default search and charts need no model, server-side inference, API credential or account.
+Try **Tharu origins**, **Gurung vs Magar**, **थारूको जनसंख्या कति छ?** or **Recent events**. Compare the 2021 population, literacy and internal migration tables, explore a timeline by era, or open a collection straight from its bar. **Read across sources** brings together excerpts. On browsers offering the built-in LanguageModel API, an optional local model can select two or three relevant excerpts from ten candidates. The browser may need to download a model first. Only validated record numbers are accepted from the model. The default search and charts need no model, server-side inference, API credential or account.
 
 **Inside books** finds matching paragraphs in four transcriptions and words on 6,531 locally hosted scans. Open the image to verify the text. OCR misses, historical spellings and pages with no text layer limit coverage. The 35 local PDFs contain 8,606 pages. Regenerate the scan index with `python3 tools/scan-index.py` and PyMuPDF, then verify it with `node tools/check-questions.mjs`. The browser loads individual files by initial letter when needed. Phrase searches skip the word index.
 
@@ -18,13 +20,13 @@ Run `node tools/check-discovery.mjs` to check the search index, permalinks, read
 
 ## [Visual history](https://devshashwat.github.io/nepal-cultural-commons/#history)
 
-Follow the chapters by scrolling, using the numbered stops or stepping through with the arrows. Open the photograph for a closer look. The [event index](https://devshashwat.github.io/nepal-cultural-commons/#history/index) and the homepage search include dated notes from the longer accounts. Try **Mukherji** or **mushroom farming**. Use **Live tiles** to pause motion in search. System reduced-motion settings also disable drift and scroll animation.
+Choose one of eight eras to filter the [event index](https://devshashwat.github.io/nepal-cultural-commons/#history/index) or open **Recent** for the newest entries first. Open an event to see its sources, follow related records and move to the previous or next event. Try **Mukherji** or **mushroom farming** in search.
 
 Run `node tools/check-journey.mjs` to check event coverage, citation numbers, dates, images and source-based charts.
 
 ## [Linked collections](https://devshashwat.github.io/nepal-cultural-commons/collections/)
 
-The separate index brings together 5,491 entries from four catalogues. Search by title, English or Nepali name, year, accession number or keyword. A link to a filtered page preserves the source, query, type, subcollection, image filter and page number.
+The collection brings together 5,491 entries from four catalogues. Filter by source or select **With images**. Search the archive for a title, an English or Nepali name, an accession number or a keyword.
 
 - [Nepal Heritage Catalogue](https://devshashwat.github.io/nepal-cultural-commons/collections/?source=heritage) contributes 2,121 CC0 object records, 16 collection guides and 27 reported returns. The 689 image previews include 17 historical photographs also shown on six community profiles. A possible connection to Nepal is marked on 381 object records.
 - [Cast in Nepal](https://devshashwat.github.io/nepal-cultural-commons/collections/?source=lineages) supplies the source labels for 696 bilingual records, two additional names and 154 terms. A name may have more than one catalogue entry. Use the linked source lines to compare them.
@@ -37,7 +39,7 @@ See [source credits and reuse terms](NOTICE.md#linked-collections). To update th
 
 Search 153 profiles by English or Nepali name. The directory includes all 142 named caste and ethnicity categories published in Nepal’s 2021 census and 11 additional profiles. The latter include [Khas Arya](https://devshashwat.github.io/nepal-cultural-commons/communities/?group=khas-arya), [the historical Khas kingdom](https://devshashwat.github.io/nepal-cultural-commons/communities/?group=khas) and [Dalit histories](https://devshashwat.github.io/nepal-cultural-commons/communities/?group=dalit). These additional entries have no separately assigned census count.
 
-Move through the five sections of each community story by scrolling or choosing a tab. The first section displays a census chart or dated accounts. The third includes a map. The fourth links to research notes. The final section keeps original captions, credits, references and any available census tables. The [Khas Arya story](https://devshashwat.github.io/nepal-cultural-commons/communities/?group=khas-arya) shows four separate rows and discusses the relationship between census and constitutional terms.
+Use the profile tabs to explore origins, census and literacy figures, migration, timelines, research and sources. The coverage varies with the evidence available for each community.
 
 The [first supplement](data/origins-a.json) and [second supplement](data/origins-b.json) cover 123 profiles. Each entry describes its evidence and cites sources. Of these, 61 include approximate pairs of places. The arcs can refer to one person, a contemporary resettlement, trade, pilgrimage or an oral tradition. They do not establish a collective route of descent. The updated photography includes cross-border context with the location shown separately. A shared label in two countries cannot establish that a particular family moved between them.
 
@@ -70,7 +72,7 @@ Contributors should read and compare the relevant pages, identify the chapter or
 
 ## [Read books on Nepal](https://devshashwat.github.io/nepal-cultural-commons/books/)
 
-The library lists **157 titles from 1811 to 2026**. Choose **Read on this site** to see the 152 that open in the archive. Filter by genre, language or host, or look up an author. Choose **Filters → Hosted by → Nepal Archive** for the 39 titles served entirely by the archive. The other five records lead to a publisher’s PDF, individual chapters or selected extracts.
+The library lists **157 titles from 1811 to 2026**. Select **Available to read here** to see the 152 that open in the archive’s reader. Filter by genre or search the archive for a title or author. Some books open here using files served by a partner library.
 
 - Compare two editions of *Bear Encounter* in [Khaling](https://devshashwat.github.io/nepal-cultural-commons/books/pipal-bear-encounter-khaling/) and [Thulung](https://devshashwat.github.io/nepal-cultural-commons/books/pipal-bear-encounter-thulung/). The shelf includes 48 Mother Tongue Pipal Pustak booklets and seven issues of the *Journal of Newar Studies*.
 - Explore [Kirat Limbu culture](https://devshashwat.github.io/nepal-cultural-commons/books/kirat-limbu/), [the music and dances of central Nepal](https://devshashwat.github.io/nepal-cultural-commons/books/subi-shah/) or [inscriptions from the Kathmandu Valley](https://devshashwat.github.io/nepal-cultural-commons/books/indraji/).
@@ -85,16 +87,16 @@ To share the collection, choose **Share library** and copy the link or open X or
 
 ## Reading and looking closely
 
-In [Books](https://devshashwat.github.io/nepal-cultural-commons/books/), use the arrows to preview illustrated editions. Open a volume and press **F** for focus mode. In a text edition, switch between paper, sepia and night settings or use the keyboard arrows to change sections. The scan reader supports page jumps and fit controls. Reading positions stay in the browser.
+In [Books](https://devshashwat.github.io/nepal-cultural-commons/books/), select **Read** on a card. Press **F** for focus mode. In a text edition, switch between paper, sepia and night settings or use the keyboard arrows to change sections. The scan reader supports page jumps and fit controls. Reading positions stay in the browser.
 
-In [Artifacts](https://devshashwat.github.io/nepal-cultural-commons/#artifacts), choose a photograph and a numbered point to follow a detail. The arrows then step between details. Choose **Whole object** to return to the sequence of objects. Every record has previous and next controls and a full-resolution zoom viewer.
+In [Artifacts](https://devshashwat.github.io/nepal-cultural-commons/#artifacts), select a numbered point for a close-up. Use **Reset** to return to the full object or **Expand object** to open the museum record, photographs and credits.
 
 ## Explore the archive
 
 | Collection | What to explore |
 | --- | --- |
 | [Artifacts](https://devshashwat.github.io/nepal-cultural-commons/#artifacts) | Six guided close-ups and 64 museum records from Cleveland and The Met. Inspect 65 photographs at full screen, search materials and accession numbers, and follow links to museum records. |
-| [History](https://devshashwat.github.io/nepal-cultural-commons/#history) | Eight illustrated chapters with 24 scenes and three data panels. The [event index](https://devshashwat.github.io/nepal-cultural-commons/#history/index) covers 368 events from the sixth century BCE to 24 December 2026, including 46 longer accounts with 121 dated notes. The [recent view](https://devshashwat.github.io/nepal-cultural-commons/#history/recent) opens the latest entries first. |
+| [History](https://devshashwat.github.io/nepal-cultural-commons/#history) | The [event index](https://devshashwat.github.io/nepal-cultural-commons/#history/index) covers 368 events from the sixth century BCE to 24 December 2026, including 46 longer accounts with 121 dated notes. The [recent view](https://devshashwat.github.io/nepal-cultural-commons/#history/recent) opens the latest entries first. |
 | [Living culture](https://devshashwat.github.io/nepal-cultural-commons/#culture) | 26 community profiles, 25 language and script guides, music and dance, festivals, food, crafts and places. Listen to [five music recordings](https://devshashwat.github.io/nepal-cultural-commons/#sounds) and two spoken place names or browse [the map](https://devshashwat.github.io/nepal-cultural-commons/#atlas). |
 | [Research](https://devshashwat.github.io/nepal-cultural-commons/#research) | 70 scholarly citations with DOI links and a separate guide to 21 volumes of the *Regmi Research Series* from 1969 to 1989. |
 
@@ -119,6 +121,12 @@ After updating a book record or cover, regenerate its preview with the slug from
 After changing book records or the page template, run `node tools/share-pages.mjs` to refresh the homepage, library and title pages. Include the generated pages with your changes. For a fork, set `ARCHIVE_URL` to the public HTTPS base URL with a trailing slash. Run `node tools/share-pages.mjs --check` to verify the generated pages and image paths.
 
 Run `node tools/check-security.mjs` with Node 22 or newer to validate the catalogue, local files, preview pages, reader policy and dependency checksums. Test at phone and desktop widths. Open both a local and a remote PDF, change pages and reload, find a passage in a reading edition, check a shared title link, enlarge an artifact, search for मादल, save an entry, play audio and open a map marker.
+
+### Interface checks
+
+Run `python tools/check-ui.py` with Playwright and Chromium installed. See [the test instructions](tools/check-ui.py) for setup or for using an existing Chromium. The test runs locally under the Pages path. It checks the two search fields, quick query changes, agreement between historical counts and charts, mobile controls, and a citation that opens at scan 16.
+
+See [the interface guide](DESIGN.md) before adding a card, control or search panel.
 
 ### Release a reviewed change
 

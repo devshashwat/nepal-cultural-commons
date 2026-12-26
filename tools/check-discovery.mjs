@@ -2,7 +2,8 @@
 import assert from 'node:assert/strict'
 import { readFileSync, readdirSync } from 'node:fs'
 import { getArchive } from '../catalog.js?v=archive2'
-import { directory, renderCommunities } from '../communities.js?v=6'
+import { directory } from '../communities.js?v=6'
+import { mountTileDetail } from '../tile-detail.js'
 import { combine, getCollections, recordPath } from '../collections.js?v=2'
 import { discovery, labels, renderReading, searchAll } from '../discovery.js'
 import { externalLink } from '../safety.js'
@@ -72,7 +73,7 @@ for (const r of archive.records) assert.equal(db.byHref.get('#entry/' + r.id)?.r
 const escape = (v) => String(v ?? '').replace(/[&<>"']/g, (c) =>
   ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[c])
 const ui = {
-  escape, icon:() => '', credit:() => '',
+  escape, icon:() => '', credit:() => '', bookmark:() => '',
   link(label,url) {
     externalLink(url)
     return `<a href="${escape(url)}">${escape(label)}</a>`
@@ -82,18 +83,24 @@ globalThis.matchMedia = () => ({ matches:false })
 globalThis.history = { state:{}, replaceState(state) { this.state = state } }
 const nodes = new Map()
 const main = {
+  addEventListener() {},
+  removeEventListener() {},
   querySelector(key) {
-    if (!nodes.has(key)) nodes.set(key,{ addEventListener() {} })
+    if (!nodes.has(key)) nodes.set(key, Object.create(main))
     return nodes.get(key)
   },
   querySelectorAll:() => [],
 }
 function render(href) {
   main.innerHTML = ''
-  if (href.startsWith('#communities/')) renderCommunities(main,href.split('/')[1],data,ui)
-  else renderReading(main,href.slice(1),db,ui)
+  const profile = href.startsWith('#communities/')
+  if (profile) {
+    const cleanup = mountTileDetail(main, href, { ...ui, db, archive })
+    cleanup()
+  } else renderReading(main,href.slice(1),db,ui)
   const html = main.innerHTML
-  assert.ok(html.includes('<h1>' + escape(db.byHref.get(href).title) + '</h1>'), href)
+  const heading = profile ? 'h2' : 'h1'
+  assert.ok(html.includes(`<${heading}>${escape(db.byHref.get(href).title)}</${heading}>`), href)
   assert.doesNotMatch(html, /<script\b|\b(?:src|href)="(?:javascript:|data:|undefined)|\son(?:load|error)=/i, href)
   for (const [,path] of html.matchAll(/<img\b[^>]*\bsrc="([^"]+)"/g)) checkImage(path)
   for (const [,target] of html.matchAll(/href="(#(?:stories|entry|communities|record|study)\/[^"]+)"/g))

@@ -1,17 +1,8 @@
-// Unified Live Bento Tile application controller for Nepal Archive.
-// Everything renders, searches, morphs, reads, maps, and expands within the live tile grid.
-
-import { createDashboard } from './dashboard.js?v=bento3'
+import { createDashboard } from './dashboard.js?v=flow1'
 import { citation, ris } from './citations.js'
 import { handleToolNavigation } from './dialogs.js?v=notes1'
-import { inspectImage } from './viewer.js?v=bento3'
-import {
-  shareURL,
-  shareDialog,
-  currentRoute,
-  routeURL,
-  scanURL,
-} from './library.js?v=bento3'
+import { inspectImage } from './viewer.js?v=flow1'
+import { shareURL, shareDialog, currentRoute, routeURL, scanURL } from './library.js?v=flow1'
 import { getArchive, normalize } from './catalog.js?v=archive2'
 
 const $ = (s) => document.querySelector(s)
@@ -19,7 +10,6 @@ const $$ = (s) => Array.from(document.querySelectorAll(s))
 const query = $('#query')
 const glassQuery = $('#glassQuery')
 const glassErase = $('#glassErase')
-const glassDock = $('#glassDock')
 const glassTray = $('#glassTray')
 const glassStart = $('#glassStart')
 const player = $('#player')
@@ -105,7 +95,7 @@ function toggleSave(id) {
   else saved.add(id)
   try {
     localStorage.setItem('nepal.archive.saved', JSON.stringify([...saved]))
-    toast(saved.has(id) ? 'Saved to your tile list' : 'Removed from saved')
+    toast(saved.has(id) ? 'Saved to your reading list' : 'Removed from saved')
   } catch {
     toast('Changes will last for this session only')
   }
@@ -264,7 +254,11 @@ function download(text, ext, type) {
 async function handleSavedExport(mode, rows) {
   if (!rows.length) return
   if (mode === 'ris') {
-    download(rows.map((r) => ris(r, shareURL)).join('\r\n'), 'ris', 'application/x-research-info-systems')
+    download(
+      rows.map((r) => ris(r, shareURL)).join('\r\n'),
+      'ris',
+      'application/x-research-info-systems',
+    )
     toast(`Exported ${rows.length} RIS citations`)
     return
   }
@@ -319,7 +313,12 @@ function parseTileRoute(rawHash = currentRoute()) {
       item?.scan && /^[1-9]\d{0,3}$/.test(scanParam) && Number(scanParam) <= item.scan.pages
         ? Number(scanParam)
         : null
-    return { kind: 'expand', href: '#entry/' + item.id, scan, lens: item.category === 'book' ? 'books' : undefined }
+    return {
+      kind: 'expand',
+      href: '#entry/' + item.id,
+      scan,
+      lens: item.category === 'book' ? 'books' : undefined,
+    }
   }
   if (pathPart.startsWith('communities/') && pathPart.length > 12) {
     const id = pathPart.slice(12)
@@ -340,7 +339,9 @@ function parseTileRoute(rawHash = currentRoute()) {
     return { kind: 'lens', lens: 'readings', readingSlug: pathPart.slice(9) || 'all' }
   }
   if (pathPart === 'collections') {
-    const params = new URLSearchParams(queryPart || (location.pathname.endsWith('/collections/') ? location.search : ''))
+    const params = new URLSearchParams(
+      queryPart || (location.pathname.endsWith('/collections/') ? location.search : ''),
+    )
     return { kind: 'lens', lens: 'collections', collectionSource: params.get('source') || 'all' }
   }
   if (LENS_SET.has(pathPart)) return { kind: 'lens', lens: pathPart }
@@ -394,7 +395,7 @@ function updateTitle(activeLens, expandedHref) {
 function handleRouteChange(change = {}) {
   const st = dashboard.getState()
   if (change.lens) {
-    applyLens(change.lens, { push: true })
+    applyLens(change.lens, { push: true, colSource: change.colSource })
     return
   }
   if (change.readingSlug !== undefined) {
@@ -408,15 +409,26 @@ function handleRouteChange(change = {}) {
     return
   }
   if (change.expandedHref !== undefined) {
-    const scanRec = change.scan && change.expandedHref?.startsWith('#entry/') ? record(change.expandedHref.slice(7)) : null
+    if (!change.expandedHref && history.state?.fromArchive) {
+      history.back()
+      return
+    }
+    const scanRec =
+      change.scan && change.expandedHref?.startsWith('#entry/')
+        ? record(change.expandedHref.slice(7))
+        : null
     let url = routeURL(change.expandedHref || lensHash(st.lens))
     try {
       if (scanRec) url = scanURL(scanRec, change.scan)
     } catch {
       // Unknown scan numbers fall back to the edition address.
     }
-    if (change.push !== false) {
-      history.pushState({ lens: st.lens, expanded: change.expandedHref || null }, '', url)
+    if (change.expandedHref) {
+      history.pushState(
+        { lens: st.lens, fromArchive: true, expanded: change.expandedHref || null },
+        '',
+        url,
+      )
     } else {
       history.replaceState({ lens: st.lens, expanded: change.expandedHref || null }, '', url)
     }
@@ -425,9 +437,17 @@ function handleRouteChange(change = {}) {
 }
 
 function applyLens(nextLens, { push = false, instant = false, colSource, readSlug } = {}) {
-  const patch = { lens: nextLens, resetLimit: true, animate: !instant }
-  if (colSource !== undefined) patch.collectionSource = colSource
-  if (readSlug !== undefined) patch.readingSlug = readSlug
+  clearTimeout(inputTimer)
+  if (push) remember()
+  syncFields('')
+  const patch = {
+    lens: nextLens,
+    q: '',
+    readingSlug: readSlug || 'all',
+    collectionSource: colSource || 'all',
+    resetLimit: true,
+    animate: !instant,
+  }
   dashboard.update(patch)
   updateActiveNav(nextLens)
   updateTitle(nextLens, null)
@@ -441,39 +461,64 @@ function applyLens(nextLens, { push = false, instant = false, colSource, readSlu
     history.pushState({ lens: nextLens, expanded: null }, '', routeURL(dest))
   }
   if (!instant) {
-    window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })
+    window.scrollTo({
+      top: 0,
+      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+    })
   }
+}
+
+// Keep private search text in the current history entry, never in shared URLs.
+function remember() {
+  if (!dashboard || history.state?.tool) return
+  history.replaceState({ ...history.state, view: dashboard.getState(), y: window.scrollY }, '')
 }
 
 function routeFromLocation({ instant = false } = {}) {
   if (handleToolNavigation()) return
-
-  const rawHash = location.hash.startsWith('#collections?') ? location.hash : currentRoute()
-  const parsed = parseTileRoute(rawHash)
+  clearTimeout(inputTimer)
+  const parsed = parseTileRoute(currentRoute())
+  const restored = history.state?.view
+  const state = dashboard.getState()
   if (parsed.kind === 'expand') {
-    const currentLens = dashboard.getState().lens
-    const targetLens = parsed.lens && currentLens === 'explore' ? currentLens : currentLens
-    if (targetLens) updateActiveNav(targetLens)
-    dashboard.openExpanded(parsed.href, { scan: parsed.scan, instant, push: false })
-    updateTitle(dashboard.getState().lens, parsed.href)
-    return
+    const next = restored?.lens || history.state?.lens || parsed.lens || state.lens
+    if (state.lens !== next || (restored && state.q !== restored.q)) {
+      syncFields(restored?.q || '')
+      dashboard.update({
+        ...restored,
+        lens: next,
+        q: restored?.q || '',
+        resetLimit: true,
+        animate: false,
+      })
+    }
+    dashboard.openExpanded(parsed.href, { scan: parsed.scan, instant: true, push: false })
+    updateActiveNav(next)
+    updateTitle(next, parsed.href)
+  } else {
+    const next = parsed.lens
+    const text = restored?.q ?? (instant ? query.value : '')
+    syncFields(text)
+    dashboard.update({
+      ...restored,
+      lens: next,
+      q: text,
+      readingSlug: parsed.readingSlug,
+      collectionSource: parsed.collectionSource,
+      resetLimit: true,
+      animate: false,
+    })
+    updateActiveNav(next)
+    updateTitle(next, null)
   }
-  if (dashboard.getState().expandedHref) {
-    dashboard.collapseExpanded({ push: false })
-  }
-  applyLens(parsed.lens, {
-    push: false,
-    instant,
-    colSource: parsed.collectionSource,
-    readSlug: parsed.readingSlug,
-  })
+  if (!instant && (parsed.kind !== 'expand' || history.state?.y != null))
+    window.scrollTo({ top: history.state?.y || 0, behavior: 'instant' })
 }
 
 function tray(open) {
   if (!glassTray) return
   glassTray.hidden = !open
   glassStart?.setAttribute('aria-expanded', open)
-  glassDock?.classList.toggle('trayOpen', open)
 }
 
 const schemeQuery = matchMedia('(prefers-color-scheme: dark)')
@@ -503,11 +548,15 @@ function toggleTheme() {
   if (matchesSys) {
     delete document.documentElement.dataset.theme
     if (schemeMeta) schemeMeta.content = 'light dark'
-    try { localStorage.removeItem('nepal.archive.theme') } catch {}
+    try {
+      localStorage.removeItem('nepal.archive.theme')
+    } catch {}
   } else {
     document.documentElement.dataset.theme = target
     if (schemeMeta) schemeMeta.content = target
-    try { localStorage.setItem('nepal.archive.theme', target) } catch {}
+    try {
+      localStorage.setItem('nepal.archive.theme', target)
+    } catch {}
   }
   syncThemeUI()
 }
@@ -526,13 +575,70 @@ window.addEventListener('storage', (ev) => {
 })
 syncThemeUI()
 
-function syncSearchInputs(val, source) {
-  if (source !== query && query) query.value = val
-  if (source !== glassQuery && glassQuery) glassQuery.value = val
-  $('#erase').hidden = !val
-  if (glassErase) glassErase.hidden = !val
-  glassDock?.classList.toggle('hasQuery', !!val)
-  dashboard?.update({ q: val, resetLimit: true, animate: true })
+let inputTimer
+function syncFields(val, source) {
+  if (source !== query) query.value = val
+  if (source !== glassQuery) glassQuery.value = val
+  $('#erase').hidden = glassErase.hidden = !val
+}
+
+function runSearch(val, source, submit = false) {
+  clearTimeout(inputTimer)
+  syncFields(val, source)
+  if (!dashboard) return
+  const state = dashboard.getState()
+  if (state.q !== val.trim() || state.expandedHref) {
+    if (state.expandedHref)
+      history.pushState({ lens: state.lens }, '', routeURL(lensHash(state.lens)))
+    dashboard.update({ q: val, resetLimit: true })
+    updateTitle(state.lens, null)
+  }
+  if (source === glassQuery || submit || !source || window.scrollY > 100)
+    window.scrollTo({ top: 0, behavior: 'instant' })
+  if (submit) {
+    const answer = $('#instant:not([hidden])') || $('#tileFacets:not([hidden])')
+    if (answer) answer.focus({ preventScroll: true })
+  }
+}
+function searchFor(val) {
+  runSearch(val, null)
+  query.focus({ preventScroll: true })
+}
+
+for (const input of [query, glassQuery]) {
+  const queue = () => {
+    clearTimeout(inputTimer)
+    syncFields(input.value, input)
+    if (!input.value.trim()) runSearch('', input)
+    else inputTimer = setTimeout(() => runSearch(input.value, input), 130)
+  }
+  input.addEventListener('compositionstart', () => clearTimeout(inputTimer))
+  input.addEventListener('compositionend', queue)
+  input.addEventListener('input', (event) => {
+    if (!event.isComposing) queue()
+  })
+  input.form.onsubmit = (event) => {
+    event.preventDefault()
+    if (input.value.trim()) runSearch(input.value, input, true)
+    else input.focus()
+  }
+  const clear = () => {
+    runSearch('', null)
+    input.focus({ preventScroll: true })
+  }
+  input.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !event.isComposing && input.value) {
+      event.preventDefault()
+      event.stopPropagation()
+      clear()
+    }
+  })
+  const erase = input === query ? $('#erase') : glassErase
+  erase.onclick = clear
+}
+$('.quick').onclick = (ev) => {
+  const b = ev.target.closest('button')
+  if (b) searchFor(b.textContent)
 }
 
 document.addEventListener('click', (e) => {
@@ -552,13 +658,16 @@ document.addEventListener('click', (e) => {
   }
   if (button?.id === 'glassTop') {
     tray(false)
-    window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })
+    window.scrollTo({
+      top: 0,
+      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+    })
     return
   }
   if (!e.target.closest('#glassTray')) tray(false)
   else if (e.target.closest('a')) tray(false)
   if (button?.dataset.share) {
-    shareDialog(button.dataset.share, icon)
+    shareDialog(record(button.dataset.share) || button.dataset.share, icon)
     return
   }
   if (button?.dataset.save) {
@@ -592,8 +701,12 @@ document.addEventListener('click', (e) => {
     dashboard?.openExpanded(parsed.href, { scan: parsed.scan, push: true })
     return
   }
-  if (parsed.lens === 'explore' && dashboard.getState().lens === 'explore' && !dashboard.getState().expandedHref) {
-    if (query.value) syncSearchInputs('', null)
+  if (
+    parsed.lens === 'explore' &&
+    dashboard.getState().lens === 'explore' &&
+    !dashboard.getState().expandedHref
+  ) {
+    if (query.value) runSearch('', null)
     dashboard.revealTop()
     return
   }
@@ -610,6 +723,7 @@ document.addEventListener('input', (e) => {
 })
 
 document.addEventListener('keydown', (e) => {
+  if (e.isComposing) return
   if (e.key === 'Escape') {
     if (glassTray && !glassTray.hidden) {
       tray(false)
@@ -630,51 +744,10 @@ document.addEventListener('keydown', (e) => {
     !['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)
   ) {
     e.preventDefault()
-    glassQuery?.focus()
+    if (query.getBoundingClientRect().bottom > 0) query.focus()
+    else glassQuery.focus()
   }
 })
-
-$('#search').onsubmit = (e) => {
-  e.preventDefault()
-  query.blur()
-  dashboard?.focusFirstTile()
-}
-$('#glassSearch')?.addEventListener('submit', (e) => {
-  e.preventDefault()
-  glassQuery?.blur()
-  dashboard?.focusFirstTile()
-})
-query.oninput = () => syncSearchInputs(query.value, query)
-glassQuery?.addEventListener('input', () => syncSearchInputs(glassQuery.value, glassQuery))
-query.onkeydown = (event) => {
-  if (event.key === 'Escape' && !event.isComposing && query.value) {
-    event.preventDefault()
-    syncSearchInputs('', null)
-  }
-}
-glassQuery?.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape' && !event.isComposing && glassQuery.value) {
-    event.preventDefault()
-    syncSearchInputs('', null)
-  }
-})
-$('#erase').onclick = () => {
-  syncSearchInputs('', null)
-  query.focus({ preventScroll: true })
-}
-glassErase?.addEventListener('click', () => {
-  syncSearchInputs('', null)
-  glassQuery?.focus({ preventScroll: true })
-})
-$('#matchCount').onclick = () => {
-  if (dashboard?.hasResults()) dashboard.focusFirstTile()
-  else $('#erase').click()
-}
-$('.quick').onclick = (e) => {
-  if (!e.target.matches('button')) return
-  syncSearchInputs(e.target.textContent, null)
-  query.focus({ preventScroll: true })
-}
 
 $$('[data-icon]').forEach((el) => {
   const svg = icon(el.dataset.icon, el.dataset.icon === 'search' ? 22 : 20)
@@ -685,15 +758,6 @@ $$('[data-icon]').forEach((el) => {
     el.outerHTML = svg
   }
 })
-const finderObs = new IntersectionObserver(
-  (entries) => {
-    const visible = entries[0]?.isIntersecting ?? true
-    document.body.classList.toggle('onHome', visible)
-    document.body.classList.toggle('scrolledTiles', !visible)
-  },
-  { threshold: 0.05 },
-)
-if ($('.finder')) finderObs.observe($('.finder'))
 
 getArchive()
   .then((data) => {
@@ -722,8 +786,11 @@ getArchive()
       onSavedExport: handleSavedExport,
       onAboutAction: handleAboutAction,
       onRouteChange: handleRouteChange,
+      searchFor,
+      remember,
       toast,
     })
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual'
     booted = true
     document.body.classList.remove('openingRoute')
     routeFromLocation({ instant: true })

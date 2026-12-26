@@ -1,6 +1,6 @@
 import { load, normalize, topics, indexedText } from './catalog.js?v=archive2'
-import { directory } from './communities.js?v=6'
-import { combine, getCollections, collections, recordPath } from './collections.js?v=2'
+import { directory } from './communities.js?v=flow1'
+import { combine, getCollections, collections, recordPath } from './collections.js?v=flow1'
 import { externalLink } from './safety.js'
 
 export const labels = {
@@ -247,7 +247,7 @@ export function renderReading(main, path, db, { escape:e, link, icon, inspectIma
     : credit?.item ? e(credit.item.rights)+' · '+link(credit.object.source,credit.item.original || credit.item.url) : ''
   const back = provider ? '#sources' : x ? '#collections?source='+x.key : study ? profile.href : '#stories'
   main.innerHTML = `<div class="peopleBack"><a href="${e(back)}">${icon('arrow-left',16)} ${e(provider ? 'Source directory' : x ? source.name : study ? profile.title : 'Archive stories')}</a>
-    <button id="copyReading">${icon('link-2',16)} Copy link</button></div>
+    </div>
     <article class="longRead"><div class="eyebrow">${e(topic)}</div><h1>${e(item.title)}</h1>
     ${item.ne ? `<div lang="ne">${e(item.ne)}</div>` : ''}
     ${picture ? `<figure><button aria-label="Enlarge image"><img src="${e(picture)}" alt="${e(credit?.title || item.title)}">${icon('focus')}</button><figcaption>${caption}</figcaption></figure>` : ''}
@@ -264,7 +264,7 @@ export function renderReading(main, path, db, { escape:e, link, icon, inspectIma
     ${x?.notice ? '<p>The catalogue includes a repatriation notice. Check the source for the current status.</p>' : ''}
     ${x?.weak ? '<p>This record may only mention Nepal in passing. Check the catalogue match below.</p>' : ''}
     ${info.length ? `<dl>${info.map(([k,v]) => `<div><dt>${k}</dt><dd>${e(v)}</dd></div>`).join('')}</dl>` : ''}
-    ${x?.tags?.length ? `<p class="readerTags">${x.tags.map((t) => `<a href="#collections?source=${x.key}&amp;q=${encodeURIComponent(t)}">${e(t)}</a>`).join('')}</p>` : ''}
+    ${x?.tags?.length ? `<p class="readerTags">${x.tags.map((t) => `<button type="button" data-search-term="${e(t)}">${e(t)}</button>`).join('')}</p>` : ''}
     <section><h2>Sources &amp; context</h2>
     ${x ? `<p>${e(source.note)}</p>
       <p>${link(x.lookup?'Find in catalogue':x.url.endsWith('.pdf')?'Open original PDF':source.name,x.url)}
@@ -275,9 +275,4 @@ export function renderReading(main, path, db, { escape:e, link, icon, inspectIma
     ${related.length ? `<h2>Continue exploring</h2><div class="essayCards">${listCards(related.slice(0,8))}</div>` : ''}`
   main.querySelector('figure button')?.addEventListener('click', () =>
     inspectImage({file:picture,title:item.title,description:credit?.title || item.title}))
-  main.querySelector('#copyReading').onclick = async (ev) => {
-    const button = ev.currentTarget
-    try { await navigator.clipboard.writeText(location.href); button.textContent = 'Link copied' }
-    catch { window.prompt('Copy link',location.href) }
-  }
 }

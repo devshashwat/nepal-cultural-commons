@@ -1,39 +1,23 @@
-// Unified Infinite Live Bento Tile Engine for Nepal Archive.
-// Every nav lens, live search query, data chart, Leaflet map, object study,
-// cross-source reading, book reader, PDF scan, and community story lives inside tiles.
-
-import { catalogueRows, discovery, fold, labels, snippet } from './discovery.js?v=4'
+import { catalogueRows, discovery, fold, labels, snippet } from './discovery.js?v=flow1'
 import { load } from './catalog.js?v=archive2'
-import { ask, textIndex } from './questions.js?v=1'
-import { explorer, periodsFor, readingList } from './explorer.js?v=1'
-import { figures } from './figures.js?v=1'
-import { collections, getCollections, combine, searchIndex } from './collections.js?v=2'
-import { renderAtlas } from './atlas.js?v=bento3'
-import { selections } from './gallery.js?v=bento3'
-import { readingPosition, scanURL } from './library.js?v=bento3'
-import { createFlipEngine } from './flip.js?v=bento3'
-import { mountTileDetail } from './tile-detail.js?v=bento3'
+import { ask, textIndex } from './questions.js?v=flow1'
+import { explorer, periodsFor } from './explorer.js?v=flow1'
+import { createResponse } from './response.js?v=flow1'
+import { collections } from './collections.js?v=flow1'
+import { renderAtlas } from './atlas.js?v=flow1'
+import { selections } from './gallery.js?v=flow1'
+import { readingPosition, scanURL } from './library.js?v=flow1'
+import { mountTileDetail } from './tile-detail.js?v=flow1'
 
 const number = (n) => n.toLocaleString('en-US')
 const BATCH_SIZE = 24
-const hash = (str) => {
-  let h = 2166136261
-  for (const c of String(str)) h = Math.imul(h ^ c.codePointAt(0), 16777619)
-  return h >>> 0
-}
-const clamp01 = (v) => Math.max(0, Math.min(1, v))
-// Lightweight thumbnails for compact & medium tiles (up to 6 cols); full-res for large/expanded tiles.
 const thumbDirs = /^(?:assets\/(?:objects|photos|history)|data\/media)\/[\w.-]+\.webp$/
-function thumbFor(file, span = '') {
+function thumbFor(file) {
   if (!file) return file
-  const [w = 12, h = 2] = span.split('x').map(Number)
-  if (/^assets\/communities\/[\w.-]+\.webp$/.test(file))
-    return w <= 3 && h <= 1 ? file.replace('communities/', 'communities/thumbs/') : file
-  if (thumbDirs.test(file) && w <= 6) return 'assets/thumbs/' + file.split('/').pop()
+  if (thumbDirs.test(file)) return 'assets/thumbs/' + file.split('/').pop()
   return file
 }
 
-const spotlightBooks = new Set(['book-landor', 'book-lebon', 'book-hamilton', 'book-brown'])
 const eraNames = [
   'Ancient & Licchavi',
   'Early Medieval',
@@ -45,190 +29,6 @@ const eraNames = [
   'Contemporary',
 ]
 
-// Semantic tile roles mapped strictly onto harmonic 12-column spans (3, 4, 6, 8, 12).
-function roleForRow(x, idx, { isSearch = false, isHero = false } = {}) {
-  const textLen = (x.text || '').length
-  if (isHero) return 'hero'
-  if (x.audio != null) return 'wide'
-  if (x.scans?.length || x.passage) return isSearch && idx <= 2 ? 'feature' : 'study'
-  if (x.story) {
-    if (x.picture && (textLen > 140 || (isSearch && idx <= 2))) return 'feature'
-    return x.picture ? 'study' : 'wide'
-  }
-  if (x.r?.category === 'book' && x.picture) {
-    if (spotlightBooks.has(x.r.id) && (!isSearch || idx <= 3)) return 'feature'
-    return 'edition'
-  }
-  if (x.g) return x.picture ? (isSearch && idx <= 1 ? 'feature' : 'study') : 'compact'
-  if (x.r?.category === 'artifact') return x.picture ? 'edition' : 'compact'
-  if (x.r?.category === 'history') return x.picture ? 'study' : 'compact'
-  if (x.type === 'lineages' || x.type === 'sources' || x.type === 'studies')
-    return x.picture ? 'study' : 'compact'
-  if (x.picture) return isSearch && idx <= 1 ? 'feature' : 'edition'
-  return textLen > 180 ? 'wide' : 'compact'
-}
-
-// Architectural 12-column Bento band composer:
-// Every full row uses clean harmonic fractions (8+4, 6+6, 6+3+3, 4+4+4, 3+3+3+3)
-// so adjacent tiles share exact horizontal and vertical alignment lines.
-function packStream(list) {
-  const out = []
-  const queue = list.slice()
-  const LOOK = 8
-  const isFlex = (d) => !!d?.role
-  let band = 0
-
-  const pull = (pred) => {
-    for (let i = 0; i < Math.min(LOOK, queue.length); i++) {
-      if (!isFlex(queue[i])) break
-      if (pred(queue[i])) return queue.splice(i, 1)[0]
-    }
-    return null
-  }
-  const peekShorts = (limit = 4) => {
-    let count = 0
-    for (let i = 0; i < Math.min(limit, queue.length); i++) {
-      if (!isFlex(queue[i])) break
-      if (queue[i].role === 'wide' || queue[i].role === 'compact') count++
-    }
-    return count
-  }
-
-  while (queue.length) {
-    const head = queue[0]
-    if (!isFlex(head)) {
-      out.push(queue.shift())
-      continue
-    }
-
-    if (head.role === 'hero' || head.role === 'feature') {
-      const h = queue.shift()
-      // Give the interactive data explorer 8 columns paired with a 4-col neighbor
-      if (h.key === 'widget-explorer') {
-        const side = pull((d) => d.role === 'study' || d.role === 'edition')
-        if (side) {
-          h.span = '8x2'
-          side.span = '4x2'
-          out.push(h, side)
-        } else {
-          const s1 = pull((d) => d.role === 'wide' || d.role === 'compact')
-          const s2 = pull((d) => d.role === 'wide' || d.role === 'compact')
-          if (s1 && s2) {
-            h.span = '8x2'
-            s1.span = '4x1'
-            s2.span = '4x1'
-            out.push(h, s1, s2)
-          } else {
-            h.span = '12x2'
-            out.push(h)
-          }
-        }
-        band++
-        continue
-      }
-
-      // Pair hero/feature (6x2) with stacked short smart tiles when searching
-      if (peekShorts(4) >= 2) {
-        const s1 = pull((d) => d.role === 'wide' || d.role === 'compact')
-        const s2 = pull((d) => d.role === 'wide' || d.role === 'compact')
-        const s3 = peekShorts(2) >= 1 && s2?.role === 'compact' ? pull((d) => d.role === 'compact') : null
-        h.span = '6x2'
-        if (s1 && s2 && s3) {
-          s1.span = '6x1'
-          s2.span = '3x1'
-          s3.span = '3x1'
-          out.push(h, s1, s2, s3)
-        } else {
-          s1.span = '6x1'
-          s2.span = '6x1'
-          out.push(h, s1, s2)
-        }
-        band++
-        continue
-      }
-
-      const pairFeature = pull((d) => d.role === 'feature' || d.role === 'hero')
-      if (pairFeature && pairFeature.key !== 'widget-explorer') {
-        h.span = '6x2'
-        pairFeature.span = '6x2'
-        out.push(h, pairFeature)
-        band++
-        continue
-      }
-
-      const e1 = pull((d) => d.role === 'edition' || d.role === 'study')
-      const e2 = e1 && !e1.kind?.includes('objectStudy') ? pull((d) => (d.role === 'edition' || d.role === 'study') && d.kind !== 'objectStudy') : null
-      if (e1 && e2) {
-        h.span = '6x2'
-        e1.span = '3x2'
-        e2.span = '3x2'
-        if (band % 2 === 1) out.push(e1, e2, h)
-        else out.push(h, e1, e2)
-      } else if (e1) {
-        h.span = '6x2'
-        e1.span = '6x2'
-        out.push(h, e1)
-      } else {
-        h.span = h.key.startsWith('about-') ? '6x2' : '6x2'
-        out.push(h)
-      }
-      band++
-      continue
-    }
-
-    if (head.role === 'wide' || head.role === 'compact') {
-      const a = queue.shift()
-      const maxTake = a.role === 'wide' ? 2 : 4
-      const row = [a]
-      while (row.length < maxTake) {
-        const next = pull((d) => d.role === 'wide' || d.role === 'compact')
-        if (!next) break
-        row.push(next)
-      }
-      if (row.length === 4) {
-        for (const item of row) item.span = '3x1'
-      } else if (row.length === 3) {
-        for (const item of row) item.span = '4x1'
-      } else if (row.length === 2) {
-        for (const item of row) item.span = '6x1'
-      } else {
-        row[0].span = a.role === 'wide' ? '6x1' : '4x1'
-      }
-      out.push(...row)
-      band++
-      continue
-    }
-
-    // Study & Edition runs: alternate crisp 4+4+4 thirds and 3+3+3+3 quartets.
-    const first = queue.shift()
-    const canQuartet =
-      band % 3 === 1 &&
-      first.kind !== 'objectStudy' &&
-      first.role === 'edition'
-    const want = canQuartet ? 4 : 3
-    const row = [first]
-    while (row.length < want) {
-      const next = pull((d) =>
-        (d.role === 'edition' || d.role === 'study') &&
-        (!canQuartet || d.kind !== 'objectStudy'),
-      )
-      if (!next) break
-      row.push(next)
-    }
-    if (row.length === 4) {
-      for (const item of row) item.span = '3x2'
-    } else if (row.length === 3) {
-      for (const item of row) item.span = '4x2'
-    } else if (row.length === 2) {
-      for (const item of row) item.span = '6x2'
-    } else {
-      row[0].span = first.role === 'edition' ? '4x2' : '6x2'
-    }
-    out.push(...row)
-    band++
-  }
-  return out
-}
 const symbol = {
   books: 'book-open',
   heritage: 'landmark',
@@ -245,21 +45,120 @@ const symbol = {
   himalaya: 'archive',
   sources: 'globe',
 }
-const heroNames = ['peak', 'trend', 'temple', 'script', 'gold', 'audio', 'faces', 'paper', 'map', 'city']
+const heroNames = [
+  'peak',
+  'trend',
+  'temple',
+  'script',
+  'gold',
+  'audio',
+  'faces',
+  'paper',
+  'map',
+  'city',
+]
 const starters = [
-  ['peak', 'assets/photos/everest.jpg', 'Mount Everest', '8,848.86 m · Solukhumbu', '#stories/everest', 'mountain', 'Geography'],
-  ['temple', 'data/media/stupa.webp', 'Boudhanath', 'Kathmandu', '#entry/Q889902', 'map-pin', 'Heritage'],
-  ['gold', 'assets/objects/met-78187.webp', 'Bhairava', 'Gilded copper · 16th century', '#entry/object-met-78187', 'landmark', 'Artifact'],
-  ['faces', 'assets/photos/tamu-lhosar.webp', 'Tamu Lhosar', 'Gurung New Year', '#entry/festival-tamu-lhosar', 'flower', 'Festival'],
-  ['paper', 'assets/objects/cma-133068.webp', 'Gandavyuha Sutra', '11th–12th century', '#entry/object-cma-133068', 'book-open', 'Manuscript'],
-  ['city', 'data/media/patan-night.webp', 'Patan Durbar Square', 'Lalitpur', '#entry/Q7144236', 'map-pin', 'Place'],
+  [
+    'peak',
+    'assets/photos/everest.jpg',
+    'Mount Everest',
+    '8,848.86 m · Solukhumbu',
+    '#stories/everest',
+    'mountain',
+    'Geography',
+  ],
+  [
+    'temple',
+    'data/media/stupa.webp',
+    'Boudhanath',
+    'Kathmandu',
+    '#entry/Q889902',
+    'map-pin',
+    'Heritage',
+  ],
+  [
+    'gold',
+    'assets/objects/met-78187.webp',
+    'Bhairava',
+    'Gilded copper · 16th century',
+    '#entry/object-met-78187',
+    'landmark',
+    'Artifact',
+  ],
+  [
+    'faces',
+    'assets/photos/tamu-lhosar.webp',
+    'Tamu Lhosar',
+    'Gurung New Year',
+    '#entry/festival-tamu-lhosar',
+    'flower',
+    'Festival',
+  ],
+  [
+    'paper',
+    'assets/objects/cma-133068.webp',
+    'Gandavyuha Sutra',
+    '11th–12th century',
+    '#entry/object-cma-133068',
+    'book-open',
+    'Manuscript',
+  ],
+  [
+    'city',
+    'data/media/patan-night.webp',
+    'Patan Durbar Square',
+    'Lalitpur',
+    '#entry/Q7144236',
+    'map-pin',
+    'Place',
+  ],
 ]
 const alternatives = [
-  ['city', 'data/media/pokhara.webp', 'Pokhara', 'Phewa Lake · 1982', '#entry/Q6640', 'map-pin', 'Place'],
-  ['faces', 'assets/photos/devi-nach.webp', 'Indra Jatra', 'Kathmandu', '#entry/Q301339', 'flower', 'Festival'],
-  ['paper', 'assets/photos/peacock-window.webp', 'The Peacock Window', 'Newa architecture', '#entry/Q7016535', 'landmark', 'Architecture'],
-  ['temple', 'data/media/janakpur.webp', 'Janaki Mandir', 'Janakpur', '#entry/Q3161830', 'map-pin', 'Heritage'],
-  ['gold', 'assets/objects/cma-125561.webp', 'Vasudhara', '14th–15th century', '#entry/object-cma-125561', 'landmark', 'Artifact'],
+  [
+    'city',
+    'data/media/pokhara.webp',
+    'Pokhara',
+    'Phewa Lake · 1982',
+    '#entry/Q6640',
+    'map-pin',
+    'Place',
+  ],
+  [
+    'faces',
+    'assets/photos/devi-nach.webp',
+    'Indra Jatra',
+    'Kathmandu',
+    '#entry/Q301339',
+    'flower',
+    'Festival',
+  ],
+  [
+    'paper',
+    'assets/photos/peacock-window.webp',
+    'The Peacock Window',
+    'Newa architecture',
+    '#entry/Q7016535',
+    'landmark',
+    'Architecture',
+  ],
+  [
+    'temple',
+    'data/media/janakpur.webp',
+    'Janaki Mandir',
+    'Janakpur',
+    '#entry/Q3161830',
+    'map-pin',
+    'Heritage',
+  ],
+  [
+    'gold',
+    'assets/objects/cma-125561.webp',
+    'Vasudhara',
+    '14th–15th century',
+    '#entry/object-cma-125561',
+    'landmark',
+    'Artifact',
+  ],
 ]
 const prompts = [
   'Gurung vs Magar',
@@ -296,7 +195,10 @@ const lensLabels = {
   sources: 'Sources',
   about: 'About',
 }
-const waveHeights = [9, 14, 21, 13, 26, 37, 21, 10, 15, 24, 30, 16, 39, 49, 26, 31, 17, 14, 28, 36, 18, 11, 23, 18, 29, 43, 30, 54, 41, 31, 15, 9, 23, 19, 12, 30, 47, 25, 32, 20, 11, 21, 18, 13, 9, 6]
+const waveHeights = [
+  9, 14, 21, 13, 26, 37, 21, 10, 15, 24, 30, 16, 39, 49, 26, 31, 17, 14, 28, 36, 18, 11, 23, 18, 29,
+  43, 30, 54, 41, 31, 15, 9, 23, 19, 12, 30, 47, 25, 32, 20, 11, 21, 18, 13, 9, 6,
+]
 const github = 'https://github.com/devshashwat/nepal-cultural-commons'
 
 export function createDashboard(archive, ui) {
@@ -304,36 +206,27 @@ export function createDashboard(archive, ui) {
     escape: e,
     icon,
     link,
-    credit,
     minutes,
     bookmark,
-    sound,
-    inspectImage,
     syncSaved,
     syncPlayer,
     syncTime,
     record,
-    relatedRecords,
-    profileReadings,
     isCulture,
     savedSet,
     onSavedExport,
     onAboutAction,
     onRouteChange,
-    toast,
   } = ui
 
   const $ = (s) => document.querySelector(s)
   const board = $('#discovery')
   const mosaic = $('#mosaic')
-  const ghostLayer = $('#tileGhostLayer')
   const facetsBar = $('#tileFacets')
-  const match = $('#matchCount')
   const cycle = $('#cycle')
   const sentinel = $('#tileSentinel')
   const loadMoreBtn = $('#loadMoreTiles')
   const instant = $('#instant')
-  const chartBtn = $('#openChart')
   const reduce = matchMedia('(prefers-reduced-motion: reduce)')
   const corner = icon('arrow-up-right', 18)
 
@@ -342,8 +235,6 @@ export function createDashboard(archive, ui) {
   let timer = null
   let scanTimer = null
   let data = { rows: catalogueRows(archive) }
-  let collectionsVolumes = null
-  let collectionsRows = []
   let ready = false
   let failed = false
 
@@ -356,7 +247,6 @@ export function createDashboard(archive, ui) {
   let communityFilter = 'all'
   let collectionSource = 'all'
   let collectionImages = false
-  let collectionKind = ''
   let readingSlug = 'all'
   let eraFilter = null
   let atlasVisibleIds = null
@@ -364,28 +254,25 @@ export function createDashboard(archive, ui) {
   let desk = {}
   let booksIndex = null
   const scans = { editions: [], postings: Object.create(null) }
-  const loadedLetters = new Map()
+  const loadedLetters = new Set()
+  const requests = new Map()
 
   let lookup = null
   let found = []
   let stream = []
   let visibleCount = BATCH_SIZE
-  let expandedKey = null
   let expandedHref = null
   let expandedScan = null
   let expandedPassage = null
   let expandedOpenReader = false
   let expandedCleanup = null
   let atlasCleanup = null
-  let readingListCleanup = null
-  let ambientTimer = 0
   let promptIndex = 0
   let prevFocusedBeforeExpand = null
 
   const tileNodes = new Map()
-  const activeWidgets = new Set()
   const canAnimate = () => !reduce.matches && playing
-  const flip = createFlipEngine(mosaic, ghostLayer, canAnimate)
+  const response = createResponse(instant, ui, canAnimate, selectType)
 
   // Quick surprise button
   const shuffle = document.createElement('button')
@@ -394,55 +281,12 @@ export function createDashboard(archive, ui) {
   shuffle.innerHTML = icon('sparkles', 14) + ' Surprise me'
   shuffle.onclick = (event) => {
     event.stopPropagation()
-    setSearchText(prompts[promptIndex++ % prompts.length], true)
-  }
-  board.querySelector('.quick')?.append(shuffle)
-
-  function setSearchText(value, focus = false) {
-    const input = $('#query')
-    const gInput = $('#glassQuery')
-    if (input) input.value = value
-    if (gInput) gInput.value = value
-    $('#erase').hidden = !value
-    if ($('#glassErase')) $('#glassErase').hidden = !value
-    $('#glassDock')?.classList.toggle('hasQuery', !!value)
-    update({ q: value, resetLimit: true, animate: true })
-    if (focus) {
-      const target = document.body.classList.contains('scrolledTiles') && gInput ? gInput : input
-      target?.focus({ preventScroll: true })
-    }
+    ui.searchFor(prompts[promptIndex++ % prompts.length])
   }
 
-  chartBtn.onclick = () => {
-    const explorerTile = mosaic.querySelector('.tile[data-key="widget-explorer"]')
-    if (explorerTile) {
-      explorerTile.scrollIntoView({ block: 'center', behavior: canAnimate() ? 'smooth' : 'instant' })
-      explorerTile.querySelector('h2')?.focus({ preventScroll: true })
-    }
-  }
-
-  // Lazy scan word shards for inside-book search
-  function indexLater() {
-    clearTimeout(scanTimer)
-    if (!ready || !lookup?.terms || /["“”]/.test(q)) return
-    const words = fold(lookup.terms).split(' ').filter(Boolean)
-    if (!words.length || words.length > 5 || !words.every((w) => /^[a-z]{3,35}$/.test(w))) return
-    const missing = [...new Set(words.map((w) => w[0]))].filter((l) => !loadedLetters.has(l))
-    if (missing.length) {
-      scanTimer = setTimeout(() => {
-        for (const letter of missing) {
-          const req = load('scan-words-' + letter)
-            .then((shard) => {
-              scans.editions = shard.editions
-              Object.assign(scans.postings, shard.postings)
-              refreshText()
-            })
-            .catch(() => loadedLetters.delete(letter))
-          loadedLetters.set(letter, req)
-        }
-      }, 80)
-    }
-  }
+  shuffle.title = 'Surprise me'
+  shuffle.setAttribute('aria-label', shuffle.title)
+  board.querySelector('.quick').append(shuffle)
 
   function graph(values, gradId = 'wash') {
     const max = Math.max(...values, 1)
@@ -454,7 +298,10 @@ export function createDashboard(archive, ui) {
     return `<svg class="sparkline" viewBox="0 0 320 74" preserveAspectRatio="none" aria-hidden="true">
       <defs><linearGradient id="${e(gradId)}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".42"/><stop offset="1" stop-color="currentColor" stop-opacity=".03"/></linearGradient></defs>
       <path d="${d}L320,74H0Z" fill="url(#${e(gradId)})"/><path d="${d}" fill="none" stroke="currentColor" stroke-width="2.1"/>
-      ${points.slice(1, -1).map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.3" fill="currentColor"/>`).join('')}</svg>`
+      ${points
+        .slice(1, -1)
+        .map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.3" fill="currentColor"/>`)
+        .join('')}</svg>`
   }
 
   function trackMarkup(i) {
@@ -481,7 +328,11 @@ export function createDashboard(archive, ui) {
     </div>`
   }
 
-  function photoMarkup([, image, name, description, href, iconName, kind], extraCls = '', bookmarkRec = null) {
+  function photoMarkup(
+    [, image, name, description, href, iconName, kind],
+    extraCls = '',
+    bookmarkRec = null,
+  ) {
     return `<div class="tileCard boardPhotoWrap ${extraCls}">
       <a class="boardPhoto" href="${e(href)}">
         <div class="tileBg"><img src="${e(image)}" alt="" loading="lazy" decoding="async"></div>
@@ -507,113 +358,48 @@ export function createDashboard(archive, ui) {
     return `<div class="tileScanRow">${btns}${x.scans.length > 3 ? `<span class="scanMore">+${x.scans.length - 3}</span>` : ''}</div>`
   }
 
-  function entryTileMarkup(x, { isHero = false, answerText = '', span = '' } = {}) {
+  function entryTileMarkup(x) {
     if (x.audio != null) return trackMarkup(x.audio)
-    const isBook = !!x.r?.cover
-    const hasMatchChips = !!(x.scans?.length || x.passage)
-    const kindIcon = symbol[x.type] || 'layers'
-    const kindLabel = x.g
-      ? 'Community history'
-      : x.r?.category === 'community'
-        ? 'Community guide'
-        : x.item
-          ? x.label
-          : labels[x.type] || x.label || 'Entry'
-    const meta =
-      answerText ||
-      x.context ||
-      (x.g?.c ? number(x.g.c.population) + ' · 2021 census' : x.ne || x.date || x.label || '')
-    const bm = x.r ? bookmark(x.r) : ''
-    const readChip =
-      x.r?.reader && isBook
-        ? `<button type="button" class="tileMiniRead" data-read-inline="${e(x.r.id)}">${icon('book-open', 14)} ${readingPosition(x.r) ? 'Continue' : 'Read'}</button>`
+    const book = x.r?.cover
+    // A community guide and a profile can share a lead photo. Keep the
+    // profile illustrated and give the guide its distinct story excerpt.
+    const illustration =
+      q && x.r?.category === 'community' && lookup.people.some((p) => p.picture === x.picture)
+        ? null
+        : x.picture
+    const label = book
+      ? x.r.genre
+      : x.g
+        ? 'Community history'
+        : x.r?.category === 'community'
+          ? 'Community guide'
+          : x.item
+            ? x.label
+            : x.label || labels[x.type]
+    const byline = book
+      ? [x.r.authors[0], x.r.year].filter(Boolean).join(' · ')
+      : [x.ne, x.context || x.date].filter(Boolean).join(' · ')
+    const summary = !book && (!illustration || !byline) ? snippet(x, lookup?.terms || '') : ''
+    const read =
+      book && x.r.reader
+        ? `<button type="button" class="tileMiniRead" data-read-inline="${e(x.r.id)}">${icon('book-open', 16)} ${readingPosition(x.r) ? 'Continue reading' : 'Read'}</button>`
         : ''
-    const passageChip = x.passage
-      ? `<button type="button" class="tileMiniRead" data-passage-inline="${e(x.r.id)}" data-section="${x.passage.section}" data-block="${x.passage.block}">${icon('book-open', 14)} Passage</button>`
+    const passage = x.passage
+      ? `<button type="button" class="tileMiniRead" data-passage-inline="${e(x.r.id)}" data-section="${x.passage.section}" data-block="${x.passage.block}">Read passage ${corner}</button>`
       : ''
-
-    if (isBook && !isHero && !hasMatchChips) {
-      const authorLine = [x.r.authors?.[0], x.r.year].filter(Boolean).join(' · ')
-      return `<div class="tileCard bookTileWrap">
-        <a class="bookTile" href="${e(x.href)}">
-          <div class="bookPedestal">
-            <img src="${e(thumbFor(x.picture, span))}" data-full="${e(x.picture)}" alt="" loading="lazy" decoding="async">
-          </div>
-          <div class="bookMetaFoot">
-            <span class="tileTop">${icon('book-open', 13)} ${e(x.r.genre || 'Edition')}</span>
-            <strong class="bookTitle">${e(x.title)}</strong>
-            <span class="bookAuthor">${e(authorLine)}</span>
-          </div>
-        </a>
-        ${bm}
-        ${readChip ? `<div class="bookActionBar">${readChip}</div>` : ''}
-      </div>`
-    }
-
-    if (x.picture) {
-      const snip = hasMatchChips || isHero ? snippet(x, lookup?.terms || q).slice(0, isHero ? 210 : 125) : ''
-      const subText = answerText || snip || meta
-      return `<div class="tileCard boardPhotoWrap ${isHero ? 'heroAnswerPhoto' : ''} ${hasMatchChips ? 'hasScanChips' : ''} ${isBook ? 'bookMatchTile' : ''}">
-        <a class="boardPhoto" href="${e(x.href)}">
-          <div class="tileBg"><img src="${e(thumbFor(x.picture, span))}" data-full="${e(x.picture)}" alt="" loading="lazy" decoding="async"></div>
-          <div class="tileBody">
-            <span class="tileTop">${icon(kindIcon, 15)} ${e(kindLabel)}</span>
-            <span class="tileCaption"><strong>${e(x.title)}</strong>${x.ne && !answerText ? `<span class="tileNeInline" lang="ne">${e(x.ne)}</span>` : ''}<span>${e(subText)}</span></span>
-            <span class="corner">${corner}</span>
-          </div>
-        </a>
-        <div class="tileBottomTools">${scanChips(x)}${passageChip || readChip}</div>
-        ${bm}
-      </div>`
-    }
-
-    const toneCls = `tone-${x.type || 'culture'}`
-    const bodyText = answerText || x.ne || snippet(x, lookup?.terms || q).slice(0, 145)
-    return `<div class="tileCard textTileWrap ${toneCls} ${isHero ? 'heroAnswerText' : ''}">
-      <a class="textTile" href="${e(x.href)}">
-        <div class="tileBody">
-          <span class="tileTop">${icon(kindIcon, 15)} ${e(kindLabel)}</span>
-          <span class="corner">${corner}</span>
-          <strong>${e(x.title)}</strong>
-          ${bodyText ? `<small>${e(bodyText)}</small>` : ''}
+    return `<div class="tileCard recordCard ${illustration ? 'illustrated' : 'textOnly'}">
+       <a class="recordLink" href="${e(x.href)}">
+        ${illustration ? `<div class="recordMedia ${book ? 'bookPedestal' : x.type === 'heritage' ? 'objectMedia' : ''}"><img src="${e(thumbFor(illustration))}" data-full="${e(illustration)}" alt="" loading="lazy" decoding="async"></div>` : ''}
+        <div class="recordCopy">
+          <span class="tileTop">${icon(symbol[x.type] || 'layers', 16)}<span>${e(label || 'Entry')}</span></span>
+          <h3>${e(x.title)}</h3>
+          ${byline ? `<p class="recordMeta">${e(byline)}</p>` : ''}
+          ${summary ? `<p class="recordSummary">${e(summary)}</p>` : ''}
         </div>
-      </a>
-      ${x.scans?.length ? `<div class="tileBottomTools">${scanChips(x)}</div>` : ''}
-      ${bm}
-    </div>`
-  }
-
-  function meterTileMarkup(title, items, kind, cls = '') {
-    const max = Math.max(...items.map((t) => t[1]), 1)
-    return `<div class="tileCard"><button type="button" class="barTile ${cls}" data-inspect="${e(kind)}">
-      <div class="tileBody">
-        <span class="tileTop">${icon(kind === 'history' ? 'history' : 'users', 15)} ${e(title)}</span>
-        ${items
-          .map(
-            ([name, n, lbl]) =>
-              `<span class="meterRow"><span>${e(name)}</span><svg viewBox="0 0 100 7" preserveAspectRatio="none" aria-hidden="true"><rect width="100" height="7" rx="3" opacity=".18"/><rect class="fillLine" width="${Math.max(1, (100 * n) / max)}" height="7" rx="3"/></svg><b>${e(lbl || number(n))}</b></span>`,
-          )
-          .join('')}
-      </div>
-    </button></div>`
-  }
-
-  function breakdownTileMarkup(counts) {
-    const top = counts.slice(0, 4)
-    const max = top[0]?.[1] || 1
-    return `<div class="tileCard breakdownWrap"><div class="barTile breakdownTile">
-      <div class="tileBody">
-        <span class="tileTop">${icon('layers', 15)} Results by type</span>
-        <div class="meterLinks">
-          ${top
-            .map(
-              ([k, v]) =>
-                `<button type="button" class="meterRow" data-facet="${e(k)}"><span>${e(labels[k])}</span><svg viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><rect rx="3" width="100" height="8" opacity=".16"/><rect class="fillLine" rx="3" width="${Math.max(2, (100 * v) / max)}" height="8"/></svg><b>${number(v)}</b></button>`,
-            )
-            .join('')}
-        </div>
-      </div>
-    </div></div>`
+       </a>
+       ${x.r ? bookmark(x.r) : ''}
+       ${read || x.scans?.length || passage ? `<div class="recordActions">${passage || (!x.scans?.length ? read : '')}${scanChips(x)}</div>` : ''}
+      </div>`
   }
 
   function heroSlotMarkup(name) {
@@ -645,12 +431,12 @@ export function createDashboard(archive, ui) {
   }
 
   function objectStudyTileMarkup(entryTuple) {
-    const [slug, title, prompt, points] = entryTuple
+    const [slug, , , points] = entryTuple
     const r = record('object-' + slug)
     if (!r) return ''
     return `<div class="tileCard objectStudyCard" data-study-id="${e(r.id)}">
       <div class="tileBg studyStage">
-        <img src="${e(thumbFor(r.images[0].file, '4x2'))}" data-full="${e(r.images[0].file)}" alt="${e(r.images[0].description)}" loading="lazy" decoding="async">
+        <img src="${e(thumbFor(r.images[0].file))}" data-full="${e(r.images[0].file)}" alt="${e(r.images[0].description)}" loading="lazy" decoding="async">
         <div class="studyPins">${points
           .map(
             ([, , name], idx) =>
@@ -659,8 +445,8 @@ export function createDashboard(archive, ui) {
           .join('')}</div>
       </div>
       <div class="tileBody studyBody">
-        <span class="tileTop">${icon('landmark', 15)} Object study · ${e(r.museum)}</span>
-        <div class="studyInfo"><strong>${e(title)}</strong><p>${e(prompt)}</p></div>
+        <span class="tileTop">${icon('landmark', 15)} Object study</span>
+        <div class="studyInfo"></div><small>${e(r.museum)}</small>
         <div class="studyFoot">
           <a href="#entry/${e(r.id)}">Expand object ${corner}</a>
           <button type="button" class="studyReset" data-tile-pin-reset hidden>Reset</button>
@@ -671,7 +457,7 @@ export function createDashboard(archive, ui) {
   }
 
   function wireObjectStudyTile(tileEl, entryTuple) {
-    const [slug, title, prompt, points] = entryTuple
+    const [, title, prompt, points] = entryTuple
     const img = tileEl.querySelector('.studyStage img')
     const pins = [...tileEl.querySelectorAll('[data-tile-pin]')]
     const info = tileEl.querySelector('.studyInfo')
@@ -728,7 +514,7 @@ export function createDashboard(archive, ui) {
               if (!bk) return ''
               const loc = c.page ? 'p. ' + c.page : c.section
               return `<div class="readingCiteRow">
-                <a href="#entry/${e(bk.id)}"><img src="${e(bk.cover.file)}" alt="" loading="lazy"><span><b>${e(bk.title)}</b><small>${e(c.note.slice(0, 88))}…</small></span></a>
+                <a href="#entry/${e(bk.id)}"><img src="${e(bk.cover.file)}" alt="" loading="lazy"><span><b>${e(bk.title)}</b><small>${e(c.by || bk.authors.join(', '))} · ${bk.year}</small></span></a>
                 <a class="scanChipBtn" href="${e(scanURL(bk, c.scan))}" data-edition="${e(bk.id)}" data-scan="${c.scan}">${e(loc)} · Scan ${c.scan}</a>
               </div>`
             })
@@ -740,28 +526,19 @@ export function createDashboard(archive, ui) {
 
   function explorerWidgetMount(el) {
     if (!ready) {
-      el.innerHTML = '<div class="tileCard widgetTile"><div class="tileBody"><p class="loading">Loading interactive data…</p></div></div>'
+      el.innerHTML =
+        '<div class="tileCard widgetTile"><div class="tileBody"><p class="loading">Loading interactive data…</p></div></div>'
       return
     }
-    el.innerHTML = '<div class="tileCard widgetTile"><div class="tileBody explorerTileBody"></div></div>'
+    el.innerHTML =
+      '<div class="tileCard widgetTile"><div class="tileBody explorerTileBody"></div></div>'
     const host = el.querySelector('.explorerTileBody')
-    explorer(
-      host,
-      data,
-      q,
-      lookup,
-      { escape: e, icon, saveBrowse: () => {} },
-      desk,
-      (kind) => {
-        category = kind
-        visibleCount = BATCH_SIZE
-        renderWall(true)
-      },
-    )
+    explorer(host, data, q, lookup, { escape: e, icon, saveBrowse: () => {} }, desk, selectType)
   }
 
   function atlasWidgetMount(el) {
-    el.innerHTML = '<div class="tileCard widgetTile atlasTileCard"><div class="tileBody atlasTileBody"></div></div>'
+    el.innerHTML =
+      '<div class="tileCard widgetTile atlasTileCard"><div class="tileBody atlasTileBody"></div></div>'
     const host = el.querySelector('.atlasTileBody')
     atlasCleanup?.()
     atlasCleanup = renderAtlas(host, archive.records, {
@@ -776,15 +553,6 @@ export function createDashboard(archive, ui) {
         if (lens === 'atlas') renderWall(true)
       },
     })
-  }
-
-  function readingListWidgetMount(el) {
-    el.innerHTML = `<div class="tileCard widgetTile readingListTile"><div class="tileBody">
-      <span class="tileTop">${icon('book-open-text', 15)} Read across sources</span>
-      <div class="aiControls"></div><div class="sourcePicks"></div>
-    </div></div>`
-    readingListCleanup?.()
-    readingListCleanup = readingList(el, q, lookup, { escape: e, icon })
   }
 
   function eraTimelineWidgetMarkup(rows) {
@@ -806,7 +574,9 @@ export function createDashboard(archive, ui) {
       <div class="eraTimeline" role="group" aria-label="Filter history tiles by historical era">
         ${bins
           .map((b, i) => {
-            const pct = b.events.length ? Math.max(12, Math.round((100 * b.events.length) / max)) : 4
+            const pct = b.events.length
+              ? Math.max(12, Math.round((100 * b.events.length) / max))
+              : 4
             const selected = lens === 'history' && eraFilter === i
             return `<button type="button" class="eraCol" data-era-filter="${i}" aria-pressed="${selected}" ${b.events.length ? '' : 'disabled'}>
               <span class="eraCount">${b.events.length}</span>
@@ -847,10 +617,10 @@ export function createDashboard(archive, ui) {
     const genres = [...new Set(books.map((b) => b.genre).filter(Boolean))].sort()
     return `<div class="tileCard widgetTile studioControlTile"><div class="tileBody">
       <div class="widgetHead">
-        <span class="tileTop">${icon('book-open', 16)} Books &amp; scans · ${books.length} titles · ${onsiteCount} open inside tiles</span>
+        <span class="tileTop">${icon('book-open', 16)} Books &amp; scans · ${books.length} titles · ${onsiteCount} readable here</span>
         <div class="studioInlineTools">
-          <label class="tileCheck"><input type="checkbox" data-onsite-toggle ${onsiteOnly ? 'checked' : ''}> Read inside tiles only</label>
-          <button type="button" class="tileToolBtn" data-share="books">${icon('share-2', 15)} Share library</button>
+          <label class="tileCheck"><input type="checkbox" data-onsite-toggle ${onsiteOnly ? 'checked' : ''}> Available to read here</label>
+          <button type="button" class="tileToolBtn" data-share="books" aria-label="Share library">${icon('share-2', 15)} <span>Share library</span></button>
         </div>
       </div>
       <div class="chipRow">
@@ -859,7 +629,7 @@ export function createDashboard(archive, ui) {
       </div>
       ${
         positions.length
-          ? `<div class="resumeChips"><small>Continue reading:</small>${positions
+          ? `<div class="resumeChips"><small>Continue reading</small>${positions
               .map(
                 ({ book, pos }) =>
                   `<button type="button" class="resumeChip" data-read-inline="${e(book.id)}"><b>${e(book.title)}</b><span>${e(pos.label)}</span></button>`,
@@ -943,8 +713,8 @@ export function createDashboard(archive, ui) {
       </div>
       <p class="tileHint">${
         count
-          ? 'Your saved items stay in this browser. Un-bookmark any tile to remove it smoothly.'
-          : 'Tap the bookmark ribbon on any tile across the archive to keep it here.'
+          ? 'Saved on this device. Select the bookmark again to remove an entry.'
+          : 'Use the bookmark on a record to save it here.'
       }</p>
     </div></div>`
   }
@@ -953,20 +723,16 @@ export function createDashboard(archive, ui) {
     return [
       {
         key: 'about-guide',
-        span: '6x2',
-        role: 'feature',
         kind: 'html',
         html: `<div class="tileCard aboutCard"><div class="tileBody">
           <span class="tileTop">${icon('info', 16)} About Nepal Archive</span>
-          <h2>One living tile canvas for books, artifacts, maps &amp; histories</h2>
+          <h2>About the collection</h2>
           <p>An independent, open-source archive connecting ${number(archive.records.length)} curated records, 153 illustrated community histories, 63 stories, 7 field recordings, and 5,491 entries from four partner catalogues.</p>
-          <p>Search in English or Nepali. Tiles resize and morph smoothly based on relevance and intent — and every book scan, map, chart, and essay opens directly inside its tile.</p>
+          <p>Search in English or Nepali. Search results include passages, scanned pages and interactive charts. Follow the links to check each source.</p>
         </div></div>`,
       },
       {
         key: 'about-privacy',
-        span: '6x2',
-        role: 'feature',
         kind: 'html',
         html: `<div class="tileCard aboutCard"><div class="tileBody">
           <span class="tileTop">${icon('archive', 16)} Reading privacy</span>
@@ -977,8 +743,6 @@ export function createDashboard(archive, ui) {
       },
       {
         key: 'about-data',
-        span: '6x2',
-        role: 'feature',
         kind: 'html',
         html: `<div class="tileCard aboutCard"><div class="tileBody">
           <span class="tileTop">${icon('download', 16)} Open catalogue</span>
@@ -992,8 +756,6 @@ export function createDashboard(archive, ui) {
       },
       {
         key: 'about-credits',
-        span: '6x2',
-        role: 'feature',
         kind: 'html',
         html: `<div class="tileCard aboutCard"><div class="tileBody">
           <span class="tileTop">${icon('sparkles', 16)} Credits &amp; contributions</span>
@@ -1008,55 +770,13 @@ export function createDashboard(archive, ui) {
     ]
   }
 
-  function assignSpanForRow(x, idx, { isSearch = false, isCompact = false } = {}) {
-    if (isCompact) return idx === 0 ? '6x2' : '4x2'
-    if (x.audio != null) return '4x1'
-    if (x.scans?.length || x.passage) return '4x2'
-    if (isSearch && idx === 0) return '6x2'
-    if (x.g) return x.picture ? (idx < 6 ? '3x2' : '3x2') : '3x1'
-    if (x.story) return x.picture ? (idx % 5 === 0 ? '4x2' : '3x2') : '4x1'
-    if (x.r?.category === 'book') return x.picture ? '3x2' : '3x1'
-    if (x.r?.category === 'artifact') return idx % 7 === 0 ? '4x2' : '3x2'
-    if (x.r?.category === 'history') return x.picture ? '4x2' : '3x1'
-    if (x.type === 'lineages' || x.type === 'sources' || x.type === 'studies') return x.picture ? '3x2' : '3x1'
-    if (x.picture) return idx % 6 === 0 ? '4x2' : '3x2'
-    return '3x1'
-  }
-
-  function rowToDescriptor(x, idx, opts = {}) {
-    const key = x.audio != null ? `audio-${x.audio}` : x.href
-    const isHero = !!opts.isHero
-    const role = roleForRow(x, idx, { isSearch: !!q, isHero })
-    return {
-      key,
-      href: x.href,
-      row: x,
-      span: isHero ? '6x2' : '4x2',
-      role,
-      kind: 'row',
-      isHero,
-      answerText: opts.answerText || '',
-    }
-  }
-  const withRole = (desc, role) => ({ ...desc, role })
-
-  function dedupeRows(rows) {
-    const seen = new Set()
-    const out = []
-    for (const x of rows) {
-      const key = x.audio != null ? `audio-${x.audio}` : x.href
-      if (seen.has(key)) continue
-      seen.add(key)
-      out.push(x)
-    }
-    return out
+  function rowToDescriptor(x) {
+    return { key: x.audio != null ? 'audio-' + x.audio : x.href, href: x.href, row: x, kind: 'row' }
   }
 
   function buildExploreIdleStream() {
     const heroDescriptors = heroNames.map((name) => ({
       key: `hero-${name}`,
-      slot: name,
-      span: name,
       kind: 'hero',
       heroName: name,
     }))
@@ -1091,25 +811,31 @@ export function createDashboard(archive, ui) {
     if (ready) {
       widgets.push({
         key: 'widget-explorer',
-        span: '8x2',
         kind: 'widget',
         widgetType: 'explorer',
-        role: 'hero',
       })
     }
-    for (const [i, studyTuple] of selections.slice(1, 3).entries()) {
+    for (const studyTuple of selections.slice(1, 3)) {
       widgets.push({
         key: `study-card-${studyTuple[0]}`,
-        span: '4x2',
         kind: 'objectStudy',
         studyTuple,
-        role: 'study',
-        order: i,
       })
     }
 
     const interleaved = []
-    const order = ['stories', 'people', 'books', 'heritage', 'history', 'culture', 'studies', 'sound', 'archive', 'other']
+    const order = [
+      'stories',
+      'people',
+      'books',
+      'heritage',
+      'history',
+      'culture',
+      'studies',
+      'sound',
+      'archive',
+      'other',
+    ]
     let pos = 0
     let added = true
     while (added) {
@@ -1124,142 +850,12 @@ export function createDashboard(archive, ui) {
     }
 
     const result = [...heroDescriptors, ...widgets]
-    interleaved.forEach((x, i) => result.push(rowToDescriptor(x, i + 1)))
+    interleaved.forEach((x) => result.push(rowToDescriptor(x)))
     return result
   }
 
-  function buildSearchStream() {
-    const out = []
-    const rows = found
-    const isCompact = rows.length > 0 && rows.length <= 5
-    const counts = countFor(rows)
-    const eras = periodsFor(rows).filter((b) => b.events.length)
-
-    if (!rows.length) {
-      out.push({
-        key: 'empty-search',
-        span: '6x2',
-        role: 'feature',
-        kind: 'html',
-        html: `<div class="tileCard aboutCard"><div class="tileBody">
-          <span class="tileTop">${icon('search', 16)} ${ready ? 'No matches' : 'Searching…'}</span>
-          <h2>${ready ? `No tiles matched “${e(q)}”` : 'Searching all 6,810+ records…'}</h2>
-          <p>${ready ? 'Try a shorter spelling, Nepali script (e.g. मादल or थारू), or switch to a different lens.' : 'Gathering matching books, artifacts, histories, communities, and scanned pages.'}</p>
-          ${ready ? '<button type="button" class="tileActionBtn" data-clear-search>Clear search</button>' : ''}
-        </div></div>`,
-      })
-      return out
-    }
-
-    const filteredRows = category === 'all' ? rows : rows.filter(passesCategory)
-    const unique = dedupeRows(filteredRows)
-
-    // Rank #1 Hero Answer Tile
-    const top = lookup?.answer?.x || unique[0]
-    if (top) {
-      out.push(
-        rowToDescriptor(top, 0, {
-          isHero: true,
-          isCompact,
-          answerText: lookup?.answer?.text || '',
-        }),
-      )
-    }
-
-    // Dynamic smart tiles right beside the top match
-    if (counts.length > 1) {
-      out.push(withRole({
-        key: 'search-breakdown',
-        span: '6x1',
-        kind: 'html',
-        html: breakdownTileMarkup(counts),
-      }, 'wide'))
-    }
-
-    const g = lookup?.people?.[0]?.g || rows[0]?.g
-    if (g?.c && data.directory) {
-      const tables = figures(g, data.directory)
-      const districts = tables.find((t) => t.key === 'districts')
-      const literacy = tables.find((t) => t.key === 'literacy')
-      out.push(withRole({
-        key: `search-census-${g.id}`,
-        span: '3x1',
-        kind: 'html',
-        html: `<div class="tileCard"><a class="populationTile" href="#communities/${e(g.id)}">
-          ${g.c.history?.length ? `<div class="tileBg">${graph([...g.c.history.map((h) => h.population), g.c.population], 'wash-g-' + g.id)}</div>` : ''}
-          <div class="tileBody"><span class="tileTop">${icon('users', 15)} Census · 2021</span>
-          <strong>${number(g.c.population)}</strong><small>${e(g.title)}</small></div></a></div>`,
-      }, 'compact'))
-      if (districts?.rows?.length) {
-        out.push(withRole({
-          key: `search-districts-${g.id}`,
-          span: '6x1',
-          kind: 'html',
-          html: meterTileMarkup('Districts · 2021', districts.rows, 'communities', 'localTile'),
-        }, 'wide'))
-      }
-      if (literacy?.rows?.length) {
-        out.push(withRole({
-          key: `search-literacy-${g.id}`,
-          span: '6x1',
-          kind: 'html',
-          html: meterTileMarkup('Literacy · 5+', literacy.rows, 'literacy', 'readingTile'),
-        }, 'wide'))
-      }
-      if (g.route) {
-        out.push(withRole({
-          key: `search-route-${g.id}`,
-          span: '6x1',
-          kind: 'html',
-          html: `<div class="tileCard"><a class="textTile routeTile" href="#communities/${e(g.id)}"><div class="tileBody">
-            <span class="tileTop">${icon('map', 16)} ${e(g.route[4])}</span>
-            <strong>${e(g.route[0])} → ${e(g.route[1])}</strong><small>Open mapped account</small></div></a></div>`,
-        }, 'wide'))
-      }
-      out.push({
-        key: 'widget-explorer',
-        span: '8x2',
-        kind: 'widget',
-        widgetType: 'explorer',
-        role: 'hero',
-      })
-    } else if (eras.length && (lookup?.intent === 'history' || counts[0]?.[0] === 'history')) {
-      out.push(withRole({
-        key: 'search-eras',
-        span: '6x1',
-        kind: 'html',
-        html: meterTileMarkup(
-          'Events by period',
-          eras.slice(-4).map((b) => [b.title, b.events.length]),
-          'history',
-          'localTile',
-        ),
-      }, 'wide'))
-    }
-
-    if (unique.length > 2 && lookup?.answer && !isCompact) {
-      out.push({
-        key: 'widget-readinglist',
-        span: '6x1',
-        kind: 'widget',
-        widgetType: 'readingList',
-        role: 'wide',
-      })
-    }
-
-    // Remaining ranked result tiles (all streamable infinitely!)
-    const topKey = top ? (top.audio != null ? `audio-${top.audio}` : top.href) : ''
-    let idx = 1
-    for (const x of unique) {
-      const k = x.audio != null ? `audio-${x.audio}` : x.href
-      if (k === topKey) continue
-      out.push(rowToDescriptor(x, idx++, { isCompact }))
-    }
-    return out
-  }
-
   function buildLensStream() {
-    if (q) return buildSearchStream()
+    if (q) return found.filter(passesCategory).map(rowToDescriptor)
     if (lens === 'explore') return buildExploreIdleStream()
 
     if (lens === 'books') {
@@ -1270,11 +866,10 @@ export function createDashboard(archive, ui) {
       return [
         {
           key: 'ctrl-books',
-          span: '12x1',
           kind: 'html',
           html: libraryStudioTileMarkup(allBooks.map((x) => x.r)),
         },
-        ...filtered.map((x, i) => rowToDescriptor(x, i)),
+        ...filtered.map(rowToDescriptor),
       ]
     }
 
@@ -1282,16 +877,11 @@ export function createDashboard(archive, ui) {
       const items = data.rows.filter((x) => x.r?.category === 'artifact')
       const studies = selections.map((studyTuple) => ({
         key: `study-card-${studyTuple[0]}`,
-        span: '4x2',
         kind: 'objectStudy',
         studyTuple,
-        role: 'study',
       }))
       const studyIds = new Set(selections.map(([slug]) => 'object-' + slug))
-      return [
-        ...studies,
-        ...items.filter((x) => !studyIds.has(x.r.id)).map((x, i) => rowToDescriptor(x, i + 1)),
-      ]
+      return [...studies, ...items.filter((x) => !studyIds.has(x.r.id)).map(rowToDescriptor)]
     }
 
     if (lens === 'history' || lens === 'history-recent') {
@@ -1308,11 +898,10 @@ export function createDashboard(archive, ui) {
       return [
         {
           key: 'ctrl-eras',
-          span: '12x1',
           kind: 'html',
           html: eraTimelineWidgetMarkup(allHist),
         },
-        ...list.map((x, i) => rowToDescriptor(x, i)),
+        ...list.map(rowToDescriptor),
       ]
     }
 
@@ -1321,8 +910,8 @@ export function createDashboard(archive, ui) {
       const studies = data.rows.filter((x) => x.study)
       if (communityFilter === 'research') {
         return [
-          { key: 'ctrl-communities', span: '12x1', kind: 'html', html: communitiesControlMarkup() },
-          ...studies.map((x, i) => rowToDescriptor(x, i)),
+          { key: 'ctrl-communities', kind: 'html', html: communitiesControlMarkup() },
+          ...studies.map(rowToDescriptor),
         ]
       }
       const filtered =
@@ -1330,14 +919,16 @@ export function createDashboard(archive, ui) {
           ? profiles
           : profiles.filter((x) => (x.g.images[0]?.role || 'context') === communityFilter)
       return [
-        { key: 'ctrl-communities', span: '12x1', kind: 'html', html: communitiesControlMarkup() },
-        ...(ready ? [{ key: 'widget-explorer', span: '8x2', kind: 'widget', widgetType: 'explorer', role: 'hero' }] : []),
-        ...filtered.map((x, i) => rowToDescriptor(x, i)),
+        { key: 'ctrl-communities', kind: 'html', html: communitiesControlMarkup() },
+        ...(ready ? [{ key: 'widget-explorer', kind: 'widget', widgetType: 'explorer' }] : []),
+        ...filtered.map(rowToDescriptor),
       ]
     }
 
     if (lens === 'atlas') {
-      const places = data.rows.filter((x) => x.r && Number.isFinite(x.r.lat) && Number.isFinite(x.r.lon))
+      const places = data.rows.filter(
+        (x) => x.r && Number.isFinite(x.r.lat) && Number.isFinite(x.r.lon),
+      )
       const shown =
         atlasHasFilter && atlasVisibleIds
           ? places.filter((x) => atlasVisibleIds.has(x.r.id))
@@ -1345,16 +936,15 @@ export function createDashboard(archive, ui) {
       return [
         {
           key: 'widget-atlas',
-          span: '12x3',
           kind: 'widget',
           widgetType: 'atlas',
         },
-        ...shown.map((x, i) => rowToDescriptor(x, i)),
+        ...shown.map(rowToDescriptor),
       ]
     }
 
     if (lens === 'stories') {
-      return data.rows.filter((x) => x.story).map((x, i) => rowToDescriptor(x, i))
+      return data.rows.filter((x) => x.story).map(rowToDescriptor)
     }
 
     if (lens === 'readings') {
@@ -1366,27 +956,23 @@ export function createDashboard(archive, ui) {
         })
       })
       return [
-        { key: 'ctrl-readings', span: '12x1', kind: 'html', html: readingsControlMarkup() },
+        { key: 'ctrl-readings', kind: 'html', html: readingsControlMarkup() },
         ...list.map((note) => ({
           key: `reading-${note.id}`,
-          span: '6x2',
           kind: 'html',
           html: readingNoteTileMarkup(note),
-          role: 'feature',
         })),
       ]
     }
 
     if (lens === 'sounds') {
       return [
-        { key: 'ctrl-sounds', span: '12x1', kind: 'html', html: soundsControlMarkup(archive.clips.length) },
+        { key: 'ctrl-sounds', kind: 'html', html: soundsControlMarkup(archive.clips.length) },
         ...archive.clips.map((_, i) => ({
           key: `audio-${i}`,
           href: '#entry/' + archive.records.find((r) => r.audio === archive.clips[i])?.id,
-          span: i === 0 ? '12x1' : '6x1',
           kind: 'html',
           html: trackMarkup(i),
-          ...(i === 0 ? {} : { role: 'wide' }),
         })),
       ]
     }
@@ -1394,50 +980,42 @@ export function createDashboard(archive, ui) {
     if (lens === 'research') {
       const papers = data.rows.filter((x) => x.r?.doi)
       const notes = data.rows.filter((x) => x.study)
-      return [...papers, ...notes].map((x, i) => rowToDescriptor(x, i))
+      return [...papers, ...notes].map(rowToDescriptor)
     }
 
     if (lens === 'collections') {
-      const base = collectionSource === 'all'
-        ? collectionsRows
-        : collectionsRows.filter((x) => x.key === collectionSource)
-      const filtered = collectionImages ? base.filter((x) => x.image) : base
-      const mapped = filtered
-        .map((it) => data.byHref?.get('#record/' + it.key + '-' + hashStr(it.url + '|' + it.title)) || {
-          href: '#record/' + it.key + '-' + hashStr(it.url + '|' + it.title),
-          type: it.key,
-          label: it.kind,
-          title: it.title,
-          ne: it.ne,
-          picture: it.image,
-          date: it.date,
-          text: it.description,
-          item: it,
-        })
+      const mapped = data.rows.filter(
+        (x) =>
+          x.item &&
+          (collectionSource === 'all' ||
+            x.item.key === collectionSource ||
+            (collectionSource === 'archive' && x.item.shared)) &&
+          (!collectionImages || x.picture),
+      )
       return [
-        { key: 'ctrl-collections', span: '12x1', kind: 'html', html: collectionsControlMarkup(mapped.length) },
-        ...mapped.map((x, i) => rowToDescriptor(x, i)),
+        { key: 'ctrl-collections', kind: 'html', html: collectionsControlMarkup(mapped.length) },
+        ...mapped.map(rowToDescriptor),
       ]
     }
 
     if (lens === 'culture') {
-      return data.rows.filter((x) => x.r && isCulture(x.r)).map((x, i) => rowToDescriptor(x, i))
+      return data.rows.filter((x) => x.r && isCulture(x.r)).map(rowToDescriptor)
     }
 
     if (lens === 'all') {
-      return data.rows.filter((x) => x.r).map((x, i) => rowToDescriptor(x, i))
+      return data.rows.filter((x) => x.r).map(rowToDescriptor)
     }
 
     if (lens === 'saved') {
       const items = data.rows.filter((x) => x.r && savedSet.has(x.r.id))
       return [
-        { key: 'ctrl-saved', span: '12x1', kind: 'html', html: savedControlMarkup(items.length) },
-        ...items.map((x, i) => rowToDescriptor(x, i)),
+        { key: 'ctrl-saved', kind: 'html', html: savedControlMarkup(items.length) },
+        ...items.map(rowToDescriptor),
       ]
     }
 
     if (lens === 'sources') {
-      return data.rows.filter((x) => x.source).map((x, i) => rowToDescriptor(x, i))
+      return data.rows.filter((x) => x.source).map(rowToDescriptor)
     }
 
     if (lens === 'about') {
@@ -1445,12 +1023,6 @@ export function createDashboard(archive, ui) {
     }
 
     return buildExploreIdleStream()
-  }
-
-  function hashStr(str) {
-    let id = 5381
-    for (const c of str) id = (Math.imul(id, 33) ^ c.codePointAt(0)) >>> 0
-    return id.toString(36)
   }
 
   function countFor(items) {
@@ -1462,216 +1034,209 @@ export function createDashboard(archive, ui) {
   const passesCategory = (x) =>
     category === 'all' || (category === 'inside' ? inside(x) : x.type === category)
 
-  function createOrUpdateTile(desc, isExpanded) {
+  const rendered = new WeakMap()
+  function mount(desc, el) {
+    if (desc.kind === 'widget') {
+      if (el.firstElementChild) return
+      if (desc.widgetType === 'atlas') atlasWidgetMount(el)
+      else explorerWidgetMount(el)
+    } else if (desc.kind === 'objectStudy') {
+      if (el.firstElementChild) return
+      el.innerHTML = objectStudyTileMarkup(desc.studyTuple)
+      wireObjectStudyTile(el, desc.studyTuple)
+    } else {
+      if (desc.kind === 'hero' && el.firstElementChild) return
+      const html =
+        desc.kind === 'hero'
+          ? heroSlotMarkup(desc.heroName)
+          : desc.kind === 'html'
+            ? desc.html
+            : entryTileMarkup(desc.row)
+      if (rendered.get(el) !== html) {
+        const control = el.contains(document.activeElement) ? document.activeElement : null
+        const key = control && [...control.attributes].find((attr) => attr.name.startsWith('data-'))
+        const left = el.querySelector('.chipRow')?.scrollLeft
+        el.innerHTML = html
+        rendered.set(el, html)
+        if (left) el.querySelector('.chipRow').scrollLeft = left
+        if (key)
+          el.querySelector(`[${key.name}="${CSS.escape(key.value)}"]`)?.focus({
+            preventScroll: true,
+          })
+      }
+    }
+  }
+
+  function createOrUpdateTile(desc) {
     let el = tileNodes.get(desc.key)
     const isNew = !el
-    if (!el) {
+    if (isNew) {
       el = document.createElement('article')
       el.className = 'tile'
       el.dataset.key = desc.key
+      el.dataset.kind = desc.kind
+      if (desc.kind === 'hero') el.classList.add(desc.heroName)
+      if (desc.kind === 'objectStudy') el.classList.add('is-study')
+      if (desc.kind === 'widget' || desc.key.startsWith('ctrl-')) el.classList.add('is-widget')
       tileNodes.set(desc.key, el)
     }
-
-    el.dataset.span = isExpanded ? '12x1' : desc.span
-    if (desc.kind === 'hero') el.classList.add(desc.heroName)
-    else {
-      for (const h of heroNames) el.classList.remove(h)
-    }
-    el.classList.toggle('is-expanded', isExpanded)
-    el.classList.toggle('is-widget', desc.kind === 'widget' || desc.key.startsWith('ctrl-'))
-    el.classList.toggle('is-hero-answer', !!desc.isHero)
-    el.classList.toggle('is-study', desc.kind === 'objectStudy')
-
-    if (isExpanded) {
+    if (desc.kind === 'expanded') {
+      el.classList.add('is-expanded')
       if (el.dataset.expandedHref !== expandedHref) {
         expandedCleanup?.()
         expandedCleanup = null
-        el.dataset.markup = ''
         el.dataset.expandedHref = expandedHref
-        el.innerHTML = ''
+        if (failed && !ready && !expandedHref.startsWith('#entry/')) {
+          el.innerHTML =
+            '<p class="empty" role="status">The record could not load. <a href="#explore">Browse the archive</a></p>'
+          return { el, isNew }
+        }
+        if (!ready && !expandedHref.startsWith('#entry/')) {
+          el.innerHTML = '<p class="loading" role="status">Opening the record…</p>'
+          return { el, isNew }
+        }
         expandedCleanup = mountTileDetail(el, expandedHref, {
+          ...ui,
           archive,
           db: data,
-          escape: e,
-          icon,
-          link,
-          credit,
-          bookmark,
-          sound,
-          inspectImage,
-          syncPlayer,
-          syncTime,
-          syncSaved,
-          record,
-          relatedRecords,
-          profileReadings,
           onCollapse: () => collapseExpanded(),
           onOpenHref: (href) => openExpanded(href),
-          onSwitchLens: (nextLens) => onRouteChange?.({ lens: nextLens }),
+          onSwitchLens: (nextLens) => onRouteChange({ lens: nextLens }),
           onRefreshShelf: () => {
             if (lens === 'books') renderWall(false)
           },
           initialScan: expandedScan,
           initialPassage: expandedPassage,
           initialOpenReader: expandedOpenReader,
-          toast,
         })
       }
-      return { el, isNew }
-    }
-
-    if (el.dataset.expandedHref) {
-      el.dataset.expandedHref = ''
-      el.dataset.markup = ''
-    }
-
-    if (desc.kind === 'widget') {
-      const stateKey =
-        desc.widgetType === 'atlas'
-          ? 'atlas'
-          : desc.widgetType === 'explorer'
-            ? `${q}|${desk.tab || ''}|${desk.metric || ''}|${ready}`
-            : `${q}|${lookup?.terms || ''}|${found.length}`
-      if (el.dataset.widget !== desc.widgetType || el.dataset.widgetState !== stateKey || !el.firstElementChild) {
-        el.dataset.widget = desc.widgetType
-        el.dataset.widgetState = stateKey
-        activeWidgets.add(desc.widgetType)
-        if (desc.widgetType === 'explorer') explorerWidgetMount(el)
-        else if (desc.widgetType === 'atlas') atlasWidgetMount(el)
-        else if (desc.widgetType === 'readingList') readingListWidgetMount(el)
-      }
-      return { el, isNew }
-    }
-
-    if (desc.kind === 'objectStudy') {
-      if (el.dataset.studyMounted !== desc.studyTuple[0]) {
-        el.dataset.studyMounted = desc.studyTuple[0]
-        el.innerHTML = objectStudyTileMarkup(desc.studyTuple)
-        wireObjectStudyTile(el, desc.studyTuple)
-      }
-      return { el, isNew }
-    }
-
-    const html =
-      desc.kind === 'hero'
-        ? heroSlotMarkup(desc.heroName)
-        : desc.kind === 'html'
-          ? desc.html
-          : entryTileMarkup(desc.row, { isHero: desc.isHero, answerText: desc.answerText, span: desc.span })
-
-    if (el.dataset.markup !== html) {
-      el.dataset.markup = html
-      el.innerHTML = html
-    }
+    } else mount(desc, el)
     return { el, isNew }
   }
 
-  function renderFacets() {
+  function selectType(key, reveal = true) {
     if (!q) {
-      facetsBar.hidden = true
+      const dest = {
+        people: 'communities',
+        heritage: 'artifacts',
+        studies: 'research',
+        sound: 'sounds',
+        places: 'atlas',
+        languages: 'culture',
+      }
+      onRouteChange({
+        lens: dest[key] || (collections[key] ? 'collections' : key),
+        colSource: collections[key] ? key : undefined,
+      })
+      return
+    }
+    category = key
+    visibleCount = BATCH_SIZE
+    renderWall(true)
+    if (reveal) {
+      focusFacet()
+      facetsBar.scrollIntoView({ block: 'start', behavior: canAnimate() ? 'smooth' : 'instant' })
+    }
+  }
+
+  function focusFacet() {
+    const chosen = facetsBar.querySelector('[aria-pressed=true]')
+    const target = chosen?.offsetWidth ? chosen : facetsBar.querySelector('select')
+    target?.focus({ preventScroll: true })
+  }
+
+  function renderFacets() {
+    facetsBar.hidden = !q || !found.length
+    if (facetsBar.hidden) {
       facetsBar.replaceChildren()
       return
     }
-    const counts = countFor(found)
+    const focus = facetsBar.contains(document.activeElement)
     const inBooks = found.filter(inside).length
     const list = [['all', found.length], ...(inBooks ? [['inside', inBooks]] : []), ...counts]
-    facetsBar.hidden = !found.length
-    facetsBar.innerHTML = list
-      .map(
-        ([k, n]) =>
-          `<button type="button" data-facet="${e(k)}" aria-pressed="${k === category}">${
-            k === 'inside' ? 'Inside books' : e(labels[k] || k)
-          } <span>${number(n)}</span></button>`,
-      )
-      .join('')
+    const title = (k) => (k === 'inside' ? 'Inside books' : labels[k] || k)
+    const tabs = list.slice(0, 5)
+    const overflow = !tabs.some(([k]) => k === category)
+    if (overflow) tabs[tabs.length - 1] = list.find(([k]) => k === category)
+    facetsBar.innerHTML = `<h2>${number(stream.length)} ${stream.length === 1 ? 'result' : 'results'}</h2>
+      <div class="facetLinks">${tabs.map(([k, n]) => `<button type="button" data-facet="${e(k)}" aria-pressed="${k === category}">${e(title(k))} <span>${number(n)}</span></button>`).join('')}</div>
+      <label class="facetMenu ${list.length > tabs.length ? 'hasMore' : ''}">${icon('filters', 16)}
+        <select aria-label="Filter search results">${list.map(([k, n]) => `<option value="${e(k)}"${category === k ? ' selected' : ''}>${e(title(k))} (${number(n)})</option>`).join('')}</select>
+        <span>All filters</span>${icon('chevron-down', 16)}
+      </label>`
+    if (focus) focusFacet()
   }
 
   function updateStatusFooter() {
     const remaining = Math.max(0, stream.length - visibleCount)
     loadMoreBtn.hidden = remaining <= 0
     if (remaining > 0) {
-      loadMoreBtn.innerHTML = `Load ${Math.min(BATCH_SIZE, remaining)} more live tiles ${icon('chevron-down', 16)} <small>${number(visibleCount)} of ${number(stream.length)}</small>`
+      loadMoreBtn.innerHTML = `Load ${Math.min(BATCH_SIZE, remaining)} more entries ${icon('chevron-down', 16)} <small>${number(visibleCount)} of ${number(stream.length)}</small>`
     }
   }
 
+  function revealTiles(nodes) {
+    if (!canAnimate()) return
+    const visible = nodes.filter((node) => {
+      const rect = node.getBoundingClientRect()
+      return rect.top < innerHeight + 80 && rect.bottom > 0
+    })
+    visible.forEach((node, i) =>
+      node.animate(
+        [
+          { opacity: 0, transform: 'translateY(9px)' },
+          { opacity: 1, transform: 'none' },
+        ],
+        {
+          duration: 245,
+          delay: Math.min(i * 28, 140),
+          easing: 'cubic-bezier(.2,.7,.25,1)',
+          fill: 'backwards',
+        },
+      ),
+    )
+  }
+
   function renderWall(animate = true) {
-    const before = animate ? flip.capture() : null
-    stream = packStream(buildLensStream())
-
-    // Ensure the expanded tile descriptor exists in the rendered slice so it never disappears.
-    let expandedDesc = null
-    if (expandedHref) {
-      const idx = stream.findIndex((d) => d.href === expandedHref && d.key !== 'ctrl-readings')
-      if (idx >= 0) {
-        expandedDesc = stream[idx]
-        expandedKey = expandedDesc.key
-        if (idx >= visibleCount) visibleCount = idx + 12
-      } else {
-        const synthesized = data.byHref?.get(expandedHref)
-        expandedKey = 'expanded-inline'
-        expandedDesc = {
-          key: expandedKey,
-          href: expandedHref,
-          row: synthesized,
-          span: '12x1',
-          kind: 'row',
-        }
-      }
-    }
-
-    const activeExploreIdle = !q && lens === 'explore'
-    const compact = stream.length < 6 && !expandedHref
+    stream = buildLensStream()
+    const idle = !q && lens === 'explore'
     board.classList.toggle('hasQuery', !!q)
-    board.classList.toggle('hasLens', lens !== 'explore')
-    board.classList.toggle('compactWall', compact)
-    board.classList.toggle('exploreIdle', activeExploreIdle)
+    board.classList.toggle('exploreIdle', idle)
     board.classList.toggle('hasExpanded', !!expandedHref)
     board.dataset.lens = lens
+    const name = q ? 'Search' : lensLabels[lens]
+    const heading = board.querySelector('h1')
+    if (heading.dataset.name !== name) {
+      heading.dataset.name = name
+      heading.innerHTML = idle ? 'Discover <em>Nepal</em>' : q ? 'Nepal <em>Archive</em>' : e(name)
+    }
 
+    // Results follow their ranking, including across batch boundaries. Expanding
+    // a deep link never requires mounting all records between here and its rank.
     const slice = stream.slice(0, visibleCount)
-    if (expandedDesc && !slice.some((d) => d.key === expandedDesc.key)) {
-      slice.unshift(expandedDesc)
+    if (expandedHref) {
+      const index = slice.findIndex((d) => d.href === expandedHref)
+      const expanded = { key: 'expanded-inline', kind: 'expanded' }
+      if (index < 0) slice.unshift(expanded)
+      else slice.splice(index, 1, expanded)
     }
-
-    const keepKeys = new Set(slice.map((d) => d.key))
-    const enteredKeys = new Set()
-
-    // Stage exiting tiles as floating ghosts before DOM removal.
-    for (const child of [...mosaic.children]) {
-      const k = child.dataset.key
-      if (!keepKeys.has(k)) {
-        if (child.dataset.widget === 'atlas') {
-          atlasCleanup?.()
-          atlasCleanup = null
-        }
-        if (child.dataset.widget === 'readingList') {
-          readingListCleanup?.()
-          readingListCleanup = null
-        }
-        if (child.dataset.expandedHref) {
-          expandedCleanup?.()
-          expandedCleanup = null
-        }
-        const rect = before?.get(k)
-        flip.stageExit(child, rect)
-        if (!child.dataset.widget) tileNodes.delete(k)
+    const keep = new Set(slice.map((d) => d.key))
+    for (const [key, node] of tileNodes) {
+      if (keep.has(key)) continue
+      if (key === 'widget-atlas') {
+        atlasCleanup?.()
+        atlasCleanup = null
       }
+      node.remove()
+      tileNodes.delete(key)
     }
-
-    // Reconcile persistent nodes in order.
-    const fragNodes = []
-    for (const desc of slice) {
-      const isExp = !!expandedHref && desc.key === expandedKey
-      const { el, isNew } = createOrUpdateTile(desc, isExp)
-      if (isNew) enteredKeys.add(desc.key)
-      fragNodes.push(el)
-    }
-    fragNodes.forEach((node, idx) => {
-      if (mosaic.children[idx] !== node) mosaic.insertBefore(node, mosaic.children[idx] || null)
+    const entering = []
+    slice.forEach((desc, i) => {
+      const { el, isNew } = createOrUpdateTile(desc)
+      if (mosaic.children[i] !== el) mosaic.insertBefore(el, mosaic.children[i] || null)
+      if (isNew) entering.push(el)
     })
-
-    // Sync subtle specular pointer glow variables not needed per-frame; just play FLIP.
-    if (animate && before) flip.play(before, enteredKeys)
+    if (animate) revealTiles(entering)
     renderFacets()
     updateStatusFooter()
     syncSaved()
@@ -1687,12 +1252,12 @@ export function createDashboard(archive, ui) {
     const added = []
     for (let i = start; i < visibleCount; i++) {
       const desc = stream[i]
-      if (mosaic.querySelector(`:scope > .tile[data-key="${CSS.escape(desc.key)}"]`)) continue
-      const { el } = createOrUpdateTile(desc, !!expandedHref && desc.key === expandedKey)
+      if (tileNodes.has(desc.key)) continue
+      const { el } = createOrUpdateTile(desc)
       mosaic.append(el)
       added.push(el)
     }
-    if (added.length) flip.animateEntries(added)
+    if (added.length) revealTiles(added)
     updateStatusFooter()
     syncSaved()
     syncPlayer()
@@ -1710,11 +1275,7 @@ export function createDashboard(archive, ui) {
 
   function openExpanded(href, opts = {}) {
     if (!href) return
-    if (expandedHref === href && !opts.scan && !opts.passage && !opts.openReader) {
-      const expEl = mosaic.querySelector('.tile.is-expanded')
-      expEl?.scrollIntoView({ block: 'start', behavior: canAnimate() ? 'smooth' : 'instant' })
-      return
-    }
+    if (opts.push !== false) ui.remember()
     if (!expandedHref) prevFocusedBeforeExpand = document.activeElement
     expandedCleanup?.()
     expandedCleanup = null
@@ -1722,64 +1283,86 @@ export function createDashboard(archive, ui) {
     expandedScan = opts.scan || null
     expandedPassage = opts.passage || null
     expandedOpenReader = !!opts.openReader
-    renderWall(true)
-    const expEl = mosaic.querySelector('.tile.is-expanded')
-    if (expEl) {
-      const targetTop = Math.max(0, expEl.getBoundingClientRect().top + window.scrollY - 16)
-      window.scrollTo({ top: targetTop, behavior: opts.instant || !canAnimate() ? 'instant' : 'smooth' })
-      expEl.querySelector('.tileExpanded')?.focus({ preventScroll: true })
-    }
-    onRouteChange?.({ expandedHref: href, push: opts.push !== false, scan: opts.scan || null })
+    const old = tileNodes.get('expanded-inline')
+    if (old) old.dataset.expandedHref = ''
+    renderWall(false)
+    const exp = tileNodes.get('expanded-inline')
+    exp.scrollIntoView({
+      block: 'start',
+      behavior: opts.instant || !canAnimate() ? 'instant' : 'smooth',
+    })
+    const focus =
+      exp.querySelector('.tileReader:not([hidden]) .closeReader') ||
+      exp.querySelector('.tileExpanded')
+    focus?.focus({ preventScroll: true })
+    if (opts.push !== false) onRouteChange({ expandedHref: href, scan: expandedScan })
+  }
+
+  function clearExpansion() {
+    expandedCleanup?.()
+    expandedCleanup = null
+    expandedHref = null
+    expandedScan = null
+    expandedPassage = null
+    expandedOpenReader = false
   }
 
   function collapseExpanded(opts = {}) {
     if (!expandedHref) return
-    expandedCleanup?.()
-    expandedCleanup = null
     const oldHref = expandedHref
-    expandedHref = null
-    expandedKey = null
-    expandedScan = null
-    expandedPassage = null
-    expandedOpenReader = false
-    renderWall(true)
-    const cardLink = mosaic.querySelector(`.tile a[href="${CSS.escape(oldHref)}"]`)
-    if (cardLink) cardLink.focus({ preventScroll: true })
-    else prevFocusedBeforeExpand?.focus?.({ preventScroll: true })
+    clearExpansion()
+    if (q) search(false)
+    else renderWall(false)
+    const link = mosaic.querySelector(`.tile a[href="${CSS.escape(oldHref)}"]`)
+    const target = prevFocusedBeforeExpand?.isConnected ? prevFocusedBeforeExpand : link
+    if (target && target !== document.body) {
+      target.focus({ preventScroll: true })
+      target.scrollIntoView({ block: 'nearest', behavior: 'instant' })
+    }
     prevFocusedBeforeExpand = null
-    onRouteChange?.({ expandedHref: null, push: opts.push !== false })
+    if (opts.push !== false) onRouteChange({ expandedHref: null })
   }
 
   function clock() {
     clearInterval(timer)
     cycle.hidden = false
-    board.classList.toggle('motionOn', canAnimate())
     cycle.disabled = reduce.matches
     const action = playing ? 'Pause' : 'Resume'
     const label = cycle.disabled ? 'Motion off by device preference' : action + ' live tiles'
     cycle.setAttribute('aria-label', label)
     cycle.title = label
-    cycle.innerHTML = '<span class="liveDot"></span><span class="glassLabel">Live</span>' + icon(playing ? 'pause' : 'play', 13)
+    cycle.innerHTML =
+      '<span class="liveDot"></span><span class="glassLabel">Live</span>' +
+      icon(playing ? 'pause' : 'play', 13)
     cycle.classList.toggle('running', playing && !cycle.disabled)
-    if (canAnimate() && !expandedHref) {
+    if (canAnimate() && !expandedHref && !q && lens === 'explore') {
       timer = setInterval(() => {
-        if (document.hidden || $('dialog[open]') || expandedHref || q || lens !== 'explore' || scrollY > 420) return
+        if (
+          document.hidden ||
+          $('dialog[open]') ||
+          expandedHref ||
+          q ||
+          lens !== 'explore' ||
+          scrollY > 420
+        )
+          return
         const alt = alternatives[round % alternatives.length]
         const tileEl = tileNodes.get(`hero-${alt[0]}`)
         if (!tileEl || tileEl.matches(':hover, :focus-within')) return
-        const markup = round < alternatives.length ? photoMarkup(alt, 'heroStarter') : heroSlotMarkup(alt[0])
-        if (tileEl.dataset.markup !== markup) {
-          tileEl.dataset.markup = markup
+        const markup =
+          round < alternatives.length ? photoMarkup(alt, 'heroStarter') : heroSlotMarkup(alt[0])
+        if (rendered.get(tileEl) !== markup) {
+          rendered.set(tileEl, markup)
           const wrap = document.createElement('div')
           wrap.innerHTML = markup
           const next = wrap.firstElementChild
           const prev = tileEl.firstElementChild
           if (prev) {
             tileEl.append(next)
-            const anim = next.animate(
-              [{ opacity: 0 }, { opacity: 1 }],
-              { duration: 480, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' },
-            )
+            const anim = next.animate([{ opacity: 0 }, { opacity: 1 }], {
+              duration: 480,
+              easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+            })
             anim.onfinish = anim.oncancel = () => prev.remove()
           } else {
             tileEl.replaceChildren(next)
@@ -1796,7 +1379,7 @@ export function createDashboard(archive, ui) {
   reduce.onchange = () => {
     if (reduce.matches) {
       playing = false
-      flip.cancelAll()
+      board.getAnimations({ subtree: true }).forEach((animation) => animation.cancel())
     }
     clock()
   }
@@ -1819,16 +1402,7 @@ export function createDashboard(archive, ui) {
     if (!b) return
     const d = b.dataset
     if (d.facet) {
-      category = d.facet
-      visibleCount = BATCH_SIZE
-      renderWall(true)
-      facetsBar.querySelector(`[data-facet="${category}"]`)?.focus({ preventScroll: true })
-    } else if (d.inspect) {
-      desk.tab = d.inspect === 'history' ? 'history' : 'communities'
-      desk.metric = d.inspect === 'literacy' ? 'literacy' : 'population'
-      renderWall(true)
-      const ex = mosaic.querySelector('.tile[data-key="widget-explorer"]')
-      ex?.scrollIntoView({ block: 'center', behavior: canAnimate() ? 'smooth' : 'instant' })
+      selectType(d.facet, false)
     } else if (d.bookGenre !== undefined) {
       bookGenre = d.bookGenre
       visibleCount = BATCH_SIZE
@@ -1850,9 +1424,7 @@ export function createDashboard(archive, ui) {
     } else if (d.historyMode) {
       eraFilter = null
       const next = d.historyMode === 'recent' ? 'history-recent' : 'history'
-      lens = next
-      visibleCount = BATCH_SIZE
-      renderWall(true)
+      onRouteChange({ lens: next })
     } else if (d.eraFilter !== undefined) {
       const idx = Number(d.eraFilter)
       lens = 'history'
@@ -1864,8 +1436,8 @@ export function createDashboard(archive, ui) {
       eraFilter = null
       visibleCount = BATCH_SIZE
       renderWall(true)
-    } else if (b.hasAttribute('data-clear-search')) {
-      setSearchText('', true)
+    } else if (b.hasAttribute('data-clear-search') || d.searchTerm) {
+      ui.searchFor(d.searchTerm || '')
     } else if (d.readInline) {
       ev.stopPropagation()
       openExpanded('#entry/' + d.readInline, { scan: null, passage: null, openReader: true })
@@ -1888,6 +1460,8 @@ export function createDashboard(archive, ui) {
   }
   mosaic.addEventListener('click', handleControlsClick)
   facetsBar.addEventListener('click', handleControlsClick)
+  facetsBar.addEventListener('change', (ev) => selectType(ev.target.value, false))
+  instant.addEventListener('click', handleControlsClick)
 
   mosaic.addEventListener('change', (ev) => {
     const t = ev.target
@@ -1902,130 +1476,129 @@ export function createDashboard(archive, ui) {
     }
   })
 
+  // Only refresh the current query. Late word-index requests can fill the
+  // cache but must never replace a newer answer or move an open reader.
+  let counts = []
+  let revision = 0
+  function search(animate, loadWords = true) {
+    const turn = ++revision
+    clearTimeout(scanTimer)
+    lookup = q ? ask(data, q, booksIndex, scans) : null
+    found = lookup?.found || []
+    counts = countFor(found)
+    if (category !== 'all' && !found.some(passesCategory)) category = 'all'
+    const words =
+      loadWords && ready && lookup?.terms && !/["“”]/.test(q)
+        ? fold(lookup.terms).split(' ').filter(Boolean)
+        : []
+    const missing =
+      words.length <= 5 && words.every((w) => /^[a-z]{3,35}$/.test(w))
+        ? [...new Set(words.map((w) => w[0]))].filter((l) => !loadedLetters.has(l))
+        : []
+    const pending = missing.length > 0
+    if (pending)
+      scanTimer = setTimeout(async () => {
+        await Promise.all(
+          missing.map((letter) => {
+            if (!requests.has(letter)) {
+              const task = load('scan-words-' + letter)
+                .then((shard) => {
+                  scans.editions = shard.editions
+                  Object.assign(scans.postings, shard.postings)
+                  loadedLetters.add(letter)
+                })
+                .catch(() => {})
+                .finally(() => requests.delete(letter))
+              requests.set(letter, task)
+            }
+            return requests.get(letter)
+          }),
+        )
+        if (turn === revision && !expandedHref) search(false, false)
+      }, 100)
+    response.update(q, lookup, data, counts, ready, failed, pending)
+    $('#announce').textContent = !q
+      ? ''
+      : (!ready && !failed) || (!found.length && pending)
+        ? 'Searching the archive…'
+        : `${number(found.length)} results for ${q}`
+    renderWall(animate)
+  }
+
   function update(patch = {}) {
-    if (patch.lens !== undefined && patch.lens !== lens) {
+    const nextQ = patch.q === undefined ? q : patch.q.trim()
+    const changed = nextQ !== q
+    const moving =
+      changed &&
+      lens === 'explore' &&
+      !expandedHref &&
+      window.scrollY === 0 &&
+      Boolean(q) !== Boolean(nextQ) &&
+      canAnimate() &&
+      patch.animate !== false &&
+      document.activeElement === $('#query')
+    const form = moving && $('#search')
+    const before = form && form.getBoundingClientRect()
+    if (changed || patch.lens !== undefined) {
+      if (expandedHref) clearExpansion()
+      category = 'all'
+      desk = {}
+    }
+    if (patch.lens !== undefined) {
       lens = patch.lens
-      if (lens === 'collections' && !collectionsRows.length) loadCollectionsData()
       if (lens !== 'atlas') {
         atlasVisibleIds = null
         atlasHasFilter = false
       }
-      if (patch.keepExpanded !== true && expandedHref) {
-        expandedCleanup?.()
-        expandedCleanup = null
-        expandedHref = null
-        expandedKey = null
-        expandedOpenReader = false
-      }
     }
-    if (patch.q !== undefined) q = patch.q.trim()
+    q = nextQ
     if (patch.category !== undefined) category = patch.category
     if (patch.collectionSource !== undefined) collectionSource = patch.collectionSource || 'all'
     if (patch.readingSlug !== undefined) readingSlug = patch.readingSlug || 'all'
     if (patch.resetLimit) visibleCount = BATCH_SIZE
-
-    if (patch.q !== undefined || patch.lens !== undefined) {
-      lookup = q ? ask(data, q, booksIndex, scans) : null
-      indexLater()
-      found = lookup?.found || []
-      if (ready && category !== 'all' && category !== 'inside' && !found.some(passesCategory)) {
-        category = 'all'
-      }
-      chartBtn.hidden = !q || !ready || !found.length
-      instant.hidden = !q || !lookup?.answer
-      if (instant.hidden) {
-        instant.replaceChildren()
-      } else {
-        const { x, text, source } = lookup.answer
-        const title = x.g ? x.title + ' · ' + source : x.title
-        instant.innerHTML = `<a href="${e(x.href)}"><strong>${e(title)} ${icon('arrow-up-right', 14)}</strong><span>${e(text)}</span></a>`
-      }
-      if (!chartBtn.hidden) {
-        chartBtn.textContent = lookup.people.some((p) => p.g.c) ? 'Compare data' : 'Explore data'
-      }
-      match.hidden = !q
-      if (q) {
-        const caption = !ready && !failed
-          ? 'Searching all collections…'
-          : found.length
-            ? `${number(found.length)} matching ${found.length === 1 ? 'tile' : 'tiles'}`
-            : 'No matches · Clear search'
-        match.innerHTML = e(caption) + (found.length ? icon('arrow-right', 17) : '')
-        $('#announce').textContent = caption
-      } else {
-        $('#announce').textContent = ''
-      }
-    }
-
-    renderWall(patch.animate !== false)
-  }
-
-  function refreshText() {
-    if (!q || expandedHref) return
-    const latest = ask(data, q, booksIndex, scans)
-    const scanTotal = (arr) =>
-      arr.reduce((n, x) => n + (x.scans?.length || 0) + (x.passage ? 1 : 0), 0)
-    if (latest.found.length !== found.length || scanTotal(latest.found) !== scanTotal(found)) {
-      lookup = latest
-      found = latest.found
-      const caption = found.length
-        ? `${number(found.length)} matching ${found.length === 1 ? 'tile' : 'tiles'}`
-        : 'No matches · Clear search'
-      match.innerHTML = e(caption) + (found.length ? icon('arrow-right', 17) : '')
-      $('#announce').textContent = caption
-      renderWall(true)
+    if (patch.limit) visibleCount = Math.max(BATCH_SIZE, Math.min(data.rows.length, patch.limit))
+    search(patch.animate !== false)
+    if (form) {
+      form.getAnimations().forEach((animation) => {
+        if (animation.id === 'finder') animation.cancel()
+      })
+      const after = form.getBoundingClientRect()
+      const offset = `translate(${before.left - after.left}px,${before.top - after.top}px) scaleX(${before.width / after.width})`
+      form.animate([{ transform: offset }, { transform: 'none' }], {
+        id: 'finder',
+        duration: 260,
+        easing: 'cubic-bezier(.2,.7,.25,1)',
+      })
     }
   }
 
-  function loadCollectionsData() {
-    if (collectionsVolumes) return
-    getCollections()
-      .then((vols) => {
-        collectionsVolumes = vols
-        collectionsRows = combine(vols)
-        if (lens === 'collections') renderWall(true)
-      })
-      .catch(() => {})
-  }
-
-  function hydrate() {
-    failed = false
-    discovery(archive)
-      .then((db) => {
-        data = db
-        ready = true
-        if (!collectionsRows.length) {
-          getCollections()
-            .then((vols) => {
-              collectionsVolumes = vols
-              collectionsRows = combine(vols)
-              if (lens === 'collections') renderWall(false)
-            })
-            .catch(() => {})
-        }
-        if (q) {
-          lookup = ask(data, q, booksIndex, scans)
-          found = lookup?.found || []
-        }
-        if (expandedHref && !expandedHref.startsWith('#entry/')) {
-          // Communities, stories and records need discovery data; entries (and any
-          // open inline reader) are complete at boot and stay mounted.
-          const el = mosaic.querySelector('.tile.is-expanded')
-          if (el) el.dataset.expandedHref = ''
-        }
-        renderWall(false)
-        textIndex(db)
-          .then((idx) => {
-            booksIndex = idx
-            refreshText()
-          })
-          .catch(() => {})
-      })
-      .catch((err) => {
-        console.error(err)
-        failed = true
-        renderWall(false)
-      })
+  async function hydrate() {
+    try {
+      data = await discovery(archive)
+      ready = true
+      if (expandedHref && !expandedHref.startsWith('#entry/')) {
+        const el = mosaic.querySelector('.is-expanded')
+        if (el) el.dataset.expandedHref = ''
+      }
+      search(false)
+      if (expandedHref)
+        mosaic
+          .querySelector('.is-expanded')
+          ?.scrollIntoView({ block: 'start', behavior: 'instant' })
+    } catch (err) {
+      console.error(err)
+      failed = true
+      const detail = mosaic.querySelector('.is-expanded')
+      if (detail && !expandedHref.startsWith('#entry/')) detail.dataset.expandedHref = ''
+      search(false)
+      return
+    }
+    try {
+      booksIndex = await textIndex(data)
+      if (q && !expandedHref) search(false)
+    } catch {
+      // Catalogue results remain available without the full-text index.
+    }
   }
 
   // Initial mount
@@ -2036,18 +1609,20 @@ export function createDashboard(archive, ui) {
     update,
     openExpanded,
     collapseExpanded,
-    setSearchText,
+
     refreshSaved() {
       if (lens === 'saved') renderWall(true)
       else syncSaved()
     },
-    getState: () => ({ lens, q, expandedHref, readingSlug, collectionSource }),
-    getDb: () => data,
-    isReady: () => ready,
-    hasResults: () => !ready || found.length > 0,
-    focusFirstTile() {
-      mosaic.querySelector('.tile a, .tile button')?.focus({ preventScroll: true })
-    },
+    getState: () => ({
+      lens,
+      q,
+      category,
+      expandedHref,
+      readingSlug,
+      collectionSource,
+      limit: visibleCount,
+    }),
     revealTop() {
       window.scrollTo({ top: 0, behavior: canAnimate() ? 'smooth' : 'instant' })
     },

@@ -1,65 +1,74 @@
-/* Reading and magnification tools stay in reach on phones and landscape screens. */
-#viewer button,
-:is(#reader, .tileReader) button {
-  touch-action: manipulation;
-}
-#viewer,
-:is(#reader, .tileReader) {
-  --gutter: clamp(12px, 3vw, 26px);
+/* The full-size image dialog shares the same controls for plates and photographs. */
+#viewer {
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  max-width: 100%;
+  max-height: 100%;
   padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
   padding-block: env(safe-area-inset-top) env(safe-area-inset-bottom);
+  border: 0;
+  border-radius: 0;
+  background: #181612;
+  color: #fffdf7;
 }
-#viewer .lightbar {
-  padding: 8px var(--gutter);
-  gap: 16px;
-}
-#viewer .lightbar strong {
-  font-weight: 500;
-  font-size: 16px;
-  margin-right: auto;
-}
-#viewer .lightbar button,
-:is(#reader, .tileReader) .readerhead button,
-:is(#reader, .tileReader) #progress button {
-  min-width: 44px;
-  min-height: 44px;
-  padding: 6px;
-  flex: none;
-}
-#viewer .lightbar button {
-  font-size: 24px;
-  line-height: 1;
-  border-radius: 50%;
-}
-#viewer .lightbar button:focus-visible {
-  outline-color: #f6d695;
-}
-.magnify,
-.type-controls {
-  gap: 0;
-  border-radius: 24px;
+#viewer[open] {
   display: flex;
-  background: #ffffff15;
+  flex-direction: column;
+  overflow: hidden;
+}
+#viewer .lightbar,
+#viewer .magnify {
+  display: flex;
   align-items: center;
 }
-#viewer .magnify {
-  gap: 0;
+#viewer .lightbar {
+  gap: var(--tile-gap);
+  padding: 8px clamp(12px, 3vw, 24px);
 }
-#viewer .magnify button {
-  background: transparent;
+#viewer .lightbar strong {
+  margin-right: auto;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font: 500 var(--type-body) / 1.4 var(--sans);
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+#viewer button {
+  min-width: 44px;
+  min-height: 44px;
+  touch-action: manipulation;
+  flex: none;
+  font-size: var(--type-card);
+  border-radius: 50%;
+}
+#viewer button:hover {
+  color: #ffdfa7;
+}
+#viewer button:focus-visible {
+  outline-color: #ffdfa7;
+}
+#viewer .magnify,
+#viewer .lightbar > button {
+  background: #ffffff15;
+  border-radius: 24px;
 }
 #viewer .magnify button:nth-child(2) {
-  font-size: 15px;
-  min-width: 62px;
+  font-size: var(--type-meta);
   font-variant-numeric: tabular-nums;
+  min-width: 64px;
 }
 #viewer .zoom {
-  min-height: 0;
   display: grid;
   grid-template: 100% / 100%;
   place-items: center;
-  -webkit-user-select: none;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  touch-action: none;
   user-select: none;
+  -webkit-user-select: none;
 }
 #viewer .zoom img {
   max-height: 100%;
@@ -68,233 +77,22 @@
   min-width: 0;
   width: auto;
   height: auto;
+  object-fit: contain;
   -webkit-touch-callout: none;
 }
-:is(#reader, .tileReader) .readerhead {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto auto;
-  gap: 8px 12px;
-  align-items: center;
-  padding: 10px var(--gutter) 14px;
-}
-:is(#reader, .tileReader) .bookbar,
-:is(#reader, .tileReader) #readtools {
-  display: contents;
-}
-:is(#reader, .tileReader) .bookbar strong {
-  grid-area: 1/1;
-  font: 550 21px/1.2 var(--serif);
-}
-:is(#reader, .tileReader) .bookbar button {
-  grid-area: 1/3;
-  border-radius: 50%;
-}
-.type-controls {
-  grid-area: 1/2;
-  background: #71634412;
-}
-:is(#reader, .tileReader) .type-controls button {
-  background: transparent;
-  border-radius: 50%;
-}
-:is(#reader, .tileReader) .type-controls:before {
-  content: '';
-  order: 1;
-  width: 1px;
-  height: 20px;
-  background: var(--line);
-}
-.type-controls button:last-child {
-  order: 2;
-}
-:is(#reader, .tileReader) .fields {
-  grid-area: 2/1/3/-1;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 10px;
-  align-items: center;
-}
-.fields label {
-  display: flex;
-  align-items: center;
-  position: relative;
-}
-.fields svg {
-  position: absolute;
-  left: 11px;
-  width: 17px;
-  color: var(--muted);
-  pointer-events: none;
-}
-:is(#reader, .tileReader) #readtools select,
-:is(#reader, .tileReader) #readtools input {
-  width: 100%;
-  height: 44px;
-  padding-inline: 10px;
-  font-size: 16px;
-  text-overflow: ellipsis;
-}
-:is(#reader, .tileReader) #readtools input {
-  padding-left: 33px;
-}
-:is(#reader, .tileReader) #readtools input::placeholder {
-  color: var(--muted);
-  opacity: 1;
-}
-:is(#reader, .tileReader) .paper {
-  position: relative;
-  min-height: 0;
-  overflow-anchor: none;
-}
-:is(#reader, .tileReader) .paper:focus-visible {
-  outline-offset: -3px;
-}
-:is(#reader, .tileReader) .paper article {
-  padding-block: 24px 44px;
-}
-:is(#reader, .tileReader) .paper h2 {
-  text-wrap: balance;
-  line-height: 1.14;
-  margin-bottom: 0.7em;
-}
-:is(#reader, .tileReader) .paper aside {
-  margin-bottom: 20px;
-}
-:is(#reader, .tileReader) .plate {
-  max-width: 100%;
-  display: block;
-  margin: 1em auto 1.4em;
-  cursor: zoom-in;
-}
-:is(#reader, .tileReader) .plate img {
-  height: auto;
-  margin: 0 auto;
-  border: 1px solid var(--line);
-}
-.plate span {
-  display: block;
-  font: 14px/1.4 var(--sans);
-  color: var(--muted);
-  margin-top: 8px;
-}
-:is(#reader, .tileReader) .passage {
-  width: 100%;
-  line-height: 1.5;
-}
-:is(#reader, .tileReader) .matched {
-  background: #fff4dd;
-  box-shadow: -3px 0 #b46a29;
-  padding-inline: 6px;
-}
-:is(#reader, .tileReader) .matched mark {
-  background: #ffc568;
-}
-:is(#reader, .tileReader) #progress {
-  padding: 6px var(--gutter);
-  flex: none;
-  gap: 4px;
-  position: relative;
-  color: var(--muted);
-  text-align: center;
-  font-variant-numeric: tabular-nums;
-}
-:is(#reader, .tileReader) #progress:not(.search-mode):before {
-  content: '';
-  position: absolute;
-  background: var(--red);
-  top: -2px;
-  left: 0;
-  width: var(--position, 0);
-  height: 2px;
-}
-:is(#reader, .tileReader) #progress button {
-  gap: 3px;
-  color: var(--red);
-  font-weight: 600;
-  font-size: 15px;
-  background: transparent;
-  border-radius: 8px;
-}
-:is(#reader, .tileReader) #progress button:hover:enabled {
-  background: #71634412;
-}
-:is(#reader, .tileReader) #progress.search-mode button:last-child {
-  display: none;
-}
-@media (max-width: 760px), (max-height: 480px) {
-  #reader {
-    width: 100%;
-    height: 100dvh;
-    border-radius: 0;
-  }
-  :is(#reader, .tileReader) .readerhead {
-    padding-block: 6px 10px;
-    gap: 6px;
-  }
-  :is(#reader, .tileReader) .bookbar strong {
-    font-size: 17px;
-    white-space: normal;
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-  }
-  :is(#reader, .tileReader) .fields {
-    gap: 8px;
-  }
-  :is(#reader, .tileReader) .paper article {
-    padding-block: 20px 40px;
-  }
-  :is(#reader, .tileReader) #progress {
-    padding-block: 4px;
-  }
-}
 @media (max-width: 600px) and (min-height: 481px) {
-  #viewer .lightbar {
-    padding-block: 6px;
-  }
-  #viewer .lightbar strong {
-    white-space: normal;
-    line-height: 1.35;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-  }
   #viewer .magnify {
     position: absolute;
     left: 50%;
+    bottom: max(12px, env(safe-area-inset-bottom));
     transform: translateX(-50%);
-    bottom: max(10px, env(safe-area-inset-bottom));
   }
   #viewer .zoom {
-    margin-bottom: 64px;
+    margin-bottom: 68px;
   }
 }
-@media (max-width: 360px) {
-  :is(#reader, .tileReader) .fields svg {
-    display: none;
-  }
-  :is(#reader, .tileReader) #readtools input {
-    padding-left: 9px;
-  }
-  :is(#reader, .tileReader) #progress button {
-    font-size: 14px;
-    padding-inline: 2px;
-    gap: 1px;
-  }
-  :is(#reader, .tileReader) #progress {
-    font-size: 13px;
-  }
-}
-@media (max-height: 480px) and (min-width: 480px) {
-  :is(#reader, .tileReader) .bookbar strong {
-    display: none;
-  }
-  :is(#reader, .tileReader) .fields {
-    grid-area: 1/1;
-  }
-  :is(#reader, .tileReader) .readerhead,
-  #viewer .lightbar,
-  :is(#reader, .tileReader) #progress {
-    padding-block: 3px;
+@media (max-height: 480px) {
+  #viewer .lightbar {
+    padding-block: 4px;
   }
 }

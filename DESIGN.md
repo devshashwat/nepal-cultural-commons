@@ -31,17 +31,18 @@ Use DM Sans and Newsreader with the local Noto Devanagari faces. Choose the toke
 | `--type-prose` | 18 px | Long reading and desktop answers |
 | `--type-card` | 22 px | Card titles |
 | `--type-section` | 28 px | Panel headings |
-| `--type-page` | 32–44 px | Page and answer headings |
+| `--type-page` | 32–44 px | Page headings |
 | `--type-display` | 44–88 px | Homepage title with a smaller phone treatment |
 
 ## Live search
 
 - Keep one search form and one input. [The dock](dock.js) measures the form before the layout changes and animates its transform into the reserved space. Typing keeps the field in place. Pressing Enter submits immediately. Let composition finish before searching. A late scan-index response can fill the cache, but only the newest query can update the view.
 - Provide Explore, Books, Communities, Browse and Saved on the home screen. When the field takes up the dock, move any shortcuts that no longer fit into Browse. On phones, shrink the dock to the magnifying glass on a downward scroll. Bring it back on an upward scroll or tap. Preserve access through the keyboard.
-- An explicit **Ask next** selection creates a browser history entry. Keep the search text out of shared URLs. Link each reading to its own sources. Display page labels and scan numbers separately.
+- Use a single reading column up to 48 rem wide. Keep the submitted question, answer, chart and follow-ups in this column. Place citations next to their claims. Keep full reference names available when the visible label uses an abbreviation. Display page labels and scan numbers separately.
+- An explicit **Ask next** selection creates a browser history entry. Keep the six most recent preceding questions and answers in that history state. Editing or clearing starts a fresh search. Keep search text out of shared URLs.
 - In [response.js](response.js), place the complete answer before fading in short groups of words. This reserves space for the answer and its controls. See [web.dev on layout shifts](https://web.dev/articles/optimize-cls). Keep Devanagari characters together. Announce the result count once it changes through the [status region](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html).
 - Respect the [reduced motion setting](https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html) and the Live toggle. No one has to wait for animation to finish before reading or opening a source.
-- Use the same census year for text and bars. When a record is a search excerpt, label it **Top match**. An unsupported date cannot justify switching to a different census. A chart of matching record types is labelled separately.
+- Use the same census year for text and bars. When a record is a search excerpt, label it **Top match**. Explain missing data or ambiguous dates before offering a follow-up. Keep the panels below their controls so closing a panel preserves the reader’s position.
 - Keep icon buttons named even when their labels are hidden. Check [target size and spacing](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html) for every small control, including numbered points on objects.
 
 ## Review a change

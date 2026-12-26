@@ -281,4 +281,11 @@
 <symbol viewBox="0 0 24 24" id="moon">
   <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
 </symbol>
+<symbol viewBox="0 0 24 24" id="copy">
+  <rect width="13" height="13" x="8" y="8" rx="3"/>
+  <path d="M15 5a3 3 0 0 0-3-3H5a3 3 0 0 0-3 3v7a3 3 0 0 0 3 3"/>
+</symbol>
+<symbol viewBox="0 0 24 24" id="pencil">
+  <path d="m4 15 12-12a3.54 3.54 0 0 1 5 5L9 20l-6 1zM14 5l5 5"/>
+</symbol>
 </svg>

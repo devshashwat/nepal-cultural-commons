@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { getArchive } from '../catalog.js?v=archive2'
 import { discovery } from '../discovery.js?v=4'
-import { ask, textIndex } from '../questions.js'
+import { ask, profileAnswer, textIndex } from '../questions.js'
 import { periodsFor, readingList } from '../explorer.js'
 import { routes } from '../accounts.js'
 
@@ -62,6 +62,12 @@ for (const [q, expected] of [
   ['थारूको जनसंख्या कति छ?', '1,807,124'],
   ['Khas Arya population', 'no single census count'],
   ['How high is Everest?', '8,848.86'],
+  ['Everest', '8,848.86'],
+  ['What is the height of Mount Everest?', '8,848.86'],
+  ['Tell me about Nepal', '29,164,578'],
+  ['नेपालको बारेमा बताउनुहोस्', '29,164,578'],
+  ['What is the population of Nepal according to the 2021 census?', '29,164,578'],
+  ['नेपालमा थारूहरूको जनसङ्ख्या कति छ?', '1,807,124'],
   ['how many languages are spoken in Nepal?', '124'],
   ['Where do Tharu live?', 'Kailali'],
   ['Sherpa migration', 'Clan accounts'],
@@ -91,7 +97,6 @@ for (const q of ['', '?', 't', 'th', 'क', 'को', 'Who', 'How many', 'What i
 assert.equal(lookup('खस').people[0].g.id, 'khas')
 for (const q of [
   'मादल',
-  'Everest',
   'Gurung vs',
   'Gurung and Magar and Limbu',
   'Books about Gurung and Magar',
@@ -173,6 +178,88 @@ for (const [q, ids, source] of [
   }
 }
 assert.match(lookup('Khas Arya vs Gurung').answer.text, /no single census count.*543,790/)
+
+// Use the directory's own bibliography for each claim, including after a
+// follow-up changes the topic or requests a different census.
+for (const x of db.profiles.values()) {
+  for (const topic of ['origin', 'history', 'migration', 'population', 'place', 'literacy']) {
+    const part = profileAnswer(x, topic, db.directory)
+    if (!/no separate|No migration route|no single census/.test(part.text))
+      assert.ok(part.sources.length, x.title + ' ' + topic)
+    for (const ref of part.sources) {
+      assert.ok(ref.label)
+      assert.match(ref.url, /^(?:https:\/\/|books\/[a-z0-9-]+\/\?scan=\d+$)/)
+    }
+  }
+}
+const country = ask(db, 'Tell me about Nepal').answer
+assert.match(country.sections[0].text, /142.*124/)
+assert.equal(
+  country.sections[0].sources[1].url,
+  db.byHref.get('#stories/languages').story.sources[0].url,
+)
+const history = ask(db, 'Show me the history of Nepal').answer
+assert.equal(history.x.href, '#history')
+assert.match(history.text, /Lumbini.*464/)
+assert.match(history.sections[0].text, /1768.*1769/)
+assert.match(history.sections[1].text, /2008.*2015/)
+assert.ok(history.sections.every((section) => section.sources.length))
+assert.equal(ask(db, 'Everest').answer.sources.length, 2)
+assert.deepEqual(
+  ask(db, 'Can you compare the Gurung and Magar?').people.map((x) => x.g.id),
+  ['gurung', 'magar'],
+)
+const dated = ask(db, 'How many Tharu people were there in 2011 and 2021?')
+assert.equal(dated.censusYear, null)
+assert.match(dated.answer.text, /2011.*1,737,470/)
+assert.match(dated.answer.sections[0].text, /2021.*1,807,124/)
+assert.match(dated.answer.sources[0].label, /2011 National Report/)
+assert.match(dated.answer.sections[0].sources[0].label, /2021 national report/)
+assert.deepEqual(ask(db, 'Tharu population 2014').answer.sources, [])
+assert.match(ask(db, 'Rai literacy rate in 2011').answer.coverage, /no 2011 literacy/)
+assert.equal(ask(db, 'Rai literacy rate in 2011').answer.x.g.id, 'rai')
+for (const q of [
+  'Gurung and Magar population in 2011 and literacy in 2021',
+  'गुरुङ र मगरको २०११ को जनसंख्या र २०२१ को साक्षरता दर',
+]) {
+  const mixed = ask(db, q)
+  assert.match(mixed.answer.coverage, /one question about population.*another about literacy.*year/)
+  assert.equal(mixed.censusYear, null)
+  assert.ok(!mixed.answer.sources?.length)
+}
+assert.match(ask(db, 'Rai literacy in 2011 and 2021').answer.coverage, /no 2011 literacy/)
+assert.match(ask(db, 'Tharu population in 2001, 2011 and 2021').answer.coverage, /two census years/)
+assert.equal(ask(db, 'Gurung history in 2011 and 2021').answer.coverage, undefined)
+const comparison = ask(db, 'Gurung and Magar population in 2011 and 2021').answer
+assert.equal(comparison.parts.length, 2)
+assert.match(comparison.parts[0].sections[0].text, /2021/)
+for (const q of [
+  'Where do Tharu people live and how many are there?',
+  'थारू कहाँ बस्छन् र कति छन्?',
+]) {
+  const part = ask(db, q).answer
+  assert.equal(part.sources[0].url, db.directory.residence.source.url)
+  assert.match(part.text, /Kailali/)
+  assert.match(part.sections[0].text, /1,807,124/)
+}
+for (const q of [
+  'Compare the Gurung and Magar population and literacy',
+  'गुरुङ र मगरको जनसंख्या र साक्षरता दरको तुलना',
+]) {
+  const { answer } = ask(db, q)
+  assert.equal(answer.parts.length, 2)
+  for (const p of answer.parts) {
+    assert.match(p.text, /2021 census/)
+    assert.match(p.sections[0].text, /could read and write/)
+    assert.equal(p.sections[0].sources[0].url, db.directory.literacy.source.url)
+  }
+}
+assert.match(ask(db, 'How many Tharu live in Kailali?').answer.text, /325,670.*Kailali District/)
+assert.match(
+  ask(db, 'Tharu population in Lumbini Province').answer.text,
+  /732,069.*Lumbini Province/,
+)
+assert.match(ask(db, 'Tharu population in Kathmandu').answer.text, /no separate count/)
 assert.ok(lookup('Recent events').found.every((x) => x.type === 'history' && x.r.year >= 2025))
 assert.ok(lookup('Books on Kathmandu').found.every((x) => x.type === 'books'))
 assert.equal(

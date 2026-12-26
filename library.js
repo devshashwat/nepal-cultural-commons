@@ -1,7 +1,7 @@
 import { checkBook } from './safety.js'
 import { openTool } from './dialogs.js?v=notes1'
 import { readBook } from './viewer.js?v=flow1'
-import { showScan } from './scan.js?v=books1'
+import { showScan } from './scan.js?v=thread1'
 import { readingTools } from './books.js?v=flow1'
 
 const base = new URL('./', import.meta.url)

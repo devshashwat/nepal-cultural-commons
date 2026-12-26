@@ -1,13 +1,13 @@
 import { catalogueRows, discovery, fold, labels, snippet } from './discovery.js?v=flow1'
 import { load } from './catalog.js?v=archive2'
-import { ask, textIndex } from './questions.js?v=flow1'
-import { explorer, periodsFor } from './explorer.js?v=flow1'
-import { createResponse } from './response.js?v=glide1'
+import { ask, textIndex } from './questions.js?v=thread1'
+import { explorer, periodsFor } from './explorer.js?v=thread1'
+import { createResponse } from './response.js?v=thread1'
 import { collections } from './collections.js?v=flow1'
 import { renderAtlas } from './atlas.js?v=flow1'
 import { selections } from './gallery.js?v=flow1'
-import { readingPosition, scanURL } from './library.js?v=flow1'
-import { mountTileDetail } from './tile-detail.js?v=glide1'
+import { readingPosition, scanURL } from './library.js?v=thread1'
+import { mountTileDetail } from './tile-detail.js?v=thread1'
 
 const number = (n) => n.toLocaleString('en-US')
 const BATCH_SIZE = 24
@@ -266,6 +266,8 @@ export function createDashboard(archive, ui) {
   let expandedPassage = null
   let expandedOpenReader = false
   let expandedCleanup = null
+  let closingRecord = false
+  let initialRecordY = null
   let atlasCleanup = null
   let promptIndex = 0
   let prevFocusedBeforeExpand = null
@@ -1097,6 +1099,7 @@ export function createDashboard(archive, ui) {
         }
         expandedCleanup = mountTileDetail(el, expandedHref, {
           ...ui,
+          canAnimate,
           archive,
           db: data,
           onCollapse: () => collapseExpanded(),
@@ -1286,55 +1289,72 @@ export function createDashboard(archive, ui) {
   sentinelObserver.observe(sentinel)
   loadMoreBtn.onclick = () => appendNextBatch(BATCH_SIZE)
 
-  // Capture the old viewport before changing the grid and restoring scroll.
-  // Navigation can interrupt a transition even before its update callback runs.
-  let recordTransition
+  // Opening a record changes its URL and focus immediately, so Escape and
+  // Back work even in the first frame. Only closing needs an old snapshot.
+  let exit
   let spring
-  function moveRecord(direction, render) {
+  function moveRecord(closing, render) {
     spring?.cancel()
     spring = null
-    recordTransition?.skipTransition()
-    recordTransition = null
+    exit?.skipTransition()
+    exit = null
     const root = document.documentElement
     delete root.dataset.recordMotion
-    if (!direction || !canAnimate() || !document.startViewTransition) {
+    if (!closing || !canAnimate() || !document.startViewTransition) {
       render()
       return
     }
-    root.dataset.recordMotion = direction
+    closingRecord = true
+    root.dataset.recordMotion = 'close'
     const transition = document.startViewTransition(() => {
-      if (recordTransition === transition) render()
+      if (exit === transition) render()
     })
-    recordTransition = transition
+    exit = transition
+    // Skipping an interrupted snapshot rejects ready, even when the DOM
+    // update completes successfully. Render failures still surface on finished.
+    transition.ready.catch(() => {})
     transition.finished.finally(() => {
-      if (transition !== recordTransition) return
-      recordTransition = null
+      if (transition !== exit) return
+      exit = null
       delete root.dataset.recordMotion
     })
   }
 
-  // Animate after scrolling so the transform cannot change the scroll target.
+  // A pixel-sized spring keeps long articles and scans from stretching.
   function settleRecord(tile, opening) {
     if (!canAnimate()) return
     spring = tile.animate(
       [
-        { transform: opening ? 'translateY(20px) scale(.96)' : 'translateY(7px) scale(.97)' },
-        { transform: 'translateY(-2px) scale(1.008)', offset: 0.6 },
-        { transform: 'none' },
+        {
+          opacity: opening ? 0.4 : 0.75,
+          transform: opening ? 'translateY(12px)' : 'translateY(6px)',
+          easing: 'cubic-bezier(.2,.7,.3,1)',
+        },
+        { opacity: 1, transform: 'translateY(-1.5px)', offset: 0.6, easing: 'ease-in-out' },
+        { opacity: 1, transform: 'none' },
       ],
-      { duration: 350, easing: 'ease-out' },
+      { duration: opening ? 300 : 240 },
     )
-    spring.onfinish = () => {
-      spring = null
+    spring.onfinish = spring.oncancel = (event) => {
+      if (spring === event.target) spring = null
     }
   }
 
   function openExpanded(href, opts = {}) {
     if (!href) return
-    moveRecord(!opts.instant && 'open', () => showRecord(href, opts))
+    if (
+      opts.push !== false &&
+      href === expandedHref &&
+      (opts.scan || null) === expandedScan &&
+      !opts.passage &&
+      !opts.openReader
+    )
+      return
+    moveRecord(false, () => showRecord(href, opts))
   }
 
   function showRecord(href, opts) {
+    closingRecord = false
     const previousHref = expandedHref
     if (opts.push !== false) ui.remember()
     if (!expandedHref) prevFocusedBeforeExpand = opts.trigger || document.activeElement
@@ -1350,6 +1370,7 @@ export function createDashboard(archive, ui) {
     const exp = tileNodes.get('expanded-inline')
     if (opts.restoreY != null) window.scrollTo({ top: opts.restoreY, behavior: 'instant' })
     else exp.scrollIntoView({ block: 'start', behavior: 'instant' })
+    initialRecordY = ready || opts.restoreY != null ? null : window.scrollY
     const previousLink =
       opts.restoreY != null &&
       previousHref &&
@@ -1364,6 +1385,8 @@ export function createDashboard(archive, ui) {
   }
 
   function clearExpansion() {
+    closingRecord = false
+    initialRecordY = null
     expandedCleanup?.()
     expandedCleanup = null
     expandedHref = null
@@ -1375,6 +1398,9 @@ export function createDashboard(archive, ui) {
   function returnToRecord(href) {
     const source = prevFocusedBeforeExpand
     prevFocusedBeforeExpand = null
+    // Escape followed immediately by / can focus search before popstate.
+    // Preserve a new keyboard destination through the closing frame.
+    if (document.activeElement?.closest('#search, #glassDock, dialog[open]')) return
     // A result can share a URL with the answer above it. Find its own
     // replacement first, including a Read button or an exact scan link.
     const key = source?.closest('.tile')?.dataset.key
@@ -1399,10 +1425,12 @@ export function createDashboard(archive, ui) {
   }
 
   function collapseExpanded() {
-    if (!expandedHref) return
+    if (!expandedHref || closingRecord) return
+    // Repeated key events can arrive before the browser fires popstate.
+    closingRecord = true
     // Back and Close share one render, including nested links between records.
     if (onRouteChange({ expandedHref: null })) return
-    moveRecord('close', () => {
+    moveRecord(true, () => {
       const oldHref = expandedHref
       clearExpansion()
       if (q) search(false)
@@ -1462,17 +1490,19 @@ export function createDashboard(archive, ui) {
   }
   cycle.onclick = () => {
     playing = !playing
-    if (!playing) {
-      spring?.cancel()
-      recordTransition?.skipTransition()
-    }
+    if (!playing) stopMotion()
     clock()
+  }
+  function stopMotion() {
+    exit?.skipTransition()
+    for (const el of [mosaic, instant]) {
+      el.getAnimations({ subtree: true }).forEach((animation) => animation.cancel())
+    }
   }
   reduce.onchange = () => {
     if (reduce.matches) {
       playing = false
-      recordTransition?.skipTransition()
-      board.getAnimations({ subtree: true }).forEach((animation) => animation.cancel())
+      stopMotion()
     }
     clock()
   }
@@ -1622,7 +1652,7 @@ export function createDashboard(archive, ui) {
   function update(patch = {}) {
     if (patch.layoutOnly) return renderWall(false)
     const closing = expandedHref && patch.restoreY != null
-    moveRecord(closing && 'close', () => {
+    moveRecord(closing, () => {
       const oldHref = expandedHref
       applyUpdate(patch)
       if (patch.restoreY != null) window.scrollTo({ top: patch.restoreY, behavior: 'instant' })
@@ -1658,12 +1688,16 @@ export function createDashboard(archive, ui) {
     try {
       data = await discovery(archive)
       ready = true
+      // Don't pull the reader back to the heading if they have already
+      // scrolled away while the rest of the archive was loading.
+      const atHeading = initialRecordY != null && Math.abs(window.scrollY - initialRecordY) < 2
+      initialRecordY = null
       if (expandedHref && !expandedHref.startsWith('#entry/')) {
         const el = mosaic.querySelector('.is-expanded')
         if (el) el.dataset.expandedHref = ''
       }
       search(false)
-      if (expandedHref)
+      if (expandedHref && atHeading)
         mosaic
           .querySelector('.is-expanded')
           ?.scrollIntoView({ block: 'start', behavior: 'instant' })

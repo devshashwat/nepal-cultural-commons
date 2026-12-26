@@ -122,7 +122,9 @@ export async function openPdf(scan, signal, fail) {
       }
     }
   }
+  const worker = new pdf.PDFWorker({ verbosity: 0 })
   const task = pdf.getDocument({
+    worker,
     ...(whole
       ? { data }
       : {
@@ -142,14 +144,24 @@ export async function openPdf(scan, signal, fail) {
     stopAtErrors: false,
     verbosity: 0,
   })
-  signal.addEventListener(
-    'abort',
-    () => {
-      task.destroy().catch(() => {})
-    },
-    { once: true },
-  )
-  const doc = await task.promise
+  let doc
+  const canceled = new Promise((_, reject) => {
+    signal.addEventListener(
+      'abort',
+      () => {
+        // During setup PDF.js can still be waiting for a canceled byte range.
+        // Stop this reader's worker directly, as the document won't resolve.
+        if (!doc) {
+          worker.destroy()
+          reject(signal.reason)
+          return
+        }
+        task.destroy().catch(() => {}).finally(() => worker.destroy())
+      },
+      { once: true },
+    )
+  })
+  doc = await Promise.race([task.promise, canceled])
   if (doc.numPages !== scan.pages) throw new ChangedEdition()
   return doc
 }
@@ -340,7 +352,12 @@ export async function showScan(reader, r, icons, startScan) {
       if (id !== requestId || signal.aborted) return
       renderTask = null
       if (currentPage && currentPage !== p) currentPage.cleanup()
-      if (currentPage && !keep && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      if (
+        currentPage &&
+        !keep &&
+        !matchMedia('(prefers-reduced-motion: reduce)').matches &&
+        !document.querySelector('#cycle:not(.running)')
+      ) {
         canvas.animate([{ opacity: 0.85, transform: 'translateY(5px)' }, { opacity: 1, transform: 'none' }], { duration: 210, easing: 'ease-out' })
       }
       currentPage = p

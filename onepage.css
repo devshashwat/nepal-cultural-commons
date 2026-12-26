@@ -495,7 +495,6 @@
 .quick button,
 .chipBtn,
 .facetLinks button,
-.answerTools :is(a, button),
 .scanChipBtn,
 .scanMatch,
 .tileMiniRead,
@@ -533,8 +532,6 @@
   .quick button,
   .chipBtn,
   .facetLinks button,
-  .answerTools a,
-  .answerTools button,
   .scanChipBtn,
   .tileMiniRead,
   .scanMatch,
@@ -546,9 +543,7 @@
   border-color: var(--red);
   color: var(--red);
 }
-:is(.chipBtn, .facetLinks button)[aria-pressed='true'],
-.answerTools [aria-expanded='true'],
-.answerTools a:first-child {
+:is(.chipBtn, .facetLinks button)[aria-pressed='true'] {
   color: white;
   background: var(--action);
   border-color: transparent;
@@ -1919,46 +1914,31 @@
   }
 }
 
-.tile.is-expanded {
-  transform-origin: center top;
-}
-
-/* Fade the old layout while the selected record settles into place. */
+/* Only the departing record floats over the restored list. Taking a snapshot
+   of the viewport as well would cross-fade two different scroll positions. */
 @media (prefers-reduced-motion: no-preference) {
-  html[data-record-motion]::view-transition {
+  html[data-record-motion='close'] {
+    view-transition-name: none;
+  }
+  html[data-record-motion='close']::view-transition {
     pointer-events: none;
-  }
-  html[data-record-motion]::view-transition-group(root) {
-    animation-duration: 150ms;
-  }
-  html[data-record-motion]::view-transition-new(root) {
-    animation: none;
-    mix-blend-mode: normal;
-  }
-  html[data-record-motion]::view-transition-old(root) {
-    z-index: 1;
-    animation: recordFade 150ms ease-out both;
-    mix-blend-mode: normal;
   }
   html[data-record-motion='close'] .tile.is-expanded {
     view-transition-name: record;
   }
-  html[data-record-motion='close']::view-transition-old(record) {
-    transform-origin: center top;
-    animation: recordClose 205ms ease-in-out both;
+  html[data-record-motion='close']::view-transition-group(record) {
+    animation-duration: 165ms;
   }
-}
-@keyframes recordFade {
-  to {
-    opacity: 0;
+  html[data-record-motion='close']::view-transition-old(record) {
+    animation: recordClose 165ms ease-in both;
   }
 }
 @keyframes recordClose {
-  25% {
-    transform: translateY(-3px) scale(1.004);
+  20% {
+    transform: translateY(-1.5px);
   }
   to {
     opacity: 0;
-    transform: translateY(18px) scale(0.95);
+    transform: translateY(10px);
   }
 }

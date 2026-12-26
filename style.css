@@ -517,7 +517,8 @@ html[data-resolved-theme='dark'] .themeMoon {
 
 /* Navigation dock */
 :root {
-  --dock-bottom: calc(max(14px, env(safe-area-inset-bottom, 0px)) + var(--lift, 0px));
+  --dock-edge: max(14px, env(safe-area-inset-bottom, 0px));
+  --dock-bottom: calc(var(--dock-edge) + var(--lift, 0px));
 }
 .dockSurface {
   position: absolute;
@@ -643,6 +644,9 @@ html[data-resolved-theme='dark'] .themeMoon {
   transform-origin: 50% 100%;
 }
 
+#query {
+  transform-origin: left center;
+}
 #searchHome {
   width: min(100%, 38rem);
   min-height: 3.625rem;
@@ -729,7 +733,7 @@ html[data-resolved-theme='dark'] .themeMoon {
   background: var(--glass-bg-solid);
   width: min(32rem, calc(100vw - 2rem));
   padding: 1.15rem 1.25rem 0.7rem;
-  max-height: calc(100dvh - 7rem - var(--lift, 0px));
+  max-height: calc(var(--window-height, 100dvh) - 5.5rem - var(--dock-edge));
   overscroll-behavior: contain;
 }
 .glassTray header,
@@ -889,7 +893,6 @@ html[data-resolved-theme='dark'] .themeMoon {
     height: 19px;
   }
   #glassDock .glassTray {
-    max-height: calc(100dvh - 5.5rem - var(--dock-bottom));
     width: calc(100vw - 2rem);
     padding: 1rem;
   }

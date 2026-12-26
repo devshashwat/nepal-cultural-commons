@@ -1,9 +1,9 @@
-import { createDock } from './dock.js?v=glide1'
-import { createDashboard } from './dashboard.js?v=glide1'
+import { createDock } from './dock.js?v=thread1'
+import { createDashboard } from './dashboard.js?v=thread1'
 import { citation, ris } from './citations.js'
 import { handleToolNavigation } from './dialogs.js?v=notes1'
 import { inspectImage } from './viewer.js?v=flow1'
-import { shareURL, shareDialog, currentRoute, routeURL, scanURL } from './library.js?v=flow1'
+import { shareURL, shareDialog, currentRoute, routeURL, scanURL } from './library.js?v=thread1'
 import { getArchive, normalize } from './catalog.js?v=archive2'
 
 const $ = (s) => document.querySelector(s)
@@ -20,7 +20,7 @@ const escape = (v) =>
     (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c],
   )
 const icon = (name, size = 19) =>
-  `<svg aria-hidden="true" class="icon" width="${size}" height="${size}"><use href="assets/icons.svg?v=bento3#${name}"/></svg>`
+  `<svg aria-hidden="true" class="icon" width="${size}" height="${size}"><use href="assets/icons.svg?v=thread1#${name}"/></svg>`
 const link = (label, url) =>
   `<a href="${escape(url)}" target="_blank" rel="noopener noreferrer">${escape(label)} ${icon('arrow-up-right', 15)}</a>`
 const minutes = (s) => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0')
@@ -438,6 +438,7 @@ function handleRouteChange(change = {}) {
 function applyLens(nextLens, { push = false, instant = false, colSource, readSlug } = {}) {
   clearTimeout(inputTimer)
   if (push) remember()
+  previous = []
   restoreSearch('')
   const patch = {
     lens: nextLens,
@@ -470,7 +471,7 @@ function applyLens(nextLens, { push = false, instant = false, colSource, readSlu
 // Keep private search text in the current history entry, never in shared URLs.
 function remember() {
   if (!dashboard || history.state?.tool) return
-  const view = { ...dashboard.getState(), draft: !dock.committed }
+  const view = { ...dashboard.getState(), draft: !dock.committed, previous }
   history.replaceState({ ...history.state, view, y: window.scrollY }, '')
 }
 
@@ -479,6 +480,7 @@ function routeFromLocation({ instant = false } = {}) {
   clearTimeout(inputTimer)
   const parsed = parseTileRoute(currentRoute())
   const restored = history.state?.view
+  previous = restored?.previous || []
   const state = dashboard.getState()
   if (parsed.kind === 'expand') {
     const next = restored?.lens || history.state?.lens || parsed.lens || state.lens
@@ -574,13 +576,14 @@ window.addEventListener('storage', (ev) => {
 syncThemeUI()
 
 let inputTimer
+let previous = []
 function restoreSearch(value, draft = false) {
   dock.prepare(!!value.trim() && !draft)
   if (query.value !== value) query.value = value
   erase.hidden = !value
 }
 
-function runSearch(value, submit = false) {
+function runSearch(value, submit = false, followup = false) {
   clearTimeout(inputTimer)
   const text = value.trim()
   const committed = !!text && (submit || dock.floating)
@@ -590,8 +593,14 @@ function runSearch(value, submit = false) {
   erase.hidden = !value
   if (!dashboard) return
   const state = dashboard.getState()
+  // On submit, keep the visible draft answer in place for the first frame.
+  // Move by the brand's offset because the question now sits above it.
+  const brand =
+    moved && submit && state.q === text && dock.motion() ? $('#instant .answerBrand') : null
+  const top = brand?.getBoundingClientRect().top
   if (committed || !text) window.scrollTo({ top: 0, behavior: 'instant' })
   if (state.q !== text || state.expandedHref) {
+    if (!followup) previous = []
     if (state.expandedHref)
       history.pushState({ lens: state.lens }, '', routeURL(lensHash(state.lens)))
     else if (history.state?.view && history.state.view.q !== text) {
@@ -610,6 +619,13 @@ function runSearch(value, submit = false) {
   } else dock.place()
   if (submit) {
     const answer = $('#instant:not([hidden])') || $('#tileFacets:not([hidden])')
+    if (brand?.isConnected && top >= 0 && top < innerHeight) {
+      const offset = top - brand.getBoundingClientRect().top
+      answer.animate([{ transform: 'translateY(' + offset + 'px)' }, { transform: 'none' }], {
+        duration: Math.min(370, 210 + Math.abs(offset) * 0.38),
+        easing: 'cubic-bezier(.22,1,.36,1)',
+      })
+    }
     answer?.focus({ preventScroll: true })
   }
 }
@@ -617,10 +633,15 @@ function runSearch(value, submit = false) {
 function searchFor(value, followup = false) {
   // One Back step for an explicit follow-up, never one for each keystroke.
   if (followup) {
+    const { lens, q } = dashboard.getState()
     remember()
-    history.pushState({ lens: dashboard.getState().lens }, '')
+    const text = $$('#instant .answerText .prose')
+      .map((el) => el.textContent)
+      .join(' ')
+    previous = [...previous, { q, text }].filter((turn) => turn.q !== value).slice(-6)
+    history.pushState({ lens }, '')
   }
-  runSearch(value, !!value)
+  runSearch(value, !!value, followup)
   if (followup) remember()
   if (!value) dock.focus()
 }
@@ -786,6 +807,12 @@ getArchive()
       placeSearch: dock.place,
       isDraft: () => !dock.committed,
       searchFor,
+      editQuery: () => {
+        dock.focus()
+        query.select()
+      },
+      download,
+      previous: () => previous,
       remember,
       toast,
     })

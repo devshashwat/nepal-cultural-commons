@@ -257,7 +257,8 @@ export function readingList(el, raw, answer, ui) {
     list.innerHTML = ids
       .map((i) => picks[i])
       .map(
-        ({ x, text }) => `<a href="${e(x.href)}">
+        ({ x, text, source }) => `<a href="${e(x.href)}">
+      ${source || x.label ? `<small>${e(source || x.label)}</small>` : ''}
       <strong>${e(x.title)} ${icon('arrow-up-right', 14)}</strong>
       <span>${e(text.replace(/\[\d+\]/g, ''))}</span></a>`,
       )

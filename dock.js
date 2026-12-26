@@ -25,13 +25,39 @@ export function createDock() {
   let lastY = 0
   let distance = 0
   let menuMotion
+  let viewportWidth = innerWidth
+  const parts = [...bar.querySelectorAll('a,button,.dockSurface')]
+  const rect = (node) => node.getBoundingClientRect()
+  const flights = new Set()
+  function settle() {
+    for (const animation of flights) animation.cancel()
+    flights.clear()
+  }
+
+  function stopMotion() {
+    if (motion()) return
+    settle()
+    menuMotion?.cancel()
+    menuMotion = null
+    menu.hidden = browse.getAttribute('aria-expanded') !== 'true'
+  }
+  reduced.addEventListener('change', stopMotion)
+  new MutationObserver(stopMotion).observe($('#cycle'), {
+    attributes: true,
+    attributeFilter: ['class'],
+  })
 
   function showMenu(open) {
     if (open === (browse.getAttribute('aria-expanded') === 'true')) return
     browse.setAttribute('aria-expanded', String(open))
+    // Reversing from an endpoint would flash the whole panel on a quick tap.
+    const style = getComputedStyle(menu)
+    const current = menuMotion && { opacity: style.opacity, transform: style.transform }
     menuMotion?.cancel()
+    menuMotion = null
     menu.inert = !open
     if (open) {
+      settle()
       setCompact(false)
       menu.hidden = false
       menu.scrollTop = 0
@@ -43,11 +69,14 @@ export function createDock() {
     }
     const small = { opacity: 0, transform: 'translate(-50%, 14px) scale(.95)' }
     const full = { opacity: 1, transform: 'translateX(-50%) scale(1)' }
-    menuMotion = menu.animate(open ? [small, full] : [full, small], {
+    const animation = menu.animate([current || (open ? small : full), open ? full : small], {
       duration: open ? 325 : 160,
       easing: open ? spring : leave,
     })
-    menuMotion.onfinish = () => {
+    menuMotion = animation
+    animation.onfinish = () => {
+      if (menuMotion !== animation) return
+      menuMotion = null
       if (!open) menu.hidden = true
     }
   }
@@ -55,6 +84,7 @@ export function createDock() {
   // Don't let a trackpad twitch or the elastic ends of the document toggle the bar.
   function setCompact(value) {
     if (compact === value) return
+    if (value) settle()
     compact = value
     bar.inert = form.inert = compact
     root.classList.toggle('compactDock', compact)
@@ -63,6 +93,7 @@ export function createDock() {
   function focus() {
     showMenu(false)
     setCompact(false)
+    place()
     query.focus({ preventScroll: true })
   }
 
@@ -74,75 +105,98 @@ export function createDock() {
       'calc(var(--dock-bottom) + ' + (bar.offsetHeight - seat.offsetHeight) / 2 + 'px)'
   }
 
-  const rect = (node) => node.getBoundingClientRect()
-  const parts = [...bar.querySelectorAll('a,button,.dockSurface')]
-  function move(node, from, duration, slideOnly = false) {
-    node
-      .getAnimations()
-      .filter((a) => a.id === 'dock')
-      .forEach((a) => a.cancel())
+  function animate(node, frames, duration, easing) {
+    const animation = node.animate(frames, { id: 'dock', duration, easing })
+    flights.add(animation)
+    animation.onfinish = animation.oncancel = () => flights.delete(animation)
+  }
+
+  function move(node, from) {
     const to = rect(node)
-    if (!to.width || !motion() || compact) return
-    const enter = !from?.width || from.bottom <= 0 || from.top >= innerHeight
-    if (slideOnly && enter) return
-    const x = enter ? 0 : from.left + from.width / 2 - to.left - to.width / 2
-    const y = enter ? 10 : from.top + from.height / 2 - to.top - to.height / 2
-    const sx = enter ? 0.96 : from.width / to.width
-    const sy = enter ? 0.96 : from.height / to.height
-    if (Math.abs(x) + Math.abs(y) < 1 && Math.abs(sx - 1) < 0.01 && Math.abs(sy - 1) < 0.01) return
-    const start = {
-      transform: 'translate(' + x + 'px,' + y + 'px) scale(' + sx + ',' + sy + ')',
-      opacity: enter ? 0 : 1,
-    }
-    const end = { transform: 'none', opacity: 1 }
-    if (node === form && !enter) {
-      // A small, fixed overshoot stays subtle on tall displays, too.
-      node.animate(
+    if (!to.width) return
+    if (!from?.width || from.bottom <= 0 || from.top >= innerHeight) {
+      animate(
+        node,
         [
-          { ...start, easing: land },
-          {
-            offset: 0.74,
-            transform: 'translateY(' + -Math.sign(y) * 4 + 'px) scale(1.008, .986)',
-            easing: 'ease-in-out',
-          },
+          { opacity: 0, transform: 'translateY(6px)' },
+          { opacity: 1, transform: 'none' },
+        ],
+        180,
+        land,
+      )
+      return
+    }
+    const x = from.left + from.width / 2 - to.left - to.width / 2
+    const y = from.top + from.height / 2 - to.top - to.height / 2
+    const sx = from.width / to.width
+    const sy = from.height / to.height
+    const distance = Math.hypot(x, y)
+    if (distance < 1 && Math.abs(sx - 1) < 0.01 && Math.abs(sy - 1) < 0.01) return
+    const start = { transform: 'translate(' + x + 'px,' + y + 'px) scale(' + sx + ',' + sy + ')' }
+    const end = { transform: 'none' }
+    if (node !== form) {
+      animate(node, [start, end], 290, spring)
+      return
+    }
+    // Short reversals take less time. Keep the returning field in front of
+    // the dock, and compensate the query so its glyphs don't stretch.
+    const duration = Math.min(430, 190 + distance * 0.48)
+    const frames = [
+      { ...start, zIndex: 41, easing: land },
+      {
+        offset: 0.78,
+        zIndex: 41,
+        transform: 'translateY(' + -Math.sign(y) * 3 + 'px)',
+        easing: 'ease-in-out',
+      },
+      { ...end, zIndex: 41 },
+    ]
+    animate(form, frames, duration, 'linear')
+    if (query.value && sx > 1) {
+      animate(
+        query,
+        [
+          { transform: 'scale(' + 1 / sx + ',' + 1 / sy + ')', easing: land },
+          { offset: 0.78, ...end },
           end,
         ],
-        { id: 'dock', duration },
+        duration,
+        'linear',
       )
-    } else {
-      node.animate([start, end], { id: 'dock', duration, easing: slideOnly ? land : spring })
     }
   }
 
   function prepare(next) {
     setCompact(false)
-    if (next !== committed) before = { field: rect(form), answer: rect($('#instant')) }
+    if (next !== committed) before = rect(form)
     committed = next
   }
 
   function place(resize = false) {
-    const bounds = rect(home)
-    const next = committed || (floating ? bounds.top < 8 : bounds.bottom < 0)
     root.classList.toggle('showAnswer', committed)
+    const bounds = rect(home)
+    // Going straight from the home screen to compact mode? Let the original
+    // navigation fade out without flashing a full search box for one frame.
+    const next = committed || (floating ? bounds.top < 8 : bounds.bottom < 0 && !compact)
     const source = before
     before = null
     if (next === floating) {
       if (resize && floating) align()
       return
     }
-    const field = source?.field || rect(form)
-    const origins = parts.map(rect)
+    const animateChange = !resize && !compact && motion()
+    const origins = animateChange ? parts.map(rect) : []
+    settle()
     floating = next
     if (!floating) setCompact(false)
     root.classList.toggle('floating', floating)
     if (floating) align()
-    else {
-      form.style.left = form.style.width = form.style.bottom = ''
-    }
-    if (resize || compact) return
-    move(form, field, source ? 470 : 245)
-    parts.forEach((node, i) => move(node, origins[i], 350))
-    if (source && committed) move($('#instant'), source.answer, 360, true)
+    else form.style.left = form.style.width = form.style.bottom = ''
+    if (!animateChange) return
+    // Only travel across the screen on an explicit submission or clear.
+    // Scrolling back into the page shouldn't send a field over the text.
+    move(form, source)
+    parts.forEach((node, i) => move(node, origins[i]))
   }
 
   function updateScroll() {
@@ -169,10 +223,17 @@ export function createDock() {
     if (frame) return
     frame = requestAnimationFrame(() => {
       frame = 0
+      if (viewportWidth !== innerWidth) {
+        viewportWidth = innerWidth
+        settle()
+      }
       const v = window.visualViewport
       const lift = v && v.scale === 1 ? Math.max(0, innerHeight - v.height - v.offsetTop) : 0
       if (root.style.getPropertyValue('--lift') !== lift + 'px')
         root.style.setProperty('--lift', lift + 'px')
+      const height = v && v.scale === 1 ? v.height + 'px' : ''
+      if (root.style.getPropertyValue('--window-height') !== height)
+        root.style.setProperty('--window-height', height)
       updateScroll()
       place(resized)
       resized = false

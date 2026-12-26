@@ -83,16 +83,16 @@ function passages(books, q, found, quoted) {
 
 const intents = [
   ['migration', /migration|migrat|moved|journey|route|बसाइ|बसाई|स्थानान्तरण|आप्रवासन/],
-  ['origin', /\borigin|\bancestr|came from|come from|उत्पत्ति|उद्गम|पुर्खा/],
+  ['origin', /\borigin|\bancestr|came from|come from|उत्पत्ति|उद्गम|पुर्खा|कहांबाट/],
   ['literacy', /literacy|literate|read and write|साक्षर/],
-  ['place', /where|district|live in|reside|residen|कहां|जिल्ला|बसोबास|बस्छन्/],
-  ['population', /population|census|number of people|जनसंख्या|जनगणना/],
+  ['place', /\bwhere\b|district|live in|reside|residen|कहां|जिल्ला|बसोबास|बस्छन्/],
+  ['population', /population|number of people|जनसंख्या/],
   ['history', /\bhistor|timeline|इतिहास/],
 ]
 const clean = (s) => s.replace(/\s*\[\d+\]/g, '').trim()
 const strip = (s) =>
   s
-    .split(' ')
+    .split(/\s+/)
     .filter(
       (w) =>
         !/^(?:a|an|the|what|who|which|why|how|where|when|were|tell|me|do|does|did|please|find|give|show|in|of|on|are|is|was|for|about|happened|has|had|to|from|nepal|nepals|and|vs|versus|compare|with|को|कति|छ|हुन्|नेपालमा|बारे|के|कहाँ)$/.test(
@@ -100,11 +100,11 @@ const strip = (s) =>
         ),
     )
     .join(' ')
-const tidy = (s) => s.replace(/(?:हरू|हरु)?(?:को|का|मा|ले|हरु|हरू)$/u, '')
+const tidy = (s) => s.replace(/(?:हरू|हरु)?(?:को|का|की|मा|ले|बाट|लाई|हरु|हरू)$/u, '')
 const aliases = new WeakMap()
 function communityTerms(x) {
   const shorter = x.title.split(' (')[0]
-  const forms = [shorter, ...x.names, x.g.c?.name, x.g.id, ...(x.g.aliases || [])]
+  const forms = [shorter, ...x.names, x.g.c?.name, x.g.c?.ne, x.g.id, ...(x.g.aliases || [])]
   if (x.g.id === 'tharu') forms.push('थारु')
   if (x.g.id === 'chhetri') forms.push('Chetri', 'Chhetry')
   if (x.g.id === 'musalman') forms.push('Muslim')
@@ -152,43 +152,117 @@ function named(db, q) {
 
 const primaryTerm = (x) =>
   x.g.id === 'khas' ? 'Khas' : x.g.id === 'dalit' ? 'Dalit' : x.title.split(' (')[0]
-const questions = /^(?:who|what|where|why|when|how|tell|about|find|show|which|give)\b/
+const questions = /^(?:who|what|where|why|when|how|tell|about|find|show|which|give|compare)\b/
+
+// Ignore conversational framing only at the start of an unquoted request.
+// Do not remove those words inside a book title, a name or a quoted passage.
+const conversational = (q) =>
+  q
+    .replace(
+      /^(?:(?:can|could|would) you |please |(?:tell|show|give) me (?:more |something )?(?:about )?|explain |बताउनुहोस् )+/,
+      '',
+    )
+    .replace(/ (?:भन्नुहोस्|बताउनुहोस्|बताइदिनुहोस्|गर्नुहोस्)$/, '')
+    .replace(/\baccording to (?:the )?(?:(?:nepals?|national) )?(\d{4}) census\b/, '$1')
+
 function profileRequest(names, rest, q) {
   const pair =
     names.length === 2 &&
-    /\b(v|vs|versus|compare|compared|and|with)\b|(?:^| )र(?: |$)|तुलना/.test(rest)
-  const years = [...new Set(rest.match(/\b\d{4}\b/g))]
-  const year = Number(years[0] || 2021)
+    /\b(v|vs|versus|compare|comparison|compared|and|with)\b|(?:^| )र(?: |$)|तुलना/.test(rest)
+  const years = [...new Set(rest.match(/\b\d{4}\b/g))].map(Number)
+  const year = years[0] ?? 2021
   const subject = strip(
-    rest.replace(/\b(?:compared|v|how many|\d{4})\b|(?:^| )र(?= |$)|तुलना/g, ' ').trim(),
+    rest
+      .replace(
+        /\b(?:compared|comparison|between|v|how many|\d{4})\b|(?:^| )र(?= |$)|तुलना|बारेमा/g,
+        ' ',
+      )
+      .trim(),
   )
-  const basic = /^(?:people|community|communities|(?:people )?live|(?:जना )?छन्|जना|समुदाय)?$/.test(
-    subject,
-  )
+  const basic =
+    /^(?:people|community|communities|members(?: community)?|(?:people )?live|(?:जना )?छन्|जना|समुदाय)?$/.test(
+      subject,
+    )
   const count =
     /how many|कति/.test(q) &&
     (basic ||
       /^(?:people )?(?:there(?: living)?|living|reside|identify as|identified as|बस्छन्)$/.test(
         subject,
       ))
-  const intent = count ? 'population' : intents.find(([, re]) => re.test(rest))?.[0]
+  // Keep the lead topic in the order asked. A census date or a location
+  // preposition alone is not a request for another metric.
+  const matches = new Map()
+  for (const [key, pattern] of intents) {
+    const index = rest.search(pattern)
+    if (index >= 0) matches.set(key, index)
+  }
+  if (count || /how many (?:people )?(?:are|were) there|कति (?:जना )?छन्/.test(rest))
+    matches.set('population', rest.search(/how many|कति/))
+  if (!matches.size && (/census|जनगणना/.test(rest) || (years.length && basic)))
+    matches.set('population', 0)
+  if (matches.has('population') && !/\bwhere\b|district|कहां|जिल्ला|बसोबास/.test(rest))
+    matches.delete('place')
+  if (
+    matches.has('origin') &&
+    /come from|came from|कहांबाट/.test(rest) &&
+    !/\blive\b|district|बसोबास|बस्छन्/.test(rest)
+  )
+    matches.delete('place')
+  // A local question needs a local count. Never silently substitute a
+  // national figure if the district is outside the three published here.
+  const local =
+    /how many|population|number of people/.test(rest) &&
+    rest.match(/\bin ([a-z]+)(?: district| province)?(?: (?:in )?\d{4})?$/)?.[1]
+  const area = local && local !== 'nepal' ? local : null
+  if (area && !matches.size) matches.set('place', 0)
+  if (/^who (?:are|were)\b/.test(q) && matches.size && !matches.has('origin'))
+    matches.set('origin', -1)
+  const ordered = [...matches.keys()].sort((a, b) => matches.get(a) - matches.get(b))
+  const intent = ordered[0]
   // A speaker count and an ethnicity count are different quantities. A date
   // outside a table's coverage must not silently return the 2021 figure.
-  const unsupported = /language|speak|spoken|mother tongue|भाषा|बोल्ने|\bbooks?\b|where can/.test(
-    rest,
-  )
+  const unsupported =
+    /^(?:why|when)\b|language|speak|spoken|mother tongue|भाषा|बोल्ने|\bbooks?\b|where can|\b(?:women|female|men|male|children|households?|families|percentage|proportion|density|projection|forecast)\b|महिला|पुरुष|परिवार/.test(
+      rest,
+    )
   const unfinished = /\b(v|vs|versus|compared|compared to|and|with)$| र$/.test(q)
+  const supportedDate =
+    !years.length ||
+    (ordered.length === 1 && intent === 'population' && !area && years.length <= 2) ||
+    (years.length === 1 &&
+      year === 2021 &&
+      ordered.every((k) => ['population', 'place', 'literacy'].includes(k)))
   const supported =
     !unsupported &&
     !unfinished &&
-    years.length <= 1 &&
-    (!years.length ||
-      intent === 'population' ||
-      (year === 2021 && ['place', 'literacy'].includes(intent))) &&
+    supportedDate &&
     (names.length === 1 || pair) &&
     !!(intent || basic)
-  return { pair, year, intent, supported }
+  return { pair, year, years, intent, topics: ordered, supported, supportedDate, area }
 }
+
+function dateCoverage({ years, topics, area }) {
+  // Keep historical requests in ordinary search. For a mixed census query
+  // don't guess which figure belongs to which year.
+  if (!topics.every((k) => ['population', 'literacy', 'place'].includes(k))) return
+  if (years.length > 1 && topics.length > 1) {
+    const metrics = topics.map((k) => (k === 'place' ? 'residence' : k))
+    return metrics.length === 2
+      ? `Ask one question about ${metrics[0]} and another about ${metrics[1]}. Include the year in each.`
+      : 'Ask about population, literacy and residence separately. Include the year in each question.'
+  }
+  const metric = topics.includes('literacy')
+    ? 'literacy'
+    : area || topics.includes('place')
+      ? 'residence'
+      : null
+  const missing = years.filter((year) => year !== 2021)
+  if (metric && missing.length)
+    return `The archive has no ${missing.join(' or ')} ${metric} figure for this question.`
+  if (topics.includes('population') && years.length > 2)
+    return 'Compare up to two census years at a time. Ask about the other years in a separate question.'
+}
+
 function sortedMatches(rows, terms) {
   const results = searchAll(rows, terms)
   // A word such as “king” inside “trekking” should not outrank a complete word.
@@ -202,15 +276,30 @@ function sortedMatches(rows, terms) {
 }
 
 const populationRow = (g, year) => (year === 2021 ? g.c : g.c?.history.find((h) => h.year === year))
+const censusSource = { 1991: 2, 2001: 4, 2011: 3, 2021: 0 }
+const topicTitles = {
+  migration: 'Migration',
+  origin: 'Origins and identity',
+  literacy: 'Literacy',
+  place: 'Where people live',
+  population: 'Population',
+  history: 'History',
+}
+const referenced = (sources, indices) =>
+  [...new Set(indices)].map((n) => sources[n - 1]).filter(Boolean)
+
 export function profileAnswer(x, intent, data, year = 2021) {
   const g = x.g
   const { c } = g
   const region = c && Object.entries(data.residence.districts[c.name])
-  let text, source
+  let text,
+    source,
+    sources = []
   if (intent === 'migration') {
     if (g.route) {
       text = g.route[4] + ' · ' + g.route[5]
       source = 'Mapped account'
+      sources = referenced(g.sources, [g.route[6]])
     } else if (g.migrants) {
       text =
         'The census recorded ' +
@@ -219,6 +308,12 @@ export function profileAnswer(x, intent, data, year = 2021) {
         c.name +
         '” in 2021. This count does not identify a migration route.'
       source = 'Internal Migration in Nepal · Annex 9'
+      sources = [
+        {
+          label: source,
+          url: 'https://censusresults.nsonepal.gov.np/files/result-folder/Internal%20Migration%20in%20Nepal%20Report.pdf#page=156',
+        },
+      ]
     } else {
       text = 'No migration route is documented here for this identity.'
       source = 'Migration notes'
@@ -236,6 +331,7 @@ export function profileAnswer(x, intent, data, year = 2021) {
       number(row.total) +
       ').'
     source = '2021 census · Table 34'
+    sources = [data.literacy.source]
   } else if (intent === 'place' && c) {
     text =
       'In 2021, the largest published district counts for ' +
@@ -244,6 +340,7 @@ export function profileAnswer(x, intent, data, year = 2021) {
       region.map(([p, n]) => p + ' (' + number(n) + ')').join(', ') +
       '.'
     source = '2021 census · Residence'
+    sources = [data.residence.source]
   } else if (intent === 'population' && c) {
     const row = populationRow(g, year)
     if (!row)
@@ -251,20 +348,23 @@ export function profileAnswer(x, intent, data, year = 2021) {
         x,
         text: 'The archive has no separate ' + year + ' population count for ' + x.title + '.',
         source: 'Census coverage',
+        sources: [],
       }
     text =
       'Nepal’s ' +
       year +
       ' census recorded ' +
       number(row.population) +
-      ' people under “' +
+      (year === 2001 ? ' enumerated residents under “' : ' people under “') +
       row.name +
       '”.'
     source = year === 2021 ? 'National Statistics Office' : year + ' census'
+    sources = [data.census.sources[censusSource[year]]].filter(Boolean)
   } else if (g.id === 'khas-arya' && ['place', 'population', 'literacy'].includes(intent)) {
     text =
       'Khas Arya has no single census count. See the separate Chhetri, Hill Brahman, Thakuri and Sanyasi/Dasnami rows in the profile.'
     source = 'Census categories'
+    sources = [data.census.sources[0]]
   } else if (['place', 'population', 'literacy'].includes(intent)) {
     text =
       'This archive has no separate census row for ' +
@@ -274,11 +374,19 @@ export function profileAnswer(x, intent, data, year = 2021) {
   } else if (intent === 'history') {
     text = g.timeline[0].date + ' · ' + g.timeline[0].text
     source = 'Historical timeline'
+    sources = referenced(g.sources, g.timeline[0].sources)
   } else {
-    text = clean(g.originNote || g.origins || g.note?.origins || g.intro).split('\n')[0]
+    // The opening paragraph introduces the community. Supplemental notes
+    // may describe just one household or settlement and have different sources.
+    const paragraph = (g.origins || g.note?.origins || g.intro).split('\n')[0]
+    text = clean(paragraph)
     source = 'Origins and identity'
+    sources = referenced(
+      g.sources,
+      Array.from(paragraph.matchAll(/\[(\d+)\]/g), (m) => Number(m[1])),
+    )
   }
-  return { x, text, source }
+  return { x, text, source, sources }
 }
 
 const scopes = [
@@ -297,11 +405,11 @@ const specials = [
   ],
   [
     'population',
-    /^(?:(?:what (?:is|was) (?:the )?)?(?:population|census|population of nepal|nepals? population)|how many people (?:are|were|live|lived|reside)(?: there)? in nepal|(?:नेपालको )?जनसंख्या(?: कति छ)?)$/,
+    /^(?:(?:what (?:is|was) (?:the )?)?(?:population|census|population (?:of|in) nepal|nepals? population)|how many people (?:are|were|live|lived|reside)(?: there)? in nepal|(?:नेपालको )?जनसंख्या(?: कति छ)?)$/,
   ],
   [
     'everest',
-    /^(?:how (?:high|tall)|height|elevation).*everest|everest.*(?:height|elevation)|सगरमाथा.*उचाइ/,
+    /^(?:(?:(?:what is (?:the )?)?(?:height|elevation) of |how (?:high|tall) (?:is )?)?(?:mount |mt )?(?:everest|sagarmatha)|सगरमाथा)$|everest.*(?:height|elevation)|सगरमाथा.*उचाइ/,
   ],
 ]
 const keyFacts = {
@@ -309,13 +417,53 @@ const keyFacts = {
   everest:
     'Nepal and China announced a height of 8,848.86 metres above sea level in December 2020. This measurement includes the snow cap.',
 }
-function compared(profiles, intent, data, year, censusYear) {
-  const metric = intent || 'population'
-  const parts = profiles.map((x) => profileAnswer(x, metric, data, year))
+function localAnswer(x, area, data) {
+  const { name } = x.g.c
+  const { provinces, counts, districts, source } = data.residence
+  const province = provinces.findIndex((p) => fold(p) === area)
+  const district = Object.keys(districts[name]).find((p) => fold(p) === area)
+  const n = province >= 0 ? counts[name][province] : districts[name][district]
+  if (n == null)
+    return {
+      x,
+      source: 'Residence coverage',
+      sources: [],
+      text:
+        'The archive only lists the three largest district counts and the seven province counts for ' +
+        x.title +
+        '. It has no separate count for the requested area.',
+    }
+  const place = province >= 0 ? provinces[province] + ' Province' : district + ' District'
+  return {
+    x,
+    source: '2021 census · Residence',
+    sources: [source],
+    text:
+      'The 2021 census recorded ' + number(n) + ' people under “' + name + '” in ' + place + '.',
+  }
+}
+
+function answerProfile(x, request, data) {
+  const { intent, year, years, pair, topics, area } = request
+  if (area && x.g.c) return localAnswer(x, area, data)
+  const lead = profileAnswer(x, intent || (pair ? 'population' : undefined), data, year)
+  const sections = topics.slice(1).map((key) => ({
+    ...profileAnswer(x, key, data, year),
+    title: topicTitles[key],
+  }))
+  if (years.length === 2) {
+    const next = years[1]
+    sections.push({ ...profileAnswer(x, 'population', data, next), title: 'Population in ' + next })
+  }
+  return sections.length ? { ...lead, sections } : lead
+}
+function compared(profiles, request, data, censusYear) {
+  const parts = profiles.map((x) => answerProfile(x, request, data))
   return {
     x: profiles[0],
     parts,
     text: parts.map((p) => p.text).join(' '),
+    sources: [...new Set(parts.flatMap((p) => p.sources))],
     source: (censusYear ? censusYear + ' census' : 'Community profiles') + ' · Comparison',
   }
 }
@@ -328,9 +476,67 @@ function recent(rows) {
     .filter((x) => x.r?.category === 'history' && x.r.year >= 2025)
     .sort((a, b) => chronology(b.r, a.r))
 }
+function nationalCount(x, year) {
+  const row = x.story.series.find(([date]) => date === String(year))
+  return {
+    x,
+    text: row
+      ? 'Nepal’s ' + year + ' census recorded ' + number(row[1]) + ' people.'
+      : 'This archive has no separate national census count for ' + year + '.',
+    source: x.title,
+    sources: row ? [x.story.sources[year === 2021 ? 1 : 0]] : [],
+  }
+}
+
+// Broad requests should start with the country, not an arbitrary profile that
+// happens to mention Nepal. Keep each short answer tied to its own sources.
+function countryOverview(db) {
+  const population = db.byHref.get('#stories/population')
+  const languages = db.byHref.get('#stories/languages')
+  const census = db.directory.census
+  return {
+    x: { title: 'Nepal', href: '#communities' },
+    text: nationalCount(population, 2021).text,
+    source: '2021 census',
+    sources: [census.sources[0]],
+    sections: [
+      {
+        title: 'Communities and languages',
+        text:
+          'The census published ' +
+          census.groups.length +
+          ' named caste and ethnicity categories. It counted 124 mother tongues in a separate question.',
+        sources: [census.sources[0], languages.story.sources[0]],
+      },
+    ],
+  }
+}
+
+function historyOverview(db) {
+  const sources = (id) => db.entries.get('history-' + id).r.sources
+  return {
+    x: { title: 'History of Nepal', href: '#history' },
+    source: 'Selected events',
+    text: 'At Lumbini, a pillar from 249 BCE records Emperor Ashoka’s visit to the birthplace of the Buddha. Centuries later, in 464 CE, the Licchavi ruler Manadeva named three predecessors in an inscription at Changu Narayan.',
+    sources: [sources('lumbini')[0], ...sources('manadeva')],
+    sections: [
+      {
+        title: 'The Gorkha campaigns',
+        text: 'Forces led by Prithvi Narayan Shah took Kathmandu and Patan in 1768, then Bhaktapur in 1769. Shah made Kathmandu his capital. These campaigns ended the rule of the valley’s Malla courts.',
+        sources: sources('valley'),
+      },
+      {
+        title: 'The republic',
+        text: 'On 28 May 2008, the Constituent Assembly voted to end the monarchy and declare Nepal a federal democratic republic. The 2015 constitution recognises all mother tongues spoken in Nepal as languages of the nation.',
+        sources: [...sources('republic'), sources('constitution')[0]],
+      },
+    ],
+  }
+}
+
 export function ask(db, raw, books, scans) {
-  const q = fold(raw)
   const quoted = /["“”]|https?:\/\//i.test(raw)
+  const q = quoted ? fold(raw) : conversational(fold(raw))
   const simple = strip(q)
   const empty = {
     found: [],
@@ -353,10 +559,11 @@ export function ask(db, raw, books, scans) {
   const query = q.replace(/^(?:please |find |show me |show |give me |how many )+/, '')
   const { names, rest } = quoted ? { names: [], rest: q } : named(db, q)
   const focus = names[0]
-  const { pair, year, intent, supported } = profileRequest(names, rest, q)
+  const request = profileRequest(names, rest, q)
+  const { pair, year, years, intent, supported } = request
   const scope = !quoted && scopes.find(([, re]) => re.test(query))
   const nationalQuery = q
-    .replace(/\b(?:in )?\d{4}\b/, '')
+    .replace(/\b(?:(?:in|from|between) )?\d{4}\b(?: (?:and|to|vs) (?:in )?\d{4}\b)?/, '')
     .trim()
     .replace(/ +/g, ' ')
   const feature =
@@ -383,19 +590,42 @@ export function ask(db, raw, books, scans) {
     !quoted &&
     ((/^(?:who|when|how).*(?:unifi|unite|first king)/.test(q) && q.includes('nepal')) ||
       q === 'unification of nepal')
-  if (numberOfGroups && db.profiles) {
+  if (
+    !quoted &&
+    db.byHref &&
+    /^(?:nepal|about nepal|overview of nepal|nepal overview|नेपाल|नेपालको बारेमा)$/.test(q)
+  ) {
+    answer = countryOverview(db)
+    terms = 'Nepal'
+    found = lead(
+      searchAll(db.rows, terms),
+      ['population', 'languages'].map((k) => db.byHref.get('#stories/' + k)),
+    )
+  } else if (
+    !quoted &&
+    db.entries &&
+    /^(?:(?:what is )?(?:the )?(?:history|timeline) of nepal|nepals? history|नेपालको इतिहास)$/.test(
+      q,
+    )
+  ) {
+    answer = historyOverview(db)
+    terms = 'History'
+    found = db.rows.filter((x) => x.r?.category === 'history').sort((a, b) => chronology(a.r, b.r))
+    filtered = 'history'
+  } else if (numberOfGroups && db.profiles) {
     found = [...db.profiles.values()]
     terms = 'Communities'
     answer = {
       x: { title: 'Community directory', href: '#communities' },
       text: 'Nepal’s 2021 census published 142 named caste and ethnicity categories. This archive also covers 11 additional communities and identities.',
       source: '2021 census',
+      sources: [db.directory.census.sources[0]],
     }
   } else if (statehood && db.entries) {
     terms = 'Prithvi Narayan Shah'
     const x = db.entries.get('history-valley')
     found = lead(searchAll(db.rows, terms), [x])
-    answer = { x, text: x.text, source: 'Gorkha and the valley' }
+    answer = { x, text: x.text, source: 'Gorkha and the valley', sources: x.r.sources }
   } else if (latest) {
     found = recent(db.rows)
     terms = 'Recent history'
@@ -413,6 +643,8 @@ export function ask(db, raw, books, scans) {
     // year. A route or origin tradition is not a census comparison.
     if (
       (!intent || ['population', 'literacy', 'place'].includes(intent)) &&
+      years.length < 2 &&
+      !request.area &&
       names.every(({ g }) => populationRow(g, year))
     )
       censusYear = year
@@ -422,19 +654,23 @@ export function ask(db, raw, books, scans) {
       names,
     )
     answer = pair
-      ? compared(names, intent, db.directory, year, censusYear)
-      : profileAnswer(focus, intent, db.directory, year)
+      ? compared(names, request, db.directory, censusYear)
+      : answerProfile(focus, request, db.directory)
   } else if (feature && db.byHref) {
     const x = db.byHref.get('#stories/' + feature)
     terms = feature
     found = lead(searchAll(db.rows, terms), [x])
     if (x && feature === 'population') {
-      const row = x.story.series.find(([date]) => date === String(year))
-      const text = row
-        ? 'Nepal’s ' + year + ' census recorded ' + number(row[1]) + ' people.'
-        : 'This archive has no separate national census count for ' + year + '.'
-      answer = { x, text, source: x.title }
-    } else if (x) answer = { x, text: keyFacts[feature], source: x.title }
+      answer = nationalCount(x, year)
+      if (years.length === 2)
+        answer.sections = [{ ...nationalCount(x, years[1]), title: 'Population in ' + years[1] }]
+    } else if (x)
+      answer = {
+        x,
+        text: keyFacts[feature],
+        source: x.title,
+        sources: feature === 'everest' ? x.story.sources.slice(0, 2) : x.story.sources,
+      }
   } else {
     if (!quoted && simple && (questions.test(q) || raw.includes('?'))) terms = simple
     if (!quoted && typeof terms === 'string')
@@ -446,7 +682,7 @@ export function ask(db, raw, books, scans) {
       terms = simple
       found = searchAll(db.rows, simple)
     }
-    if (!found.length && focus && (questions.test(q) || intent || pair)) found = names
+    if (focus && !supported && (questions.test(q) || intent || pair)) found = lead(found, names)
     if (!quoted && /^(?:what happened in |events in )?\d{4}$/.test(q)) {
       found = lead(
         found,
@@ -466,6 +702,13 @@ export function ask(db, raw, books, scans) {
       text: clean(x.r?.year === Number(q.slice(-4)) ? x.text : snippet(x, terms)),
       source: x.item ? x.label : labels[x.type],
       isExcerpt: true,
+    }
+    if (focus && x === focus && !request.supportedDate) {
+      answer.coverage = dateCoverage(request)
+      if (answer.coverage) {
+        answer.profiles = names
+        answer.topics = request.topics
+      }
     }
   }
   return { found, answer, people, intent, terms, filtered, censusYear }

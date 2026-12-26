@@ -7,7 +7,7 @@ import { storyResources, renderCommunityMap, movementNotes } from './community-s
 import { figures, showFigures } from './figures.js?v=1'
 import { historyDetail } from './journey.js?v=flow1'
 import { selections, objectNav } from './gallery.js?v=flow1'
-import { readVolume, readingPosition, shareURL, routeURL } from './library.js?v=flow1'
+import { readVolume, readingPosition, shareURL, routeURL } from './library.js?v=thread1'
 import { citation } from './citations.js'
 import { chronology, topics } from './catalog.js?v=archive2'
 import { externalLink } from './safety.js'
@@ -65,6 +65,7 @@ export function mountTileDetail(hostEl, targetHref, ctx) {
     onOpenHref,
     onSwitchLens,
     onRefreshShelf,
+    canAnimate,
     initialScan = null,
     initialPassage = null,
     initialOpenReader = false,
@@ -324,7 +325,7 @@ export function mountTileDetail(hostEl, targetHref, ctx) {
       copyText(citation(r, shareURL), ev.currentTarget.querySelector('span'), 'Copied', 'citation')
     })
 
-    const openReader = (scan = null, passage = null) => {
+    const openReader = (scan = null, passage = null, initial = false) => {
       if (!r.reader) return
       const grid = hostEl.querySelector('.tileDetailGrid')
       const pane = hostEl.querySelector('.tileReader')
@@ -339,10 +340,12 @@ export function mountTileDetail(hostEl, targetHref, ctx) {
       }
       grid.classList.add('readerOpen')
       readVolume(r, icon, scan, passage, pane)
+      // The dashboard positions and focuses a newly opened record once.
+      if (initial) return
       pane.querySelector('.closeReader')?.focus({ preventScroll: true })
       pane.scrollIntoView({
         block: 'nearest',
-        behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+        behavior: canAnimate() ? 'smooth' : 'instant',
       })
     }
 
@@ -364,7 +367,7 @@ export function mountTileDetail(hostEl, targetHref, ctx) {
       ?.addEventListener('click', () => onCollapse?.())
 
     if (r.reader && (initialOpenReader || initialScan || initialPassage))
-      openReader(initialScan, initialPassage)
+      openReader(initialScan, initialPassage, true)
     syncPlayer?.()
     syncTime?.()
     syncSaved?.()

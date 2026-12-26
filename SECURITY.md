@@ -8,9 +8,9 @@ Use **Security → Report a vulnerability** on GitHub if that option is availabl
 
 ## What a visit shares
 
-- GitHub Pages serves the site over HTTPS. The site uses no advertising or analytics scripts. Search, bookmarks and reading progress are handled in the browser. Other people using the same browser profile can see saved data. Like other project sites on the same GitHub Pages hostname, the archive shares a browser origin with that owner's other projects.
+- GitHub Pages serves the site over HTTPS. The site uses no advertising or analytics scripts. Search, bookmarks and reading progress are handled in the browser. Other people using the same browser profile can see saved data. Like other project sites on the same GitHub Pages hostname, the archive shares a browser origin with that owner's other projects. The Back button can restore search terms from the current browser history entry. Shared record links omit that search state.
 - **About the archive → Reading privacy** clears this archive’s bookmarks and reading positions on the current device after confirmation. It leaves other sites’ storage and the browser’s history alone.
-- **Books → Filters → Hosted by → Nepal Archive** lists editions you can read without requesting files from another library. The entry still has optional links to external sources.
+- **Available to read here** includes partner-hosted editions that open in the archive reader. The browser may contact a partner when you open one of these editions.
 - Opening an external edition sends a request to its host. Hosts receive the visitor’s network address and which resource was requested. Digital Himalaya and Zenodo requests omit browser credentials and the referring page. The UC Press archive uses a sandboxed frame with scripts and popups disabled. Visiting a source or following a social sharing link takes the visitor to a separate service with its own policies.
 - The site uses a document content security policy, HTTPS-only catalogue links and a no-referrer policy. GitHub Pages controls HTTP headers. HTML meta tags cannot enforce header-only features such as `frame-ancestors` or `X-Content-Type-Options`.
 

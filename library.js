@@ -1,8 +1,8 @@
 import { checkBook } from './safety.js'
 import { openTool } from './dialogs.js?v=notes1'
-import { readBook } from './viewer.js?v=bento3'
+import { readBook } from './viewer.js?v=flow1'
 import { showScan } from './scan.js?v=books1'
-import { arrangeBooks, readingTools } from './books.js?v=bento3'
+import { readingTools } from './books.js?v=flow1'
 
 const base = new URL('./', import.meta.url)
 // Preserve old hash links and give the shelf and each edition crawlable URLs.
@@ -70,44 +70,6 @@ export function readingPosition(book) {
   )
     return { time, label: `Section ${section + 1}` }
   return null
-}
-
-export function refreshShelf(books) {
-  const shelf = document.querySelector('#resumeShelf')
-  if (!shelf) return
-  const positions = books
-    .map((book) => ({ book, position: readingPosition(book) }))
-    .filter(({ position }) => position)
-    .sort((a, b) => b.position.time - a.position.time)
-  arrangeBooks(shelf, books, positions)
-  shelf.hidden = !positions.length
-  shelf.querySelector('small').textContent = `(${positions.length})`
-  const row = shelf.querySelector('div')
-  // Keep each button so closing a book can return focus to the same title.
-  const existing = new Map([...row.children].map((button) => [button.dataset.read, button]))
-  for (const { book, position } of positions) {
-    let button = existing.get(book.id)
-    if (!button) {
-      button = document.createElement('button')
-      button.dataset.read = book.id
-      button.innerHTML = '<img alt="" loading="lazy"><span><strong></strong><small></small></span>'
-      button.querySelector('img').src = book.cover.file
-      button.querySelector('strong').textContent = book.title
-      if (book.scan) {
-        const meter = document.createElement('progress')
-        meter.max = book.scan.pages
-        meter.setAttribute('aria-hidden', 'true')
-        button.append(meter)
-      }
-    }
-    button.querySelector('small').textContent = position.label
-    if (book.scan) button.querySelector('progress').value = position.page
-    button.title = book.title
-    row.append(button)
-    existing.delete(book.id)
-  }
-  for (const button of existing.values()) button.remove()
-  row.scrollTop = 0
 }
 
 export function readVolume(r, icon, startScan, passage, host) {

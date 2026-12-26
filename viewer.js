@@ -1,10 +1,7 @@
 import { checkPlate } from './safety.js'
 import { openTool } from './dialogs.js?v=notes1'
-import { load } from './catalog.js?v=notes1'
+import { load } from './catalog.js?v=archive2'
 
-const viewer = document.querySelector('#viewer')
-const reader = document.querySelector('#reader')
-const $ = (s) => reader.querySelector(s)
 const create = (tag, text = '') => {
   const el = document.createElement(tag)
   el.textContent = text
@@ -15,6 +12,7 @@ const icon = (name) =>
 const clamp = (n, min, max) => Math.max(min, Math.min(max, n))
 
 export function inspectImage(m) {
+  const viewer = document.querySelector('#viewer')
   viewer.innerHTML = `<div class="lightbar"><strong></strong>
     <div class="magnify"><button aria-label="Zoom out">−</button>
     <button aria-label="Reset zoom" title="Reset zoom">100%</button>
@@ -123,10 +121,10 @@ export function inspectImage(m) {
   }
 }
 
-export async function readBook(r, passage, host = reader) {
-  const isModal = host === reader
+export async function readBook(r, passage, host = document.querySelector('#reader')) {
+  const isModal = host.id === 'reader'
   const q = (s) => host.querySelector(s)
-  const active = () => (isModal ? reader.open : host.isConnected)
+  const active = () => (isModal ? host.open : host.isConnected)
   const key = 'nepal.read.' + r.id
   host.innerHTML = `<div class="readerhead">
    <div class="bookbar"><strong></strong><button type="button" class="closeReader" ${isModal ? 'autofocus ' : ''}aria-label="${isModal ? 'Close reader' : 'Back to book details'}">${isModal ? icon('x') : `${icon('arrow-left')}<span>Details</span>`}</button></div>
@@ -142,8 +140,8 @@ export async function readBook(r, passage, host = reader) {
   <div class="paper" tabindex="0" role="region" aria-label="Book text"><article>Opening book…</article></div>
   <div id="progress"><button aria-label="Previous section" disabled>${icon('chevron-left')} Previous</button><span role="status"></span><button aria-label="Next section" disabled>Next ${icon('chevron-right')}</button></div>`
   q('.bookbar strong').textContent = r.title
-  q('.bookbar .closeReader').onclick = () => (isModal ? reader.close() : host.onCloseReader?.())
-  if (isModal) openTool(reader)
+  q('.bookbar .closeReader').onclick = () => (isModal ? host.close() : host.onCloseReader?.())
+  if (isModal) openTool(host)
   const paper = q('.paper'),
     article = q('article'),
     sel = q('select'),

@@ -1,0 +1,47 @@
+# Nepal Archive interface guide
+
+## Layout
+
+The opening photographs frame the search box. Only this group uses named positions. Catalogue grids follow the order returned by the index, including after **Load more**. A result keeps its place when a different tile expands.
+
+Use the values in [style.css](style.css) for new surfaces. The sizes below assume a 16 px browser default. Text and controls scale with the reader’s preferences.
+
+| Element | Desktop | Phone |
+| --- | --- | --- |
+| Content width | Up to 90 rem, centred | 14 px side margins |
+| Catalogue columns | 4 from 1100 px, 3 from 960 px | 2 from 640 px, 1 below |
+| Gap between cards | 16 px | 12 px |
+| Card corner radius | 16 px | 16 px |
+| Card padding | 20 px | 16 px |
+| Primary control height | 40 px minimum | 44 px minimum |
+
+Editorial readings and recordings use a wider two-column layout that becomes a single column at 780 px. Expanded records and interactive panels span the grid. Let the content determine their height.
+
+Use the shared record template in [dashboard.js](dashboard.js) for an ordinary result. Keep a book cover or museum object fully visible within the media area. Photography can fill the frame. Leave the image area out for text-only records. Align actions along the bottom of the card. Check that longer Nepali labels and credits can wrap.
+
+## Type
+
+Use DM Sans and Newsreader with the local Noto Devanagari faces. Choose the token by the role of the text. The [GOV.UK type scale](https://design-system.service.gov.uk/styles/type-scale/) explains how a limited scale helps readers follow a hierarchy across screens.
+
+| CSS property | Default size | Use |
+| --- | --- | --- |
+| `--type-label` | 12 px | Category and chart labels |
+| `--type-meta` | 14 px | Author, date, caption and controls |
+| `--type-body` | 16 px | Descriptions and inputs |
+| `--type-prose` | 18 px | Long reading and desktop answers |
+| `--type-card` | 22 px | Card titles |
+| `--type-section` | 28 px | Panel headings |
+| `--type-page` | 32–44 px | Page and answer headings |
+| `--type-display` | 44–88 px | Homepage title with a smaller phone treatment |
+
+## Live search
+
+- The main field and the dock share one query. Let composition finish before searching. Pressing Enter flushes the timer. A late scan-index response can fill the cache, but only the newest query can update the view.
+- In [response.js](response.js), place the complete answer before fading in short groups of words. This reserves space for the answer and its controls. See [web.dev on layout shifts](https://web.dev/articles/optimize-cls). Keep Devanagari characters together. Announce the result count once it changes through the [status region](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html).
+- Respect the [reduced motion setting](https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html) and the Live toggle. No one has to wait for animation to finish before reading or opening a source.
+- Use the same census year for text and bars. When a record is a search excerpt, label it **Top match**. An unsupported date cannot justify switching to a different census. A chart of matching record types is labelled separately.
+- Keep icon buttons named even when their labels are hidden. Check [target size and spacing](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html) for every small control, including numbered points on objects.
+
+## Review a change
+
+Run [the browser checks](tools/check-ui.py) and `node tools/check-security.mjs`. Inspect a narrow phone, a tablet, and a wide screen in both colour schemes. Try **थारूको जनसंख्या कति छ?**, **Gurung vs Magar population 2011**, a long book title and a query without matches. Open a source, follow a citation and return with Back. Check keyboard focus and repeat with reduced motion enabled.

@@ -2,12 +2,12 @@
 // Every record, book reader, PDF scan, artifact study, community profile, story,
 // and linked-collection item expands directly inside its own tile in #mosaic.
 
-import { renderReading, archiveStories } from './discovery.js?v=4'
-import { storyResources, renderCommunityMap, movementNotes } from './community-story.js?v=bento3'
+import { renderReading, archiveStories } from './discovery.js?v=flow1'
+import { storyResources, renderCommunityMap, movementNotes } from './community-story.js?v=flow1'
 import { figures, showFigures } from './figures.js?v=1'
-import { historyDetail } from './journey.js?v=3'
-import { selections, objectNav } from './gallery.js?v=bento3'
-import { readVolume, readingPosition, shareURL, shareDialog, scanURL } from './library.js?v=bento3'
+import { historyDetail } from './journey.js?v=flow1'
+import { selections, objectNav } from './gallery.js?v=flow1'
+import { readVolume, readingPosition, shareURL, routeURL } from './library.js?v=flow1'
 import { citation } from './citations.js'
 import { chronology, topics } from './catalog.js?v=archive2'
 import { externalLink } from './safety.js'
@@ -24,7 +24,8 @@ const roles = {
 function readingHostLabel(book) {
   if (book.text || book.scan?.url.startsWith('library/')) return 'Nepal Archive'
   if (book.frame) return 'UC Press'
-  if (book.scan) return book.scan.url.startsWith('https://zenodo.org/') ? 'Zenodo' : 'Digital Himalaya'
+  if (book.scan)
+    return book.scan.url.startsWith('https://zenodo.org/') ? 'Zenodo' : 'Digital Himalaya'
   return ''
 }
 
@@ -80,7 +81,7 @@ export function mountTileDetail(hostEl, targetHref, ctx) {
     activeReaderPane = null
     pane.dispatchEvent(new Event('close'))
     hostEl.querySelector('.tileDetailGrid')?.classList.remove('readerOpen')
-    onRefreshShelf?.()
+    if (!disposed) onRefreshShelf?.()
   }
 
   function cleanup() {
@@ -204,7 +205,9 @@ export function mountTileDetail(hostEl, targetHref, ctx) {
       const list = archive.records.filter((a) => a.category === 'history').sort(chronology)
       const pos = list.indexOf(r)
       stageExtra = `<div class="chronology"><strong>${e(r.date)}</strong><div>${
-        pos > 0 ? `<a href="#entry/${list[pos - 1].id}" aria-label="Previous event">${icon('arrow-left')}</a>` : ''
+        pos > 0
+          ? `<a href="#entry/${list[pos - 1].id}" aria-label="Previous event">${icon('arrow-left')}</a>`
+          : ''
       }<a href="#history/index">All ${list.length} events</a>${
         pos < list.length - 1
           ? `<a href="#entry/${list[pos + 1].id}" aria-label="Next event">${icon('arrow-right')}</a>`
@@ -320,7 +323,6 @@ export function mountTileDetail(hostEl, targetHref, ctx) {
     hostEl.querySelector('[data-copy-cite]')?.addEventListener('click', (ev) => {
       copyText(citation(r, shareURL), ev.currentTarget.querySelector('span'), 'Copied', 'citation')
     })
-    hostEl.querySelector('[data-share]')?.addEventListener('click', () => shareDialog(r, icon))
 
     const openReader = (scan = null, passage = null) => {
       if (!r.reader) return
@@ -333,23 +335,36 @@ export function mountTileDetail(hostEl, targetHref, ctx) {
       pane.onCloseReader = () => {
         closeInlineReader()
         pane.hidden = true
+        hostEl.querySelector('[data-inline-read]')?.focus({ preventScroll: true })
       }
       grid.classList.add('readerOpen')
       readVolume(r, icon, scan, passage, pane)
-      pane.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })
+      pane.querySelector('.closeReader')?.focus({ preventScroll: true })
+      pane.scrollIntoView({
+        block: 'nearest',
+        behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+      })
     }
 
-    hostEl.querySelector('[data-inline-read]')?.addEventListener('click', () => openReader(null, null))
-    hostEl.addEventListener('click', (ev) => {
+    hostEl
+      .querySelector('[data-inline-read]')
+      ?.addEventListener('click', () => openReader(null, null))
+    const onScan = (ev) => {
       const scanLink = ev.target.closest('a[data-scan]')
-      if (!scanLink || scanLink.dataset.edition !== r.id || ev.metaKey || ev.ctrlKey || ev.shiftKey) return
+      if (!scanLink || scanLink.dataset.edition !== r.id || ev.metaKey || ev.ctrlKey || ev.shiftKey)
+        return
       ev.preventDefault()
       ev.stopPropagation()
       openReader(Number(scanLink.dataset.scan), null)
-    })
-    hostEl.querySelector('.tileDetailBar [data-collapse-tile]')?.addEventListener('click', () => onCollapse?.())
+    }
+    hostEl.addEventListener('click', onScan)
+    cleanups.push(() => hostEl.removeEventListener('click', onScan))
+    hostEl
+      .querySelector('.tileDetailBar [data-collapse-tile]')
+      ?.addEventListener('click', () => onCollapse?.())
 
-    if (r.reader && (initialOpenReader || initialScan || initialPassage)) openReader(initialScan, initialPassage)
+    if (r.reader && (initialOpenReader || initialScan || initialPassage))
+      openReader(initialScan, initialPassage)
     syncPlayer?.()
     syncTime?.()
     syncSaved?.()
@@ -357,7 +372,7 @@ export function mountTileDetail(hostEl, targetHref, ctx) {
 
   function renderCommunity(id) {
     const data = db.directory
-    const g = data.byId.get(id)
+    const g = data?.byId.get(id)
     if (!g) {
       hostEl.innerHTML = `<div class="tileExpanded" tabindex="-1"><div class="tileDetailBar"><span class="tileDetailKicker">Community history</span><button type="button" class="tileCollapseBtn" data-collapse-tile>${icon('x', 19)} <span>Close</span></button></div><div class="tileArticleBody"><h2>Profile unavailable</h2><p>Select another community tile from the grid.</p></div></div>`
       hostEl.querySelector('[data-collapse-tile]')?.addEventListener('click', () => onCollapse?.())
@@ -369,7 +384,8 @@ export function mountTileDetail(hostEl, targetHref, ctx) {
     const index = data.groups.indexOf(g)
     const nextGroup = data.groups[(index + 1) % data.groups.length]
     const linkedRecord = archive.records.find(
-      (rec) => rec.category === 'community' && rec.title.toLowerCase().replaceAll(' ', '-') === g.id,
+      (rec) =>
+        rec.category === 'community' && rec.title.toLowerCase().replaceAll(' ', '-') === g.id,
     )
     const label = (m) =>
       m.crossBorder
@@ -391,8 +407,8 @@ export function mountTileDetail(hostEl, targetHref, ctx) {
         <span class="tileDetailKicker">${icon('users', 16)} Community history${g.ne ? ` · <span lang="ne">${e(g.ne)}</span>` : ''}</span>
         <div class="tileDetailTools">
           ${linkedRecord ? bookmark(linkedRecord) : ''}
-          <button type="button" class="tileToolBtn" data-copy-link>${icon('link-2', 16)} <span>Copy link</span></button>
-          <a class="tileToolBtn" href="#communities/${e(nextGroup.id)}">Next: ${e(nextGroup.title)} ${icon('arrow-right', 14)}</a>
+          <button type="button" class="tileToolBtn" data-copy-link aria-label="Copy link">${icon('link-2', 16)} <span>Copy link</span></button>
+          <a class="tileToolBtn" href="#communities/${e(nextGroup.id)}">Next · ${e(nextGroup.title)} ${icon('arrow-right', 14)}</a>
           <button type="button" class="tileCollapseBtn" data-collapse-tile aria-label="Collapse tile">${icon('x', 19)} <span>Close</span></button>
         </div>
       </div>
@@ -418,7 +434,11 @@ export function mountTileDetail(hostEl, targetHref, ctx) {
       </div>
       <div class="tileStudioPanel" data-panel="origins">
         <div class="tileProse">
-          ${(g.origins || '').split(/\n\n+/).filter(Boolean).map((p) => `<p>${renderCitationsHtml(p, g.sources)}</p>`).join('')}
+          ${(g.origins || '')
+            .split(/\n\n+/)
+            .filter(Boolean)
+            .map((p) => `<p>${renderCitationsHtml(p, g.sources)}</p>`)
+            .join('')}
           ${g.note?.origins ? `<h3>Settlement &amp; ethnographic note</h3><p>${e(g.note.origins)}</p>` : ''}
           ${g.context?.text ? `<h3>Historical context</h3><p>${e(g.context.text)}</p>` : ''}
           ${g.route ? `<p class="tileRouteBadge">${icon('map', 16)} <strong>${e(g.route[4])}:</strong> ${e(g.route[0])} → ${e(g.route[1])} — ${e(g.route[5])}</p>` : ''}
@@ -503,7 +523,10 @@ export function mountTileDetail(hostEl, targetHref, ctx) {
         const hits = stories.filter((s) => s.groups?.includes(g.id))
         if (box && hits.length) {
           box.innerHTML = `<h3>Archive stories</h3><div class="tileRelatedPills">${hits
-            .map((s) => `<a href="#stories/${e(s.id)}"><strong>${e(s.title)}</strong>${icon('arrow-right', 14)}</a>`)
+            .map(
+              (s) =>
+                `<a href="#stories/${e(s.id)}"><strong>${e(s.title)}</strong>${icon('arrow-right', 14)}</a>`,
+            )
             .join('')}</div>`
         }
       })
@@ -527,7 +550,12 @@ export function mountTileDetail(hostEl, targetHref, ctx) {
       b.onclick = () => inspectImage(g.images[Number(b.dataset.photo)])
     }
     hostEl.querySelector('[data-copy-link]')?.addEventListener('click', (ev) => {
-      copyText(new URL('communities/?group=' + g.id, location.href).href, ev.currentTarget.querySelector('span'), 'Copied', 'link')
+      copyText(
+        routeURL('#communities/' + g.id),
+        ev.currentTarget.querySelector('span'),
+        'Copied',
+        'link',
+      )
     })
     hostEl.querySelector('[data-collapse-tile]')?.addEventListener('click', () => onCollapse?.())
     syncSaved?.()
@@ -543,14 +571,15 @@ export function mountTileDetail(hostEl, targetHref, ctx) {
       <div class="tileDetailBar">
         <span class="tileDetailKicker">${icon('book-open-text', 16)} ${e(label)}</span>
         <div class="tileDetailTools">
-          <button type="button" class="tileToolBtn" data-copy-link>${icon('link-2', 16)} <span>Copy link</span></button>
+          <button type="button" class="tileToolBtn" data-copy-link aria-label="Copy link">${icon('link-2', 16)} <span>Copy link</span></button>
           <button type="button" class="tileCollapseBtn" data-collapse-tile aria-label="Collapse tile">${icon('x', 19)} <span>Close</span></button>
         </div>
       </div>
       <div class="tileArticleBody"></div>
     </div>`
     const bodyEl = hostEl.querySelector('.tileArticleBody')
-    renderReading(bodyEl, path, db, { escape: e, icon, link, inspectImage })
+    if (db.byHref) renderReading(bodyEl, path, db, { escape: e, icon, link, inspectImage })
+    else bodyEl.textContent = 'The complete index is unavailable. Please reload the archive.'
     hostEl.querySelector('[data-copy-link]')?.addEventListener('click', (ev) => {
       copyText(location.href, ev.currentTarget.querySelector('span'), 'Copied', 'link')
     })
@@ -579,6 +608,7 @@ export function mountTileDetail(hostEl, targetHref, ctx) {
     if (!a || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return
     const href = a.getAttribute('href')
     if (href === '#history/index') {
+      ev.stopPropagation()
       ev.preventDefault()
       onSwitchLens?.('history')
     } else if (href && /^(#entry\/|#communities\/|#stories\/|#record\/|#study\/)/.test(href)) {

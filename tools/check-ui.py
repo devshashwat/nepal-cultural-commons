@@ -75,7 +75,11 @@ def search(page, base):
     expect(answer).to_be_focused()
     expect(answer).to_be_in_viewport()
     expect(query).to_have_value("Tharu")
+    label = page.locator("#tileFacets .facetMenu span")
+    expect(label).to_be_visible()
+    expect(label).to_have_text("All filters")
     page.locator("#tileFacets .facetMenu select").select_option("books")
+    expect(label).to_have_text("Books")
     first = page.locator("#mosaic > article").first
     expect(first.locator('a[href^="#entry/book-"]').first).to_be_visible()
     fits(page)

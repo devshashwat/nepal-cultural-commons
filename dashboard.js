@@ -1162,7 +1162,7 @@ export function createDashboard(archive, ui) {
       <div class="facetLinks">${tabs.map(([k, n]) => `<button type="button" data-facet="${e(k)}" aria-pressed="${k === category}">${e(title(k))} <span>${number(n)}</span></button>`).join('')}</div>
       <label class="facetMenu ${list.length > tabs.length ? 'hasMore' : ''}">${icon('filters', 16)}
         <select aria-label="Filter search results">${list.map(([k, n]) => `<option value="${e(k)}"${category === k ? ' selected' : ''}>${e(title(k))} (${number(n)})</option>`).join('')}</select>
-        <span>All filters</span>${icon('chevron-down', 16)}
+        <span>${category === 'all' ? 'All filters' : e(title(category))}</span>${icon('chevron-down', 16)}
       </label>`
     if (focus) focusFacet()
   }

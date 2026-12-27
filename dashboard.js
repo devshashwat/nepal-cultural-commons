@@ -1,8 +1,9 @@
+import { captureTiles, revealTiles } from './tile-motion.js?v=tiles1'
 import { catalogueRows, discovery, fold, labels, snippet } from './discovery.js?v=flow1'
 import { load } from './catalog.js?v=archive2'
 import { ask, textIndex } from './questions.js?v=thread1'
-import { explorer, periodsFor } from './explorer.js?v=thread1'
-import { createResponse } from './response.js?v=thread1'
+import { explorer, periodsFor } from './explorer.js?v=tiles1'
+import { createResponse } from './response.js?v=tiles1'
 import { collections } from './collections.js?v=flow1'
 import { renderAtlas } from './atlas.js?v=flow1'
 import { selections } from './gallery.js?v=flow1'
@@ -535,7 +536,15 @@ export function createDashboard(archive, ui) {
     el.innerHTML =
       '<div class="tileCard widgetTile"><div class="tileBody explorerTileBody"></div></div>'
     const host = el.querySelector('.explorerTileBody')
-    explorer(host, data, q, lookup, { escape: e, icon, saveBrowse: () => {} }, desk, selectType)
+    explorer(
+      host,
+      data,
+      q,
+      lookup,
+      { escape: e, icon, canAnimate, saveBrowse: () => {} },
+      desk,
+      selectType,
+    )
   }
 
   function atlasWidgetMount(el) {
@@ -1051,7 +1060,7 @@ export function createDashboard(archive, ui) {
       const html =
         desc.kind === 'hero'
           ? heroSlotMarkup(desc.heroName)
-          : desc.kind === 'html'
+          : desc.kind === 'html' || desc.kind === 'types'
             ? desc.html
             : entryTileMarkup(desc.row)
       if (rendered.get(el) !== html) {
@@ -1073,7 +1082,7 @@ export function createDashboard(archive, ui) {
     let el = tileNodes.get(desc.key)
     const isNew = !el
     if (isNew) {
-      el = document.createElement('article')
+      el = document.createElement(desc.kind === 'types' ? 'aside' : 'article')
       el.className = 'tile'
       el.dataset.key = desc.key
       el.dataset.kind = desc.kind
@@ -1142,10 +1151,36 @@ export function createDashboard(archive, ui) {
     }
   }
 
+  // The chart lives with the tiles. Its totals describe the full search,
+  // so the same bars remain available when a reader filters the grid.
+  function typeTile() {
+    const top = counts.slice(0, 5)
+    const max = top[0][1]
+    return `<div class="tileCard tileBody typeChart">
+      <div class="typeHeading">
+        <h3>Results by type</h3>
+        <button type="button" data-facet="all" aria-label="Show all ${number(found.length)} results">All ${number(found.length)}</button>
+      </div>
+      <div class="typeRows">${top
+        .map(
+          ([key, n]) =>
+            `<button type="button" data-facet="${e(key)}">
+          ${icon(symbol[key] || 'layers', 16)}
+          <span>${e(labels[key])}</span><b>${number(n)}</b>
+          <svg aria-hidden="true" viewBox="0 0 100 4" preserveAspectRatio="none">
+            <rect width="100" height="4" opacity=".12"/>
+            <rect width="${(100 * n) / max}" height="4"/>
+          </svg>
+        </button>`,
+        )
+        .join('')}
+      </div>
+      ${counts.length > top.length ? `<small>Top ${top.length} of ${counts.length} types</small>` : ''}
+    </div>`
+  }
+
   function focusFacet() {
-    const chosen = facetsBar.querySelector('[aria-pressed=true]')
-    const target = chosen?.offsetWidth ? chosen : facetsBar.querySelector('select')
-    target?.focus({ preventScroll: true })
+    facetsBar.querySelector('select')?.focus({ preventScroll: true })
   }
 
   function renderFacets() {
@@ -1154,20 +1189,33 @@ export function createDashboard(archive, ui) {
       facetsBar.replaceChildren()
       return
     }
-    const focus = facetsBar.contains(document.activeElement)
     const inBooks = found.filter(inside).length
     const list = [['all', found.length], ...(inBooks ? [['inside', inBooks]] : []), ...counts]
     const title = (k) => (k === 'inside' ? 'Inside books' : labels[k] || k)
-    const tabs = list.slice(0, 5)
-    const overflow = !tabs.some(([k]) => k === category)
-    if (overflow) tabs[tabs.length - 1] = list.find(([k]) => k === category)
-    facetsBar.innerHTML = `<h2>${number(stream.length)} ${stream.length === 1 ? 'result' : 'results'}</h2>
-      <div class="facetLinks">${tabs.map(([k, n]) => `<button type="button" data-facet="${e(k)}" aria-pressed="${k === category}">${e(title(k))} <span>${number(n)}</span></button>`).join('')}</div>
-      <label class="facetMenu ${list.length > tabs.length ? 'hasMore' : ''}">${icon('filters', 16)}
-        <select aria-label="Filter search results">${list.map(([k, n]) => `<option value="${e(k)}"${category === k ? ' selected' : ''}>${e(title(k))} (${number(n)})</option>`).join('')}</select>
-        <span>${category === 'all' ? 'All filters' : e(title(category))}</span>${icon('chevron-down', 16)}
-      </label>`
-    if (focus) focusFacet()
+    const chart = tileNodes.get('types')
+    if (chart) {
+      for (const b of chart.querySelectorAll('[data-facet]'))
+        b.setAttribute('aria-pressed', String(b.dataset.facet === category))
+    }
+    if (!facetsBar.firstElementChild)
+      facetsBar.innerHTML = `<h2></h2>
+        <label class="facetMenu">${icon('filters', 16)}
+          <select aria-label="Filter search results"></select>
+          <span></span>${icon('chevron-down', 16)}
+        </label>`
+    facetsBar.querySelector('h2').textContent =
+      number(stream.length) + (stream.length === 1 ? ' result' : ' results')
+    const menu = facetsBar.querySelector('select')
+    const options = list
+      .map(([k, n]) => `<option value="${e(k)}">${e(title(k))} (${number(n)})</option>`)
+      .join('')
+    if (rendered.get(menu) !== options) {
+      menu.innerHTML = options
+      rendered.set(menu, options)
+    }
+    menu.value = category
+    facetsBar.querySelector('.facetMenu span').textContent =
+      category === 'all' ? 'All filters' : title(category)
   }
 
   function updateStatusFooter() {
@@ -1178,29 +1226,10 @@ export function createDashboard(archive, ui) {
     }
   }
 
-  function revealTiles(nodes) {
-    if (!canAnimate()) return
-    const visible = nodes.filter((node) => {
-      const rect = node.getBoundingClientRect()
-      return rect.top < innerHeight + 80 && rect.bottom > 0
-    })
-    visible.forEach((node, i) =>
-      node.animate(
-        [
-          { opacity: 0, transform: 'translateY(9px)' },
-          { opacity: 1, transform: 'none' },
-        ],
-        {
-          duration: 245,
-          delay: Math.min(i * 28, 140),
-          easing: 'cubic-bezier(.2,.7,.25,1)',
-          fill: 'backwards',
-        },
-      ),
-    )
-  }
-
   function renderWall(animate = true) {
+    const moving = animate && canAnimate() && !expandedHref
+    const positions =
+      moving && board.dataset.lens === lens ? captureTiles(tileNodes.values()) : undefined
     stream = buildLensStream()
     // Preserve the opening layout and caret while the reader is still typing.
     const draft = !!q && ui.isDraft() && !expandedHref && lens === 'explore'
@@ -1220,6 +1249,8 @@ export function createDashboard(archive, ui) {
     // Results follow their ranking, including across batch boundaries. Expanding
     // a deep link never requires mounting all records between here and its rank.
     const slice = stream.slice(0, visibleCount)
+    // A chart never consumes a record slot or changes the result count.
+    if (q && counts.length > 1) slice.unshift({ key: 'types', kind: 'types', html: typeTile() })
     if (draft) {
       slice.unshift(
         ...heroNames.slice(0, 6).map((heroName) => ({
@@ -1249,9 +1280,9 @@ export function createDashboard(archive, ui) {
     slice.forEach((desc, i) => {
       const { el, isNew } = createOrUpdateTile(desc)
       if (mosaic.children[i] !== el) mosaic.insertBefore(el, mosaic.children[i] || null)
-      if (isNew) entering.push(el)
+      // A retained card can also arrive from several screens below the fold.
+      if (isNew || (positions && desc.kind === 'row' && !positions.has(el))) entering.push(el)
     })
-    if (animate) revealTiles(entering)
     renderFacets()
     updateStatusFooter()
     syncSaved()
@@ -1259,6 +1290,7 @@ export function createDashboard(archive, ui) {
     syncTime()
     clock()
     ui.placeSearch()
+    if (moving) revealTiles(entering, positions)
   }
 
   function appendNextBatch(size = BATCH_SIZE) {
@@ -1273,7 +1305,7 @@ export function createDashboard(archive, ui) {
       mosaic.append(el)
       added.push(el)
     }
-    if (added.length) revealTiles(added)
+    if (added.length && canAnimate()) revealTiles(added)
     updateStatusFooter()
     syncSaved()
     syncPlayer()
@@ -1439,8 +1471,57 @@ export function createDashboard(archive, ui) {
     })
   }
 
+  // Keep the current photograph and its link usable until the replacement
+  // has pixels. A slow decode can finish after a search or a Live toggle.
+  let photoRevision = 0
+  let photoFade
+  async function rotatePhoto() {
+    const revision = ++photoRevision
+    const alt = alternatives[round % alternatives.length]
+    const tile = tileNodes.get(`hero-${alt[0]}`)
+    const available = () =>
+      revision === photoRevision &&
+      !document.hidden &&
+      !$('#query').value &&
+      !$('dialog[open]') &&
+      scrollY <= 420 &&
+      !tile.matches(':hover, :focus-within') &&
+      tile.getBoundingClientRect().top < innerHeight
+    const original = round >= alternatives.length
+    round = (round + 1) % (alternatives.length * 2)
+    if (!tile || !available()) return
+    const markup = original ? heroSlotMarkup(alt[0]) : photoMarkup(alt, 'heroStarter')
+    if (rendered.get(tile) === markup) return
+    const wrap = document.createElement('div')
+    wrap.innerHTML = markup
+    const next = wrap.firstElementChild
+    const img = next.querySelector('img')
+    img.loading = 'eager'
+    try {
+      await img.decode()
+    } catch {
+      return
+    }
+    if (!available()) return
+    const prev = tile.firstElementChild
+    prev.inert = true
+    tile.append(next)
+    rendered.set(tile, markup)
+    const fade = next.animate([{ opacity: 0 }, { opacity: 1 }], {
+      duration: 480,
+      easing: 'ease-in-out',
+    })
+    photoFade = fade
+    fade.onfinish = fade.oncancel = () => {
+      prev.remove()
+      if (photoFade === fade) photoFade = null
+    }
+  }
+
   function clock() {
     clearInterval(timer)
+    photoRevision++
+    photoFade?.cancel()
     cycle.hidden = false
     cycle.disabled = reduce.matches
     const action = playing ? 'Pause' : 'Resume'
@@ -1451,43 +1532,10 @@ export function createDashboard(archive, ui) {
       '<span class="liveDot"></span><span class="glassLabel">Live</span>' +
       icon(playing ? 'pause' : 'play', 13)
     cycle.classList.toggle('running', playing && !cycle.disabled)
-    if (canAnimate() && !expandedHref && !q && lens === 'explore') {
-      timer = setInterval(() => {
-        if (
-          document.hidden ||
-          $('dialog[open]') ||
-          expandedHref ||
-          q ||
-          lens !== 'explore' ||
-          scrollY > 420
-        )
-          return
-        const alt = alternatives[round % alternatives.length]
-        const tileEl = tileNodes.get(`hero-${alt[0]}`)
-        if (!tileEl || tileEl.matches(':hover, :focus-within')) return
-        const markup =
-          round < alternatives.length ? photoMarkup(alt, 'heroStarter') : heroSlotMarkup(alt[0])
-        if (rendered.get(tileEl) !== markup) {
-          rendered.set(tileEl, markup)
-          const wrap = document.createElement('div')
-          wrap.innerHTML = markup
-          const next = wrap.firstElementChild
-          const prev = tileEl.firstElementChild
-          if (prev) {
-            tileEl.append(next)
-            const anim = next.animate([{ opacity: 0 }, { opacity: 1 }], {
-              duration: 480,
-              easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
-            })
-            anim.onfinish = anim.oncancel = () => prev.remove()
-          } else {
-            tileEl.replaceChildren(next)
-          }
-        }
-        round = (round + 1) % (alternatives.length * 2)
-      }, 7200)
-    }
+    if (canAnimate() && !document.hidden && !expandedHref && !q && lens === 'explore')
+      timer = setInterval(rotatePhoto, 7200)
   }
+  document.addEventListener('visibilitychange', clock)
   cycle.onclick = () => {
     playing = !playing
     if (!playing) stopMotion()
@@ -1525,7 +1573,7 @@ export function createDashboard(archive, ui) {
     if (!b) return
     const d = b.dataset
     if (d.facet) {
-      selectType(d.facet, false)
+      selectType(d.facet === category ? 'all' : d.facet, false)
     } else if (d.bookGenre !== undefined) {
       bookGenre = d.bookGenre
       visibleCount = BATCH_SIZE

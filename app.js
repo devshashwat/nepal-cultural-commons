@@ -1,5 +1,5 @@
 import { createDock } from './dock.js?v=thread1'
-import { createDashboard } from './dashboard.js?v=thread1'
+import { createDashboard } from './dashboard.js?v=tiles1'
 import { citation, ris } from './citations.js'
 import { handleToolNavigation } from './dialogs.js?v=notes1'
 import { inspectImage } from './viewer.js?v=flow1'

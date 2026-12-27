@@ -33,7 +33,7 @@ export function periodsFor(rows) {
 
 // All three views reuse the same objects as the search results.
 export function explorer(el, db, query, answer, ui, state, showType) {
-  const { escape: e, icon, saveBrowse } = ui
+  const { escape: e, icon, saveBrowse, canAnimate } = ui
   const data = db.directory
   const groupFor = (id) => data.byId.get(id)
   const people = answer?.people.filter((x) => x.g.c).map((x) => x.g) || []
@@ -200,9 +200,50 @@ export function explorer(el, db, query, answer, ui, state, showType) {
        <p>${number(matched.length)} records · Each bar is scaled to the largest collection. A subject can appear in several records.</p>`
     }
   }
-  function update(k, v) {
-    state[k] = v
+  // The chart shares a grid with the records below it. Start at its current
+  // height even when a second choice interrupts the first resize.
+  let resize
+  function redraw(change) {
+    const animate = canAnimate()
+    const from = animate && el.getBoundingClientRect().height
+    const widths =
+      animate && change === 'person'
+        ? Array.from(
+            body.querySelectorAll('.doubleRow rect'),
+            (r) => r.getBoundingClientRect().width,
+          )
+        : []
+    resize?.cancel()
     render()
+    if (!animate) return
+    const to = el.getBoundingClientRect().height
+    const timing = { duration: 270, easing: 'cubic-bezier(.22,.78,.27,1)' }
+    if (Math.abs(to - from) > 1) {
+      resize = el.animate(
+        [
+          { height: from + 'px', overflow: 'clip' },
+          { height: to + 'px', overflow: 'clip' },
+        ],
+        timing,
+      )
+    }
+    if (change === 'period') {
+      body.querySelector('.timeEntries')?.animate([{ opacity: 0.45 }, { opacity: 1 }], timing)
+      return
+    }
+    const bars = [...body.querySelectorAll('.doubleRow rect, .fillLine, .riseMark')]
+    const sizes = bars.map((bar) => bar.getBoundingClientRect().width)
+    bars.forEach((bar, i) => {
+      if (!sizes[i]) return
+      const start = widths[i] ? widths[i] / sizes[i] : 0
+      const axis = bar.classList.contains('riseMark') ? 'scaleY' : 'scaleX'
+      bar.animate([{ transform: axis + '(' + start + ')' }, { transform: 'none' }], timing)
+    })
+  }
+  function update(k, v) {
+    if (state[k] === v) return
+    state[k] = v
+    redraw(k)
     body.querySelector('[data-' + k + '="' + v + '"]')?.focus({ preventScroll: true })
     saveBrowse()
   }
@@ -222,7 +263,7 @@ export function explorer(el, db, query, answer, ui, state, showType) {
     const i = event.target.dataset.person
     if (i == null) return
     state.ids[i] = event.target.value
-    render()
+    redraw('person')
     body.querySelector('[data-person="' + i + '"]').focus({ preventScroll: true })
     saveBrowse()
   }

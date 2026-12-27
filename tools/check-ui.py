@@ -129,12 +129,27 @@ def search(page, base):
     label = page.locator("#tileFacets .facetMenu span")
     expect(label).to_be_visible()
     expect(label).to_have_text("All filters")
-    page.locator("#tileFacets .facetMenu select").select_option("books")
+    chart = page.locator("#mosaic .typeChart")
+    expect(chart).to_have_count(1)
+    expect(chart.get_by_role("heading")).to_have_text("Results by type")
+    menu = page.locator("#tileFacets .facetMenu select")
+    books = chart.locator('[data-facet="books"]')
+    books.click()
     expect(label).to_have_text("Books")
+    expect(books).to_have_attribute("aria-pressed", "true")
+    expect(menu).to_have_value("books")
     first = page.locator("#mosaic > article").first
     expect(first.locator('a[href^="#entry/book-"]').first).to_be_visible()
+    books.click()
+    expect(menu).to_have_value("all")
+    menu.select_option("books")
+    expect(books).to_have_attribute("aria-pressed", "true")
+    chart.locator('[data-facet="all"]').click()
+    expect(label).to_have_text("All filters")
     fits(page)
 
+    # The full dock may be tucked away after scrolling down to the chart.
+    page.keyboard.press("/")
     page.locator("#glassStart").click()
     expect(page.locator("#glassTray [data-dismiss]")).to_be_focused()
     page.keyboard.press("Escape")
@@ -144,7 +159,31 @@ def search(page, base):
         page.locator("#glassStart").click()
     page.locator('#glassDock a[href="#books"]:visible').click()
     expect(query).to_have_value("")
+    expect(chart).to_have_count(0)
     expect(page.locator("[data-onsite-toggle]")).to_be_visible()
+    fits(page)
+
+
+def tile_motion(page):
+    # Compare positions in the same frame, before and after a genre change.
+    # Checking just the final layout misses cards that teleport on the first frame.
+    jumps = page.evaluate("""async () => {
+        const grid = document.querySelector('#mosaic')
+        const genre = innerWidth < 640 ? 'History' : 'Ethnography'
+        grid.querySelector('[data-key="ctrl-books"]').scrollIntoView({behavior:'instant'})
+        await document.fonts.ready
+        await Promise.allSettled(grid.getAnimations({subtree:true})
+            .filter(a => a.id === 'tile').map(a => a.finished))
+        const previous = [...grid.querySelectorAll('[data-kind="row"]')]
+            .map(el => [el, el.getBoundingClientRect()])
+            .filter(([, r]) => r.top < innerHeight && r.bottom > 0)
+        grid.querySelector('[data-book-genre="' + genre + '"]').click()
+        return previous.filter(([el]) => el.isConnected).map(([el, r]) => {
+            const next = el.getBoundingClientRect()
+            return Math.max(Math.abs(next.x - r.x), Math.abs(next.y - r.y))
+        })
+    }""")
+    assert jumps and max(jumps) < 2, jumps
     fits(page)
 
 
@@ -227,6 +266,7 @@ def run(browser, base, width, height):
     page.on("response", lambda r: errors.append(f"{r.status} {r.url}") if r.status >= 400 else None)
     expect.set_options(timeout=20000)
     search(page, base)
+    tile_motion(page)
     dock(page, base)
     page.emulate_media(reduced_motion="reduce", color_scheme="dark")
     dock(page, base)

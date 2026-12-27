@@ -1,6 +1,6 @@
 import { fold } from './discovery.js?v=flow1'
 import { figures, percent } from './figures.js?v=1'
-import { explorer, readingList, sourcePicks } from './explorer.js?v=thread1'
+import { explorer, readingList, sourcePicks } from './explorer.js?v=tiles1'
 import { externalLink } from './safety.js'
 import { scanURL, routeURL } from './library.js?v=thread1'
 const format = (n) => n.toLocaleString('en-US')
@@ -244,7 +244,7 @@ export function createResponse(host, ui, canAnimate, selectType) {
         data,
         q,
         lookup,
-        { ...ui, saveBrowse: () => {} },
+        { ...ui, canAnimate, saveBrowse: () => {} },
         lookup.censusYear !== 2021 && lookup.people.length ? { tab: 'collections' } : {},
         selectType,
       )

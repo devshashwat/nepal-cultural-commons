@@ -10,6 +10,8 @@ Try **Where do Tharu people live and how many are there?** Follow the references
 
 Search uses the archive’s catalogue, reading notes and census tables. **Top match** identifies a catalogue excerpt. Population and literacy answers include a date, and charts use the same year as the text. **Compare data** or **Explore data** opens the dashboard. Use the filters below the answer to narrow the results.
 
+When a search matches several record types, **Results by type** appears as the first tile. Tap a bar to filter the grid. Tap the same bar again or choose **All** to restore every match. The chart shows up to five types, with the full list and any **Inside books** matches in the filter menu.
+
 Press **Escape** to clear an active search field and **/** to focus search. The **Live** control inside **Browse** pauses motion. The site respects your device’s reduced motion preference. Search runs locally. The Back button restores the previous view without putting search text in a shared link.
 
 - [Archive stories](https://devshashwat.github.io/nepal-cultural-commons/#stories) contains 63 original introductions with citations, from the measurement of Everest to kinship terms, fieldwork, museum collections and repatriation. Related histories link back to the stories.

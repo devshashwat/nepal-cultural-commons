@@ -108,9 +108,13 @@
   inset: 0;
   background: linear-gradient(180deg, #090600aa, transparent 44%, #080600c7);
 }
-.boardPhoto:hover img,
-.recordLink:hover .recordMedia:not(.bookPedestal) img {
-  transform: scale(1.035);
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  html:has(#cycle.running) :is(.boardPhoto:hover img, .recordLink:hover .recordMedia:not(.bookPedestal) img) {
+    transform: scale(1.035);
+  }
+  html:has(#cycle.running) .recordLink:hover .bookPedestal img {
+    transform: translateY(-0.25rem);
+  }
 }
 .gold .boardPhoto img {
   object-position: center 38%;
@@ -494,7 +498,6 @@
 }
 .quick button,
 .chipBtn,
-.facetLinks button,
 .scanChipBtn,
 .scanMatch,
 .tileMiniRead,
@@ -531,7 +534,6 @@
 :is(
   .quick button,
   .chipBtn,
-  .facetLinks button,
   .scanChipBtn,
   .tileMiniRead,
   .scanMatch,
@@ -543,7 +545,7 @@
   border-color: var(--red);
   color: var(--red);
 }
-:is(.chipBtn, .facetLinks button)[aria-pressed='true'] {
+.chipBtn[aria-pressed='true'] {
   color: white;
   background: var(--action);
   border-color: transparent;
@@ -626,9 +628,6 @@
 .bookPedestal img {
   padding: 1rem;
   filter: drop-shadow(0 3px 4px #362a1d33);
-}
-.recordLink:hover .bookPedestal img {
-  transform: translateY(-0.25rem);
 }
 .recordCopy {
   display: grid;

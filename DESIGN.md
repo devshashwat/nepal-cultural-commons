@@ -43,6 +43,8 @@ Use DM Sans and Newsreader with the local Noto Devanagari faces. Choose the toke
 - In [response.js](response.js), place the complete answer before fading in short groups of words. This reserves space for the answer and its controls. See [web.dev on layout shifts](https://web.dev/articles/optimize-cls). Keep Devanagari characters together. Announce the result count once it changes through the [status region](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html).
 - Respect the [reduced motion setting](https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html) and the Live toggle. No one has to wait for animation to finish before reading or opening a source.
 - Use the same census year for text and bars. When a record is a search excerpt, label it **Top match**. Explain missing data or ambiguous dates before offering a follow-up. Keep the panels below their controls so closing a panel preserves the reader’s position.
+- Keep **Results by type** in the record grid. Its counts cover the entire query and stay fixed when a filter is selected. The chart takes one tile without consuming a result or a batch slot.
+- When results reorder, measure the visible cards before updating the grid. [Tile motion](tile-motion.js) starts from the current position, including an interrupted slide. Fade cards that would cross another row. Wait for the next homepage photo to decode before starting its crossfade.
 - Keep icon buttons named even when their labels are hidden. Check [target size and spacing](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html) for every small control, including numbered points on objects.
 
 ## Review a change

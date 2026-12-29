@@ -83,8 +83,7 @@ def search(page, base):
     expect(answer.locator(".inlineSource")).to_have_count(2)
     expect(form).to_have_css("position", "relative")
     expect(form).to_be_in_viewport()
-    if page.viewport_size["width"] >= 1100:
-        assert abs(query.bounding_box()["y"] - start_y) < 3
+    assert abs(query.bounding_box()["y"] - start_y) < 3
     assert page.evaluate("window.originalField === document.querySelector('#query')")
     fits(page)
 
@@ -128,7 +127,9 @@ def search(page, base):
     # Wait for the field to settle if it was returning from the dock.
     expect(form).to_have_css("transform", "none")
     # Measure the tiles independently of any entrance animation.
-    lead, first, second = answer.locator("article.tile").evaluate_all(
+    lead, right, left, portrait, panorama = answer.locator(
+        "article.tile, .portrait, .panorama"
+    ).evaluate_all(
         """tiles => tiles.map(el => {
             let x = 0, y = 0
             for (let node = el; node; node = node.offsetParent) {
@@ -142,13 +143,20 @@ def search(page, base):
     field["y"] += page.evaluate("window.scrollY")
     assert abs(field["x"] + field["width"] / 2 - page.evaluate("document.body.getBoundingClientRect().width") / 2) < 2
     assert lead[1] + lead[3] <= field["y"] + 1
-    if page.viewport_size["width"] >= 1100:
-        assert first[0] + first[2] < field["x"] < field["x"] + field["width"] < second[0]
-        assert first[1] < field["y"] < first[1] + first[3]
-        assert second[1] < field["y"] < second[1] + second[3]
+    width = page.viewport_size["width"]
+    if width >= 960:
+        assert panorama[1] > field["y"] + field["height"]
+        assert panorama[2] > portrait[2] and portrait[3] > panorama[3]
+    elif width >= 640:
+        left, right = portrait, panorama
     else:
-        assert first[1] >= field["y"] + field["height"] - 1
-        assert first[1] <= second[1]
+        assert portrait[1] == panorama[1] > field["y"] + field["height"]
+        assert left[1] > right[1] > portrait[1]
+    if width >= 640:
+        middle = field["y"] + field["height"] / 2
+        assert left[0] + left[2] < field["x"] < field["x"] + field["width"] < right[0]
+        assert left[1] < middle < left[1] + left[3]
+        assert right[1] < middle < right[1] + right[3]
     fits(page)
 
     page.evaluate("window.scrollTo({top: 1500, behavior: 'instant'})")

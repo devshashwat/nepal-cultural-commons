@@ -71,7 +71,9 @@ def search(page, base):
         expect(answer.locator(".answerText").nth(i)).to_contain_text(count)
         expect(answer.locator(".answerVisual .answerBar").nth(i)).to_contain_text(count)
     expect(answer.locator(".answerVisual")).to_contain_text("2011")
-    expect(answer.locator(".answerFindings article")).to_have_count(2)
+    expect(answer.locator(".answerLead.tile .answerText")).to_have_count(2)
+    expect(answer.locator(".answerVisual.tile")).to_be_visible()
+    expect(answer.locator(".answerFindings article.tile")).to_have_count(2)
     expect(answer.locator(".answerCitations a")).to_have_count(4)
     assert abs(query.bounding_box()["y"] - start_y) < 3
     query.press("Enter")
@@ -117,6 +119,19 @@ def search(page, base):
     expect(answer).not_to_contain_text("Tharu")
     expect(panel).to_be_hidden()
     expect(query).to_have_value("height of Everest")
+    expect(answer.locator('.answerTools a[href="#stories/everest"]')).to_be_visible()
+    expect(page.locator('#mosaic a[href="#stories/everest"]')).to_have_count(0)
+    # Use layout offsets so the entrance animation does not affect the check.
+    lead, first, second = answer.locator("article.tile").evaluate_all(
+        "tiles => tiles.map(el => [el.offsetLeft, el.offsetTop, el.offsetWidth])"
+    )
+    if page.viewport_size["width"] >= 1100:
+        assert lead[1] == first[1] == second[1] and lead[2] > first[2]
+    elif page.viewport_size["width"] < 640:
+        assert lead[1] < first[1] < second[1]
+    else:
+        assert lead[1] < first[1] == second[1]
+    fits(page)
 
     page.evaluate("window.scrollTo({top: 1500, behavior: 'instant'})")
     page.keyboard.press("/")

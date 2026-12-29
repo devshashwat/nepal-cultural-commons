@@ -1,3 +1,4 @@
+import { revealTiles } from './tile-motion.js?v=tiles1'
 import { fold } from './discovery.js?v=flow1'
 import { figures, percent } from './figures.js?v=1'
 import { explorer, readingList, sourcePicks } from './explorer.js?v=tiles1'
@@ -47,7 +48,7 @@ function related(lookup, picks) {
       continue
     seen.add(x.title)
     seen.add(text)
-    findings.push({ title: x.title, href: x.href, text })
+    findings.push({ title: x.title, href: x.href, text, record: x.r, date: x.date })
     if (findings.length === 2) break
   }
   return findings
@@ -146,43 +147,13 @@ function prompts(lookup, q, counts, ne) {
     .map((type) => topics[type] + ' ' + terms)
 }
 
-// Group whole words. The full text, headings and links are accessible from
-// frame one. New index shards must not replay the entrance for the same answer.
-function compose(node, text, animate, delay) {
-  const words = text.match(/\S+\s*/gu) || []
-  const size = Math.max(1, Math.ceil(words.length / 12))
-  const fragment = document.createDocumentFragment()
-  const groups = []
-  for (let i = 0; i < words.length; i += size) {
-    const span = document.createElement('span')
-    const pieces = words
-      .slice(i, i + size)
-      .join('')
-      .split(/(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?%)/g)
-    pieces.forEach((part, index) => {
-      if (index % 2 === 0) span.append(part)
-      else {
-        const strong = document.createElement('strong')
-        strong.textContent = part
-        span.append(strong)
-      }
-    })
-    fragment.append(span)
-    groups.push(span)
-  }
-  node.replaceChildren(fragment)
-  if (animate)
-    groups.forEach((word, i) =>
-      word.animate([{ opacity: 0 }, { opacity: 1 }], {
-        duration: 150,
-        delay: delay + i * 22,
-        fill: 'backwards',
-      }),
-    )
-}
-
 export function createResponse(host, ui, canAnimate, selectType) {
-  const { escape: e, icon } = ui
+  const { escape: e, icon, bookmark } = ui
+  const featured = new Set()
+  function formattedText(text) {
+    return e(text).replace(/\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?%/g, '<strong>$&</strong>')
+  }
+
   let signature = ''
   let detail = ''
   let closeList
@@ -266,9 +237,7 @@ export function createResponse(host, ui, canAnimate, selectType) {
         { duration: 240, easing: spring },
       )
     if (panel.getBoundingClientRect().bottom > innerHeight - 85) {
-      trigger
-        .closest('.answerTools')
-        .scrollIntoView({ block: 'start', behavior: canAnimate() ? 'smooth' : 'instant' })
+      panel.scrollIntoView({ block: 'start', behavior: canAnimate() ? 'smooth' : 'instant' })
     }
   }
   panel.addEventListener('keydown', (ev) => {
@@ -283,7 +252,7 @@ export function createResponse(host, ui, canAnimate, selectType) {
     for (const row of host.querySelectorAll(
       '.answerCopy :is(h2, h3, h4), .answerText, .answerFindings article',
     )) {
-      const title = row.querySelector('h4')?.textContent
+      const title = row.querySelector('h3')?.textContent
       if (title) lines.push(title.trim())
       lines.push((row.querySelector('.prose, p') || row).textContent.trim())
       for (const link of row.querySelectorAll('a')) {
@@ -416,49 +385,41 @@ export function createResponse(host, ui, canAnimate, selectType) {
       .join('')
   }
 
-  function historyMarkup(q) {
+  function header(q, { copy = true, record } = {}) {
     const turns = ui.previous()
     const prior = turns.length
-      ? `<details class="prior"><summary>${icon('history', 16)} Earlier questions (${turns.length}) ${icon('chevron-down', 14)}</summary>
+      ? `<details class="prior"><summary>${icon('history', 16)} Earlier searches (${turns.length}) ${icon('chevron-down', 14)}</summary>
       ${turns.map(({ q, text }, i) => `<div><button type="button" data-resume="${i}">${e(q)} ${icon('arrow-up-right', 14)}</button><p>${e(text)}</p></div>`).join('')}</details>`
       : ''
-    return `<div class="turnHead">${prior}<div class="userTurn"><span dir="auto">${e(q)}</span><button type="button" data-edit-query aria-label="Edit question" title="Edit question">${icon('pencil', 16)}</button></div></div>`
+    return `${prior}<div class="answerHeader">
+      <div class="userTurn">${icon('search', 16)}<span dir="auto">${e(q)}</span><button type="button" data-edit-query aria-label="Edit search" title="Edit search">${icon('pencil', 16)}</button></div>
+      <span class="tileTop"><img alt="" src="assets/mark.svg" width="18" height="18">Nepal Archive</span>
+      ${record ? bookmark(record) : ''}
+      ${copy ? `<button type="button" data-copy-answer aria-label="Copy answer with references" title="Copy answer with references">${icon('copy', 17)}</button>` : ''}
+    </div>`
   }
 
-  function showContext(q, lookup, data, counts, picks, animate) {
+  function showContext(q, lookup, data, counts, picks) {
     const ne = /\p{Script=Devanagari}/u.test(q)
     const rows = related(lookup, picks)
     const next = prompts(lookup, q, counts, ne)
     const lang = ne ? 'ne' : 'en'
-    const finding = ({ title, href, citations }) => `<article>
-      <h4>${href ? `<a href="${e(href)}">${e(title)} ${icon('arrow-up-right', 16)}</a>` : e(title)}</h4>
-      <p></p>
+    const finding = ({ title, href, citations, text, record, date }) => `<article class="tile tileBody">
+      <div class="findingHeader"><span class="tileTop" lang="${lang}">${icon('book-open', 16)}${ne ? 'सम्बन्धित सामग्री' : citations ? 'From the books' : 'Related reading'}${date ? ' · ' + e(date) : ''}</span>${record ? bookmark(record) : ''}</div>
+      <h3>${href ? `<a href="${e(href)}">${e(title)} ${icon('arrow-up-right', 16)}</a>` : e(title)}</h3>
+      <p>${formattedText(citations ? text : excerpt(text))}</p>
       ${citations ? `<div class="answerCitations">${citations.map((c) => citation(c, data)).join('')}</div>` : ''}
     </article>`
-    if (rows.length) {
-      const context = document.createElement('section')
-      context.className = 'answerContext'
-      const heading = ne
-        ? 'सम्बन्धित सामग्री'
-        : rows.every((r) => r.citations)
-          ? 'From the books'
-          : 'Related reading'
-      context.innerHTML = `<h3 lang="${lang}">${heading}</h3><div class="answerFindings">${rows.map(finding).join('')}</div>`
-      host.querySelector('.answerTools').before(context)
-      context.querySelectorAll('article').forEach((article, i) => {
-        const { text, citations } = rows[i]
-        compose(
-          article.querySelector('p'),
-          citations ? text : excerpt(text),
-          animate,
-          190 + i * 145,
-        )
-      })
-    }
+    for (const row of rows) if (row.href) featured.add(row.href)
+    if (rows.length)
+      host.insertAdjacentHTML(
+        'beforeend',
+        `<div class="answerFindings">${rows.map(finding).join('')}</div>`,
+      )
     if (next.length)
       host.insertAdjacentHTML(
         'beforeend',
-        `<div class="answerPrompts" lang="${lang}"><h3>${ne ? 'थप खोज्नुहोस्' : 'Ask next'}</h3>
+        `<div class="answerPrompts" lang="${lang}"><h3 class="tileTop">${ne ? 'थप खोज्नुहोस्' : 'Related searches'}</h3>
       ${next.map((term) => `<button type="button" data-search-term="${e(term)}">${e(term)} ${icon('arrow-right', 17)}</button>`).join('')}</div>`,
       )
   }
@@ -476,13 +437,16 @@ export function createResponse(host, ui, canAnimate, selectType) {
       for (const motion of host.getAnimations()) motion.cancel()
       closePanel()
       signature = ''
+      featured.clear()
       host.hidden = !q || (!waiting && n > 0)
-      host.innerHTML = host.hidden
-        ? ''
-        : historyMarkup(q) +
-          (waiting
-            ? '<div class="searchNotice" role="status">Searching the archive…</div>'
-            : `<div class="searchNotice"><h2>No matches for “${e(q)}”</h2><p>${failed ? 'The full index could not load. Try reloading the archive.' : 'Try a name, a place or a shorter phrase in English or Nepali.'}</p><button type="button" data-clear-search>Clear search</button></div>`)
+      if (host.hidden) {
+        host.replaceChildren()
+        return
+      }
+      const notice = waiting
+        ? '<div class="searchNotice" role="status">Searching the archive…</div>'
+        : `<div class="searchNotice"><h2>No matches for “${e(q)}”</h2><p>${failed ? 'The full index could not load. Try reloading the archive.' : 'Try a name, a place or a shorter phrase in English or Nepali.'}</p><button type="button" data-clear-search>Clear search</button></div>`
+      host.innerHTML = `<div class="tile tileBody answerLead">${header(q, { copy: false })}${notice}</div>`
       return
     }
     const refs = parts || [answer]
@@ -505,6 +469,8 @@ export function createResponse(host, ui, canAnimate, selectType) {
     closePanel()
     host.hidden = false
     const records = answer.profiles || refs.map((r) => r.x)
+    featured.clear()
+    for (const record of records) featured.add(record.href)
     const title = records.map((r) => r.title).join(' & ')
     const byline = answer.coverage
       ? 'Census coverage'
@@ -513,10 +479,8 @@ export function createResponse(host, ui, canAnimate, selectType) {
         : source === title
           ? ''
           : source
-    const textNodes = []
     function paragraph(item) {
-      textNodes.push(item.coverage || item.text || '')
-      return `<p class="answerText"><span class="prose"></span>${sources(item.sources)}</p>`
+      return `<p class="answerText"><span class="prose">${formattedText(item.coverage || item.text || '')}</span>${sources(item.sources)}</p>`
     }
     const lead = refs
       .map(
@@ -528,42 +492,24 @@ export function createResponse(host, ui, canAnimate, selectType) {
     const tool = (key, title, symbol) =>
       `<button type="button" data-panel="${key}" aria-controls="answerPanel" aria-expanded="false">${icon(symbol, 16)}${title}</button>`
     const picture = records.length === 1 && !visual && x.picture && !x.context
-    host.innerHTML = `${historyMarkup(q)}
-      <div class="answerBrand"><img alt="" src="assets/mark.svg" width="23" height="23"><span>Nepal <em>Archive</em></span><button type="button" data-copy-answer aria-label="Copy answer with references" title="Copy answer with references">${icon('copy', 17)}</button></div>
+    host.innerHTML = `<article class="tile tileBody answerLead">
+      ${header(q, { record: records.length === 1 && x.r })}
       <div class="answerCopy">
       ${picture ? `<a class="answerImage${x.r?.cover || x.type === 'heritage' ? ' contain' : ''}" href="${e(x.href)}" aria-label="Open ${e(x.title)}"><img src="${e(x.picture)}" alt="">${icon('arrow-up-right', 16)}</a>` : ''}
       <h2>${e(title)}${records.length === 1 && x.ne ? ` <span lang="ne">${e(x.ne)}</span>` : ''}</h2>
       ${byline ? `<div class="byline">${e(byline)}</div>` : ''}
       ${lead}</div>
-      ${visual ? `<figure class="answerVisual">${visual}</figure>` : ''}
       <div class="answerTools">
         ${records.map((r) => `<a href="${e(r.href)}">${icon('arrow-up-right', 16)}${e(records.length > 1 ? r.title : r.g ? 'View profile' : r.r?.cover ? 'View book' : 'Open entry')}</a>`).join('')}
         ${ready ? tool('data', lookup.censusYear === 2021 ? 'Compare data' : 'Explore data', 'layers') : ''}
         ${picks.length > 1 ? tool('sources', 'Read across sources', 'book-open') : ''}
-      </div>`
-    host.append(panel)
-    const animate = !sameAnswer && canAnimate()
-    host
-      .querySelectorAll('.answerText .prose')
-      .forEach((node, i) => compose(node, textNodes[i], animate, Math.min(i, 3) * 95))
-    if (ready) showContext(q, lookup, data, counts, picks, animate)
-    if (animate) {
-      if (changed && document.documentElement.classList.contains('showAnswer')) {
-        host.querySelector('.userTurn').animate(
-          [
-            { opacity: 0, transform: 'translateY(6px) scale(.985)' },
-            { opacity: 1, transform: 'none' },
-          ],
-          { duration: 220, easing: spring },
-        )
-      }
-      host.querySelector('.answerVisual')?.animate(
-        [
-          { opacity: 0, transform: 'translateY(5px)' },
-          { opacity: 1, transform: 'none' },
-        ],
-        { duration: 240, delay: 95, fill: 'backwards' },
-      )
+      </div>
+    </article>
+    ${visual ? `<figure class="tile tileBody answerVisual">${visual}</figure>` : ''}`
+    if (ready) showContext(q, lookup, data, counts, picks)
+    host.insertBefore(panel, host.querySelector('.answerPrompts'))
+    if (!sameAnswer && canAnimate()) {
+      revealTiles([...host.querySelectorAll('.tile')])
       host.querySelectorAll('.barValue').forEach((rect, i) =>
         rect.animate([{ transform: 'scaleX(0)' }, { transform: 'none' }], {
           duration: 350,
@@ -574,5 +520,5 @@ export function createResponse(host, ui, canAnimate, selectType) {
       )
     }
   }
-  return { update, closePanel }
+  return { update, closePanel, featured }
 }

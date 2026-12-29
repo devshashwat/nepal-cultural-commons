@@ -3,7 +3,7 @@ import { catalogueRows, discovery, fold, labels, snippet } from './discovery.js?
 import { load } from './catalog.js?v=archive2'
 import { ask, textIndex } from './questions.js?v=thread1'
 import { explorer, periodsFor } from './explorer.js?v=tiles1'
-import { createResponse } from './response.js?v=tiles1'
+import { createResponse } from './response.js?v=tiles2'
 import { collections } from './collections.js?v=flow1'
 import { renderAtlas } from './atlas.js?v=flow1'
 import { selections } from './gallery.js?v=flow1'
@@ -866,7 +866,15 @@ export function createDashboard(archive, ui) {
   }
 
   function buildLensStream() {
-    if (q) return found.filter(passesCategory).map(rowToDescriptor)
+    if (q) {
+      // The lead and related readings are already visible. Keep cards with
+      // playback or book controls, and show every match in a filtered view.
+      const show = (x) =>
+        category === 'all'
+          ? x.audio != null || x.r?.reader || inside(x) || !response.featured.has(x.href)
+          : passesCategory(x)
+      return found.filter(show).map(rowToDescriptor)
+    }
     if (lens === 'explore') return buildExploreIdleStream()
 
     if (lens === 'books') {
@@ -1184,7 +1192,7 @@ export function createDashboard(archive, ui) {
   }
 
   function renderFacets() {
-    facetsBar.hidden = !q || !found.length
+    facetsBar.hidden = !q || (!stream.length && counts.length < 2)
     if (facetsBar.hidden) {
       facetsBar.replaceChildren()
       return
@@ -1203,8 +1211,10 @@ export function createDashboard(archive, ui) {
           <select aria-label="Filter search results"></select>
           <span></span>${icon('chevron-down', 16)}
         </label>`
+    const more = category === 'all' && stream.length < found.length
+    const count = stream.length || found.length
     facetsBar.querySelector('h2').textContent =
-      number(stream.length) + (stream.length === 1 ? ' result' : ' results')
+      number(count) + (more && stream.length ? ' more' : '') + (count === 1 ? ' result' : ' results')
     const menu = facetsBar.querySelector('select')
     const options = list
       .map(([k, n]) => `<option value="${e(k)}">${e(title(k))} (${number(n)})</option>`)

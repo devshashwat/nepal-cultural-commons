@@ -6,11 +6,11 @@
 
 Type in the search box to see answers as you write. Press **Enter** to move the same field to the bottom of the screen. On a phone, the bar shrinks to a search button as you scroll down. Tap it to type or scroll up to bring back the bar. Clear the query to return to the starting layout.
 
-Try **Where do Tharu people live and how many are there?** Follow the references beside each answer, open the scanned pages under **From the books**, or use **Copy answer with references**. The pencil returns to your question for editing. **Ask next** continues the search. **Earlier questions** keeps up to six preceding questions and short answers in browser history. Back and Forward restore individual searches.
+Try **Where do Tharu people live and how many are there?** Follow the references beside each answer, open the scanned pages under **From the books**, or use **Copy answer with references**. The pencil returns to your question for editing. Choose a **Related searches** suggestion to continue. **Earlier searches** keeps up to six preceding searches and short answers in browser history. Back and Forward restore individual searches.
 
 Search uses the archive’s catalogue, reading notes and census tables. **Top match** identifies a catalogue excerpt. Population and literacy answers include a date, and charts use the same year as the text. **Compare data** or **Explore data** opens the dashboard. Use the filters below the answer to narrow the results.
 
-When a search matches several record types, **Results by type** appears as the first tile. Tap a bar to filter the grid. Tap the same bar again or choose **All** to restore every match. The chart shows up to five types, with the full list and any **Inside books** matches in the filter menu.
+The main result, related readings and charts each have their own tile. When a search matches several record types, **Results by type** appears below these tiles. Its totals include the featured records above. Tap a bar to filter the grid. Tap the same bar again or choose **All** to restore every match. The chart shows up to five types, with the full list and any **Inside books** matches in the filter menu.
 
 Press **Escape** to clear an active search field and **/** to focus search. The **Live** control inside **Browse** pauses motion. The site respects your device’s reduced motion preference. Search runs locally. The Back button restores the previous view without putting search text in a shared link.
 

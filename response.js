@@ -385,15 +385,15 @@ export function createResponse(host, ui, canAnimate, selectType) {
       .join('')
   }
 
-  function header(q, { copy = true, record } = {}) {
+  function header({ copy = true, record } = {}) {
     const turns = ui.previous()
     const prior = turns.length
       ? `<details class="prior"><summary>${icon('history', 16)} Earlier searches (${turns.length}) ${icon('chevron-down', 14)}</summary>
       ${turns.map(({ q, text }, i) => `<div><button type="button" data-resume="${i}">${e(q)} ${icon('arrow-up-right', 14)}</button><p>${e(text)}</p></div>`).join('')}</details>`
       : ''
     return `${prior}<div class="answerHeader">
-      <div class="userTurn">${icon('search', 16)}<span dir="auto">${e(q)}</span><button type="button" data-edit-query aria-label="Edit search" title="Edit search">${icon('pencil', 16)}</button></div>
       <span class="tileTop"><img alt="" src="assets/mark.svg" width="18" height="18">Nepal Archive</span>
+      <button type="button" data-edit-query aria-label="Edit search" title="Edit search">${icon('pencil', 16)}</button>
       ${record ? bookmark(record) : ''}
       ${copy ? `<button type="button" data-copy-answer aria-label="Copy answer with references" title="Copy answer with references">${icon('copy', 17)}</button>` : ''}
     </div>`
@@ -446,7 +446,7 @@ export function createResponse(host, ui, canAnimate, selectType) {
       const notice = waiting
         ? '<div class="searchNotice" role="status">Searching the archive…</div>'
         : `<div class="searchNotice"><h2>No matches for “${e(q)}”</h2><p>${failed ? 'The full index could not load. Try reloading the archive.' : 'Try a name, a place or a shorter phrase in English or Nepali.'}</p><button type="button" data-clear-search>Clear search</button></div>`
-      host.innerHTML = `<div class="tile tileBody answerLead">${header(q, { copy: false })}${notice}</div>`
+      host.innerHTML = `<div class="tile tileBody answerLead" tabindex="-1">${header({ copy: false })}${notice}</div>`
       return
     }
     const refs = parts || [answer]
@@ -492,8 +492,8 @@ export function createResponse(host, ui, canAnimate, selectType) {
     const tool = (key, title, symbol) =>
       `<button type="button" data-panel="${key}" aria-controls="answerPanel" aria-expanded="false">${icon(symbol, 16)}${title}</button>`
     const picture = records.length === 1 && !visual && x.picture && !x.context
-    host.innerHTML = `<article class="tile tileBody answerLead">
-      ${header(q, { record: records.length === 1 && x.r })}
+    host.innerHTML = `<article class="tile tileBody answerLead" tabindex="-1">
+      ${header({ record: records.length === 1 && x.r })}
       <div class="answerCopy">
       ${picture ? `<a class="answerImage${x.r?.cover || x.type === 'heritage' ? ' contain' : ''}" href="${e(x.href)}" aria-label="Open ${e(x.title)}"><img src="${e(x.picture)}" alt="">${icon('arrow-up-right', 16)}</a>` : ''}
       <h2>${e(title)}${records.length === 1 && x.ne ? ` <span lang="ne">${e(x.ne)}</span>` : ''}</h2>

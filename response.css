@@ -1,18 +1,7 @@
-/* Keep the finder in the DOM so the active field never loses its caret. */
-.showAnswer #discovery.hasQuery .finder {
-  padding: 0;
-  height: 0;
-}
-.showAnswer .finder h1 {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-}
-/* Match the catalogue columns. A chart shares the first row with the
-   lead, otherwise the reading tiles can fit beside it on wide screens. */
-#instant {
+/* Keep the original form mounted. Once centered, the answer tiles and
+   the search field share the catalogue grid. */
+#instant,
+.answerFindings {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--tile-gap);
@@ -20,34 +9,135 @@
 }
 .answerLead,
 .answerVisual,
+.answerFindings,
 .answerFindings article:only-child,
 .answerPrompts,
 #answerPanel {
   grid-column: 1 / -1;
 }
-#instant:not(:has(.answerFindings, .answerVisual)) {
+.centeredSearch #instant {
+  display: contents;
+}
+.centeredSearch .finder {
+  grid-row: 2;
+  padding: 0;
+  justify-content: center;
+}
+.centeredSearch .finder h1 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.centeredSearch .answerLead {
+  grid-row: 1;
+  outline: none;
+}
+.centeredSearch .answerLead .answerText {
+  line-height: 1.5;
+}
+.centeredSearch .answerCopy :is(h3, h4) {
+  margin-top: 0.625rem;
+}
+@media (max-width: 1099px) {
+  .centeredSearch #instant .answerLead {
+    max-height: max(18rem, 60svh);
+    overflow: auto;
+  }
+  .centeredSearch #searchHome {
+    max-width: 35rem;
+  }
+}
+.centeredSearch .answerPrompts {
+  justify-content: center;
+}
+#instant:not(:has(.answerFindings, .answerVisual)) .answerLead {
   width: min(100%, 51rem);
   justify-self: center;
 }
-.answerFindings {
-  display: contents;
+@media (max-width: 639px) {
+  .answerFindings {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .answerLead {
+    gap: 0.5rem;
+  }
+  .answerLead .answerTools {
+    column-gap: 0.75rem;
+  }
+  .answerLead .answerText {
+    margin-top: 0.5rem;
+  }
 }
-@media (min-width: 960px) {
-  #instant:has(.answerVisual) :is(.answerLead, .answerVisual) {
-    grid-column: auto;
+@media (min-width: 1100px) and (max-width: 1399px) {
+  .answerLead {
+    padding: 1rem;
+    gap: 0.5rem;
+  }
+  .answerLead .answerText {
+    font-size: var(--type-body);
+    margin-top: 0.5rem;
+  }
+  .answerLead .answerImage {
+    width: 32%;
   }
 }
 @media (min-width: 1100px) {
-  #instant:not(:has(.answerVisual)):has(.answerFindings) {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+  /* Match the opening field's position, including half the title line.
+     Only unusually long entries need to scroll within their own tile. */
+  .centeredSearch {
+    --lead-height: calc(2 * var(--tile-row) + var(--type-display) / 2 - 0.875rem);
+    grid-template-rows: var(--lead-height) 4rem;
   }
-  #instant:not(:has(.answerVisual)):has(.answerFindings) :is(.answerLead, .answerFindings article:only-child) {
-    grid-column: span 2;
+  .centeredSearch #instant .tile {
+    overflow: auto;
   }
-}
-@media (max-width: 639px) {
-  #instant {
-    grid-template-columns: minmax(0, 1fr);
+  .centeredSearch .finder {
+    grid-column: 2 / 4;
+    padding-inline: var(--pad);
+  }
+  .centeredSearch #searchHome {
+    max-width: 35rem;
+    min-height: 4rem;
+  }
+  .centeredSearch #search {
+    min-height: 4rem;
+    box-shadow: var(--shadow-md);
+  }
+  .centeredSearch .go {
+    width: 3.125rem;
+    height: 3.125rem;
+  }
+  .centeredSearch #instant:has(.answerVisual) .answerLead {
+    grid-column: 1 / 3;
+  }
+  .centeredSearch .answerVisual {
+    grid-area: 1 / 3 / 2 / 5;
+  }
+  .centeredSearch #instant:not(:has(.answerVisual)) .answerFindings {
+    display: contents;
+  }
+  .centeredSearch #instant:not(:has(.answerVisual)):has(.answerFindings) .answerLead {
+    grid-column: 2 / 4;
+  }
+  .centeredSearch #instant:not(:has(.answerVisual)) .answerFindings article:first-child {
+    grid-area: 1 / 1 / 3 / 2;
+  }
+  .centeredSearch #instant:not(:has(.answerVisual)) .answerFindings article:nth-child(2) {
+    grid-area: 1 / 4 / 3 / 5;
+  }
+  .centeredSearch #instant:not(:has(.answerVisual)):has(.answerFindings article:only-child) .answerLead {
+    grid-column: 2 / -1;
+  }
+  #instant:not(:has(.answerVisual)) .answerCitations img {
+    width: 2rem;
+    height: 2.75rem;
+  }
+  #instant:not(:has(.answerVisual)) .answerCitations small {
+    display: block;
+    margin-left: 0;
+    white-space: normal;
   }
 }
 .prior {
@@ -94,29 +184,15 @@
   min-height: var(--control);
 }
 .answerHeader .tileTop,
-.findingHeader .tileTop,
-.userTurn {
+.findingHeader .tileTop {
   margin-right: auto;
 }
 #instant .bookmark:not([aria-pressed='true']) {
   border-color: transparent;
   color: var(--muted);
 }
-.userTurn,
-.showAnswer .answerHeader .tileTop {
+.draft [data-edit-query] {
   display: none;
-}
-.showAnswer .userTurn {
-  align-items: center;
-  display: flex;
-  min-width: 0;
-  gap: 0.5rem;
-  color: var(--muted);
-  font-size: var(--type-meta);
-  font-weight: 600;
-}
-.userTurn > .icon {
-  color: var(--red);
 }
 .answerHeader button:not(.bookmark),
 .dismissPanel {

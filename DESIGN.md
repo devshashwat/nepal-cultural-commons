@@ -2,7 +2,7 @@
 
 ## Layout
 
-The opening photographs frame the search box. Only this group uses named positions. Catalogue grids follow the order returned by the index, including after **Load more**. A result keeps its place when a different tile expands.
+The opening photographs and search results frame the same search box. Catalogue grids follow the order returned by the index, including after **Load more**. A result keeps its place when a different tile expands.
 
 Use the values in [style.css](style.css) for new surfaces. The sizes below assume a 16 px browser default. Text and controls scale with the reader’s preferences.
 
@@ -36,9 +36,9 @@ Use DM Sans and Newsreader with the local Noto Devanagari faces. Choose the toke
 
 ## Live search
 
-- Keep one search form and one input. [The dock](dock.js) measures the form before the layout changes and animates its transform into the reserved space. Typing keeps the field in place. Pressing Enter submits immediately. Let composition finish before searching. A late scan-index response can fill the cache, but only the newest query can update the view.
+- Keep one search form and one input. [The dock](dock.js) measures the form before the layout changes and animates its transform into the reserved space. Pressing Enter submits immediately and leaves the field within the grid. Move it into the dock only when the reader scrolls past it. Let composition finish before searching. A late scan-index response can fill the cache, but only the newest query can update the view.
 - Provide Explore, Books, Communities, Browse and Saved on the home screen. When the field takes up the dock, move any shortcuts that no longer fit into Browse. On phones, shrink the dock to the magnifying glass on a downward scroll. Bring it back on an upward scroll or tap. Preserve access through the keyboard.
-- Use a wide lead tile for the answer and its editable search label. Set charts and related readings in separate tiles. Stack them on phones and keep the lead text within 48 rem. Place citations next to their claims. Keep full reference names available when the visible label uses an abbreviation. Display page labels and scan numbers separately.
+- From 1100 px, keep the field in its opening position, with the lead tile above and a related reading on each side. When a chart accompanies the answer, put both tiles above the field and the readings below. Stack the main result, field and supporting tiles in that order on phones. Keep long answers scrollable within their tile. Place citations next to their claims. Keep full reference names available when the visible label uses an abbreviation. Display page labels and scan numbers separately.
 - A **Related searches** selection creates a browser history entry. Keep the six most recent preceding questions and answers in that history state. Editing or clearing starts a fresh search. Keep search text out of shared URLs.
 - Render complete text in [response.js](response.js) and use the same entrance animation as catalogue tiles. Keep Devanagari characters together. Announce the result count once it changes through the [status region](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html).
 - Respect the [reduced motion setting](https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html) and the Live toggle. No one has to wait for animation to finish before reading or opening a source.

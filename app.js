@@ -1,5 +1,5 @@
-import { createDock } from './dock.js?v=thread1'
-import { createDashboard } from './dashboard.js?v=tiles2'
+import { createDock } from './dock.js?v=center1'
+import { createDashboard } from './dashboard.js?v=center1'
 import { citation, ris } from './citations.js'
 import { handleToolNavigation } from './dialogs.js?v=notes1'
 import { inspectImage } from './viewer.js?v=flow1'
@@ -586,17 +586,13 @@ function restoreSearch(value, draft = false) {
 function runSearch(value, submit = false, followup = false) {
   clearTimeout(inputTimer)
   const text = value.trim()
-  const committed = !!text && (submit || dock.floating)
+  const committed = !!text && (submit || dock.committed || dock.floating)
   const moved = committed !== dock.committed
   dock.prepare(committed)
   if (query.value !== value) query.value = value
   erase.hidden = !value
   if (!dashboard) return
   const state = dashboard.getState()
-  // On submit, keep the visible draft answer in place for the first frame.
-  const lead =
-    moved && submit && state.q === text && dock.motion() ? $('#instant .answerLead') : null
-  const top = lead?.getBoundingClientRect().top
   if (committed || !text) window.scrollTo({ top: 0, behavior: 'instant' })
   if (state.q !== text || state.expandedHref) {
     if (!followup) previous = []
@@ -617,14 +613,7 @@ function runSearch(value, submit = false, followup = false) {
     dashboard.update({ layoutOnly: true })
   } else dock.place()
   if (submit) {
-    const answer = $('#instant:not([hidden])') || $('#tileFacets:not([hidden])')
-    if (lead?.isConnected && top >= 0 && top < innerHeight) {
-      const offset = top - lead.getBoundingClientRect().top
-      answer.animate([{ transform: 'translateY(' + offset + 'px)' }, { transform: 'none' }], {
-        duration: Math.min(370, 210 + Math.abs(offset) * 0.38),
-        easing: 'cubic-bezier(.22,1,.36,1)',
-      })
-    }
+    const answer = $('#instant .answerLead') || $('#tileFacets:not([hidden])')
     answer?.focus({ preventScroll: true })
   }
 }

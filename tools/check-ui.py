@@ -65,6 +65,8 @@ def search(page, base):
     start_y = query.bounding_box()["y"]
     answer = page.locator("#instant")
     panel = page.locator("#answerPanel")
+    primary = answer.locator(".answerLead")
+    form = page.locator("#search")
 
     query.fill("Gurung vs Magar population 2011")
     for i, count in enumerate(["522,641", "1,887,733"]):
@@ -77,10 +79,12 @@ def search(page, base):
     expect(answer.locator(".answerCitations a")).to_have_count(4)
     assert abs(query.bounding_box()["y"] - start_y) < 3
     query.press("Enter")
-    expect(answer).to_be_focused()
-    expect(answer.locator(".userTurn span")).to_have_text("Gurung vs Magar population 2011")
+    expect(primary).to_be_focused()
     expect(answer.locator(".inlineSource")).to_have_count(2)
-    expect(page.locator("html")).to_have_class(re.compile(r"\bfloating\b"))
+    expect(form).to_have_css("position", "relative")
+    expect(form).to_be_in_viewport()
+    if page.viewport_size["width"] >= 1100:
+        assert abs(query.bounding_box()["y"] - start_y) < 3
     assert page.evaluate("window.originalField === document.querySelector('#query')")
     fits(page)
 
@@ -107,7 +111,7 @@ def search(page, base):
     expect(query).to_be_focused()
     query.fill("Tharu population")
     # The previous two-part answer also contains the same population.
-    expect(answer.locator(".userTurn span")).to_have_text("Tharu population")
+    expect(answer.locator(".answerVisual figcaption")).to_contain_text("Census counts")
     expect(answer).to_contain_text("1,807,124")
     answer.locator('[data-panel="data"]').click()
     expect(panel).to_be_visible()
@@ -121,25 +125,39 @@ def search(page, base):
     expect(query).to_have_value("height of Everest")
     expect(answer.locator('.answerTools a[href="#stories/everest"]')).to_be_visible()
     expect(page.locator('#mosaic a[href="#stories/everest"]')).to_have_count(0)
-    # Use layout offsets so the entrance animation does not affect the check.
+    # Wait for the field to settle if it was returning from the dock.
+    expect(form).to_have_css("transform", "none")
+    # Measure the tiles independently of any entrance animation.
     lead, first, second = answer.locator("article.tile").evaluate_all(
-        "tiles => tiles.map(el => [el.offsetLeft, el.offsetTop, el.offsetWidth])"
+        """tiles => tiles.map(el => {
+            let x = 0, y = 0
+            for (let node = el; node; node = node.offsetParent) {
+                x += node.offsetLeft
+                y += node.offsetTop
+            }
+            return [x, y, el.offsetWidth, el.offsetHeight]
+        })"""
     )
+    field = form.bounding_box()
+    field["y"] += page.evaluate("window.scrollY")
+    assert abs(field["x"] + field["width"] / 2 - page.evaluate("document.body.getBoundingClientRect().width") / 2) < 2
+    assert lead[1] + lead[3] <= field["y"] + 1
     if page.viewport_size["width"] >= 1100:
-        assert lead[1] == first[1] == second[1] and lead[2] > first[2]
-    elif page.viewport_size["width"] < 640:
-        assert lead[1] < first[1] < second[1]
+        assert first[0] + first[2] < field["x"] < field["x"] + field["width"] < second[0]
+        assert first[1] < field["y"] < first[1] + first[3]
+        assert second[1] < field["y"] < second[1] + second[3]
     else:
-        assert lead[1] < first[1] == second[1]
+        assert first[1] >= field["y"] + field["height"] - 1
+        assert first[1] <= second[1]
     fits(page)
 
     page.evaluate("window.scrollTo({top: 1500, behavior: 'instant'})")
     page.keyboard.press("/")
     query.fill("Tharu")
-    expect(answer.locator(".userTurn span")).to_have_text("Tharu")
+    expect(answer.locator(".answerLead h2")).to_contain_text("Tharu")
     query.press("Enter")
-    expect(answer).to_be_focused()
-    expect(answer).to_be_in_viewport()
+    expect(primary).to_be_focused()
+    expect(form).to_be_in_viewport()
     expect(query).to_have_value("Tharu")
     label = page.locator("#tileFacets .facetMenu span")
     expect(label).to_be_visible()
@@ -227,8 +245,8 @@ def dock(page, base):
     followup = prompt.get_attribute("data-search-term")
     prompt.click()
     expect(query).to_have_value(followup)
-    expect(page.locator("#instant")).to_be_in_viewport()
-    expect(page.locator(".userTurn span")).to_have_text(followup)
+    expect(page.locator("#search")).to_be_in_viewport()
+    expect(page.locator("#search")).to_have_css("position", "relative")
     page.locator(".prior summary").click()
     expect(page.locator(".prior button")).to_contain_text("थारूको जनसंख्या कति छ?")
     expect(page.locator(".prior p")).to_contain_text("1,807,124")

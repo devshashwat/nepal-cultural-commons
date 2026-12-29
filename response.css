@@ -1,5 +1,4 @@
-/* Keep the original form mounted. Once centered, the answer tiles and
-   the search field share the catalogue grid. */
+/* Keep the input mounted as the opening photographs give way to matches. */
 #instant,
 .answerFindings {
   display: grid;
@@ -7,23 +6,18 @@
   gap: var(--tile-gap);
   overflow-wrap: anywhere;
 }
-.answerLead,
-.answerVisual,
-.answerFindings,
-.answerFindings article:only-child,
-.answerPrompts,
-#answerPanel {
+.answerLead, .answerVisual, .answerFindings, .answerPrompts, #answerPanel {
   grid-column: 1 / -1;
 }
-.centeredSearch #instant {
+.centeredSearch #instant,
+.centeredSearch .answerFindings {
   display: contents;
 }
 .centeredSearch .finder {
-  grid-row: 2;
   padding: 0;
   justify-content: center;
 }
-.centeredSearch .finder h1 {
+.centeredSearch .finder h1, .centeredSearch .answerPrompts h3 {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -31,71 +25,145 @@
   clip-path: inset(50%);
 }
 .centeredSearch .answerLead {
-  grid-row: 1;
   outline: none;
 }
-.centeredSearch .answerLead .answerText {
-  line-height: 1.5;
+.centeredSearch .answerLead:not(:has(.prior[open])) .answerCopy {
+  overflow: auto;
+  scrollbar-width: thin;
+  padding: 2px;
+  margin: -2px;
 }
-.centeredSearch .answerCopy :is(h3, h4) {
+.centeredSearch .answerLead > :not(.answerCopy) {
+  flex-shrink: 0;
+}
+.answerLead .answerText {
+  line-height: 1.48;
+}
+.answerLead .answerCopy :is(h3, h4) {
   margin-top: 0.625rem;
 }
-@media (max-width: 1099px) {
-  .centeredSearch #instant .answerLead {
-    max-height: max(18rem, 60svh);
-    overflow: auto;
-  }
-  .centeredSearch #searchHome {
-    max-width: 35rem;
-  }
+.resultArt, .browseMatches {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  padding: var(--pad);
+  border: none;
+  text-align: left;
+  gap: 0.25rem;
+  background: #174f46;
+  color: white;
+  min-height: 11rem;
+  isolation: isolate;
+}
+.resultArt {
+  background: #352920;
+  text-shadow: 0 1px 5px #21130390;
+}
+.resultArt img, .resultArt::before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 36%;
+  z-index: -2;
+}
+.resultArt::before {
+  content: '';
+  z-index: -1;
+  background: linear-gradient(#120e0b99, transparent 42%, #0b0704cc);
+}
+:is(.resultArt, .browseMatches) .tileTop {
+  width: 100%;
+  color: inherit;
+  justify-content: space-between;
+}
+.resultArt strong {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  margin-top: auto;
+  font: 550 var(--type-section) / 1.1 var(--serif);
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.resultArt.object img {
+  object-fit: contain;
+}
+.resultArt.jacket {
+  background: #e8d7b9;
+  color: #432b17;
+  text-shadow: none;
+  container-type: inline-size;
+}
+.resultArt.jacket::before {
+  display: none;
+}
+.resultArt.jacket img {
+  inset: 25% 6% 9% auto;
+  width: 35%;
+  height: 66%;
+  object-fit: contain;
+  filter: drop-shadow(2px 5px 5px #39230840);
+}
+.resultArt.jacket strong {
+  width: 56%;
+  font-size: clamp(1.125rem, 6cqi, 1.75rem);
+  -webkit-line-clamp: 4;
+}
+.browseMatches {
+  background: #10574f url('assets/mark.svg') no-repeat right -2rem bottom -3rem / 11rem;
+  background-blend-mode: luminosity;
+}
+.browseMatches strong {
+  margin-top: auto;
+  font: 520 clamp(2.75rem, 4.5vw, 5rem) / 1 var(--serif);
+  letter-spacing: -0.045em;
+}
+.browseMatches > span:last-child {
+  font-size: var(--type-meta);
+  font-weight: 550;
 }
 .centeredSearch .answerPrompts {
   justify-content: center;
 }
-#instant:not(:has(.answerFindings, .answerVisual)) .answerLead {
-  width: min(100%, 51rem);
-  justify-self: center;
+.centeredSearch .answerPrompts button {
+  font-size: 0.825rem;
+  padding: 0.4rem 0.65rem;
 }
-@media (max-width: 639px) {
-  .answerFindings {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .answerLead {
-    gap: 0.5rem;
-  }
-  .answerLead .answerTools {
-    column-gap: 0.75rem;
-  }
-  .answerLead .answerText {
-    margin-top: 0.5rem;
-  }
+.readingTile {
+  background: color-mix(in srgb, var(--surface) 92%, #e1ab4f);
 }
-@media (min-width: 1100px) and (max-width: 1399px) {
-  .answerLead {
-    padding: 1rem;
-    gap: 0.5rem;
-  }
-  .answerLead .answerText {
-    font-size: var(--type-body);
-    margin-top: 0.5rem;
-  }
-  .answerLead .answerImage {
-    width: 32%;
-  }
+.readingTile + .readingTile {
+  background: color-mix(in srgb, var(--surface) 93%, #60a890);
 }
-@media (min-width: 1100px) {
-  /* Match the opening field's position, including half the title line.
-     Only unusually long entries need to scroll within their own tile. */
-  .centeredSearch {
-    --lead-height: calc(2 * var(--tile-row) + var(--type-display) / 2 - 0.875rem);
-    grid-template-rows: var(--lead-height) 4rem;
-  }
-  .centeredSearch #instant .tile {
-    overflow: auto;
+.readingTile h3 {
+  font-size: clamp(1.375rem, 1.8vw, 1.75rem);
+  line-height: 1.09;
+  text-wrap: balance;
+}
+.readingTile p {
+  font-size: 0.965rem;
+}
+.readingTile .answerCitations small {
+  display: block;
+  margin-left: 0;
+  white-space: normal;
+}
+@media (min-width: 960px) {
+  /* The same tracks position the opening search and the submitted one.
+     Both side columns bridge the search row, even with a census chart. */
+  #discovery:is(.centeredSearch, .exploreIdle:not(.hasExpanded, .hasQuery)) {
+    --upper: clamp(20rem, 39svh, 25rem);
+    --lower: clamp(13rem, 25svh, 18rem);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: repeat(2, calc((var(--upper) - var(--tile-gap)) / 2)) 4rem auto minmax(var(--lower), auto);
   }
   .centeredSearch .finder {
-    grid-column: 2 / 4;
-    padding-inline: var(--pad);
+    grid-area: 3 / 2 / 4 / 4;
+    padding-inline: 1rem;
   }
   .centeredSearch #searchHome {
     max-width: 35rem;
@@ -109,37 +177,220 @@
     width: 3.125rem;
     height: 3.125rem;
   }
-  .centeredSearch #instant:has(.answerVisual) .answerLead {
-    grid-column: 1 / 3;
+  .centeredSearch .answerLead {
+    grid-area: 1 / 1 / 3 / 3;
+  }
+  .centeredSearch .portrait {
+    grid-area: 1 / 3 / 3 / 4;
+  }
+  .centeredSearch:has(.answerVisual) .portrait {
+    grid-area: 5 / 2 / 6 / 3;
+  }
+  .centeredSearch:has(.answerVisual) .panorama {
+    grid-column: 3 / 4;
   }
   .centeredSearch .answerVisual {
-    grid-area: 1 / 3 / 2 / 5;
+    grid-area: 1 / 3 / 3 / 5;
+    justify-content: safe center;
   }
-  .centeredSearch #instant:not(:has(.answerVisual)) .answerFindings {
-    display: contents;
+  .centeredSearch .readingTile:first-child, .centeredSearch .east {
+    grid-area: 1 / 4 / 4 / 5;
   }
-  .centeredSearch #instant:not(:has(.answerVisual)):has(.answerFindings) .answerLead {
-    grid-column: 2 / 4;
+  .centeredSearch:has(.answerVisual) :is(.readingTile:first-child, .east) {
+    grid-row: 3 / 6;
   }
-  .centeredSearch #instant:not(:has(.answerVisual)) .answerFindings article:first-child {
-    grid-area: 1 / 1 / 3 / 2;
+  .centeredSearch .readingTile:nth-child(2), .centeredSearch .west {
+    grid-area: 3 / 1 / 6 / 2;
   }
-  .centeredSearch #instant:not(:has(.answerVisual)) .answerFindings article:nth-child(2) {
-    grid-area: 1 / 4 / 3 / 5;
+  .centeredSearch .answerPrompts {
+    grid-area: 4 / 2 / 5 / 4;
   }
-  .centeredSearch #instant:not(:has(.answerVisual)):has(.answerFindings article:only-child) .answerLead {
-    grid-column: 2 / -1;
+  .centeredSearch .panorama {
+    grid-area: 5 / 2 / 6 / 4;
   }
-  #instant:not(:has(.answerVisual)) .answerCitations img {
+  .centeredSearch:not(:has(.answerPrompts)) .panorama,
+  .centeredSearch:has(.answerVisual):not(:has(.answerPrompts)) .portrait {
+    grid-row-start: 4;
+  }
+  .centeredSearch :is(.browseMatches, .south) {
+    grid-area: 4 / 4 / 6 / 5;
+  }
+  .centeredSearch #instant :is(.readingTile, .answerLead, .answerVisual) {
+    overflow: auto;
+    scrollbar-width: thin;
+    gap: 0.625rem;
+  }
+  .centeredSearch .answerCitations img {
     width: 2rem;
     height: 2.75rem;
   }
-  #instant:not(:has(.answerVisual)) .answerCitations small {
-    display: block;
-    margin-left: 0;
-    white-space: normal;
+  .centeredSearch .answerLead .answerText {
+    margin-top: 0.5rem;
+    font-size: clamp(1rem, 1.24vw, 1.125rem);
+  }
+  .centeredSearch .answerTools {
+    gap: 0 0.8rem;
+  }
+  .centeredSearch .answerTools :is(button, a) {
+    font-size: 0.825rem;
   }
 }
+@media (min-width: 960px) and (max-width: 1199px) {
+  .centeredSearch #instant .tile {
+    padding: 0.875rem;
+  }
+  .readingTile p {
+    font-size: 0.875rem;
+  }
+}
+@media (max-width: 959px) {
+  .centeredSearch .answerLead {
+    grid-row: 1;
+    overflow: auto;
+    gap: 0.5rem;
+  }
+  .centeredSearch .finder {
+    grid-row: 2;
+  }
+  .centeredSearch .answerPrompts {
+    align-items: stretch;
+    grid-row: 3;
+  }
+  .centeredSearch .answerLead .answerText {
+    margin-top: 0.375rem;
+    font-size: 1rem;
+  }
+  .centeredSearch .answerTools {
+    column-gap: 0.75rem;
+  }
+  .centeredSearch .resultArt {
+    padding: 0.75rem;
+  }
+  .centeredSearch .resultArt strong {
+    font-size: 1.2rem;
+  }
+  .centeredSearch .resultArt .tileTop {
+    font-size: 0.625rem;
+    letter-spacing: 0.06em;
+  }
+  .centeredSearch :is(.browseMatches, .south) {
+    grid-column: 1 / -1;
+    min-height: 7.5rem;
+  }
+  .centeredSearch .answerPrompts button {
+    flex: 1 1 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-radius: 1rem;
+    font-size: 0.8rem;
+    padding: 0.5rem 0.75rem;
+  }
+}
+@media (min-width: 640px) and (max-width: 959px) {
+  #discovery:is(.centeredSearch, .exploreIdle:not(.hasExpanded)) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  #discovery:is(.centeredSearch, .exploreIdle:not(.hasExpanded)) #mosaic > .tile:not(.is-widget, .is-expanded, [data-kind="hero"]) {
+    grid-column: span 2;
+  }
+  #discovery.exploreIdle:not(.hasExpanded) .peak {
+    grid-column: 1 / 3;
+  }
+  #discovery.exploreIdle:not(.hasExpanded) .trend {
+    grid-column: 3 / 5;
+  }
+  #discovery.exploreIdle:not(.hasExpanded) :is(#searchHome, .quick),
+  .centeredSearch :is(.finder, .answerPrompts) {
+    grid-column: 2 / 4;
+  }
+  .exploreIdle:not(.hasExpanded) .gold {
+    grid-area: 2 / 1 / 5 / 2;
+  }
+  .exploreIdle:not(.hasExpanded) .script {
+    grid-area: 2 / 4 / 5 / 5;
+  }
+  .exploreIdle:not(.hasExpanded) .finder h1 {
+    grid-column: 2 / 4;
+    font-size: clamp(2.25rem, 5.25vw, 3rem);
+  }
+  .exploreIdle .tile[data-kind="hero"] .tileTop {
+    font-size: 0.625rem;
+  }
+  .exploreIdle .tile[data-kind="hero"] .tileCaption strong {
+    font-size: 1.375rem;
+  }
+  #discovery.tileWall.centeredSearch {
+    grid-template-rows: var(--upper) 4rem auto;
+  }
+  .centeredSearch #search {
+    min-height: 4rem;
+  }
+  .centeredSearch .portrait {
+    grid-area: 2 / 1 / 4 / 2;
+  }
+  .centeredSearch .panorama {
+    grid-area: 2 / 4 / 4 / 5;
+  }
+  .centeredSearch .answerVisual {
+    grid-area: 4 / 1 / 5 / -1;
+  }
+  .centeredSearch :is(.readingTile, .west, .east) {
+    grid-column: span 2;
+  }
+}
+@media (max-width: 639px) {
+  .answerFindings {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #discovery.tileWall.centeredSearch {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .centeredSearch .resultArt:not(.south) {
+    grid-column: auto;
+    min-height: 10rem;
+  }
+  .centeredSearch .portrait, .centeredSearch .panorama {
+    grid-row: 4;
+  }
+  .centeredSearch .answerVisual {
+    grid-row: 4;
+  }
+  .centeredSearch:has(.answerVisual) :is(.portrait, .panorama) {
+    grid-row: 5;
+  }
+  .centeredSearch :is(.browseMatches, .south) {
+    grid-row: 5;
+  }
+  .centeredSearch .answerLead {
+    padding: 0.875rem;
+    gap: 0.25rem;
+  }
+  .centeredSearch .answerTools {
+    padding-top: 0;
+    justify-content: space-between;
+    column-gap: 0.25rem;
+    margin-bottom: -0.5rem;
+  }
+  .centeredSearch .answerTools :is(a, button) {
+    font-size: 0.8125rem;
+    gap: 0.25rem;
+  }
+  .centeredSearch .answerLead .answerText {
+    font-size: 0.9375rem;
+    line-height: 1.44;
+  }
+  .centeredSearch .answerLead .byline {
+    margin-top: 0.25rem;
+  }
+  .centeredSearch .answerLead h2 {
+    font-size: 1.75rem;
+  }
+  .centeredSearch .answerLead:has(.answerCopy h3) .answerTools .icon {
+    display: none;
+  }
+}
+
 .prior {
   width: 100%;
   color: var(--muted);
@@ -252,6 +503,19 @@
   line-height: 1.65;
   color: var(--ink);
 }
+@media (min-width: 640px) {
+  .comparison {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--pad);
+  }
+  .comparison h3 {
+    grid-row: 1;
+  }
+  .comparison .answerText {
+    grid-row: 2;
+  }
+}
 .answerText strong,
 .answerFindings p strong {
   font-weight: 670;
@@ -275,35 +539,6 @@
 }
 .inlineSource:hover {
   background: var(--surface-3);
-}
-.answerImage {
-  float: right;
-  width: min(36%, 14rem);
-  border-radius: var(--tile-radius);
-  overflow: hidden;
-  margin: 0 0 0.75rem 1.5rem;
-  position: relative;
-  background: var(--surface-2);
-}
-.answerImage img {
-  display: block;
-  aspect-ratio: 1;
-  object-fit: cover;
-  width: 100%;
-}
-.answerImage.contain img {
-  object-fit: contain;
-  padding: 0.5rem;
-}
-.answerImage .icon {
-  position: absolute;
-  bottom: 0.5rem;
-  right: 0.5rem;
-  border-radius: 50%;
-  width: 1.625rem;
-  height: 1.625rem;
-  padding: 0.3rem;
-  background: var(--surface);
 }
 .answerVisual {
   justify-content: center;
@@ -467,16 +702,6 @@
 @media (max-width: 600px) {
   .answerPrompts h3 {
     width: 100%;
-  }
-  .answerImage {
-    margin-left: 0.875rem;
-    width: 30%;
-  }
-  .answerImage.contain img {
-    aspect-ratio: 0.78;
-  }
-  .answerImage .icon {
-    display: none;
   }
   .answerCitations {
     gap: 0.125rem 0.875rem;

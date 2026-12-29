@@ -1,5 +1,4 @@
-/* The opening arrangement is the only hand-placed grid. Every archive list
-   follows reading order, with a single column width at each breakpoint. */
+/* Opening photographs and featured results surround a shared search field. */
 .tileWall {
   width: var(--measure);
   margin: var(--tile-gap) auto 0;
@@ -251,42 +250,75 @@
   font-variant-numeric: tabular-nums;
   font-size: var(--type-meta);
 }
-@media (min-width: 1100px) {
-  .exploreIdle:not(.hasExpanded) {
-    grid-template-rows: repeat(4, var(--tile-row));
+@media (min-width: 960px) {
+  .exploreIdle:not(.hasExpanded, .hasQuery) .finder {
+    display: contents;
   }
-  .exploreIdle:not(.hasExpanded) .finder {
-    grid-area: 2/2/4/4;
+  .exploreIdle:not(.hasExpanded) .crest, .exploreIdle:not(.hasExpanded) .finder h1 {
+    grid-area: 2 / 2 / 3 / 4;
+    justify-self: center;
+  }
+  .exploreIdle .crest {
+    align-self: start;
+    margin-top: 1rem;
+  }
+  .exploreIdle:not(.hasExpanded) .finder h1 {
+    align-self: end;
+    margin-bottom: 0.5rem;
+  }
+  .exploreIdle:not(.hasExpanded) #searchHome {
+    grid-area: 3 / 2 / 4 / 4;
+    width: calc(100% - 2rem);
+    justify-self: center;
+  }
+  .exploreIdle:not(.hasExpanded) .quick {
+    grid-area: 4 / 2 / 5 / 4;
+  }
+  .exploreIdle:not(.hasExpanded) .tile[data-kind='hero'] {
+    min-height: 0;
   }
   .exploreIdle:not(.hasExpanded) .peak {
-    grid-area: 1/1/3/2;
+    grid-area: 1 / 1 / 3 / 2;
   }
   .exploreIdle:not(.hasExpanded) .trend {
-    grid-area: 1/2;
+    grid-area: 1 / 2;
   }
   .exploreIdle:not(.hasExpanded) .temple {
-    grid-area: 1/3;
-  }
-  .exploreIdle:not(.hasExpanded) .script {
-    grid-area: 1/4;
+    grid-area: 1 / 3 / 2 / 5;
   }
   .exploreIdle:not(.hasExpanded) .gold {
-    grid-area: 2/4/4/5;
+    grid-area: 2 / 4 / 5 / 5;
   }
   .exploreIdle:not(.hasExpanded) .audio {
-    grid-area: 3/1;
+    grid-area: 3 / 1 / 6 / 2;
   }
   .exploreIdle:not(.hasExpanded) .faces {
-    grid-area: 4/1;
+    grid-area: 5 / 2;
   }
   .exploreIdle:not(.hasExpanded) .paper {
-    grid-area: 4/2;
+    grid-area: 5 / 3;
   }
-  .exploreIdle:not(.hasExpanded) .map {
-    grid-area: 4/3;
+  .exploreIdle:not(.hasExpanded) .script {
+    grid-area: 5 / 4;
+  }
+  .exploreIdle:not(.hasExpanded) .tile.map {
+    grid-area: 6 / 1 / 7 / 3;
+    min-height: var(--tile-row);
   }
   .exploreIdle:not(.hasExpanded) .city {
-    grid-area: 4/4;
+    grid-area: 6 / 3 / 7 / 5;
+  }
+  .exploreIdle .populationTile strong {
+    margin-top: 0.5rem;
+  }
+  .exploreIdle .audio .trackHeading small {
+    white-space: normal;
+  }
+  .exploreIdle .audio .trackHeading strong {
+    font-size: var(--type-section);
+  }
+  .exploreIdle .audio .soundWave {
+    height: 4.5rem;
   }
 }
 @media (max-width: 1099px) {
@@ -297,22 +329,48 @@
   .tileWall {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .exploreIdle:not(.hasExpanded) .peak,
-  .exploreIdle:not(.hasExpanded) .gold {
-    grid-row: span 2;
+}
+@media (max-width: 959px) {
+  #discovery:is(.centeredSearch, .exploreIdle:not(.hasExpanded)) {
+    --upper: clamp(17rem, 42svh, 23rem);
+    grid-template-rows: var(--upper) auto;
+  }
+  #discovery.exploreIdle:not(.hasExpanded) {
+    grid-template-rows: calc(var(--upper) - 5rem - var(--tile-gap)) 5rem auto;
+  }
+  #discovery.exploreIdle:not(.hasExpanded) .finder {
+    display: contents;
+  }
+  #discovery.exploreIdle:not(.hasExpanded) .crest {
+    display: none;
+  }
+  .exploreIdle:not(.hasExpanded) .finder h1 {
+    grid-area: 2 / 1 / 3 / -1;
+    align-self: center;
+    text-align: center;
+  }
+  .exploreIdle:not(.hasExpanded) #searchHome {
+    grid-area: 3 / 1 / 4 / -1;
+    justify-self: center;
+  }
+  .exploreIdle:not(.hasExpanded) .quick {
+    grid-area: 4 / 1 / 5 / -1;
+  }
+  .exploreIdle:not(.hasExpanded) .peak {
+    grid-area: 1 / 1;
+  }
+  .exploreIdle:not(.hasExpanded) .trend {
+    grid-area: 1 / 2;
   }
   .exploreIdle:not(.hasExpanded) .temple,
   .exploreIdle:not(.hasExpanded) .audio {
     grid-column: 1/-1;
   }
-  .exploreIdle:not(.hasExpanded) .script {
-    grid-area: 3/2;
+  .exploreIdle:not(.hasExpanded) .gold {
+    grid-row: span 2;
   }
-  .exploreIdle:not(.hasExpanded) .faces {
-    grid-area: 5/2;
-  }
-  .exploreIdle:not(.hasExpanded) .paper {
-    grid-area: 6/2;
+  .exploreIdle:not(.hasExpanded) .tile:is(.peak, .trend) {
+    min-height: 0;
   }
 }
 @media (max-width: 959px) {
@@ -564,7 +622,7 @@
     padding: 0.75rem 0;
     gap: 1rem;
   }
-  .exploreIdle:not(.hasExpanded) .crest {
+  #discovery.exploreIdle:not(.hasExpanded) .crest {
     display: none;
   }
   .exploreIdle:not(.hasExpanded) .finder h1 {

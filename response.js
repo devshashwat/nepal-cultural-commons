@@ -1,5 +1,5 @@
 import { revealTiles } from './tile-motion.js?v=tiles1'
-import { fold } from './discovery.js?v=flow1'
+import { fold, labels } from './discovery.js?v=flow1'
 import { figures, percent } from './figures.js?v=1'
 import { explorer, readingList, sourcePicks } from './explorer.js?v=tiles1'
 import { externalLink } from './safety.js'
@@ -147,7 +147,7 @@ function prompts(lookup, q, counts, ne) {
     .map((type) => topics[type] + ' ' + terms)
 }
 
-export function createResponse(host, ui, canAnimate, selectType) {
+export function createResponse(host, ui, canAnimate, selectType, starters) {
   const { escape: e, icon, bookmark } = ui
   const featured = new Set()
   function formattedText(text) {
@@ -274,6 +274,7 @@ export function createResponse(host, ui, canAnimate, selectType) {
   host.addEventListener('click', async (ev) => {
     const b = ev.target.closest('button')
     if (!b || panel.contains(b)) return
+    if (b.hasAttribute('data-browse-matches')) selectType('all')
     if (b.dataset.panel) showPanel(b.dataset.panel)
     if (b.hasAttribute('data-edit-query')) ui.editQuery()
     if (b.dataset.resume !== undefined) {
@@ -399,12 +400,57 @@ export function createResponse(host, ui, canAnimate, selectType) {
     </div>`
   }
 
-  function showContext(q, lookup, data, counts, picks) {
+  // Use distinct illustrations from this search. Sparse queries can still
+  // offer a way back into the collection, explicitly labelled as exploration.
+  function surround(found, leads, chart, notes) {
+    const used = new Set()
+    const images = []
+    const slots = 2 + Math.max(0, 2 - notes)
+    for (const x of [...leads, ...found]) {
+      if (!x.picture || used.has(x.picture) || (!leads.includes(x) && featured.has(x.href))) continue
+      used.add(x.picture)
+      images.push(x)
+      if (images.length === slots) break
+    }
+    const choices = starters
+      .filter(([, image, , , href]) => !used.has(image) && !featured.has(href))
+      .map(([, picture, title, , href]) => ({ picture, title, href, label: 'Explore the archive' }))
+    function picture(slot) {
+      const match = images.shift()
+      const x = match || choices.shift()
+      if (!x) return ''
+      const { picture: src, title, href } = x
+      if (match) featured.add(href)
+      const book = x.r?.cover
+      const kind = book ? 'Book' : x.label || labels[x.type] || 'Archive'
+      const style = book ? ' jacket' : x.type === 'heritage' ? ' object' : ''
+      return `<a class="tile resultArt ${slot}${style}" href="${e(href)}">
+        <img src="${e(src)}" alt="" decoding="async">
+        <span class="tileTop">${e(kind)} ${icon('arrow-up-right', 18)}</span>
+        <strong>${e(title)}</strong>
+      </a>`
+    }
+    const tiles = [picture('portrait'), picture('panorama')]
+    if (!notes) tiles.push(picture('east'))
+    if (notes < 2) tiles.push(picture('west'))
+    if (!chart) {
+      const count = found.length
+      tiles.push(found.some((x) => !featured.has(x.href))
+        ? `<button type="button" class="tile browseMatches" data-browse-matches>
+            <span class="tileTop">In the archive ${icon('chevron-down', 18)}</span>
+            <strong>${format(count)}</strong><span>Browse ${count === 1 ? 'match' : 'all matches'}</span>
+          </button>`
+        : picture('south'))
+    }
+    host.insertAdjacentHTML('beforeend', tiles.join(''))
+  }
+
+  function showContext(q, lookup, data, counts, picks, records, visual) {
     const ne = /\p{Script=Devanagari}/u.test(q)
     const rows = related(lookup, picks)
     const next = prompts(lookup, q, counts, ne)
     const lang = ne ? 'ne' : 'en'
-    const finding = ({ title, href, citations, text, record, date }) => `<article class="tile tileBody">
+    const finding = ({ title, href, citations, text, record, date }) => `<article class="tile tileBody readingTile">
       <div class="findingHeader"><span class="tileTop" lang="${lang}">${icon('book-open', 16)}${ne ? 'सम्बन्धित सामग्री' : citations ? 'From the books' : 'Related reading'}${date ? ' · ' + e(date) : ''}</span>${record ? bookmark(record) : ''}</div>
       <h3>${href ? `<a href="${e(href)}">${e(title)} ${icon('arrow-up-right', 16)}</a>` : e(title)}</h3>
       <p>${formattedText(citations ? text : excerpt(text))}</p>
@@ -416,6 +462,7 @@ export function createResponse(host, ui, canAnimate, selectType) {
         'beforeend',
         `<div class="answerFindings">${rows.map(finding).join('')}</div>`,
       )
+    surround(lookup.found, records, visual, rows.length)
     if (next.length)
       host.insertAdjacentHTML(
         'beforeend',
@@ -447,6 +494,7 @@ export function createResponse(host, ui, canAnimate, selectType) {
         ? '<div class="searchNotice" role="status">Searching the archive…</div>'
         : `<div class="searchNotice"><h2>No matches for “${e(q)}”</h2><p>${failed ? 'The full index could not load. Try reloading the archive.' : 'Try a name, a place or a shorter phrase in English or Nepali.'}</p><button type="button" data-clear-search>Clear search</button></div>`
       host.innerHTML = `<div class="tile tileBody answerLead" tabindex="-1">${header({ copy: false })}${notice}</div>`
+      if (!waiting) surround([], [], false, 0)
       return
     }
     const refs = parts || [answer]
@@ -461,6 +509,7 @@ export function createResponse(host, ui, canAnimate, selectType) {
       source,
       visual,
       isExcerpt,
+      n,
       ready,
     ])
     const sameAnswer = signature === key
@@ -489,24 +538,23 @@ export function createResponse(host, ui, canAnimate, selectType) {
         ${(r.sections || []).map((s) => `<h${parts ? 4 : 3}>${e(s.title)}</h${parts ? 4 : 3}>${paragraph(s)}`).join('')}`,
       )
       .join('')
+    const split = visual && refs.length === 2 && refs.every((r) => !r.sections?.length)
     const tool = (key, title, symbol) =>
       `<button type="button" data-panel="${key}" aria-controls="answerPanel" aria-expanded="false">${icon(symbol, 16)}${title}</button>`
-    const picture = records.length === 1 && !visual && x.picture && !x.context
     host.innerHTML = `<article class="tile tileBody answerLead" tabindex="-1">
       ${header({ record: records.length === 1 && x.r })}
       <div class="answerCopy">
-      ${picture ? `<a class="answerImage${x.r?.cover || x.type === 'heritage' ? ' contain' : ''}" href="${e(x.href)}" aria-label="Open ${e(x.title)}"><img src="${e(x.picture)}" alt="">${icon('arrow-up-right', 16)}</a>` : ''}
       <h2>${e(title)}${records.length === 1 && x.ne ? ` <span lang="ne">${e(x.ne)}</span>` : ''}</h2>
       ${byline ? `<div class="byline">${e(byline)}</div>` : ''}
-      ${lead}</div>
+      ${split ? `<div class="comparison">${lead}</div>` : lead}</div>
       <div class="answerTools">
-        ${records.map((r) => `<a href="${e(r.href)}">${icon('arrow-up-right', 16)}${e(records.length > 1 ? r.title : r.g ? 'View profile' : r.r?.cover ? 'View book' : 'Open entry')}</a>`).join('')}
-        ${ready ? tool('data', lookup.censusYear === 2021 ? 'Compare data' : 'Explore data', 'layers') : ''}
-        ${picks.length > 1 ? tool('sources', 'Read across sources', 'book-open') : ''}
+        ${records.map((r) => `<a href="${e(r.href)}">${icon('arrow-up-right', 16)}${e(records.length > 1 ? r.title : r.g ? 'Profile' : r.r?.cover ? 'Book' : 'Entry')}</a>`).join('')}
+        ${ready ? tool('data', 'Data', 'layers') : ''}
+        ${picks.length > 1 ? tool('sources', 'Sources', 'book-open') : ''}
       </div>
     </article>
     ${visual ? `<figure class="tile tileBody answerVisual">${visual}</figure>` : ''}`
-    if (ready) showContext(q, lookup, data, counts, picks)
+    if (ready) showContext(q, lookup, data, counts, picks, records, visual)
     host.insertBefore(panel, host.querySelector('.answerPrompts'))
     if (!sameAnswer && canAnimate()) {
       revealTiles([...host.querySelectorAll('.tile')])

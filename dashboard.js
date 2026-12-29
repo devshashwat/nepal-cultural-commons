@@ -3,7 +3,7 @@ import { catalogueRows, discovery, fold, labels, snippet } from './discovery.js?
 import { load } from './catalog.js?v=archive2'
 import { ask, textIndex } from './questions.js?v=thread1'
 import { explorer, periodsFor } from './explorer.js?v=tiles1'
-import { createResponse } from './response.js?v=center1'
+import { createResponse } from './response.js?v=wrap1'
 import { collections } from './collections.js?v=flow1'
 import { renderAtlas } from './atlas.js?v=flow1'
 import { selections } from './gallery.js?v=flow1'
@@ -275,7 +275,7 @@ export function createDashboard(archive, ui) {
 
   const tileNodes = new Map()
   const canAnimate = () => !reduce.matches && playing
-  const response = createResponse(instant, ui, canAnimate, selectType)
+  const response = createResponse(instant, ui, canAnimate, selectType, starters)
 
   // Quick surprise button
   const shuffle = document.createElement('button')
@@ -1236,20 +1236,14 @@ export function createDashboard(archive, ui) {
     }
   }
 
-  const wide = matchMedia('(min-width: 1100px)')
-  wide.addEventListener('change', () => {
-    if (q && ui.isDraft()) renderWall(false)
-  })
-
   function renderWall(animate = true) {
     const moving = animate && canAnimate() && !expandedHref
     const positions =
       moving && board.dataset.lens === lens ? captureTiles(tileNodes.values()) : undefined
     stream = buildLensStream()
-    // A wide screen has room to replace the opening photos as the user
-    // types. On narrow screens, keep the keyboard and field steady until Enter.
+    // Keep the same grid tracks and input while typing and after Enter.
     const draft = !!q && ui.isDraft()
-    const centered = !!q && (!draft || (wide.matches && lens === 'explore'))
+    const centered = !!q && (!draft || lens === 'explore')
     const idle = !centered && lens === 'explore'
     board.classList.toggle('draft', draft)
     board.classList.toggle('centeredSearch', centered)

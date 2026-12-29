@@ -3,7 +3,7 @@ import { catalogueRows, discovery, fold, labels, snippet } from './discovery.js?
 import { load } from './catalog.js?v=archive2'
 import { ask, textIndex } from './questions.js?v=thread1'
 import { explorer, periodsFor } from './explorer.js?v=tiles1'
-import { createResponse } from './response.js?v=tiles2'
+import { createResponse } from './response.js?v=center1'
 import { collections } from './collections.js?v=flow1'
 import { renderAtlas } from './atlas.js?v=flow1'
 import { selections } from './gallery.js?v=flow1'
@@ -1236,20 +1236,28 @@ export function createDashboard(archive, ui) {
     }
   }
 
+  const wide = matchMedia('(min-width: 1100px)')
+  wide.addEventListener('change', () => {
+    if (q && ui.isDraft()) renderWall(false)
+  })
+
   function renderWall(animate = true) {
     const moving = animate && canAnimate() && !expandedHref
     const positions =
       moving && board.dataset.lens === lens ? captureTiles(tileNodes.values()) : undefined
     stream = buildLensStream()
-    // Preserve the opening layout and caret while the reader is still typing.
-    const draft = !!q && ui.isDraft() && !expandedHref && lens === 'explore'
+    // A wide screen has room to replace the opening photos as the user
+    // types. On narrow screens, keep the keyboard and field steady until Enter.
+    const draft = !!q && ui.isDraft()
+    const centered = !!q && (!draft || (wide.matches && lens === 'explore'))
+    const idle = !centered && lens === 'explore'
     board.classList.toggle('draft', draft)
-    const idle = (!q || draft) && lens === 'explore'
+    board.classList.toggle('centeredSearch', centered)
     board.classList.toggle('hasQuery', !!q)
     board.classList.toggle('exploreIdle', idle)
     board.classList.toggle('hasExpanded', !!expandedHref)
     board.dataset.lens = lens
-    const name = q && !draft ? 'Search' : lensLabels[lens]
+    const name = q && !idle ? 'Search' : lensLabels[lens]
     const heading = board.querySelector('h1')
     if (heading.dataset.name !== name) {
       heading.dataset.name = name
@@ -1261,15 +1269,6 @@ export function createDashboard(archive, ui) {
     const slice = stream.slice(0, visibleCount)
     // A chart never consumes a record slot or changes the result count.
     if (q && counts.length > 1) slice.unshift({ key: 'types', kind: 'types', html: typeTile() })
-    if (draft) {
-      slice.unshift(
-        ...heroNames.slice(0, 6).map((heroName) => ({
-          key: 'hero-' + heroName,
-          heroName,
-          kind: 'hero',
-        })),
-      )
-    }
     if (expandedHref) {
       const index = slice.findIndex((d) => d.href === expandedHref)
       const expanded = { key: 'expanded-inline', kind: 'expanded' }

@@ -173,13 +173,13 @@ export function createDock() {
   }
 
   function place(resize = false) {
-    root.classList.toggle('showAnswer', committed)
     const bounds = rect(home)
-    // Going straight from the home screen to compact mode? Let the original
-    // navigation fade out without flashing a full search box for one frame.
-    const next = committed || (floating ? bounds.top < 8 : bounds.bottom < 0 && !compact)
+    // Dock only after the field has scrolled away. The small return
+    // threshold prevents flicker at the top edge.
+    const next = floating ? bounds.top < 8 : bounds.bottom < 0
     const source = before
     before = null
+    if (!next) setCompact(false)
     if (next === floating) {
       if (resize && floating) align()
       return
@@ -188,7 +188,6 @@ export function createDock() {
     const origins = animateChange ? parts.map(rect) : []
     settle()
     floating = next
-    if (!floating) setCompact(false)
     root.classList.toggle('floating', floating)
     if (floating) align()
     else form.style.left = form.style.width = form.style.bottom = ''
@@ -214,7 +213,7 @@ export function createDock() {
       bar.matches(':has(:focus-visible)')
     if (pinned) distance = 0
     if (pinned || distance < -14) setCompact(false)
-    else if (distance > 38 && (committed || rect(home).bottom < 0)) setCompact(true)
+    else if (distance > 38 && rect(home).bottom < 0) setCompact(true)
   }
 
   let resized = false

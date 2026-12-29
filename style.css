@@ -655,22 +655,8 @@ html[data-resolved-theme='dark'] .themeMoon {
   max-width: 35rem;
   min-height: 4rem;
 }
-#discovery.draft {
-  grid-template-rows: repeat(3, var(--tile-row));
-}
 .draft .quick {
-  visibility: hidden;
-}
-.showAnswer #discovery.hasQuery #searchHome {
-  width: 0;
-  min-height: 0;
-}
-.showAnswer .finder {
-  gap: 0;
-  justify-content: center;
-}
-.showAnswer .finder h1 {
-  font-size: var(--type-section);
+  display: none !important;
 }
 .glassBar > a,
 .glassBar button {
@@ -840,15 +826,6 @@ html[data-resolved-theme='dark'] .themeMoon {
   display: none;
 }
 @media (max-width: 1099px) {
-  #discovery.draft {
-    grid-template-rows: none;
-  }
-  #discovery.draft [data-kind='hero'] {
-    display: none;
-  }
-  .draft .quick {
-    display: none !important;
-  }
   .floating .glassBar .direct {
     display: none;
   }

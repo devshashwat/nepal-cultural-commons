@@ -4,7 +4,7 @@
 
 ## [Discover Nepal](https://devshashwat.github.io/nepal-cultural-commons/)
 
-Type in the search box to see answers as you write. Press **Enter** to move the same field to the bottom of the screen. On a phone, the bar shrinks to a search button as you scroll down. Tap it to type or scroll up to bring back the bar. Clear the query to return to the starting layout.
+Type to preview matches. Press **Enter** to see the result tiles around the search field. On phones, the main result sits above the field and related tiles appear below. Scroll past the field to move it into the navigation bar. On a phone, tap the magnifying glass to resume searching. Clear the query to return to the starting layout.
 
 Try **Where do Tharu people live and how many are there?** Follow the references beside each answer, open the scanned pages under **From the books**, or use **Copy answer with references**. The pencil returns to your question for editing. Choose a **Related searches** suggestion to continue. **Earlier searches** keeps up to six preceding searches and short answers in browser history. Back and Forward restore individual searches.
 
@@ -130,7 +130,7 @@ Run `node tools/check-security.mjs` with Node 22 or newer to validate the catalo
 
 ### Interface checks
 
-Run `python tools/check-ui.py` with Playwright and Chromium installed. See [the test instructions](tools/check-ui.py) for setup or for using an existing Chromium. The test runs locally under the Pages path. It checks the two search fields, quick query changes, agreement between historical counts and charts, mobile controls, and a citation that opens at scan 16.
+Run `python tools/check-ui.py` with Playwright and Chromium installed. See [the test instructions](tools/check-ui.py) for setup or for using an existing Chromium. The test runs locally under the Pages path. It checks the search field and surrounding tiles, quick query changes, agreement between historical counts and charts, mobile controls, and a citation that opens at scan 16.
 
 See [the interface guide](DESIGN.md) before adding a card, control or search panel.
 

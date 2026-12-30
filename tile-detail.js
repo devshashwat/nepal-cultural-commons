@@ -1,4 +1,4 @@
-// In-tile expanded studio for Nepal Archive.
+// In-tile expanded studio for The Nepal Archive.
 // Every record, book reader, PDF scan, artifact study, community profile, story,
 // and linked-collection item expands directly inside its own tile in #mosaic.
 
@@ -22,7 +22,7 @@ const roles = {
 }
 
 function readingHostLabel(book) {
-  if (book.text || book.scan?.url.startsWith('library/')) return 'Nepal Archive'
+  if (book.text || book.scan?.url.startsWith('library/')) return 'The Nepal Archive'
   if (book.frame) return 'UC Press'
   if (book.scan)
     return book.scan.url.startsWith('https://zenodo.org/') ? 'Zenodo' : 'Digital Himalaya'
@@ -183,7 +183,7 @@ export function mountTileDetail(hostEl, targetHref, ctx) {
             : r.scan
               ? readingHostLabel(r) + ' · ' + r.scan.pages + ' pages'
               : r.text
-                ? 'Nepal Archive · adjustable text'
+                ? 'The Nepal Archive · adjustable text'
                 : r.access,
         ],
       ].filter(([, v]) => v)

@@ -124,13 +124,13 @@ export function shareDialog(target, icon) {
   const book = target?.category === 'book'
   const url = book ? shareURL(target) : target === 'books' ? routeURL('#books') : base.href
   const title = book
-    ? target.title + ' · Nepal Archive'
+    ? target.title + ' · The Nepal Archive'
     : target === 'books'
       ? 'Books on Nepal · Anthropology, ethnicity and history'
-      : 'Nepal Archive · History and culture of Nepal'
+      : 'The Nepal Archive · History and culture of Nepal'
   const dialog = document.querySelector('#sharing')
   dialog.innerHTML = `<button class="close" aria-label="Close sharing" autofocus>${icon('x', 22)}</button>
- <h2>Share ${book ? 'this book' : target === 'books' ? 'the library' : 'Nepal Archive'}</h2>
+ <h2>Share ${book ? 'this book' : target === 'books' ? 'the library' : 'The Nepal Archive'}</h2>
  <div class="shareOptions"><a target="_blank" rel="noopener noreferrer" class="xShare">Post on X ${icon('arrow-up-right', 17)}</a>
  <a target="_blank" rel="noopener noreferrer" class="liShare">Share on LinkedIn ${icon('arrow-up-right', 17)}</a>
  <button class="copyShare">${icon('link-2', 18)} Copy link</button></div>

@@ -1,4 +1,4 @@
-name: Check Nepal Archive
+name: Check The Nepal Archive
 on:
   push:
     branches: [main]

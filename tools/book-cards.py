@@ -19,6 +19,7 @@ HTML = """<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <link rel="stylesheet" href="style.css">
 <style>
+html {scrollbar-gutter:auto}
 body {position:relative;height:630px;color:#2d261e;
       background:linear-gradient(106deg,#fdfbf5 0%,#faf6eb 44%,#e1d2b7 112%)}
 main {position:absolute;inset:62px auto 62px 73px;width:593px}
@@ -32,7 +33,7 @@ h1 {font:520 90px/1.02 var(--serif);letter-spacing:-.032em;margin-left:-2px}
 p {font:480 32px/1.25 var(--sans);letter-spacing:-.015em;margin-top:20px;color:#584939}
 h1.devanagari {line-height:1.33;letter-spacing:normal}
 p.devanagari {line-height:1.4;letter-spacing:normal}
-footer {background:none;border:0;position:absolute;bottom:0;display:flex;align-items:center;gap:17px;
+footer {padding:0;background:none;border:0;position:absolute;bottom:0;display:flex;align-items:center;gap:17px;
         color:#a63223;font:570 27px/1.25 var(--sans);letter-spacing:-.015em}
 footer::before {content:"";width:38px;height:2px;background:currentColor}
 figure {position:absolute;right:75px;top:55px;width:397px;height:520px;
@@ -42,7 +43,7 @@ figure img {width:397px;height:auto;max-height:506px;max-width:100%;
             box-shadow:-4px 5px 5px #36251246,-11px 15px 20px #412f152e,0 0 1px 1px #47341e44}
 </style></head>
 <body><main>
-<header><img src="assets/mark.svg" alt=""><span>Nepal Archive</span></header>
+<header><img src="assets/mark.svg" alt=""><span>The Nepal Archive</span></header>
 <section><h1></h1><p></p></section><footer></footer>
 </main><figure><img alt=""></figure></body></html>"""
 
@@ -96,6 +97,47 @@ LAYOUT = r"""async book => {
 }"""
 
 
+# Reuse the book template's header, fonts and viewport for the two directory cards.
+SITE_LAYOUT = """async kind => {
+    const archive = kind === 'archive'
+    document.body.className = kind
+    document.querySelector('section').innerHTML = archive
+        ? '<h1>Nepal’s history<br>&amp; <em>heritage</em></h1><p>Books, artifacts and stories from<br>communities across Nepal</p>'
+        : '<h1>Books on<br><em>Nepal</em></h1><p>Anthropology, ethnicity<br>and history</p>'
+    document.querySelector('footer').hidden = true
+    document.querySelector('figure').innerHTML = archive
+        ? '<img src="data/media/stupa.webp" alt=""><small>Bijay Chaurasia Photography · CC BY-SA 4.0</small>'
+        : ['brown','landor','oldfield-1','levi-1'].map(slug =>
+            '<img src="assets/covers/' + slug + '.webp" alt="">').join('')
+    await Promise.all(Array.from(document.images, img => img.decode()))
+    await document.fonts.ready
+}"""
+
+SITE_STYLES = """
+main {z-index:1;top:68px}
+figure {display:block;inset:0;width:100%;height:100%}
+figure img {position:absolute;max-height:none}
+section {top:141px;bottom:auto}
+h1,p {text-wrap:nowrap}
+.archive {color:#fffaf0}
+.archive header img {filter:brightness(0) saturate(100%) invert(90%) sepia(34%)}
+.archive figure img {width:100%;height:100%;object-fit:cover;object-position:left;transform:none}
+.archive figure::after {content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,#21150de8,transparent 85%),linear-gradient(transparent 50%,#281508c9)}
+.archive small {position:absolute;right:42px;bottom:40px;z-index:1;font-size:18px}
+.archive h1 {font-size:96px}
+.archive em {color:#ffe8ba}
+.archive p {color:inherit;font-size:30px;margin-top:38px}
+.library section {top:125px}
+.library h1 {font-size:115px;line-height:.99}
+.library em {color:var(--red)}
+.library p {margin-top:54px}
+.library figure {display:grid;grid-template-columns:repeat(2,248px);gap:26px;
+  inset:-42px auto auto 606px;width:auto;height:auto;transform:rotate(-9deg)}
+.library figure img {position:static;width:248px;height:362px;object-fit:cover;transform:none}
+"""
+
+
 def local_resource(route):
     """Serve bundled styles, fonts and artwork directly, without any network requests."""
     url = route.request.url
@@ -105,6 +147,7 @@ def local_resource(route):
     path = (ROOT / unquote(urlsplit(url).path).lstrip("/")).resolve()
     if url.startswith(ORIGIN) and (
         path == ROOT / "style.css" or path == ROOT / "assets/mark.svg"
+        or path == ROOT / "data/media/stupa.webp"
         or path.is_relative_to(ROOT / "assets/fonts")
         or path.is_relative_to(ROOT / "assets/covers")
     ) and path.is_file():
@@ -137,6 +180,11 @@ def main():
                 data = page.screenshot(type="jpeg", quality=quality, full_page=True)
             (OUT / f"{slug}.jpg").write_bytes(data)
             print(slug, len(data))
+        if not sys.argv[1:]:
+            page.add_style_tag(content=SITE_STYLES)
+            for kind in ("archive", "library"):
+                page.evaluate(SITE_LAYOUT, kind)
+                page.screenshot(path=OUT.parent / f"{kind}.jpg", quality=95)
         browser.close()
 
 

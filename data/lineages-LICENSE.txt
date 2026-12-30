@@ -3,7 +3,7 @@ Source and attribution for index-lineages.json
 Cast in Nepal, maintained by rishav-dahal on GitHub
 https://github.com/rishav-dahal/cast-in-Nepal/tree/8e48be46092e693c24cf29508af8d20dfc010c92
 
-Nepal Archive indexes selected fields from data/surnames.json and two
+The Nepal Archive indexes selected fields from data/surnames.json and two
 additional names from raw_source.txt. The descriptions are editorial
 summaries. Each entry links to its source at the revision above. The
 catalogue's labels and associations have not been independently verified

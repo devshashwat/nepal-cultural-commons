@@ -1,6 +1,8 @@
-# Nepal Archive
+# The Nepal Archive
 
-[Nepal Archive](https://devshashwat.github.io/nepal-cultural-commons/) is an independent, open-source collection about the peoples, languages, history and cultural life of Nepal. Search 6,810 records in English or Nepali, save entries from the core catalogue, copy citations or [download its 797 entries](https://devshashwat.github.io/nepal-cultural-commons/#about).
+[The Nepal Archive](https://devshashwat.github.io/nepal-cultural-commons/) is an independent, open-source collection about the peoples, languages, history and cultural life of Nepal. Search 6,810 records in English or Nepali, save entries from the core catalogue, copy citations or [download its 797 entries](https://devshashwat.github.io/nepal-cultural-commons/#about).
+
+GitHub has verified ownership of `thenepalarchive.org`. Until the domain switch is complete, use the GitHub Pages links here. See the [domain checklist](SECURITY.md#custom-domain-checklist) before switching.
 
 ## [Discover Nepal](https://devshashwat.github.io/nepal-cultural-commons/)
 
@@ -122,7 +124,7 @@ From the branch root, run `python3 -m http.server 3000` and open [localhost](htt
 
 For GitHub Pages, choose **Settings → Pages → Deploy from a branch → gh-pages → / (root)**. Keep `.nojekyll`. The library and individual titles have static entry pages under `books/` for link previews. Existing hash links such as `#entry/Q6726202` still work.
 
-After updating a book record or cover, regenerate its preview with the slug from the book URL, for example `python3 tools/book-cards.py brown`. Omit the slug to rebuild all title previews. The script uses Python 3.10 or newer, Playwright and Chromium.
+After updating a book record or cover, regenerate its preview with the slug from the book URL, for example `python3 tools/book-cards.py brown`. Omit the slug to rebuild the homepage, library and all title previews. The script uses Python 3.10 or newer, Playwright and Chromium.
 
 After changing book records or the page template, run `node tools/share-pages.mjs` to refresh the homepage, library and title pages. Include the generated pages with your changes. For a fork, set `ARCHIVE_URL` to the public HTTPS base URL with a trailing slash. Run `node tools/share-pages.mjs --check` to verify the generated pages and image paths.
 

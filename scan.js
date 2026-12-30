@@ -195,7 +195,7 @@ export async function showScan(reader, r, icons, startScan) {
   } catch {}
   const source = $('.readerSource')
   const provider = scan.url.startsWith('library/')
-    ? 'Nepal Archive'
+    ? 'The Nepal Archive'
     : scan.url.startsWith('https://zenodo.org/')
       ? 'Zenodo'
       : 'Digital Himalaya'
@@ -274,7 +274,7 @@ export async function showScan(reader, r, icons, startScan) {
       : 'Could not load scan ' +
         pageNumber +
         ' from ' +
-        (inCopy ? 'Nepal Archive' : provider) +
+        (inCopy ? 'The Nepal Archive' : provider) +
         '. '
     const again = document.createElement('button')
     again.textContent = copy && !inCopy ? 'Return to scan ' + startScan : 'Retry'

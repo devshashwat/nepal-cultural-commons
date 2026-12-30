@@ -13,7 +13,7 @@ export function citation(r, archiveURL) {
     return `${fullStop(r.title)} ${fullStop(r.date)} ${fullStop(r.medium)} ${r.museum}, ${r.accession}. ${url}`
   if (r.category === 'book' || r.doi)
     return `${r.authors.join(', ')} (${r.year}). ${fullStop(r.title)} ${fullStop(r.publisher || r.journal)} ${url}`
-  return `“${fullStop(r.title)}” Nepal Archive. Accessed ${new Date().toISOString().slice(0, 10)}. ${url}`
+  return `“${fullStop(r.title)}” The Nepal Archive. Accessed ${new Date().toISOString().slice(0, 10)}. ${url}`
 }
 
 // Use the catalogue's author spellings. Do not infer family names or convert
@@ -36,7 +36,7 @@ export function ris(r, archiveURL) {
   } else if (type === 'ART') {
     add('N1', [r.date, r.medium, r.museum, r.accession].join(' · '))
   } else {
-    add('T2', 'Nepal Archive')
+    add('T2', 'The Nepal Archive')
     add('Y2', new Date().toISOString().slice(0, 10).replaceAll('-', '/'))
   }
   add('UR', source(r, archiveURL))

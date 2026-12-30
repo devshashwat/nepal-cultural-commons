@@ -266,7 +266,7 @@ export function createResponse(host, ui, canAnimate, selectType, starters) {
     }
     for (const link of host.querySelectorAll('.answerTools a')) {
       const href = link.getAttribute('href')
-      lines.push('Nepal Archive · ' + link.textContent.trim() + ' — ' + routeURL(href))
+      lines.push('The Nepal Archive · ' + link.textContent.trim() + ' — ' + routeURL(href))
     }
     return lines.join('\n\n')
   }
@@ -393,7 +393,7 @@ export function createResponse(host, ui, canAnimate, selectType, starters) {
       ${turns.map(({ q, text }, i) => `<div><button type="button" data-resume="${i}">${e(q)} ${icon('arrow-up-right', 14)}</button><p>${e(text)}</p></div>`).join('')}</details>`
       : ''
     return `${prior}<div class="answerHeader">
-      <span class="tileTop"><img alt="" src="assets/mark.svg" width="18" height="18">Nepal Archive</span>
+      <span class="tileTop"><img alt="" src="assets/mark.svg" width="18" height="18">The Nepal Archive</span>
       <button type="button" data-edit-query aria-label="Edit search" title="Edit search">${icon('pencil', 16)}</button>
       ${record ? bookmark(record) : ''}
       ${copy ? `<button type="button" data-copy-answer aria-label="Copy answer with references" title="Copy answer with references">${icon('copy', 17)}</button>` : ''}

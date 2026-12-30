@@ -1,4 +1,4 @@
-# Nepal Archive security and privacy
+# The Nepal Archive security and privacy
 
 This branch serves the public, read-only archive through GitHub Pages. The earlier Django application has its own [deployment guidance](https://github.com/devshashwat/nepal-cultural-commons/blob/27a03043ab755e48ff20169f6dde1a716baef277/SECURITY.md). This site has no login, upload service or server-side database.
 
@@ -13,6 +13,15 @@ Use **Security → Report a vulnerability** on GitHub if that option is availabl
 - **Available to read here** includes partner-hosted editions that open in the archive reader. The browser may contact a partner when you open one of these editions.
 - Opening an external edition sends a request to its host. Hosts receive the visitor’s network address and which resource was requested. Digital Himalaya and Zenodo requests omit browser credentials and the referring page. The UC Press archive uses a sandboxed frame with scripts and popups disabled. Visiting a source or following a social sharing link takes the visitor to a separate service with its own policies.
 - The site uses a document content security policy, HTTPS-only catalogue links and a no-referrer policy. GitHub Pages controls HTTP headers. HTML meta tags cannot enforce header-only features such as `frame-ancestors` or `X-Content-Type-Options`.
+
+## Custom domain checklist
+
+- Keep the current Pages address and the default in `tools/share-pages.mjs` while verification is pending. Leave the Pages custom domain unset and keep `CNAME` out of the publishing branch. Attaching a custom domain can redirect the existing Pages address before visitors can reach the new one.
+- Before routing traffic, [verify ownership](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/verifying-your-custom-domain-for-github-pages) of `thenepalarchive.org` in the publishing owner’s GitHub Pages settings. Check the exact TXT host and value GitHub supplies against the authoritative DNS response. Some DNS editors append the zone automatically. Wait for **Verified** and retain the TXT record. Avoid wildcard or dangling records pointing to Pages.
+- Plan a separate, approved cutover. Check the [Pages configuration guidance](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site) and allow for DNS caches and certificate issuance. If uninterrupted access to the original address is required, defer binding the domain to this site until a separate serving path is ready. A single Pages site does not guarantee two independently working addresses during the switch.
+- Warn readers before the move. Bookmarks, reading positions and theme preferences stay on the old browser origin. Readers can download saved citations as RIS and note their reading positions before redirects start.
+- Test future metadata in a disposable copy with `ARCHIVE_URL=https://thenepalarchive.org/ node tools/share-pages.mjs` and the same environment variable for `node tools/check-security.mjs`. For the eventual release, update the generator default and README site links, regenerate the pages and rerun checks without overrides. Preserve repository and source links.
+- Confirm DNS and a valid certificate for each intended hostname, then enforce HTTPS. Check old links, redirects, images, share links, a local scan and a partner edition. Include paths such as `books/puma/?scan=16` and `#entry/Q6726202`. Keep the last working Pages revision and configuration for rollback. Coordinate any rollback with DNS so no record points to an unclaimed site.
 
 ## Before publishing
 

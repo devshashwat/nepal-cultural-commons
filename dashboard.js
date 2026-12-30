@@ -736,7 +736,7 @@ export function createDashboard(archive, ui) {
         key: 'about-guide',
         kind: 'html',
         html: `<div class="tileCard aboutCard"><div class="tileBody">
-          <span class="tileTop">${icon('info', 16)} About Nepal Archive</span>
+          <span class="tileTop">${icon('info', 16)} About The Nepal Archive</span>
           <h2>About the collection</h2>
           <p>An independent, open-source archive connecting ${number(archive.records.length)} curated records, 153 illustrated community histories, 63 stories, 7 field recordings, and 5,491 entries from four partner catalogues.</p>
           <p>Search in English or Nepali. Search results include passages, scanned pages and interactive charts. Follow the links to check each source.</p>
@@ -1255,7 +1255,7 @@ export function createDashboard(archive, ui) {
     const heading = board.querySelector('h1')
     if (heading.dataset.name !== name) {
       heading.dataset.name = name
-      heading.innerHTML = idle ? 'Discover <em>Nepal</em>' : q ? 'Nepal <em>Archive</em>' : e(name)
+      heading.innerHTML = idle ? 'Discover <em>Nepal</em>' : q ? 'The Nepal <em>Archive</em>' : e(name)
     }
 
     // Results follow their ranking, including across batch boundaries. Expanding

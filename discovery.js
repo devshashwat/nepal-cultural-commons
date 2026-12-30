@@ -259,7 +259,7 @@ export function renderReading(main, path, db, { escape:e, link, icon, inspectIma
     ${item.contents ? `<section><h2>Inside this issue</h2>
       <p>${item.contents.articles.length} indexed entries from the ${link('source catalogue',item.contents.source)}. The index may omit some material.</p>
       <ol class="issueList">${item.contents.articles.map((a) => `<li>${e(a.title)}<small>${e([a.author,a.pages && 'pp. '+a.pages].filter(Boolean).join(' · '))}</small></li>`).join('')}</ol></section>` : ''}
-    ${original ? `<a class="readLinked" href="${original.href}">${original.r.reader?'Read in Nepal Archive':'See the archive entry'} ${icon('arrow-right',17)}</a>` : ''}
+    ${original ? `<a class="readLinked" href="${original.href}">${original.r.reader?'Read in The Nepal Archive':'See the archive entry'} ${icon('arrow-right',17)}</a>` : ''}
     ${x?.album ? '<p>Historical catalogue labels reflect the collector’s terminology. The sitters’ own descriptions are unknown.</p>' : ''}
     ${x?.notice ? '<p>The catalogue includes a repatriation notice. Check the source for the current status.</p>' : ''}
     ${x?.weak ? '<p>This record may only mention Nepal in passing. Check the catalogue match below.</p>' : ''}

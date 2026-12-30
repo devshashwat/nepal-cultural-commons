@@ -29,7 +29,7 @@ function page(path, title, description, art, alt, book) {
   const canonical = base + path
   const image = base + 'assets/share/' + art + '.jpg'
   const fields = {
-    'og:site_name': 'Nepal Archive',
+    'og:site_name': 'The Nepal Archive',
     'og:type': 'website',
     'og:url': canonical,
     'og:title': title,
@@ -101,7 +101,7 @@ function page(path, title, description, art, alt, book) {
 }
 page(
   '',
-  'Nepal Archive · Books, artifacts and history of Nepal',
+  'The Nepal Archive · Books, artifacts and history of Nepal',
   'Read books on Nepal, explore museum objects, listen to field recordings and follow the history of communities across the country.',
   'archive',
   'Boudhanath Stupa in Kathmandu framed by prayer flags at sunset. Photograph by Bijay Chaurasia Photography.',
@@ -112,25 +112,25 @@ page(
   'Books on Nepal · Anthropology, ethnicity and history',
   `Read ${onsite} titles here, from historical accounts and ethnographies to illustrated stories in the languages of Nepal. Browse scanned covers and follow each source.`,
   'library',
-  'Nepal Archive reading room with four historical volumes by Percy Brown, A. H. Savage Landor, Henry Ambrose Oldfield and Sylvain Lévi.',
+  'The Nepal Archive reading room with four historical volumes by Percy Brown, A. H. Savage Landor, Henry Ambrose Oldfield and Sylvain Lévi.',
 )
 page(
   'collections/',
-  'Linked collections · Nepal Archive',
+  'Linked collections · The Nepal Archive',
   'Search museum objects, historical photographs, names, clan terms, journals and field collections from four catalogues on Nepal.',
   'archive',
   'Boudhanath Stupa in Kathmandu at sunset. Photograph by Bijay Chaurasia Photography.',
 )
 page(
   'communities/',
-  'Communities of Nepal · Nepal Archive',
+  'Communities of Nepal · The Nepal Archive',
   'Explore contemporary research, photographs, timelines and census records for 153 communities and identities in Nepal, including Khas Arya.',
   'archive',
   'Boudhanath Stupa in Kathmandu at sunset. Photograph by Bijay Chaurasia Photography.',
 )
 page(
   'readings/',
-  'Community readings · Nepal Archive',
+  'Community readings · The Nepal Archive',
   'Explore eight communities in Nepal through books, field studies and stories. Compare accounts and follow each citation to the scanned page.',
   'archive',
   'Boudhanath Stupa in Kathmandu framed by prayer flags at sunset. Photograph by Bijay Chaurasia Photography.',
@@ -142,7 +142,7 @@ for (const b of books) {
   const description = short(`${byline} · ${b.year} · ${b.language}. ${b.description}`, 175)
   page(
     'books/' + slug + '/',
-    b.title + ' · Nepal Archive',
+    b.title + ' · The Nepal Archive',
     description,
     'books/' + slug,
     b.cover.type + ' · ' + b.title,

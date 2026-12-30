@@ -65,6 +65,11 @@ for (const r of records) {
   assert.doesNotMatch(text + exported, /undefined|\[object Object\]/)
   assert.match(exported, /^TY  - (BOOK|JOUR|ART|ELEC)\r\nTI  - .+\r\n/)
   assert.match(exported, /\r\nUR  - https?:\/\/.+\r\nER  -\r\n$/)
+  if (exported.startsWith('TY  - ELEC')) {
+    assert.ok(text.includes('” The Nepal Archive. Accessed ') && text.endsWith(entryLink(r)), r.id)
+    assert.ok(exported.includes('\r\nT2  - The Nepal Archive\r\n'), r.id)
+    assert.ok(exported.includes('\r\nUR  - ' + entryLink(r) + '\r\n'), r.id)
+  }
   if (r.doi) assert.ok(exported.includes('DO  - ' + r.doi + '\r\n'))
   if (r.category === 'book') {
     assert.match(r.readUrl, /^https?:\/\//)

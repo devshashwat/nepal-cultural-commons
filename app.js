@@ -245,7 +245,7 @@ function profileReadings(r) {
 function download(text, ext, type) {
   const a = document.createElement('a')
   a.href = URL.createObjectURL(new Blob([text], { type: type + ';charset=utf-8' }))
-  a.download = 'nepal-archive.' + ext
+  a.download = 'the-nepal-archive.' + ext
   a.click()
   setTimeout(() => URL.revokeObjectURL(a.href), 30000)
 }
@@ -274,7 +274,7 @@ function handleAboutAction(kind) {
   if (kind === 'forget') {
     if (
       !window.confirm(
-        'Remove Nepal Archive bookmarks and reading progress from this browser? You cannot undo this.',
+        'Remove The Nepal Archive bookmarks and reading progress from this browser? You cannot undo this.',
       )
     )
       return
@@ -364,7 +364,7 @@ function updateTitle(activeLens, expandedHref) {
   if (expandedHref?.startsWith('#entry/')) {
     const r = record(expandedHref.slice(7))
     if (r) {
-      document.title = r.title + ' · Nepal Archive'
+      document.title = r.title + ' · The Nepal Archive'
       return
     }
   }
@@ -387,8 +387,8 @@ function updateTitle(activeLens, expandedHref) {
     about: 'About',
   }
   document.title = names[activeLens]
-    ? names[activeLens] + ' · Nepal Archive'
-    : 'Nepal Archive · Books, artifacts and history of Nepal'
+    ? names[activeLens] + ' · The Nepal Archive'
+    : 'The Nepal Archive · Books, artifacts and history of Nepal'
 }
 
 function handleRouteChange(change = {}) {

@@ -274,7 +274,8 @@ export function createDashboard(archive, ui) {
   let prevFocusedBeforeExpand = null
 
   const tileNodes = new Map()
-  const canAnimate = () => !reduce.matches && playing
+  let editingSearch = false
+  const canAnimate = () => !reduce.matches && playing && !editingSearch
   const response = createResponse(instant, ui, canAnimate, selectType, starters)
 
   // Quick surprise button
@@ -1550,6 +1551,12 @@ export function createDashboard(archive, ui) {
       el.getAnimations({ subtree: true }).forEach((animation) => animation.cancel())
     }
   }
+  function setEditingSearch(editing) {
+    if (editing === editingSearch) return
+    editingSearch = editing
+    if (editing) stopMotion()
+    clock()
+  }
   reduce.onchange = () => {
     if (reduce.matches) {
       playing = false
@@ -1651,6 +1658,11 @@ export function createDashboard(archive, ui) {
     }
   })
 
+  function focusResult() {
+    const answer = instant.querySelector('.answerLead') || $('#tileFacets:not([hidden])')
+    answer?.focus({ preventScroll: true })
+  }
+
   // Only refresh the current query. Late word-index requests can fill the
   // cache but must never replace a newer answer or move an open reader.
   let counts = []
@@ -1691,6 +1703,10 @@ export function createDashboard(archive, ui) {
         )
         if (turn === revision && !expandedHref) search(false, false)
       }, 100)
+    // On phones an immediate submission can focus the lead before the scan
+    // index finishes. Keep focus if that lead is replaced, never while editing.
+    const focused = document.activeElement
+    const keepFocus = ui.phone.matches && focused?.matches('#instant .answerLead')
     response.update(q, lookup, data, counts, ready, failed, pending)
     $('#announce').textContent = !q
       ? ''
@@ -1698,6 +1714,7 @@ export function createDashboard(archive, ui) {
         ? 'Searching the archive…'
         : `${number(found.length)} results for ${q}`
     renderWall(animate)
+    if (keepFocus && !focused.isConnected) focusResult()
   }
 
   function update(patch = {}) {
@@ -1768,12 +1785,38 @@ export function createDashboard(archive, ui) {
     }
   }
 
+  // Only scan the pre-folded titles for phone suggestions. Full answers,
+  // filtering and the book index stay tied to the submitted search.
+  function suggest(value) {
+    const term = fold(value)
+    if (!term) return []
+    const matches = data.rows.filter((row) => row.names.some((name) => name.includes(term)))
+    function rank(row) {
+      if (row.names.includes(term)) return 0
+      if (row.names.some((name) => name.startsWith(term))) return 1
+      return 2
+    }
+    // Prefer concise archive entries and profiles to secondary catalogue captions.
+    matches.sort((a, b) =>
+      rank(a) - rank(b) || Boolean(a.item) - Boolean(b.item) || a.title.length - b.title.length,
+    )
+    const choices = []
+    for (const row of matches) {
+      if (!choices.some((choice) => choice.names[0] === row.names[0])) choices.push(row)
+      if (choices.length === 3) break
+    }
+    return choices
+  }
+
   // Initial mount
   renderWall(false)
   hydrate()
 
   return {
     update,
+    focusResult,
+    suggest,
+    setEditingSearch,
     openExpanded,
     collapseExpanded,
 

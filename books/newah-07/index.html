@@ -48,8 +48,8 @@
     <link rel="stylesheet" href="books.css?v=flow1" />
     <link rel="stylesheet" href="explorer.css?v=tiles1" />
     <link rel="stylesheet" href="onepage.css?v=wrap1" />
-    <link rel="stylesheet" href="response.css?v=wrap1" />
-    <script type="module" src="app.js?v=wrap1"></script>
+    <link rel="stylesheet" href="response.css?v=phone1" />
+    <script type="module" src="app.js?v=phone1"></script>
   </head>
   <body>
     <script src="start.js?v=flow1"></script>
@@ -217,9 +217,12 @@
           <h1>Discover <em>Nepal</em></h1>
           <div id="searchHome"><form role="search" id="search">
             <span data-icon="search"></span>
+            <button class="phoneSubmit" type="submit" aria-label="Show search results"><span data-icon="search"></span></button>
             <input type="search" id="query" aria-label="Search the archive in English or Nepali" placeholder="Ask in English or Nepali…" enterkeyhint="search" autocomplete="off" spellcheck="false">
             <button id="erase" type="button" aria-label="Clear search" hidden><span data-icon="x"></span></button>
             <button class="go" aria-label="Show search results"><span data-icon="arrow-right"></span></button>
+            <div id="searchSuggestions" role="group" aria-label="Search suggestions" hidden></div>
+            <span id="suggestionStatus" class="visuallyHidden" role="status"></span>
           </form></div>
           <div class="quick" role="group" aria-label="Suggested searches">
             <button>Tharu origins</button><button>Everest</button><button lang="ne">मादल</button>

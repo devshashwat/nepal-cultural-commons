@@ -55,6 +55,75 @@ def visit(page, url):
     assert last_book.value.body()
 
 
+def phone_suggestions(page):
+    query = page.locator("#query")
+    suggestions = page.locator("#searchSuggestions")
+    choices = suggestions.locator("button")
+    answer = page.locator("#instant .answerLead")
+    expect(page.locator("#search .go")).to_be_hidden()
+    expect(query).to_have_attribute("enterkeyhint", "search")
+    query.tap()
+    start = query.bounding_box()
+    query.fill("Kath")
+    expect(choices).to_have_count(3)
+    expect(choices.first).to_contain_text("Kathmandu")
+    expect(choices.last).to_be_in_viewport()
+    expect(query).to_be_focused()
+    expect(answer).to_have_count(0)
+    expect(page.locator("#tileFacets")).to_be_hidden()
+    assert page.evaluate("window.originalField === document.querySelector('#query')")
+    for prop in ("x", "y", "width"):
+        assert abs(query.bounding_box()[prop] - start[prop]) < 2
+    fits(page)
+
+    query.press("Escape")
+    expect(query).to_have_value("Kath")
+    expect(suggestions).to_be_hidden()
+    page.locator("#erase").tap()
+    expect(query).to_have_value("")
+    expect(suggestions).to_be_hidden()
+    expect(answer).to_have_count(0)
+
+    # Leave the composition open beyond the suggestion delay. No intermediate
+    # spelling should update the suggestions or submit an answer.
+    query.focus()
+    query.evaluate("""el => {
+        el.dispatchEvent(new CompositionEvent('compositionstart', {bubbles: true}))
+        el.value = 'मादल'
+        el.dispatchEvent(new InputEvent('input', {isComposing: true, bubbles: true}))
+    }""")
+    page.wait_for_timeout(450)
+    expect(suggestions).to_be_hidden()
+    expect(answer).to_have_count(0)
+    query.dispatch_event("compositionend", {"data": "मादल"})
+    expect(choices.first).to_contain_text("Madal")
+    expect(answer).to_have_count(0)
+    choices.first.tap()
+    expect(suggestions).to_be_hidden()
+    expect(answer).to_contain_text("Madal")
+
+    # An edit to an already-submitted search is a draft too.
+    query.fill("Everest")
+    expect(choices.first).to_contain_text("Everest")
+    expect(answer.locator("h2").filter(has_text="Everest")).to_have_count(0)
+    query.press("Enter")
+    expect(suggestions).to_be_hidden()
+    expect(answer).to_contain_text("8,848.86")
+    query.fill("")
+    expect(answer).to_contain_text("8,848.86")
+    expect(suggestions).to_be_hidden()
+    page.locator("#erase").tap()
+    expect(page.locator(".peak")).to_be_visible()
+
+    query.fill("Tharu")
+    page.locator("#search .phoneSubmit").tap()
+    expect(answer.locator("h2")).to_contain_text("Tharu")
+    expect(suggestions).to_be_hidden()
+    query.fill("")
+    query.press("Enter")
+    expect(page.locator(".peak")).to_be_visible()
+
+
 def search(page, base):
     visit(page, base)
     page.locator("#mosaic > article").first.wait_for()
@@ -62,13 +131,23 @@ def search(page, base):
     expect(page.get_by_role("searchbox")).to_have_count(1)
     page.evaluate("window.originalField = document.querySelector('#query')")
     page.evaluate("document.fonts.ready")
-    start_y = query.bounding_box()["y"]
     answer = page.locator("#instant")
     panel = page.locator("#answerPanel")
     primary = answer.locator(".answerLead")
     form = page.locator("#search")
+    phone = page.viewport_size["width"] <= 680
+    if phone:
+        phone_suggestions(page)
+    else:
+        expect(form.locator(".go")).to_be_visible()
+    start_y = query.bounding_box()["y"]
 
-    query.fill("Gurung vs Magar population 2011")
+    def enter_query(text):
+        query.fill(text)
+        if phone:
+            query.press("Enter")
+
+    enter_query("Gurung vs Magar population 2011")
     for i, count in enumerate(["522,641", "1,887,733"]):
         expect(answer.locator(".answerText").nth(i)).to_contain_text(count)
         expect(answer.locator(".answerVisual .answerBar").nth(i)).to_contain_text(count)
@@ -78,7 +157,8 @@ def search(page, base):
     expect(answer.locator(".answerFindings article.tile")).to_have_count(2)
     expect(answer.locator(".answerCitations a")).to_have_count(4)
     assert abs(query.bounding_box()["y"] - start_y) < 3
-    query.press("Enter")
+    if not phone:
+        query.press("Enter")
     expect(primary).to_be_focused()
     expect(answer.locator(".inlineSource")).to_have_count(2)
     expect(form).to_have_css("position", "relative")
@@ -90,10 +170,10 @@ def search(page, base):
     answer.locator("[data-edit-query]").click()
     expect(query).to_be_focused()
     assert query.evaluate("el => el.selectionStart === 0 && el.selectionEnd === el.value.length")
-    query.fill("Gurung literacy in 2011")
+    enter_query("Gurung literacy in 2011")
     expect(answer.locator(".answerText").first).to_contain_text("no 2011 literacy figure")
     expect(answer.locator(".answerVisual")).to_have_count(0)
-    query.fill("Where do Tharu people live and how many are there?")
+    enter_query("Where do Tharu people live and how many are there?")
     expect(answer.locator(".answerText").first).to_contain_text("Kailali")
     expect(answer.locator(".answerText").nth(1)).to_contain_text("1,807,124")
     expect(answer.locator(".inlineSource")).to_have_count(2)
@@ -108,7 +188,7 @@ def search(page, base):
     # Scrolling to a source can collapse the phone dock. Reopen it as a reader would.
     page.keyboard.press("/")
     expect(query).to_be_focused()
-    query.fill("Tharu population")
+    enter_query("Tharu population")
     # The previous two-part answer also contains the same population.
     expect(answer.locator(".answerVisual figcaption")).to_contain_text("Census counts")
     expect(answer).to_contain_text("1,807,124")
@@ -118,6 +198,8 @@ def search(page, base):
     query.fill("Tharu origins")
     query.select_text()
     query.press_sequentially("height of Everest", delay=10)
+    if phone:
+        query.press("Enter")
     expect(answer).to_contain_text("8,848.86")
     expect(answer).not_to_contain_text("Tharu")
     expect(panel).to_be_hidden()
@@ -161,9 +243,10 @@ def search(page, base):
 
     page.evaluate("window.scrollTo({top: 1500, behavior: 'instant'})")
     page.keyboard.press("/")
-    query.fill("Tharu")
+    enter_query("Tharu")
     expect(answer.locator(".answerLead h2")).to_contain_text("Tharu")
-    query.press("Enter")
+    if not phone:
+        query.press("Enter")
     expect(primary).to_be_focused()
     expect(form).to_be_in_viewport()
     expect(query).to_have_value("Tharu")
@@ -242,6 +325,15 @@ def dock(page, base):
         page.evaluate("window.scrollBy(0, 160)")
         expect(compact).to_be_visible()
         compact.tap()
+        expect(page.locator("#search")).to_have_css("transform", "none")
+        start = query.bounding_box()
+        scroll = page.evaluate("window.scrollY")
+        query.fill("Kath")
+        expect(page.locator("#searchSuggestions button")).to_have_count(3)
+        expect(page.locator("#searchSuggestions button").first).to_be_in_viewport()
+        expect(page.locator("#instant .answerLead")).to_have_count(0)
+        assert abs(query.bounding_box()["y"] - start["y"]) < 2
+        assert abs(page.evaluate("window.scrollY") - scroll) < 2
     else:
         expect(compact).to_be_hidden()
         page.keyboard.press("/")

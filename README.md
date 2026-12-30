@@ -1,10 +1,8 @@
 # The Nepal Archive
 
-[The Nepal Archive](https://devshashwat.github.io/nepal-cultural-commons/) is an independent, open-source collection about the peoples, languages, history and cultural life of Nepal. Search 6,810 records in English or Nepali, save entries from the core catalogue, copy citations or [download its 797 entries](https://devshashwat.github.io/nepal-cultural-commons/#about).
+[The Nepal Archive](https://thenepalarchive.org/) is an independent, open-source collection about the peoples, languages, history and cultural life of Nepal. Search 6,810 records in English or Nepali, save entries from the core catalogue, copy citations or [download its 797 entries](https://thenepalarchive.org/#about).
 
-GitHub has verified ownership of `thenepalarchive.org`. Until the domain switch is complete, use the GitHub Pages links here. See the [domain checklist](SECURITY.md#custom-domain-checklist) before switching.
-
-## [Discover Nepal](https://devshashwat.github.io/nepal-cultural-commons/)
+## [Discover Nepal](https://thenepalarchive.org/)
 
 Type to see photos, readings and figures appear around the search field. Press **Enter** to focus the main result. On phones, the field stays between the main result and the supporting tiles. Scroll past the field to move it into the navigation bar. On a phone, tap the magnifying glass to resume searching. Clear the query to return to the starting layout.
 
@@ -16,7 +14,7 @@ The main result, related readings and charts each have their own tile. When a se
 
 Press **Escape** to clear an active search field and **/** to focus search. The **Live** control inside **Browse** pauses motion. The site respects your device’s reduced motion preference. Search runs locally. The Back button restores the previous view without putting search text in a shared link.
 
-- [Archive stories](https://devshashwat.github.io/nepal-cultural-commons/#stories) contains 63 original introductions with citations, from the measurement of Everest to kinship terms, fieldwork, museum collections and repatriation. Related histories link back to the stories.
+- [Archive stories](https://thenepalarchive.org/#stories) contains 63 original introductions with citations, from the measurement of Everest to kinship terms, fieldwork, museum collections and repatriation. Related histories link back to the stories.
 - All 5,491 combined records from the four catalogues have local pages. Search includes accession, medium, credit and provenance fields where recorded for 2,121 museum objects.
 - The search also indexes 20,999 headings within 1,462 journal, magazine and newspaper issues. Try **Sukra Sagar Shrestha** to find issues by contributor. Each result leads to its issue page with selected titles, contributors and page references where available. Holdings overlap across catalogues. The count describes searchable records and includes separate descriptions of the same subject.
 
@@ -26,26 +24,26 @@ Try **Tharu origins**, **Gurung vs Magar**, **थारूको जनसंख
 
 Run `node tools/check-discovery.mjs` to check the search index, permalinks, reading templates, images and references. The release checks include this test.
 
-## [Visual history](https://devshashwat.github.io/nepal-cultural-commons/#history)
+## [Visual history](https://thenepalarchive.org/#history)
 
-Choose one of eight eras to filter the [event index](https://devshashwat.github.io/nepal-cultural-commons/#history/index) or open **Recent** for the newest entries first. Open an event to see its sources, follow related records and move to the previous or next event. Try **Mukherji** or **mushroom farming** in search.
+Choose one of eight eras to filter the [event index](https://thenepalarchive.org/#history/index) or open **Recent** for the newest entries first. Open an event to see its sources, follow related records and move to the previous or next event. Try **Mukherji** or **mushroom farming** in search.
 
 Run `node tools/check-journey.mjs` to check event coverage, citation numbers, dates, images and source-based charts.
 
-## [Linked collections](https://devshashwat.github.io/nepal-cultural-commons/collections/)
+## [Linked collections](https://thenepalarchive.org/collections/)
 
 The collection brings together 5,491 entries from four catalogues. Filter by source or select **With images**. Search the archive for a title, an English or Nepali name, an accession number or a keyword.
 
-- [Nepal Heritage Catalogue](https://devshashwat.github.io/nepal-cultural-commons/collections/?source=heritage) contributes 2,121 CC0 object records, 16 collection guides and 27 reported returns. The 689 image previews include 17 historical photographs also shown on six community profiles. A possible connection to Nepal is marked on 381 object records.
-- [Cast in Nepal](https://devshashwat.github.io/nepal-cultural-commons/collections/?source=lineages) supplies the source labels for 696 bilingual records, two additional names and 154 terms. A name may have more than one catalogue entry. Use the linked source lines to compare them.
-- [Digital Himalaya](https://devshashwat.github.io/nepal-cultural-commons/collections/?source=himalaya) has 56 guides, including the Thak and Thangmi archives. The original media can have separate access conditions.
-- [Archive Nepal](https://devshashwat.github.io/nepal-cultural-commons/collections/?source=archive) has 2,424 entries in 36 collections. Of these, 46 open catalogue searches. Five links shared with Digital Himalaya count once in the combined view.
+- [Nepal Heritage Catalogue](https://thenepalarchive.org/collections/?source=heritage) contributes 2,121 CC0 object records, 16 collection guides and 27 reported returns. The 689 image previews include 17 historical photographs also shown on six community profiles. A possible connection to Nepal is marked on 381 object records.
+- [Cast in Nepal](https://thenepalarchive.org/collections/?source=lineages) supplies the source labels for 696 bilingual records, two additional names and 154 terms. A name may have more than one catalogue entry. Use the linked source lines to compare them.
+- [Digital Himalaya](https://thenepalarchive.org/collections/?source=himalaya) has 56 guides, including the Thak and Thangmi archives. The original media can have separate access conditions.
+- [Archive Nepal](https://thenepalarchive.org/collections/?source=archive) has 2,424 entries in 36 collections. Of these, 46 open catalogue searches. Five links shared with Digital Himalaya count once in the combined view.
 
 See [source credits and reuse terms](NOTICE.md#linked-collections). To update the profile reading lists after editing the four `data/index-*.json` files, run `node tools/check-collections.mjs --write`. Verify the entire site with `node tools/check-security.mjs`.
 
-## [Communities of Nepal](https://devshashwat.github.io/nepal-cultural-commons/communities/)
+## [Communities of Nepal](https://thenepalarchive.org/communities/)
 
-Search 153 profiles by English or Nepali name. The directory includes all 142 named caste and ethnicity categories published in Nepal’s 2021 census and 11 additional profiles. The latter include [Khas Arya](https://devshashwat.github.io/nepal-cultural-commons/communities/?group=khas-arya), [the historical Khas kingdom](https://devshashwat.github.io/nepal-cultural-commons/communities/?group=khas) and [Dalit histories](https://devshashwat.github.io/nepal-cultural-commons/communities/?group=dalit). These additional entries have no separately assigned census count.
+Search 153 profiles by English or Nepali name. The directory includes all 142 named caste and ethnicity categories published in Nepal’s 2021 census and 11 additional profiles. The latter include [Khas Arya](https://thenepalarchive.org/communities/?group=khas-arya), [the historical Khas kingdom](https://thenepalarchive.org/communities/?group=khas) and [Dalit histories](https://thenepalarchive.org/communities/?group=dalit). These additional entries have no separately assigned census count.
 
 Use the profile tabs to explore origins, census and literacy figures, migration, timelines, research and sources. The coverage varies with the evidence available for each community.
 
@@ -53,7 +51,7 @@ The [first supplement](data/origins-a.json) and [second supplement](data/origins
 
 Every profile has a timeline, photographs or documentary stills, and source links. Filter by the lead image to see community life, historical context or district views. Coverage varies. Some histories begin with a published census or a local study. Oral accounts can preserve relationships and places without establishing an exact date. The histories are editorial summaries awaiting specialist and community review.
 
-[Contemporary research](https://devshashwat.github.io/nepal-cultural-commons/communities/?group=research) brings together field studies, historical interpretations and official reports. The 268 editorial notes link to sources and are searchable by name, author, place, topic and publication year. A publication can inform several profiles. The four `data/contemporary-*.json` files use profile IDs as keys. Use `regional: true` when a finding gives wider context and `year: null` when the source is undated. Flag abstract-based summaries in the citation. Publication dates and fieldwork dates can differ.
+[Contemporary research](https://thenepalarchive.org/communities/?group=research) brings together field studies, historical interpretations and official reports. The 268 editorial notes link to sources and are searchable by name, author, place, topic and publication year. A publication can inform several profiles. The four `data/contemporary-*.json` files use profile IDs as keys. Use `regional: true` when a finding gives wider context and `year: null` when the source is undated. Flag abstract-based summaries in the citation. Publication dates and fieldwork dates can differ.
 
 - [Literacy](data/community-literacy.json) records counts for ages five and older from the national rows of the 2021 census, Table 34. The total rates calculated from those counts agree to one decimal place with Annex II of the National Statistics Office’s thematic tables on caste and ethnicity.
 - [Census records](data/census.json) preserve the published labels, including historical terminology. The 1991, 2001 and 2011 columns cover only rows that could be matched. The sources and limitations are in the data file and each census panel.
@@ -66,24 +64,24 @@ Every profile has a timeline, photographs or documentary stills, and source link
 ## Find and save entries
 
 - Search in English or Nepali. Try **थारू पुस्तक** for books about the Tharu community, use quotation marks around **“Bear Encounter”** to keep the words together, or paste a DOI link or museum accession number. Matching topics show how many results each contains. Remove one filter with its × button.
-- On the [cultural map](https://devshashwat.github.io/nepal-cultural-commons/#atlas), search for a place and province together, such as **गण्डकी Pokhara**. Choose **Only list places in view** to update the list as you pan or zoom.
-- Bookmark entries, then open [Saved](https://devshashwat.github.io/nepal-cultural-commons/#saved) to copy citations or download a RIS file for a reference manager such as Zotero. Both actions include every match in the current order, even beyond the first page. Check author names and dates against the original edition.
+- On the [cultural map](https://thenepalarchive.org/#atlas), search for a place and province together, such as **गण्डकी Pokhara**. Choose **Only list places in view** to update the list as you pan or zoom.
+- Bookmark entries, then open [Saved](https://thenepalarchive.org/#saved) to copy citations or download a RIS file for a reference manager such as Zotero. Both actions include every match in the current order, even beyond the first page. Check author names and dates against the original edition.
 - Open **Books → Continue reading** to return to a saved scan or section. The most recently recorded positions appear first. Reading progress stays in this browser.
 
-## [Community readings](https://devshashwat.github.io/nepal-cultural-commons/readings/)
+## [Community readings](https://thenepalarchive.org/readings/)
 
 The first 15 comparisons cover Gurung, Limbu, Magar, Newar, Rai, Sherpa, Tamang and Tharu communities. Each compares passages from at least two works. The [reading notes](data/readings.json) distinguish a shared finding from details specific to each source. They cover selected passages and carry no claim of community endorsement or peer review.
 
-Use the printed number for citations and the scan number to open the exact page, as in [Birgit Jänen, page 6, scan 16](https://devshashwat.github.io/nepal-cultural-commons/books/puma/?scan=16). Following a citation leaves your saved reading position unchanged. Five [licensed page copies](NOTICE.md#community-reading-pages) open locally. Navigating beyond one of these pages loads the full source edition.
+Use the printed number for citations and the scan number to open the exact page, as in [Birgit Jänen, page 6, scan 16](https://thenepalarchive.org/books/puma/?scan=16). Following a citation leaves your saved reading position unchanged. Five [licensed page copies](NOTICE.md#community-reading-pages) open locally. Navigating beyond one of these pages loads the full source edition.
 
 Contributors should read and compare the relevant pages, identify the chapter or article author, preserve geographic and historical context, check both page numbers visually and note any disagreement. Use a section label only when a page is unnumbered. Each reading has a correction link. Please include the edition, page and reason for the correction.
 
-## [Read books on Nepal](https://devshashwat.github.io/nepal-cultural-commons/books/)
+## [Read books on Nepal](https://thenepalarchive.org/books/)
 
 The library lists **157 titles from 1811 to 2026**. Select **Available to read here** to see the 152 that open in the archive’s reader. Filter by genre or search the archive for a title or author. Some books open here using files served by a partner library.
 
-- Compare two editions of *Bear Encounter* in [Khaling](https://devshashwat.github.io/nepal-cultural-commons/books/pipal-bear-encounter-khaling/) and [Thulung](https://devshashwat.github.io/nepal-cultural-commons/books/pipal-bear-encounter-thulung/). The shelf includes 48 Mother Tongue Pipal Pustak booklets and seven issues of the *Journal of Newar Studies*.
-- Explore [Kirat Limbu culture](https://devshashwat.github.io/nepal-cultural-commons/books/kirat-limbu/), [the music and dances of central Nepal](https://devshashwat.github.io/nepal-cultural-commons/books/subi-shah/) or [inscriptions from the Kathmandu Valley](https://devshashwat.github.io/nepal-cultural-commons/books/indraji/).
+- Compare two editions of *Bear Encounter* in [Khaling](https://thenepalarchive.org/books/pipal-bear-encounter-khaling/) and [Thulung](https://thenepalarchive.org/books/pipal-bear-encounter-thulung/). The shelf includes 48 Mother Tongue Pipal Pustak booklets and seven issues of the *Journal of Newar Studies*.
+- Explore [Kirat Limbu culture](https://thenepalarchive.org/books/kirat-limbu/), [the music and dances of central Nepal](https://thenepalarchive.org/books/subi-shah/) or [inscriptions from the Kathmandu Valley](https://thenepalarchive.org/books/indraji/).
 - In any of the **145 PDFs**, enter a page number in Arabic or Devanagari digits, zoom in or return to fit the page width. The number counts scanned pages, including covers. Check the printed page number when citing a passage.
 - Four illustrated historical texts offer passage search and adjustable type. Three more books open in the University of California Press web reader.
 
@@ -95,18 +93,18 @@ To share the collection, choose **Share library** and copy the link or open X or
 
 ## Reading and looking closely
 
-In [Books](https://devshashwat.github.io/nepal-cultural-commons/books/), select **Read** on a card. Press **F** for focus mode. In a text edition, switch between paper, sepia and night settings or use the keyboard arrows to change sections. The scan reader supports page jumps and fit controls. Reading positions stay in the browser.
+In [Books](https://thenepalarchive.org/books/), select **Read** on a card. Press **F** for focus mode. In a text edition, switch between paper, sepia and night settings or use the keyboard arrows to change sections. The scan reader supports page jumps and fit controls. Reading positions stay in the browser.
 
-In [Artifacts](https://devshashwat.github.io/nepal-cultural-commons/#artifacts), select a numbered point for a close-up. Use **Reset** to return to the full object or **Expand object** to open the museum record, photographs and credits.
+In [Artifacts](https://thenepalarchive.org/#artifacts), select a numbered point for a close-up. Use **Reset** to return to the full object or **Expand object** to open the museum record, photographs and credits.
 
 ## Explore the archive
 
 | Collection | What to explore |
 | --- | --- |
-| [Artifacts](https://devshashwat.github.io/nepal-cultural-commons/#artifacts) | Six guided close-ups and 64 museum records from Cleveland and The Met. Inspect 65 photographs at full screen, search materials and accession numbers, and follow links to museum records. |
-| [History](https://devshashwat.github.io/nepal-cultural-commons/#history) | The [event index](https://devshashwat.github.io/nepal-cultural-commons/#history/index) covers 368 events from the sixth century BCE to 24 December 2026, including 46 longer accounts with 121 dated notes. The [recent view](https://devshashwat.github.io/nepal-cultural-commons/#history/recent) opens the latest entries first. |
-| [Living culture](https://devshashwat.github.io/nepal-cultural-commons/#culture) | 26 community profiles, 25 language and script guides, music and dance, festivals, food, crafts and places. Listen to [five music recordings](https://devshashwat.github.io/nepal-cultural-commons/#sounds) and two spoken place names or browse [the map](https://devshashwat.github.io/nepal-cultural-commons/#atlas). |
-| [Research](https://devshashwat.github.io/nepal-cultural-commons/#research) | 70 scholarly citations with DOI links and a separate guide to 21 volumes of the *Regmi Research Series* from 1969 to 1989. |
+| [Artifacts](https://thenepalarchive.org/#artifacts) | Six guided close-ups and 64 museum records from Cleveland and The Met. Inspect 65 photographs at full screen, search materials and accession numbers, and follow links to museum records. |
+| [History](https://thenepalarchive.org/#history) | The [event index](https://thenepalarchive.org/#history/index) covers 368 events from the sixth century BCE to 24 December 2026, including 46 longer accounts with 121 dated notes. The [recent view](https://thenepalarchive.org/#history/recent) opens the latest entries first. |
+| [Living culture](https://thenepalarchive.org/#culture) | 26 community profiles, 25 language and script guides, music and dance, festivals, food, crafts and places. Listen to [five music recordings](https://thenepalarchive.org/#sounds) and two spoken place names or browse [the map](https://thenepalarchive.org/#atlas). |
+| [Research](https://thenepalarchive.org/#research) | 70 scholarly citations with DOI links and a separate guide to 21 volumes of the *Regmi Research Series* from 1969 to 1989. |
 
 The collection is selective. Profiles and spellings still need community and specialist review. Entries present examples from particular places and sources. Avoid inferring an individual’s ethnicity from a place, language, instrument or image.
 

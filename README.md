@@ -4,7 +4,9 @@
 
 ## [Discover Nepal](https://thenepalarchive.org/)
 
-Type to see photos, readings and figures appear around the search field. Press **Enter** to focus the main result. On phones, the field stays between the main result and the supporting tiles. Scroll past the field to move it into the navigation bar. On a phone, tap the magnifying glass to resume searching. Clear the query to return to the starting layout.
+On phones, pause while typing to see up to three suggestions. Tap a suggestion, the magnifying glass in the field or **Search** on the keyboard to see full results. On larger screens, photos, readings and figures appear as you type. Press **Enter** to focus the main result.
+
+Scroll past the field to move it into the navigation bar. On a phone, tap the floating magnifying glass to resume searching. Clear the query to return to the starting layout.
 
 Try **Where do Tharu people live and how many are there?** Follow the references beside each answer, open the scanned pages under **From the books**, or use **Copy answer with references**. The pencil returns to your question for editing. Choose a **Related searches** suggestion to continue. **Earlier searches** keeps up to six preceding searches and short answers in browser history. Back and Forward restore individual searches.
 

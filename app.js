@@ -1,5 +1,5 @@
-import { createDock } from './dock.js?v=center1'
-import { createDashboard } from './dashboard.js?v=wrap1'
+import { createDock } from './dock.js?v=phone1'
+import { createDashboard } from './dashboard.js?v=phone1'
 import { citation, ris } from './citations.js'
 import { handleToolNavigation } from './dialogs.js?v=notes1'
 import { inspectImage } from './viewer.js?v=flow1'
@@ -436,7 +436,7 @@ function handleRouteChange(change = {}) {
 }
 
 function applyLens(nextLens, { push = false, instant = false, colSource, readSlug } = {}) {
-  clearTimeout(inputTimer)
+  cancelPendingSearch()
   if (push) remember()
   previous = []
   restoreSearch('')
@@ -477,7 +477,7 @@ function remember() {
 
 function routeFromLocation({ instant = false } = {}) {
   if (handleToolNavigation()) return
-  clearTimeout(inputTimer)
+  cancelPendingSearch()
   const parsed = parseTileRoute(currentRoute())
   const restored = history.state?.view
   previous = restored?.previous || []
@@ -504,8 +504,10 @@ function routeFromLocation({ instant = false } = {}) {
     updateTitle(next, parsed.href)
   } else {
     const next = parsed.lens
-    const text = restored?.q ?? (instant ? query.value : '')
-    restoreSearch(text, restored?.draft)
+    // The reader can start typing before the catalogue finishes loading.
+    const phoneDraft = instant && dock.phone.matches && !dock.committed && !!query.value
+    const text = restored?.q ?? (instant && !phoneDraft ? query.value : '')
+    if (!phoneDraft) restoreSearch(text, restored?.draft)
     dashboard.update({
       ...restored,
       lens: next,
@@ -575,7 +577,10 @@ window.addEventListener('storage', (ev) => {
 })
 syncThemeUI()
 
+const suggestions = $('#searchSuggestions')
+const suggestionStatus = $('#suggestionStatus')
 let inputTimer
+let composing = false
 let previous = []
 function restoreSearch(value, draft = false) {
   dock.prepare(!!value.trim() && !draft)
@@ -584,7 +589,7 @@ function restoreSearch(value, draft = false) {
 }
 
 function runSearch(value, submit = false, followup = false) {
-  clearTimeout(inputTimer)
+  cancelPendingSearch()
   const text = value.trim()
   const committed = !!text && (submit || dock.committed || dock.floating)
   const moved = committed !== dock.committed
@@ -613,8 +618,8 @@ function runSearch(value, submit = false, followup = false) {
     dashboard.update({ layoutOnly: true })
   } else dock.place()
   if (submit) {
-    const answer = $('#instant .answerLead') || $('#tileFacets:not([hidden])')
-    answer?.focus({ preventScroll: true })
+    dashboard.setEditingSearch(false)
+    dashboard.focusResult()
   }
 }
 
@@ -634,30 +639,105 @@ function searchFor(value, followup = false) {
   if (!value) dock.focus()
 }
 
+function cancelPendingSearch() {
+  clearTimeout(inputTimer)
+  if (suggestions.hidden) return
+  suggestions.hidden = true
+  suggestions.replaceChildren()
+  suggestionStatus.textContent = ''
+}
+
+function showSuggestions() {
+  if (!dashboard || document.activeElement !== query || !dock.phone.matches) return
+  const choices = dashboard.suggest(query.value)
+  if (!choices.length) return cancelPendingSearch()
+  suggestions.innerHTML = choices
+    .map(({ title, ne }) => {
+      const nepali = ne ? `<small lang="ne">${escape(ne)}</small>` : ''
+      return `<button type="button" value="${escape(title)}">
+        <span><strong>${escape(title)}</strong>${nepali}</span>${icon('arrow-up-right', 17)}
+      </button>`
+    })
+    .join('')
+  suggestions.scrollTop = 0
+  suggestions.hidden = false
+  dock.placeSuggestions()
+  suggestionStatus.textContent = choices.length === 1 ? '1 suggestion' : choices.length + ' suggestions'
+}
+
+function hasSearchResults() {
+  return dock.committed || !!dashboard?.getState().q
+}
 function queueSearch() {
   clearTimeout(inputTimer)
+  if (dock.phone.matches) {
+    erase.hidden = !query.value && !hasSearchResults()
+    // Replace the list in place after a pause so it doesn't blink between keys.
+    if (query.value.trim()) inputTimer = setTimeout(showSuggestions, 350)
+    else cancelPendingSearch()
+    return
+  }
   erase.hidden = !query.value
   if (!query.value.trim()) runSearch('')
   else inputTimer = setTimeout(() => runSearch(query.value), 130)
 }
-query.addEventListener('compositionstart', () => clearTimeout(inputTimer))
-query.addEventListener('compositionend', queueSearch)
+function syncSearchFocus() {
+  const editing = dock.phone.matches && query.form.contains(document.activeElement)
+  dashboard?.setEditingSearch(editing)
+  if (editing && !composing && query.value.trim() !== dashboard?.getState().q) queueSearch()
+}
+query.addEventListener('focus', syncSearchFocus)
+query.form.addEventListener('focusout', (event) => {
+  if (!dock.phone.matches || query.form.contains(event.relatedTarget)) return
+  cancelPendingSearch()
+  dashboard?.setEditingSearch(false)
+})
+dock.phone.addEventListener('change', () => {
+  cancelPendingSearch()
+  syncSearchFocus()
+})
+// Keep focus until click. Cancelling pointerdown also cancels the tap in WebKit.
+suggestions.onmousedown = (event) => event.preventDefault()
+suggestions.onclick = (event) => {
+  const choice = event.target.closest('button')
+  if (choice) searchFor(choice.value)
+}
+query.addEventListener('compositionstart', () => {
+  composing = true
+  cancelPendingSearch()
+})
+query.addEventListener('compositionend', () => {
+  composing = false
+  queueSearch()
+})
 query.addEventListener('input', (event) => {
-  if (!event.isComposing) queueSearch()
+  if (!composing && !event.isComposing) queueSearch()
 })
 query.form.onsubmit = (event) => {
   event.preventDefault()
+  if (composing) return
   if (query.value.trim()) runSearch(query.value, true)
+  else if (dock.phone.matches && hasSearchResults()) clearSearch()
   else dock.focus()
 }
-query.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape' && !event.isComposing && query.value) {
-    event.preventDefault()
-    event.stopPropagation()
-    searchFor('')
-  }
+function clearSearch() {
+  if (!dock.phone.matches || hasSearchResults()) return searchFor('')
+  cancelPendingSearch()
+  query.value = ''
+  erase.hidden = true
+  dock.focus()
+}
+query.form.addEventListener('keydown', (event) => {
+  if (event.key !== 'Escape' || event.isComposing || composing) return
+  if (!dock.phone.matches && event.target !== query) return
+  if (!query.value && erase.hidden) return
+  event.preventDefault()
+  event.stopPropagation()
+  if (suggestions.hidden) return clearSearch()
+  dock.focus()
+  cancelPendingSearch()
 })
-erase.onclick = () => searchFor('')
+erase.onclick = clearSearch
 
 $('.quick').onclick = (ev) => {
   const b = ev.target.closest('button')
@@ -718,7 +798,7 @@ document.addEventListener('click', (e) => {
     dashboard.getState().lens === 'explore' &&
     !dashboard.getState().expandedHref
   ) {
-    if (query.value) runSearch('')
+    if (query.value || hasSearchResults()) runSearch('')
     dashboard.revealTop()
     return
   }
@@ -792,6 +872,7 @@ getArchive()
       onSavedExport: handleSavedExport,
       onAboutAction: handleAboutAction,
       onRouteChange: handleRouteChange,
+      phone: dock.phone,
       placeSearch: dock.place,
       isDraft: () => !dock.committed,
       searchFor,
@@ -808,6 +889,7 @@ getArchive()
     booted = true
     document.body.classList.remove('openingRoute')
     routeFromLocation({ instant: true })
+    syncSearchFocus()
     window.addEventListener('popstate', () => routeFromLocation())
   })
   .catch((error) => {

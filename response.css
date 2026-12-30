@@ -1,3 +1,90 @@
+.phoneSubmit {
+  display: none;
+}
+@media (max-width: 680px) {
+  /* Only lift the dock above the keyboard when it contains the field. */
+  html:not(.floating):has(#search:focus-within) #glassDock {
+    --dock-bottom: var(--dock-edge);
+  }
+  #search > .icon,
+  #search .go {
+    display: none;
+  }
+  /* Reserve the clear target even before the first character is typed. */
+  #discovery #search,
+  .floating #discovery #search {
+    padding: 0 48px 0 4px;
+    gap: 0;
+    transition: none;
+  }
+  #discovery #search:focus-within {
+    z-index: 41;
+    border-color: var(--positive);
+    box-shadow: 0 0 0 1px var(--positive), var(--shadow-sm);
+  }
+  #query {
+    font-size: max(16px, 1rem);
+  }
+  .phoneSubmit,
+  #search #erase {
+    display: inline-flex;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    color: var(--muted);
+  }
+  #search #erase {
+    position: absolute;
+    right: 4px;
+  }
+  #erase .icon {
+    padding: 3px;
+    width: 21px;
+    height: 21px;
+    background: var(--surface-2);
+    border-radius: 50%;
+  }
+  #searchSuggestions {
+    position: absolute;
+    inset: calc(100% + 9px) 0 auto;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 1.125rem;
+    box-shadow: var(--shadow-md);
+    padding: 0 0.875rem;
+  }
+  #searchSuggestions.above {
+    top: auto;
+    bottom: calc(100% + 9px);
+  }
+  #searchSuggestions button {
+    width: 100%;
+    min-height: 48px;
+    padding: 0.5rem 0;
+    justify-content: space-between;
+    text-align: left;
+    outline-offset: -3px;
+  }
+  #searchSuggestions button + button {
+    border-top: 1px solid var(--line);
+  }
+  #searchSuggestions span {
+    min-width: 0;
+  }
+  #searchSuggestions :is(strong, small) {
+    display: block;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  #searchSuggestions :is(small, .icon) {
+    color: var(--muted);
+  }
+}
+
 /* Keep the input mounted as the opening photographs give way to matches. */
 #instant,
 .answerFindings {

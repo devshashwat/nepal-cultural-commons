@@ -217,6 +217,21 @@ export function createDock() {
   }
 
   let resized = false
+  const suggestions = $('#searchSuggestions')
+  function placeSuggestions() {
+    if (suggestions.hidden) return
+    // Use the space left by the phone keyboard without moving the input.
+    const viewport = window.visualViewport
+    const top = viewport?.offsetTop || 0
+    const bottom = top + (viewport?.height || innerHeight)
+    const field = rect(form)
+    const above = field.top - top
+    const below = Math.min(bottom, rect(bar).top) - field.bottom
+    const up = floating || (below < 196 && above > below)
+    suggestions.classList.toggle('above', up)
+    suggestions.style.maxHeight = Math.max(0, (up ? above : below) - 16) + 'px'
+  }
+
   function refresh(event) {
     if (event.type === 'resize') resized = true
     if (frame) return
@@ -235,6 +250,7 @@ export function createDock() {
         root.style.setProperty('--window-height', height)
       updateScroll()
       place(resized)
+      placeSuggestions()
       resized = false
     })
   }
@@ -288,6 +304,8 @@ export function createDock() {
       return floating
     },
     prepare,
+    phone,
+    placeSuggestions,
     motion,
     place,
     focus,

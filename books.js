@@ -1,3 +1,5 @@
+import { playMotion } from './motion.js?v=1'
+
 const icon = (name, size = 18) =>
   `<svg aria-hidden="true" class="icon" width="${size}" height="${size}"><use href="assets/icons.svg?v=bento3#${name}"/></svg>`
 
@@ -40,7 +42,12 @@ export function readingTools(reader, book) {
   if (text) header.append(tools)
   else header.querySelector('button').before(tools)
   const setFocus = (active) => {
+    if (reader.classList.contains('readingFocus') === active) return
     reader.classList.toggle('readingFocus', active)
+    playMotion(header, [
+      {opacity: .6, translate: '0 -4px'},
+      {opacity: 1, translate: 'none'},
+    ], {duration: 190}, 'focus')
     focus.setAttribute('aria-pressed', String(active))
   }
   focus.onclick = () => setFocus(!reader.classList.contains('readingFocus'))

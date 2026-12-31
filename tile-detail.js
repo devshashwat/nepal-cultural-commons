@@ -7,10 +7,11 @@ import { storyResources, renderCommunityMap, movementNotes } from './community-s
 import { figures, showFigures } from './figures.js?v=1'
 import { historyDetail } from './journey.js?v=flow1'
 import { selections, objectNav } from './gallery.js?v=flow1'
-import { readVolume, readingPosition, shareURL, routeURL } from './library.js?v=thread1'
+import { readVolume, readingPosition, shareURL, routeURL } from './library.js?v=motion1'
 import { citation } from './citations.js'
 import { chronology, topics } from './catalog.js?v=archive2'
 import { externalLink } from './safety.js'
+import { playMotion } from './motion.js?v=1'
 
 const github = 'https://github.com/devshashwat/nepal-cultural-commons'
 const fmt = (n) => n.toLocaleString('en-US')
@@ -19,6 +20,13 @@ const roles = {
   community: 'Community life',
   context: 'Historical context',
   district: 'District landscape',
+}
+
+function revealDetail(panel, x = 0, y = 0) {
+  playMotion(panel, [
+    { opacity: .48, transform: `translate(${x}px,${y}px)` },
+    { opacity: 1, transform: 'none' },
+  ], { duration: 205 }, 'detail')
 }
 
 function readingHostLabel(book) {
@@ -128,7 +136,7 @@ export function mountTileDetail(hostEl, targetHref, ctx) {
       btn.style.top = points[idx][1] + '%'
     })
 
-    const applyZoom = () => {
+    const applyZoom = (initial = false) => {
       const detail = points[zoom]
       img.style.transform = detail
         ? `translate(${(50 - detail[0]) * 2.15}%, ${(50 - detail[1]) * 2.15}%) scale(2.15)`
@@ -139,6 +147,7 @@ export function mountTileDetail(hostEl, targetHref, ctx) {
       } else {
         caption.innerHTML = `<p>${e(prompt)}</p>`
       }
+      if (!initial) revealDetail(caption, 0, 4)
       caption.querySelector('[data-reset-pin]')?.addEventListener('click', () => {
         const trigger = pinBtns[zoom]
         zoom = -1
@@ -154,7 +163,7 @@ export function mountTileDetail(hostEl, targetHref, ctx) {
       zoom = zoom === idx ? -1 : idx
       applyZoom()
     }
-    applyZoom()
+    applyZoom(true)
   }
 
   function renderEntry(r) {
@@ -342,6 +351,7 @@ export function mountTileDetail(hostEl, targetHref, ctx) {
           read.querySelector('span').textContent = readingPosition(r) ? 'Continue reading' : 'Read book'
           read.focus()
         }
+        revealDetail(grid, -7)
       }
       grid.classList.add('readerOpen')
       readVolume(r, icon, scan, passage, pane)
@@ -352,6 +362,7 @@ export function mountTileDetail(hostEl, targetHref, ctx) {
         block: 'nearest',
         behavior: canAnimate() ? 'smooth' : 'instant',
       })
+      revealDetail(pane, 7)
     }
 
     // Let the reader handle its find shortcut and leave search results first.
@@ -560,12 +571,14 @@ export function mountTileDetail(hostEl, targetHref, ctx) {
     tabBtns.forEach((btn, i) => {
       btn.onclick = () => {
         const key = btn.dataset.studioTab
+        const from = tabBtns.findIndex((b) => b.getAttribute('aria-selected') === 'true')
         tabBtns.forEach((b) => {
           b.setAttribute('aria-selected', String(b === btn))
           b.tabIndex = b === btn ? 0 : -1
         })
         panels.forEach((p) => {
           p.hidden = p.dataset.panel !== key
+          if (!p.hidden && from !== i) revealDetail(p, 9 * Math.sign(i - from))
         })
         if (key === 'map') loadMapTab()
       }

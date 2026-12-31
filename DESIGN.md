@@ -58,6 +58,15 @@ Use DM Sans and Newsreader with the local Noto Devanagari faces. Choose the toke
 | `--type-page` | 32–44 px | Page headings |
 | `--type-display` | 44–88 px | Homepage title with a smaller phone treatment |
 
+## Identity and movement
+
+Use the original [red emblem](assets/mark.svg) in the Discover link, above the wide search field, in the footer, in the browser tab and on share cards. The mark keeps its own colour. In dark mode the page brightens it against navy. Regenerate the share pages and cards together when changing the mark.
+
+- Move the selected background between Discover, Gallery and Timeline. Keep the search input, its value and the keyboard selection in place. Slide visible cards 10 px horizontally on a view change. Use the reading direction to distinguish next from previous.
+- Give a tap immediate feedback. Let the next tap interrupt a menu, record or answer already in motion. Use [playMotion](motion.js) for short effects on a single element. Track effects with a separate name per interaction. Keep the active route and keyboard focus independent of animation completion.
+- Use brief colour changes or small translations for secondary controls. Keep map coordinates, scan locations and long-form text stable. When a browser cannot animate a dialog leaving the top layer, return focus immediately.
+- Both **Pause live tiles** and the device’s reduced motion preference stop transitions. A change to the device setting preserves the reader’s choice for this visit. Run [the motion checks](tools/check-motion.py) with both settings and repeat after any change to navigation.
+
 ## Live search
 
 - At widths up to 680 px, pause tile motion while editing and keep the field and existing results in place. After a 350 ms pause, offer up to three English or Nepali title matches. Run a full search only on suggestion selection, a tap on the magnifying glass or keyboard submission. Wider screens retain live results and the arrow button.

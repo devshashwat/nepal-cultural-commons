@@ -1,9 +1,10 @@
+import { playMotion } from './motion.js?v=1'
 // Presentation changes operate on the same local catalogue and the same query.
 // Only collection, illustration preference and period belong in a shared URL.
 import { labels } from './discovery.js?v=guide1'
 import { galleryOrder } from './exhibit.js?v=1'
 import { chronology, dateLabel } from './chronology.js?v=1'
-import { mountConnections } from './connections.js?v=1'
+import { mountConnections } from './connections.js?v=motion1'
 
 export const visual = lens => lens === 'gallery' || lens === 'timeline'
 const extra = {all:'All collections',saved:'Saved',objects:'Museum objects',inside:'Inside books'}
@@ -43,7 +44,7 @@ export function createViews(ui, thumb, actions) {
   const slider = $('#periodSlider')
   const total = $('#viewCount')
   let filter = {}, periods = [], index = -1, rows = [], cache
-  let position = -1
+  let position = -1, currentRecord = null
   const reader = $('#viewReader .readerNav')
   const snapshot = () => ({...filter})
   const restore = state => {
@@ -51,11 +52,11 @@ export function createViews(ui, thumb, actions) {
     cache = null
   }
   restore()
-  function change(patch) {
+  function change(patch, direction = 0) {
     filter = {...filter,period:'',...patch}
     cache = null
-    actions.refresh()
     window.scrollTo({top:0,behavior:'instant'})
+    actions.refresh(direction)
     ui.updateViewURL()
   }
   select.onchange = () => change({collection:select.value})
@@ -75,7 +76,7 @@ export function createViews(ui, thumb, actions) {
   }
   function jump(i) {
     if (!periods[i]) return
-    change({period:periods[i].id})
+    change({period:periods[i].id}, Math.sign(i - index))
     const first = $('#mosaic .periodTitle')
     if (first) first.scrollIntoView({block:'start',behavior:'instant'})
   }
@@ -191,16 +192,44 @@ export function createViews(ui, thumb, actions) {
     return stream
   }
 
+  function close() {
+    currentRecord = null
+    dialog.close()
+  }
+
+  // An opening follows the originating card by a few pixels. When stepping,
+  // only replace the page below the pinned toolbar, preserving its hit targets.
+  function present(host, trigger, i, opening) {
+    const record = host.firstElementChild
+    if (!opening && currentRecord === record) return
+    currentRecord = record
+    if (opening) {
+      const source = trigger?.closest('.exhibitLink')?.getBoundingClientRect()
+      const x = source ? (source.left + source.width / 2 - innerWidth / 2) * .045 : 0
+      const y = source ? (source.top + source.height / 2 - innerHeight / 2) * .045 : 12
+      playMotion(dialog, [
+        {opacity:.32, transform:`translate(${x}px,${y}px) scale(.955)`},
+        {opacity:1, transform:'none'},
+      ], {duration:285}, 'reader-open')
+    } else {
+      const direction = i < 0 ? 1 : Math.sign(i - position)
+      playMotion(host, [
+        {opacity:.45, transform:`translateX(${14 * direction}px)`},
+        {opacity:1, transform:'none'},
+      ], {duration:210}, 'reader-step')
+    }
+  }
+
   // A visual record uses the same detail renderer and permalinks as Discover.
   // Keep the wall mounted behind the dialog so Back can recover the exact tile.
   function open(host, x, db, recommendations, opts) {
-    if (!dialog.open) {
+    const opening = !dialog.open
+    if (opening) {
       // A live region outside a modal is inert, including to assistive technology.
       dialog.append(host,$('#toast'))
       dialog.showModal()
     }
     const i = rows.findIndex(item=>item.href===host.dataset.expandedHref)
-    if (i>=0) position = i
     const list = i<0 ? [] : rows
     $('#viewBack').disabled = i<=0
     $('#viewNext').disabled = i<0 || i===list.length-1
@@ -218,6 +247,8 @@ export function createViews(ui, thumb, actions) {
     }
     if (opts.tab) host.querySelector('[data-studio-tab="'+CSS.escape(opts.tab)+'"]')?.click()
     if (opts.scroll != null) dialog.scrollTop = opts.scroll
+    present(host, opts.trigger, i, opening)
+    position = i
   }
   $('#mosaic').addEventListener('click',ev=>{
     if(ev.target.closest('[data-view-reset]'))change({collection:'all',images:false})
@@ -244,7 +275,7 @@ export function createViews(ui, thumb, actions) {
     }
   })
   return {
-    build, open, restore, snapshot, dialog,
+    build, open, close, restore, snapshot, dialog,
     chooseCollection(key){
       change({collection:safeType(key),images:false})
       select.focus({preventScroll:true})

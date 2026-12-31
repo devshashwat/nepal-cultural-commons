@@ -14,8 +14,9 @@ export function createDock() {
   const prompt = query.placeholder
   const phone = matchMedia('(max-width: 680px)')
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
-  const motion = () => !reduced.matches && $('#cycle').classList.contains('running')
-  const spring = 'cubic-bezier(.22,1.18,.36,1)'
+  const motion = () => !document.hidden && !reduced.matches && $('#cycle').classList.contains('running')
+  const spring = 'cubic-bezier(.22,1.04,.36,1)'
+  const glide = 'cubic-bezier(.22,.78,.22,1)'
   const land = 'cubic-bezier(.35,.05,.22,1)'
   const leave = 'cubic-bezier(.4,0,.7,.25)'
   let committed = false
@@ -35,14 +36,63 @@ export function createDock() {
     flights.clear()
   }
 
+  // Attach one highlight to the selected link. Use its current painted
+  // position on interruption so rapid taps can change direction mid-glide.
+  const cursor = document.createElement('span')
+  cursor.className = 'dockCursor'
+  cursor.setAttribute('aria-hidden', 'true')
+  let slide
+  function selectView() {
+    const link = bar.querySelector('a[aria-current]')
+    if (link === cursor.parentElement) return
+    const from = rect(cursor)
+    slide?.cancel()
+    if (!link) {
+      cursor.remove()
+      return
+    }
+    link.append(cursor)
+    if (!motion() || !from.width || compact || !menu.hidden) return
+    const to = rect(cursor)
+    if (!to.width) return
+    const x = from.left - to.left + (from.width - to.width) / 2
+    slide = cursor.animate(
+      [
+        { transform: 'translateX(' + x + 'px) scaleX(' + from.width / to.width + ')' },
+        { transform: 'none' },
+      ],
+      { id: 'dock-indicator', duration: 260, easing: glide },
+    )
+  }
+  new MutationObserver(selectView).observe(bar, { subtree: true, attributeFilter: ['aria-current'] })
+
+  // The tray stays anchored above the dock. Size changes use the two actual
+  // heights, including wrapping, font scaling and a short landscape viewport.
+  const panes = new Set()
+  function settlePanes() {
+    for (const animation of panes) animation.cancel()
+    panes.clear()
+    menu.classList.remove('changingPane')
+  }
+  function changePane(node, frames, duration) {
+    const effect = node.animate(frames, { id: 'dock-pane', duration, easing: glide })
+    panes.add(effect)
+    effect.onfinish = effect.oncancel = () => {
+      panes.delete(effect)
+      if (!panes.size) menu.classList.remove('changingPane')
+    }
+  }
   function stopMotion() {
     if (motion()) return
     settle()
+    settlePanes()
+    slide?.cancel()
     menuMotion?.cancel()
     menuMotion = null
     menu.hidden = browse.getAttribute('aria-expanded') !== 'true'
   }
   reduced.addEventListener('change', stopMotion)
+  document.addEventListener('visibilitychange', stopMotion)
   new MutationObserver(stopMotion).observe($('#cycle'), {
     attributes: true,
     attributeFilter: ['class'],
@@ -57,6 +107,9 @@ export function createDock() {
   const title = $('#browseTitle')
   const homeTitle = title.textContent
   function showPage(trigger, focus = true) {
+    const animate = focus && motion()
+    const height = animate && getComputedStyle(menu).height
+    settlePanes()
     const from = switches.find(b => b.getAttribute('aria-expanded') === 'true')
     const active = trigger ? $('#' + trigger.getAttribute('aria-controls')) : pages[0]
     for (const page of pages) page.hidden = page !== active
@@ -64,6 +117,18 @@ export function createDock() {
     back.hidden = !trigger
     title.textContent = trigger?.textContent.trim() || homeTitle
     menu.scrollTop = 0
+    if (animate) {
+      const next = getComputedStyle(menu).height
+      if (height !== next) {
+        menu.classList.add('changingPane')
+        changePane(menu, [{ height }, { height: next }], 235)
+      }
+      const start = { opacity: 0.28, transform: 'translateX(' + (trigger ? 10 : -10) + 'px)' }
+      const end = { opacity: 1, transform: 'none' }
+      changePane(active, [start, end], 235)
+      changePane(title, [start, end], 205)
+      if (trigger) changePane(back, [{ opacity: 0, transform: 'scale(.9)' }, end], 205)
+    }
     if (focus) (trigger ? back : from || dismiss).focus()
   }
   for (const button of switches) button.onclick = () => showPage(button)
@@ -88,10 +153,18 @@ export function createDock() {
       menu.hidden = !open
       return
     }
-    const small = { opacity: 0, transform: 'translate(-50%, 14px) scale(.95)' }
+    // Open from Browse, which moves to the left of the field on a phone.
+    if (open && !current) {
+      const source = rect(browse)
+      const tray = rect(menu)
+      const x = (source.left + source.width / 2 - tray.left) / tray.width
+      menu.style.transformOrigin = Math.min(95, Math.max(5, x * 100)) + '% 100%'
+    }
+    const small = { opacity: 0, transform: 'translate(-50%, 10px) scale(.967)' }
     const full = { opacity: 1, transform: 'translateX(-50%) scale(1)' }
     const animation = menu.animate([current || (open ? small : full), open ? full : small], {
-      duration: open ? 325 : 160,
+      id: 'dock-tray',
+      duration: open ? 265 : 145,
       easing: open ? spring : leave,
     })
     menuMotion = animation
@@ -268,6 +341,8 @@ export function createDock() {
       if (viewportWidth !== innerWidth) {
         viewportWidth = innerWidth
         settle()
+        settlePanes()
+        slide?.cancel()
       }
       const v = window.visualViewport
       const lift = v && v.scale === 1 ? Math.max(0, innerHeight - v.height - v.offsetTop) : 0

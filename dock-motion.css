@@ -1,0 +1,48 @@
+/* This surface follows the selected link. It inherits the link's position
+   when the keyboard, scrolling or a resize moves the entire dock. */
+.glassBar .dockCursor {
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  z-index:-1;
+  pointer-events:none;
+  background:var(--glass-active-bg);
+  box-shadow:var(--shadow-sm);
+}
+#glassDock .glassBar a:has(.dockCursor) {
+  background:transparent;
+  box-shadow:none;
+}
+.glassBar:has(#glassStart[aria-expanded=true]) .dockCursor {opacity:0}
+.glassTray.changingPane {scrollbar-width:none}
+.glassTray.changingPane::-webkit-scrollbar {display:none}
+
+@media (prefers-reduced-motion:no-preference) {
+  html:has(#cycle.running) .dockCursor {transition:opacity 150ms ease-out}
+  html:has(#cycle.running) #glassDock .glassBar > :is(a,button),
+  html:has(#cycle.running) #glassTray :is(a,button,label) {
+    transition:
+      color 150ms ease-out,
+      background-color 155ms ease-out,
+      transform 190ms cubic-bezier(.2,.8,.25,1);
+  }
+  html:has(#cycle.running) #glassDock :is(.glassBar,.glassTray) :is(a,button):active {
+    transition-duration:85ms;
+    transform:scale(.967);
+  }
+  html:has(#cycle.running) #glassStart > .icon {
+    transition:transform 235ms cubic-bezier(.2,.78,.24,1);
+  }
+  html:has(#cycle.running) #glassStart[aria-expanded=true] > .icon {
+    transform:rotate(90deg);
+  }
+}
+
+/* Without a transition there is no need for a smaller endpoint. Keep the
+   field at its real size through the frame in which scrolling reveals it. */
+html.compactDock:has(#cycle:not(.running)) :is(.glassBar, #discovery #search) {
+  transform:none;
+}
+@media (forced-colors:active) {
+  .glassBar .dockCursor {border:2px solid Highlight}
+}

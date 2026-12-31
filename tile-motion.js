@@ -1,10 +1,12 @@
+import { playMotion, cancelMotion, canMove } from './motion.js?v=1'
+
 // The wall reuses elements by record ID. Sample their painted positions before
 // a filter changes the grid, including any unfinished move from the last tap.
 const running = new WeakMap()
 const visible = (r) => r.width && r.top < innerHeight + 40 && r.bottom > 0
 const end = { opacity: 1, transform: 'none' }
 const shift = (x, y) => `translate(${x}px, ${y}px)`
-const ease = 'cubic-bezier(.2,.78,.26,1)'
+const ease = 'cubic-bezier(.22,.78,.22,1)'
 
 export function captureTiles(nodes) {
   const positions = new Map()
@@ -27,7 +29,11 @@ function play(el, frames, duration, delay = 0) {
 }
 
 export function revealTiles(added, before = new Map()) {
-  for (const el of before.keys()) running.get(el)?.cancel()
+  for (const el of before.keys()) {
+    running.get(el)?.cancel()
+    cancelMotion(el, 'route')
+    cancelMotion(el, 'grid')
+  }
   const moves = []
   // Batch layout reads before starting any new effects.
   for (const [el, from] of before) {
@@ -64,15 +70,45 @@ export function revealTiles(added, before = new Map()) {
     }
   }
   entering.forEach((el, i) =>
-    play(
-      el,
-      [
-        { opacity: 0, transform: shift(0, 10), easing: ease },
-        { opacity: 1, transform: shift(0, -1), offset: 0.72, easing: 'ease-in-out' },
-        end,
-      ],
-      280,
-      (moves.length ? 148 : 0) + Math.min(i, 5) * 15,
-    ),
+    play(el, [
+      { opacity: .18, transform: shift(0, 8), easing: ease }, end,
+    ], 230, (moves.length ? 65 : 0) + Math.min(i, 5) * 9),
   )
+}
+
+// Move the visible cards, never a whole scrolling container. Transforming the
+// latter would make it the containing block for fixed and sticky controls.
+const modes = ['explore','gallery','timeline']
+export function enterWall(board, direction = 0, channel = 'grid') {
+  if (!canMove()) return
+  const parts = channel === 'route'
+    ? '.finder h1, .crest, .quick, #viewTools, #instant > .tile, #periodNav, #tileFacets, #mosaic > .tile'
+    : '#mosaic > .tile'
+  const nodes = []
+  for (const el of board.querySelectorAll(parts)) {
+    const rect = el.getBoundingClientRect()
+    if (visible(rect)) nodes.push(el)
+    if (nodes.length >= 24) break
+  }
+  const x = direction * 10
+  const y = direction ? 0 : 9
+  nodes.forEach((el, i) => {
+    running.get(el)?.cancel()
+    cancelMotion(el, channel === 'route' ? 'grid' : 'route')
+    const tile = el.classList.contains('tile')
+    // The sticky period strip paints to both viewport edges.
+    const offset = el.id === 'periodNav' ? 0 : tile ? 1 : .55
+    playMotion(el, [
+      { opacity: .22, transform: shift(x * offset, y * offset) }, end,
+    ], {
+      duration: channel === 'route' ? 285 : 222,
+      delay: tile ? Math.min(6,i) * 7 : 0,
+      fill: 'backwards',
+    }, channel)
+  })
+}
+
+export function enterRoute(board, previous, next) {
+  const a = modes.indexOf(previous), b = modes.indexOf(next)
+  enterWall(board, a >= 0 && b >= 0 ? Math.sign(b - a) : 0, 'route')
 }

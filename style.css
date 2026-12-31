@@ -664,7 +664,7 @@ html[data-resolved-theme='dark'] .themeMoon {
 }
 @media (prefers-reduced-motion: no-preference) {
   html:has(#cycle.running) {
-    --unfold: cubic-bezier(0.22, 1.18, 0.36, 1);
+    --unfold: cubic-bezier(.22,.88,.28,1);
     --dock-motion: opacity 0.18s, transform 0.3s var(--unfold);
   }
   #resumeSearch,
@@ -689,9 +689,8 @@ html[data-resolved-theme='dark'] .themeMoon {
       background-color 0.16s,
       color 0.16s;
   }
-  html:has(#cycle.running) :is(.glassBar, .glassTray, .quick) :is(a, button):active,
-  html:has(#cycle.running) :is(.go, #resumeSearch):active {
-    transform: scale(0.95);
+  html:has(#cycle.running) #resumeSearch:active {
+    transform: scale(.965);
   }
 }
 

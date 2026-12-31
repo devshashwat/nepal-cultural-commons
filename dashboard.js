@@ -1,19 +1,20 @@
-import { createViews, visual } from './views.js?v=1'
+import { createViews, visual } from './views.js?v=motion1'
 import { exhibitTile } from './exhibit.js?v=1'
 import { archiveOrder, firstLook, trailCard, nextTiles, recordFigure, trailSearch, answerContext, trailProgress } from './flow.js?v=2'
 import { recommend } from './recommendations.js'
 import { sections, directoryTiles } from './guide.js'
-import { captureTiles, revealTiles } from './tile-motion.js?v=tiles1'
+import { playMotion } from './motion.js?v=1'
+import { captureTiles, revealTiles, enterWall, enterRoute } from './tile-motion.js?v=motion1'
 import { catalogueRows, discovery, fold, labels, snippet } from './discovery.js?v=guide1'
 import { load } from './catalog.js?v=archive2'
 import { ask, textIndex } from './questions.js?v=flow2'
-import { explorer, periodsFor } from './explorer.js?v=lapis1'
-import { createResponse } from './response.js?v=lapis1'
+import { explorer, periodsFor } from './explorer.js?v=motion1'
+import { createResponse } from './response.js?v=motion1'
 import { collections } from './collections.js?v=flow1'
-import { renderAtlas } from './atlas.js?v=lapis1'
+import { renderAtlas } from './atlas.js?v=motion1'
 import { selections } from './gallery.js?v=flow1'
-import { readingPosition, scanURL } from './library.js?v=thread1'
-import { mountTileDetail } from './tile-detail.js?v=lapis1'
+import { readingPosition, scanURL } from './library.js?v=motion1'
+import { mountTileDetail } from './tile-detail.js?v=motion1'
 
 const number = (n) => n.toLocaleString('en-US')
 const BATCH_SIZE = 24
@@ -241,7 +242,8 @@ export function createDashboard(archive, ui) {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)')
   const corner = icon('arrow-up-right', 18)
 
-  let playing = !reduce.matches
+  // The system preference can change without changing the reader’s own choice.
+  let playing = true
   let round = 0
   let timer = null
   let scanTimer = null
@@ -841,9 +843,10 @@ export function createDashboard(archive, ui) {
   let nextSet = [], nextOffset = 0, nextCaption = ''
   let readerState = {}
   const views = createViews(ui, thumbFor, {
-    refresh() {
+    refresh(direction) {
       visibleCount = BATCH_SIZE
       renderWall(false)
+      if (canAnimate()) enterWall(board, direction)
     },
     close: () => collapseExpanded(),
     navigate: href => openExpanded(href,{replace:true}),
@@ -922,8 +925,9 @@ export function createDashboard(archive, ui) {
     promptIndex = mixSeed % prompts.length
     visibleCount = BATCH_SIZE
     refreshPrompts()
-    renderWall(true)
     window.scrollTo({top:0,behavior:'instant'})
+    renderWall(false)
+    if (canAnimate()) enterWall(board)
     ui.toast('New mix of archive tiles')
   }
   $('#newMix').onclick = shuffleFeed
@@ -1429,7 +1433,7 @@ export function createDashboard(archive, ui) {
     const heading = board.querySelector('h1')
     if (heading.dataset.name !== name) {
       heading.dataset.name = name
-      heading.innerHTML = browsing ? '<img src="assets/mark.svg?v=lapis1" width="30" height="30" alt="">' + e(name)
+      heading.innerHTML = browsing ? '<img src="assets/mark.svg?v=original1" width="30" height="30" alt="">' + e(name)
         : idle ? 'Discover <em>Nepal</em>' : q ? 'The Nepal <em>Archive</em>' : e(name)
     }
 
@@ -1451,7 +1455,7 @@ export function createDashboard(archive, ui) {
     }
     const keep = new Set(slice.map((d) => d.key))
     if (browsing && expandedHref) keep.add('expanded-inline')
-    else if (views.dialog.open) views.dialog.close()
+    else if (views.dialog.open) views.close()
     for (const [key, node] of tileNodes) {
       if (keep.has(key)) continue
       if (key === 'widget-atlas') {
@@ -1470,7 +1474,7 @@ export function createDashboard(archive, ui) {
     })
     if (browsing && expandedHref) {
       const {el} = createOrUpdateTile({key:'expanded-inline',kind:'expanded'})
-      views.open(el,data.byHref?.get(expandedHref),data,nextCaption === 'Explore the archive' ? [] : nextSet,readerState)
+      views.open(el,data.byHref?.get(expandedHref),data,nextCaption === 'Explore the archive' ? [] : nextSet,{...readerState,trigger:prevFocusedBeforeExpand})
       if (ready || failed) readerState = {}
     }
     tileNodes.get('hero-map')?.querySelector('a')?.setAttribute('aria-expanded',String(mapOpen))
@@ -1556,24 +1560,15 @@ export function createDashboard(archive, ui) {
     })
   }
 
-  // A pixel-sized spring keeps long articles and scans from stretching.
-  function settleRecord(tile, opening) {
+  // Move just the first few pixels of a long page. Scaling an entire record
+  // would move its lower edge by hundreds of pixels and blur the text.
+  function settleRecord(tile, opening, returning = false) {
     if (!canAnimate()) return
-    spring = tile.animate(
-      [
-        {
-          opacity: opening ? 0.4 : 0.75,
-          transform: opening ? 'translateY(12px)' : 'translateY(6px)',
-          easing: 'cubic-bezier(.2,.7,.3,1)',
-        },
-        { opacity: 1, transform: 'translateY(-1.5px)', offset: 0.6, easing: 'ease-in-out' },
-        { opacity: 1, transform: 'none' },
-      ],
-      { duration: opening ? 300 : 240 },
-    )
-    spring.onfinish = spring.oncancel = (event) => {
-      if (spring === event.target) spring = null
-    }
+    const offset = opening ? (returning ? -9 : 12) : 5
+    spring = playMotion(tile, [
+      { opacity: opening ? .3 : .74, transform: 'translateY(' + offset + 'px)' },
+      { opacity: 1, transform: 'none' },
+    ], {duration:opening ? 280 : 215}, 'record')
   }
 
   function openExpanded(href, opts = {}) {
@@ -1656,7 +1651,7 @@ export function createDashboard(archive, ui) {
       exp.querySelector('.tileReader:not([hidden]) .closeReader') ||
       exp.querySelector('.tileExpanded')
     focus?.focus({ preventScroll: true })
-    if (!opts.instant && opts.restoreY == null) settleRecord(exp, true)
+    if (!opts.instant && !visual(lens)) settleRecord(exp, true, opts.restoreY != null)
     if (opts.push !== false) onRouteChange({ expandedHref: href, scan: expandedScan, replace:opts.replace })
   }
 
@@ -1800,10 +1795,7 @@ export function createDashboard(archive, ui) {
     clock()
   }
   reduce.onchange = () => {
-    if (reduce.matches) {
-      playing = false
-      stopMotion()
-    }
+    if (reduce.matches) stopMotion()
     clock()
   }
 
@@ -1830,10 +1822,12 @@ export function createDashboard(archive, ui) {
     } else if (b.hasAttribute('data-draw-next')) {
       nextOffset = nextOffset + 4 >= nextSet.length ? 0 : nextOffset + 4
       const {el} = createOrUpdateTile(relatedDescriptor())
+      if (canAnimate()) revealTiles([...el.querySelectorAll('.nextLink')])
       el.querySelector('button')?.focus({preventScroll:true})
     } else if (b.hasAttribute('data-close-map')) {
       mapOpen = false
       renderWall(false)
+      settleRecord(tileNodes.get('hero-map'), false)
       tileNodes.get('hero-map')?.querySelector('a')?.focus()
     } else if (d.facet) {
       selectType(d.facet === category ? 'all' : d.facet, false)
@@ -1902,6 +1896,7 @@ export function createDashboard(archive, ui) {
     renderWall(false)
     const tile = tileNodes.get('widget-atlas')
     tile?.scrollIntoView({block:'start',behavior:'instant'})
+    if (tile) settleRecord(tile, true)
     tile?.querySelector('[data-close-map]')?.focus({preventScroll:true})
   })
   mosaic.addEventListener('click', handleControlsClick)
@@ -2000,11 +1995,16 @@ export function createDashboard(archive, ui) {
   function update(patch = {}) {
     if (patch.layoutOnly) return renderWall(false)
     const closing = expandedHref && patch.restoreY != null
-    moveRecord(closing && !visual(lens), () => {
+    const previousLens = lens
+    const navigating = patch.navigate || (patch.lens && patch.lens !== lens && patch.restoreY != null)
+    moveRecord(closing && !navigating, () => {
       const oldHref = expandedHref
       applyUpdate(patch)
       if (patch.restoreY != null) window.scrollTo({ top: patch.restoreY, behavior: 'instant' })
-      if (closing) returnToRecord(oldHref)
+      if (navigating) {
+        ui.placeSearch(true)
+        if (canAnimate()) enterRoute(board, previousLens, lens)
+      } else if (closing) returnToRecord(oldHref)
     })
   }
 
@@ -2044,7 +2044,7 @@ export function createDashboard(archive, ui) {
     if (patch.readingSlug !== undefined) readingSlug = patch.readingSlug || 'all'
     if (patch.resetLimit) visibleCount = BATCH_SIZE
     if (patch.limit) visibleCount = Math.max(BATCH_SIZE, Math.min(100000, patch.limit))
-    search(patch.animate !== false)
+    search(patch.animate !== false && !patch.navigate)
   }
 
   async function hydrate() {

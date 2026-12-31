@@ -1,10 +1,10 @@
 import { playMotion } from './motion.js?v=1'
 import { revealTiles } from './tile-motion.js?v=motion1'
-import { fold, labels } from './discovery.js?v=guide1'
+import { fold, labels } from './discovery.js?v=glide1'
 import { figures, percent } from './figures.js?v=1'
-import { explorer, readingList, sourcePicks } from './explorer.js?v=motion1'
+import { explorer, readingList, sourcePicks } from './explorer.js?v=glide1'
 import { externalLink } from './safety.js'
-import { scanURL, routeURL } from './library.js?v=motion1'
+import { scanURL, routeURL } from './library.js?v=glide1'
 const format = (n) => n.toLocaleString('en-US')
 const spring = 'cubic-bezier(.22,.88,.28,1)'
 
@@ -475,7 +475,7 @@ export function createResponse(host, ui, canAnimate, selectType, starters) {
   // offer a way back into the collection, explicitly labelled as exploration.
   const contextFor = lookup => lookup.context ? {...lookup, found:lookup.context} : lookup
 
-  function surround(found, leads, chart, notes) {
+  function surround(found, leads, chart, notes, target = host) {
     const used = new Set()
     const images = []
     const slots = (chart ? 2 : 3) + Math.max(0, 2 - notes)
@@ -551,10 +551,10 @@ export function createResponse(host, ui, canAnimate, selectType, starters) {
           </button>`
         : picture('south'))
     }
-    host.insertAdjacentHTML('beforeend', tiles.join(''))
+    target.insertAdjacentHTML('beforeend', tiles.join(''))
   }
 
-  function showContext(q, lookup, data, counts, picks, records, visual) {
+  function showContext(q, lookup, data, counts, picks, records, visual, target = host) {
     const ne = /\p{Script=Devanagari}/u.test(q)
     const rows = related(lookup, picks)
     const next = prompts(lookup, q, counts, ne)
@@ -567,13 +567,13 @@ export function createResponse(host, ui, canAnimate, selectType, starters) {
     </article>`
     for (const row of rows) if (row.href) featured.add(row.href)
     if (rows.length)
-      host.insertAdjacentHTML(
+      target.insertAdjacentHTML(
         'beforeend',
         `<div class="answerFindings">${rows.map(finding).join('')}</div>`,
       )
-    surround(lookup.found, records, visual, rows.length)
+    surround(lookup.found, records, visual, rows.length, target)
     if (next.length)
-      host.insertAdjacentHTML(
+      target.insertAdjacentHTML(
         'beforeend',
         `<div class="answerPrompts" lang="${lang}"><h3 class="tileTop">${ne ? 'थप खोज्नुहोस्' : 'Related searches'}</h3>
       ${next.map((term) => `<button type="button" data-search-term="${e(term)}">${e(term)} ${icon('arrow-right', 17)}</button>`).join('')}</div>`,
@@ -586,6 +586,7 @@ export function createResponse(host, ui, canAnimate, selectType, starters) {
     const n = lookup?.found.length || 0
     const waiting = (!ready && !failed) || (!n && searching)
     const picks = ready && n > 1 && !answer?.coverage ? sourcePicks(contextFor(lookup)) : []
+    const previousCount = active?.lookup?.found.length
     const changed = active?.q !== q
     if (changed) closePanel()
     active = { q, lookup, data }
@@ -628,11 +629,35 @@ export function createResponse(host, ui, canAnimate, selectType, starters) {
       source,
       visual,
       isExcerpt,
-      n,
+      picks.length > 1,
       ready,
     ])
     const sameAnswer = signature === key
-    if (!changed && sameAnswer) return
+    if (!changed && sameAnswer) {
+      if (ready && n !== previousCount) {
+        // A late scan can add matches without changing the answer. Keep the
+        // reader's selection, open tools and in-flight expansion intact.
+        const records = answer.profiles || refs.map(r => r.x)
+        featured.clear()
+        for (const record of records) featured.add(record.href)
+        const context = document.createElement('div')
+        showContext(q, lookup, data, counts, picks, records, visual, context)
+        const old = [...host.children].filter(node => !node.matches('.answerLead,.answerVisual,#answerPanel,.answerPrompts'))
+        const prompts = context.querySelector('.answerPrompts')
+        prompts?.remove()
+        const fresh = [...context.children]
+        for (let i = 0; i < Math.max(old.length, fresh.length); i++) {
+          if (!old[i]) host.insertBefore(fresh[i], panel)
+          else if (!fresh[i]) old[i].remove()
+          else if (!old[i].isEqualNode(fresh[i])) old[i].replaceWith(fresh[i])
+        }
+        const previous = host.querySelector('.answerPrompts')
+        if (!prompts) previous?.remove()
+        else if (!previous) host.append(prompts)
+        else if (!previous.isEqualNode(prompts)) previous.replaceWith(prompts)
+      }
+      return
+    }
     // Scan matches can change the count after a reader has opened or just
     // closed a panel. Preserve that reader's place across a same-query redraw.
     const reopen = !changed && detail
@@ -715,7 +740,9 @@ export function createResponse(host, ui, canAnimate, selectType, starters) {
     host.insertBefore(panel, host.querySelector('.answerPrompts'))
     if (reopen && host.querySelector(`[data-panel="${reopen}"]`)) showPanel(reopen)
     else if (focusedTool) host.querySelector(`[data-panel="${focusedTool}"]`)?.focus({ preventScroll:true })
-    if (!sameAnswer && canAnimate()) {
+    // Measure after the results and the shared search field have their final
+    // grid tracks. Measuring an answer in the previous layout forces a reflow.
+    if (!sameAnswer && canAnimate()) return () => {
       revealTiles([...host.querySelectorAll('.tile')])
       host.querySelectorAll('.barValue').forEach((rect, i) =>
         rect.animate([{ transform: 'scaleX(0)' }, { transform: 'none' }], {

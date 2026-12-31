@@ -87,6 +87,86 @@ def check_tray(page):
     expect(browse).to_have_attribute("aria-expanded", "false")
 
 
+def check_swipe(page):
+    """A long swipe should hide the visible row before swapping in the field."""
+    page.emulate_media(reduced_motion="no-preference")
+    expect(page.locator("#cycle")).to_be_enabled()
+    page.evaluate("""() => {
+        const root = document.documentElement
+        const left = () => document.querySelector('#glassStart').getBoundingClientRect().left
+        const opacity = s => Number(getComputedStyle(document.querySelector(s)).opacity)
+        const start = left()
+        const observer = new MutationObserver(() => {
+            if (root.classList.contains('compactDock')) {
+                window.hideJump ??= Math.abs(left() - start)
+            } else if (window.hideJump !== undefined) {
+                window.revealGap = Math.abs(opacity('#search') - opacity('.glassBar'))
+                observer.disconnect()
+            }
+        })
+        observer.observe(root, {attributeFilter:['class']})
+    }""")
+    page.evaluate("window.scrollTo(0, 1100)")
+    expect(page.locator("#resumeSearch")).to_be_visible()
+    expect(page.locator(".glassBar")).to_have_css("opacity", "0")
+    assert page.evaluate("window.hideJump") < 1
+    page.evaluate("window.scrollBy(0, -100)")
+    expect(page.locator("#search")).to_have_css("opacity", "1")
+    assert page.evaluate("window.revealGap") < .02
+    page.emulate_media(reduced_motion="reduce")
+    expect(page.locator("#cycle")).to_be_disabled()
+
+
+def check_reversals(page):
+    """Interrupt Browse midway through a close, before Playwright waits for stability."""
+    page.emulate_media(reduced_motion="no-preference")
+    cycle = page.locator("#cycle")
+    expect(cycle).to_be_enabled()
+    tray = page.locator("#glassTray")
+    page.locator("#glassStart").press("Enter")
+    jumps = tray.evaluate("""tray => {
+        const click = selector => tray.querySelector(selector).click()
+        const settle = () => {
+            for (const a of tray.getAnimations({subtree:true}))
+                if (a.id.startsWith('dock-')) a.finish()
+        }
+        const settings = '[aria-controls="browseSettings"]'
+        const jumps = {}
+        settle()
+        for (const pane of [settings, '.browseMore']) {
+            click(pane)
+            settle()
+            click('[data-dismiss]')
+            const closing = tray.getAnimations().find(a => a.id === 'dock-tray')
+            closing.pause()
+            closing.currentTime = closing.effect.getTiming().duration * .4
+            const top = tray.getBoundingClientRect().top
+            document.querySelector('#glassStart').click()
+            jumps[pane] = Math.abs(tray.getBoundingClientRect().top - top)
+            settle()
+        }
+        click(settings)
+        settle()
+        click('[data-back]')
+        const first = tray.scrollTop
+        settle()
+        jumps.back = Math.abs(tray.scrollTop - first)
+        return jumps
+    }""")
+    assert max(jumps.values()) < 1, jumps
+    tray.locator('[aria-controls="browseSettings"]').press("Enter")
+    # Tapping the replaced text of the Pause button must not dismiss Settings.
+    for action in ("Resume", "Pause"):
+        cycle.locator("span").click()
+        expect(cycle).to_have_attribute("aria-label", action + " live tiles")
+        expect(tray.locator("#browseSettings")).to_be_visible()
+        expect(page.locator("#glassStart")).to_have_attribute("aria-expanded", "true")
+    page.keyboard.press("Escape")
+    expect(tray).to_be_hidden()
+    page.emulate_media(reduced_motion="reduce")
+    expect(cycle).to_be_disabled()
+
+
 def run(browser, base, width, height, scheme):
     touch = width <= 900
     page = browser.new_page(viewport={"width": width, "height": height}, is_mobile=touch,
@@ -104,10 +184,13 @@ def run(browser, base, width, height, scheme):
     expect(page.locator(".glassBar > :is(button,a):visible")).to_have_count(4)
     expect(page.locator("#newMix")).to_be_hidden()
     expect(page.locator("#savedLink")).to_be_hidden()
-    page.evaluate("window.scrollTo(0, 1100)")
-    if width <= 680:
-        expect(page.locator("#resumeSearch")).to_be_visible()
-        page.evaluate("window.scrollBy(0, -100)")
+    if width == 390:
+        check_swipe(page)
+    else:
+        page.evaluate("window.scrollTo(0, 1100)")
+        if width <= 680:
+            expect(page.locator("#resumeSearch")).to_be_visible()
+            page.evaluate("window.scrollBy(0, -100)")
     expect(page.locator("#search")).to_be_visible()
     expect(page.locator("#search")).to_have_css("position", "fixed")
     checks = page.evaluate("""() => {
@@ -132,6 +215,8 @@ def run(browser, base, width, height, scheme):
         query.fill("")
         query.press("Escape")
     check_tray(page)
+    if width in (390, 1440):
+        check_reversals(page)
     browse = page.locator("#glassStart")
     browse.click()
     old = trail.get_attribute("data-key")

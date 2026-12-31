@@ -17,7 +17,17 @@
 .glassTray.changingPane {scrollbar-width:none}
 .glassTray.changingPane::-webkit-scrollbar {display:none}
 
+/* Keep the compact button aligned to the screen when its parent changes
+   from the narrow navigation row to the full-width search bar. */
+@media (max-width:680px) {
+  html:not(.floating) #resumeSearch {right:calc(1rem - (100vw - 100%) / 2)}
+}
+
 @media (prefers-reduced-motion:no-preference) {
+  /* Reveal the field with the bar, keeping the caret at its final position. */
+  html.floating:not(.compactDock):has(#cycle.running) #discovery #search {
+    transition:opacity 180ms;
+  }
   html:has(#cycle.running) .dockCursor {transition:opacity 150ms ease-out}
   html:has(#cycle.running) #glassDock .glassBar > :is(a,button),
   html:has(#cycle.running) #glassTray :is(a,button,label) {

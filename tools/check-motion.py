@@ -74,6 +74,48 @@ def menu(page):
     settle(page)
 
 
+def scan_arrival(page):
+    # Hold the scan response long enough for a visitor to start reading.
+    # Additional matches should update the result count without replacing the lead.
+    path = "**/data/scan-words-c.json"
+    held = []
+    page.route(path, lambda route: held.append(route))
+    with page.expect_request(path):
+        page.locator(".quick button").first.click()
+    lead = page.locator("#instant .answerLead")
+    expect(lead).to_contain_text("Constitution")
+    expect(lead).to_be_focused()
+    page.evaluate("window.reading = document.activeElement")
+    status = page.locator("#announce")
+    count = status.text_content()
+    held[0].continue_()
+    expect(status).not_to_have_text(count)
+    page.unroute(path)
+    settle(page)
+    assert lead.evaluate("el => el === window.reading && el === document.activeElement")
+    page.locator("#erase").click()
+    settle(page)
+
+
+def trail_return(page):
+    # The native disclosure is animated only when motion is on. Back should
+    # restore the selected item, even when the same URL is also a Next link.
+    first = page.locator('[data-kind="trail"] ol a').first
+    first.click()
+    nav = page.locator(".trailProgress")
+    nav.locator("summary").click()
+    target = nav.locator("ol a").nth(1)
+    target.click()
+    expect(nav.locator("summary")).to_contain_text("Stop 2")
+    page.go_back()
+    expect(target).to_be_focused()
+    expect(target).to_be_in_viewport()
+    page.go_back()
+    expect(first).to_be_focused()
+    settle(page)
+    page.evaluate("window.scrollTo(0, 0)")
+
+
 def answer_toggle(page):
     field = page.locator("#query")
     field.fill("history")
@@ -205,6 +247,8 @@ def run(browser, base, width, height):
     expect(page.locator("#cycle")).to_have_attribute("aria-label", "Pause live tiles")
     settle(page)
     menu(page)
+    scan_arrival(page)
+    trail_return(page)
     answer_toggle(page)
     routes(page)
     reader(page)

@@ -1,10 +1,10 @@
 import { playMotion } from './motion.js?v=1'
 // Presentation changes operate on the same local catalogue and the same query.
 // Only collection, illustration preference and period belong in a shared URL.
-import { labels } from './discovery.js?v=guide1'
+import { labels } from './discovery.js?v=glide1'
 import { galleryOrder } from './exhibit.js?v=1'
 import { chronology, dateLabel } from './chronology.js?v=1'
-import { mountConnections } from './connections.js?v=motion1'
+import { mountConnections, prepareConnections } from './connections.js?v=glide1'
 
 export const visual = lens => lens === 'gallery' || lens === 'timeline'
 const extra = {all:'All collections',saved:'Saved',objects:'Museum objects',inside:'Inside books'}
@@ -52,10 +52,18 @@ export function createViews(ui, thumb, actions) {
     cache = null
   }
   restore()
+  let scrubFrame = 0
+  function cancelScrub() {
+    if (scrubFrame) cancelAnimationFrame(scrubFrame)
+    scrubFrame = 0
+  }
   function change(patch, direction = 0) {
+    cancelScrub()
     filter = {...filter,period:'',...patch}
-    cache = null
-    window.scrollTo({top:0,behavior:'instant'})
+    if (!patch.period) {
+      cache = null
+      window.scrollTo({top:0,behavior:'instant'})
+    }
     actions.refresh(direction)
     ui.updateViewURL()
   }
@@ -71,16 +79,36 @@ export function createViews(ui, thumb, actions) {
     $('#periodName').textContent = group.label
     $('#priorPeriod').disabled = !i
     $('#nextPeriod').disabled = i === periods.length-1
-    for (const [n,bar] of [...$('.periodBars').children].entries())
-      bar.classList.toggle('here', n === i)
+    $('.periodBars .here')?.classList.remove('here')
+    $('.periodBars').children[i]?.classList.add('here')
   }
-  function jump(i) {
-    if (!periods[i]) return
-    change({period:periods[i].id}, Math.sign(i - index))
+  function jump(i, direction = Math.sign(i - index)) {
+    if (!periods[i] || controls.hidden || dialog.open) return
+    // Avoid moving the entire bar a few pixels on each change. From deep
+    // in the list (or below a search answer), bring just the new stop up.
     const first = $('#mosaic .periodTitle')
-    if (first) first.scrollIntoView({block:'start',behavior:'instant'})
+    if (first) {
+      const gap = first.getBoundingClientRect().top - controls.getBoundingClientRect().bottom
+      if (gap < 0 || gap > 40) first.scrollIntoView({block:'start',behavior:'instant'})
+    }
+    selectPeriod(i)
+    change({period:periods[i].id}, direction)
   }
-  slider.oninput = () => jump(Number(slider.value))
+  // Label, thumb and histogram follow the finger immediately. Render only
+  // the last requested stop in a frame, and flush it on release.
+  let scrubStart
+  function commitScrub() {
+    if (scrubFrame) jump(index, Math.sign(index - scrubStart))
+    cancelScrub()
+  }
+  slider.oninput = () => {
+    if (!scrubFrame) {
+      scrubStart = index
+      scrubFrame = requestAnimationFrame(commitScrub)
+    }
+    selectPeriod(Number(slider.value))
+  }
+  slider.onchange = commitScrub
   picker.onchange = () => jump(picker.selectedIndex)
   $('#priorPeriod').onclick = () => jump(index-1)
   $('#nextPeriod').onclick = () => jump(index+1)
@@ -89,7 +117,7 @@ export function createViews(ui, thumb, actions) {
     if (controls.hidden || frame || dialog.open) return
     frame = requestAnimationFrame(()=>{
       frame = 0
-      if (controls.hidden) return
+      if (controls.hidden || scrubFrame) return
       const y = Math.min(innerHeight * .45, controls.getBoundingClientRect().bottom + 120)
       let visible
       for (const node of document.querySelectorAll('#mosaic .periodTitle')) {
@@ -117,7 +145,30 @@ export function createViews(ui, thumb, actions) {
   }
   const waiting = (title, copy='') => [{kind:'notice',key:'view-notice',html:
     '<div role="status"><h2>'+e(title)+'</h2>'+copy+'</div>'}]
+  function periodTitle(i, help = '') {
+    const group = periods[i]
+    return {kind:'period',key:'period:'+group.id,html:
+      '<header class="periodTitle" data-period="'+i+'"><h2>'+e(group.label)+'</h2><span>'+number(group.rows.length)+
+      (group.rows.length===1?' record':' records')+'</span>'+
+      (help?'<p id="dateHelp">'+help+'</p>':'')+'</header>'}
+  }
+
+  // A period jump keeps the same results, counts, chronological order and
+  // reader navigation. Reuse the descriptors and change the first heading.
+  function timelineFrom(start) {
+    const stream = cache.full.slice(cache.offsets[start])
+    const group = periods[start]
+    const help = group.id === 'undated' ? 'These records have no single catalogue date.' :
+      group.rows.every(x=>x.area) ? 'Population from the 2021 census. Each chart uses its own scale.' :
+      'Dates follow the sources. Ranges and periods are placed approximately.'
+    stream[0] = periodTitle(start,help)
+    if (cache.notice) stream.unshift(cache.notice)
+    cache.period = filter.period
+    cache.stream = stream
+    return stream
+  }
   function build(lens,db,results,ready,failed) {
+    cancelScrub()
     const active = visual(lens)
     const dated = lens === 'timeline'
     document.documentElement.classList.toggle('viewing',active)
@@ -127,13 +178,17 @@ export function createViews(ui, thumb, actions) {
       cache = null
       return
     }
-    if (cache && cache.lens === lens && cache.db === db && cache.results === results) return cache.stream
+    if (cache && cache.lens === lens && cache.db === db && cache.results === results) {
+      if (dated && cache.period !== filter.period) return timelineFrom(index)
+      return cache.stream
+    }
     controls.hidden = true
     if (!ready && !failed) {
       total.textContent = 'Loading…'
       select.disabled = imagesButton.disabled = true
       return waiting('Opening the archive…')
     }
+    if (ready) prepareConnections(db)
     select.disabled = imagesButton.disabled = false
     const list = galleryOrder(results || db.rows,{ranked:true})
     const counts = new Map()
@@ -165,6 +220,7 @@ export function createViews(ui, thumb, actions) {
         '<button type="button" data-view-reset>Show all collections '+icon('arrow-right',16)+'</button>')
     }
     const stream = []
+    const notice = failed && waiting('Showing the local collection only','<p>Reload to retry the full index.</p>')[0]
     const append = (row,date) => stream.push({row, href:row.href, key:'exhibit:'+row.href, kind:'exhibit', date})
     if (dated) {
       periods = chronology(matches)
@@ -172,22 +228,19 @@ export function createViews(ui, thumb, actions) {
       controls.hidden = periods.length < 2
       setupDates(start)
       rows = periods.flatMap(g=>g.rows)
-      for(let i=start;i<periods.length;i++) {
-        const g = periods[i]
-        const help = g.id === 'undated' ? 'These records have no single catalogue date.' :
-          g.rows.every(x=>x.area) ? 'Population from the 2021 census. Each chart uses its own scale.' :
-          'Dates follow the sources. Ranges and periods are placed approximately.'
-        stream.push({kind:'period',key:'period:'+g.id,html:
-          '<header class="periodTitle" data-period="'+i+'"><h2>'+e(g.label)+'</h2><span>'+number(g.rows.length)+
-          (g.rows.length===1?' record':' records')+'</span>'+
-          (i===start?'<p id="dateHelp">'+help+'</p>':'')+'</header>'})
+      const offsets = []
+      for (const [i,g] of periods.entries()) {
+        offsets.push(stream.length)
+        stream.push(periodTitle(i))
         for (const x of g.rows) append(x,dateLabel(x)||'Undated')
       }
+      cache = {full:stream, offsets, notice, lens, db, results}
+      return timelineFrom(start)
     } else {
       rows = galleryOrder(matches,{ranked:!!results})
       for(const x of rows) append(x,'')
     }
-    if(failed) stream.unshift(...waiting('Showing the local collection only','<p>Reload to retry the full index.</p>'))
+    if (notice) stream.unshift(notice)
     cache = {stream,lens,db,results}
     return stream
   }
@@ -256,7 +309,14 @@ export function createViews(ui, thumb, actions) {
   function move(delta) {
     const row = rows[position+delta]
     if(!row || reader.classList.contains('outside'))return
+    // Keep keyboard activation on the arrow, even though opening a record
+    // normally moves focus to its heading. At an end, leave a way back.
+    const control = document.activeElement?.closest('#viewNext,#viewBack')
     actions.navigate(row.href)
+    if (control && dialog.open) {
+      const target = control.disabled ? $(delta>0 ? '#viewBack' : '#viewNext') : control
+      target.focus({preventScroll:true})
+    }
   }
   $('#viewBack').onclick = ()=>move(-1)
   $('#viewNext').onclick = ()=>move(1)

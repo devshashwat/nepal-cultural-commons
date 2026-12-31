@@ -47,16 +47,16 @@
     <link rel="stylesheet" href="community-story.css?v=motion1" />
     <link rel="stylesheet" href="books.css?v=motion1" />
     <link rel="stylesheet" href="explorer.css?v=motion1" />
-    <link rel="stylesheet" href="onepage.css?v=motion1" />
+    <link rel="stylesheet" href="onepage.css?v=glide1" />
     <link rel="stylesheet" href="response.css?v=motion1" />
     <link rel="stylesheet" href="flow.css?v=motion1" />
     <link rel="stylesheet" href="views.css?v=motion1" />
     <link rel="stylesheet" href="exhibit.css?v=motion1" />
     <link rel="stylesheet" href="connections.css?v=motion1" />
     <link rel="stylesheet" href="motion.css?v=1" />
-    <link rel="stylesheet" href="dock-motion.css?v=1" />
+    <link rel="stylesheet" href="dock-motion.css?v=glide1" />
     <link rel="stylesheet" href="reader-motion.css?v=1" />
-    <script type="module" src="app.js?v=motion1"></script>
+    <script type="module" src="app.js?v=glide1"></script>
   </head>
   <body>
     <script src="start.js?v=flow1"></script>
@@ -170,6 +170,7 @@
           </form></div>
           <div class="quick" role="group" aria-label="Suggested searches">
             <button>Constitution</button><button>Old books</button><button lang="ne">जन्म दर्ता</button>
+            <button type="button" disabled class="shuffle" title="Surprise me" aria-label="Surprise me"><svg aria-hidden="true" class="icon" width="14" height="14"><use href="assets/icons.svg?v=thread1#sparkles"/></svg> Surprise me</button>
           </div>
           <div id="viewTools" hidden>
             <label class="collectionPicker">
@@ -197,13 +198,18 @@
           </div>
           <button type="button" id="nextPeriod" aria-label="Next period"><span data-icon="chevron-right"></span></button>
         </nav>
-        <div id="mosaic"></div>
+        <div id="mosaic">
+          <div id="bootLoading">
+            <div class="peak" aria-hidden="true"></div>
+            <div class="trend" role="status">Opening the archive…</div>
+            <div class="temple" aria-hidden="true"></div>
+          </div>
+        </div>
       </section>
       <div class="wrap tileStatus" id="content">
         <span id="tileAnnouncement" role="status" class="visuallyHidden"></span>
         <div id="tileSentinel" aria-hidden="true"></div>
         <button type="button" id="loadMoreTiles" class="moreLive" hidden></button>
-        <p class="loading" id="bootLoading" role="status">Opening the archive…</p>
         <noscript><h2>Nepal in Transition: A Study on the State of Democracy</h2><p>Krishna Hachhethu, Sanjay Kumar, Jiwan Subedi · 2008</p><p>A study of public attitudes toward democracy at a turning point in Nepal’s constitutional history. Pair this contemporary account with the later collection Reading Nepali Transition to compare expectations in 2008 with retrospective interpretations of the period.</p><a href="https://archivenepal.s3.amazonaws.com/digitalhimalaya/collections/rarebooks/downloads/IDEA_Nepal_in_Transition.pdf">Open source edition</a></noscript>
       </div>
     </main>

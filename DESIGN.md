@@ -62,6 +62,9 @@ Use DM Sans and Newsreader with the local Noto Devanagari faces. Choose the toke
 
 Use the original [red emblem](assets/mark.svg) in the Discover link, above the wide search field, in the footer, in the browser tab and on share cards. The mark keeps its own colour. In dark mode the page brightens it against navy. Regenerate the share pages and cards together when changing the mark.
 
+- Reserve the opening photos, search field and prompt widths before the catalogue arrives. A delayed book scan can change the number of results while someone is reading. Preserve the answer, selection, expansion and focus when the answer content is unchanged.
+- Keep the Timeline label, thumb and histogram in sync during a drag. Render at most one new set of cards per animation frame and apply the final choice on release. Reuse the sorted periods until the results or filters change.
+- Build recommendation and connection indexes in small idle intervals. An early visitor can finish the pending computation on demand. The order of results must remain identical at any point in that process.
 - Move the selected background between Discover, Gallery and Timeline. Keep the search input, its value and the keyboard selection in place. Slide visible cards 10 px horizontally on a view change. Use the reading direction to distinguish next from previous.
 - Give a tap immediate feedback. Let the next tap interrupt a menu, record or answer already in motion. Use [playMotion](motion.js) for short effects on a single element. Track effects with a separate name per interaction. Keep the active route and keyboard focus independent of animation completion.
 - Use brief colour changes or small translations for secondary controls. Keep map coordinates, scan locations and long-form text stable. When a browser cannot animate a dialog leaving the top layer, return focus immediately.

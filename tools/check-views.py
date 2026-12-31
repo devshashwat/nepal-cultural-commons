@@ -60,11 +60,14 @@ def modes(page):
     page.keyboard.press('Escape')
     expect(page.locator('#viewer')).to_be_hidden()
     expect(reader).to_be_visible()
-    page.locator('#viewNext').click()
+    forward = page.locator('#viewNext')
+    forward.press('Enter')
     expect(record).not_to_have_attribute('data-expanded-href', href)
+    expect(forward).to_be_focused()
     # Reader arrows step through results in place. Related links push a new step.
-    page.locator('#viewBack').click()
+    page.locator('#viewBack').press('Enter')
     expect(record).to_have_attribute('data-expanded-href', href)
+    expect(forward).to_be_focused()
     related = reader.locator('.connectionLink').first
     destination = related.get_attribute('href')
     related.click()
@@ -87,7 +90,22 @@ def modes(page):
     expect(picker).to_have_value('bce')
     page.locator('#nextPeriod').click()
     expect(picker).not_to_have_value('bce')
-    page.locator('#periodSlider').press('End')
+    slider = page.locator('#periodSlider')
+    # Many pointer samples in one frame must not rebuild a wall per sample.
+    # A click arriving before the next frame still wins immediately.
+    slider.evaluate('''el => {
+        const title = document.querySelector('.periodTitle')
+        for (let i = 0; i <= +el.max; i++) {
+            el.value = i
+            el.dispatchEvent(new Event("input", {bubbles:true}))
+        }
+        if (!title.isConnected) throw Error('Intermediate slider inputs rebuilt the timeline')
+        document.querySelector("#priorPeriod").click()
+    }''')
+    expect(page).to_have_url(re.compile(r'#timeline\?period=2022-on$'))
+    expect(page.locator('.periodTitle').first).to_contain_text('2022 onward')
+    expect(page.locator('#dateHelp')).to_have_count(1)
+    slider.press('End')
     expect(picker).to_have_value('undated')
     expect(page.locator('.periodTitle').first).to_contain_text('Undated')
     picker.select_option('2021')

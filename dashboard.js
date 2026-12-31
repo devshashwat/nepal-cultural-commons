@@ -1,20 +1,20 @@
-import { createViews, visual } from './views.js?v=motion1'
+import { createViews, visual } from './views.js?v=glide1'
 import { exhibitTile } from './exhibit.js?v=1'
-import { archiveOrder, firstLook, trailCard, nextTiles, recordFigure, trailSearch, answerContext, trailProgress } from './flow.js?v=2'
-import { recommend } from './recommendations.js'
+import { archiveOrder, firstLook, trailCard, nextTiles, recordFigure, trailSearch, answerContext, trailProgress } from './flow.js?v=glide1'
+import { recommend, prepareRecommendations } from './recommendations.js?v=glide1'
 import { sections, directoryTiles } from './guide.js'
 import { playMotion } from './motion.js?v=1'
 import { captureTiles, revealTiles, enterWall, enterRoute } from './tile-motion.js?v=motion1'
-import { catalogueRows, discovery, fold, labels, snippet } from './discovery.js?v=guide1'
+import { catalogueRows, discovery, fold, labels, snippet } from './discovery.js?v=glide1'
 import { load } from './catalog.js?v=archive2'
-import { ask, textIndex } from './questions.js?v=flow2'
-import { explorer, periodsFor } from './explorer.js?v=motion1'
-import { createResponse } from './response.js?v=motion1'
+import { ask, textIndex } from './questions.js?v=glide1'
+import { explorer, periodsFor } from './explorer.js?v=glide1'
+import { createResponse } from './response.js?v=glide1'
 import { collections } from './collections.js?v=flow1'
-import { renderAtlas } from './atlas.js?v=motion1'
+import { renderAtlas } from './atlas.js?v=glide1'
 import { selections } from './gallery.js?v=flow1'
-import { readingPosition, scanURL } from './library.js?v=motion1'
-import { mountTileDetail } from './tile-detail.js?v=motion1'
+import { readingPosition, scanURL } from './library.js?v=glide1'
+import { mountTileDetail } from './tile-detail.js?v=glide1'
 
 const number = (n) => n.toLocaleString('en-US')
 const BATCH_SIZE = 24
@@ -292,18 +292,12 @@ export function createDashboard(archive, ui) {
   const response = createResponse(instant, ui, canAnimate, selectType, starters)
 
   // Quick surprise button
-  const shuffle = document.createElement('button')
-  shuffle.type = 'button'
-  shuffle.className = 'shuffle'
-  shuffle.innerHTML = icon('sparkles', 14) + ' Surprise me'
+  const shuffle = board.querySelector('.quick .shuffle')
+  shuffle.disabled = false
   shuffle.onclick = (event) => {
     event.stopPropagation()
     ui.searchFor(prompts[promptIndex++ % prompts.length])
   }
-
-  shuffle.title = 'Surprise me'
-  shuffle.setAttribute('aria-label', shuffle.title)
-  board.querySelector('.quick').append(shuffle)
 
   function graph(values, gradId = 'wash') {
     const max = Math.max(...values, 1)
@@ -1297,7 +1291,12 @@ export function createDashboard(archive, ui) {
       }
       if (ready && trailId && !el.querySelector('.trailProgress')) {
         const trail = trails.find(t => t.id === trailId)
-        if (trail) el.insertAdjacentHTML('afterbegin', trailProgress(trail, expandedHref, data, ui))
+        if (trail) {
+          el.insertAdjacentHTML('afterbegin', trailProgress(trail, expandedHref, data, ui))
+          // Restore the disclosure before the first layout. A link inside an
+          // opening details transition cannot receive focus on that frame.
+          if (trailTrigger === 'list') el.querySelector('.trailProgress details').open = true
+        }
       }
     } else mount(desc, el)
     return { el, isNew }
@@ -1590,7 +1589,7 @@ export function createDashboard(archive, ui) {
     const previousScan = expandedScan
     readerState = opts.readerState || {scroll:0}
     if (opts.push !== false && !opts.replace) {
-      trailTrigger = !!opts.trigger?.closest('.trailProgress')
+      trailTrigger = opts.trigger?.closest('.trailProgress ol') ? 'list' : !!opts.trigger?.closest('.trailProgress')
       ui.remember()
     }
     if (!expandedHref) prevFocusedBeforeExpand = opts.trigger || document.activeElement
@@ -1610,7 +1609,7 @@ export function createDashboard(archive, ui) {
     const path = opts.trailId ?? opts.trigger?.closest('[data-trail]')?.dataset.trail ??
       (nested ? trailId : null)
     trailId = ready ? trails.find(t => t.id === path && t.hrefs.includes(href))?.id : path
-    trailTrigger = !!opts.trailTrigger
+    trailTrigger = opts.trailTrigger || false
     expandedHref = href
     nextOffset = 0
     if (ready && opts.suggestions) {
@@ -1637,7 +1636,7 @@ export function createDashboard(archive, ui) {
         previousLink = exp.querySelector('[data-panel]:not([hidden]) ' + scan) || exp.querySelector(scan)
       }
       if (trailTrigger) {
-        previousLink = exp.querySelector('.trailProgress > ' + anchor) ||
+        previousLink = (trailTrigger !== 'list' && exp.querySelector('.trailProgress > ' + anchor)) ||
           exp.querySelector('.trailProgress ol ' + anchor)
         if (previousLink?.closest('details')) previousLink.closest('details').open = true
       }
@@ -1982,13 +1981,14 @@ export function createDashboard(archive, ui) {
     // index finishes. Keep focus if that lead is replaced, never while editing.
     const focused = document.activeElement
     const keepFocus = focused?.matches('#instant .answerLead')
-    response.update(q, lookup, data, counts, ready, failed, pending)
+    const revealAnswer = response.update(q, lookup, data, counts, ready, failed, pending)
     $('#announce').textContent = !q
       ? ''
       : (!ready && !failed) || (!found.length && pending)
         ? 'Searching the archive…'
         : `${number(found.length)} results for ${q}`
     renderWall(animate)
+    revealAnswer?.()
     if (keepFocus && !focused.isConnected) focusResult()
   }
 
@@ -2049,9 +2049,10 @@ export function createDashboard(archive, ui) {
 
   async function hydrate() {
     try {
-      const [db, paths] = await Promise.all([discovery(archive), load('trails').catch(() => [])])
+      const [db, paths] = await Promise.all([discovery(archive, data.rows), load('trails').catch(() => [])])
       data = db
       trails = paths
+      prepareRecommendations(data)
       ready = true
       if (expandedHref) nextSet = relatedTo(expandedHref)
       // Don't pull the reader back to the heading if they have already

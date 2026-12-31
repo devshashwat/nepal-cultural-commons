@@ -1,6 +1,6 @@
 import { checkBook } from './safety.js'
-import { openTool } from './dialogs.js?v=motion1'
-import { readBook } from './viewer.js?v=motion1'
+import { openTool } from './dialogs.js?v=glide1'
+import { readBook } from './viewer.js?v=glide1'
 import { showScan } from './scan.js?v=motion1'
 import { readingTools } from './books.js?v=motion1'
 

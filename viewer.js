@@ -1,5 +1,5 @@
 import { checkPlate } from './safety.js'
-import { openTool } from './dialogs.js?v=motion1'
+import { openTool } from './dialogs.js?v=glide1'
 import { load } from './catalog.js?v=archive2'
 import { canMove, playMotion } from './motion.js?v=1'
 
@@ -73,7 +73,12 @@ export function inspectImage(m) {
   const observer = new ResizeObserver(() => draw())
   observer.observe(area)
   observer.observe(img)
-  viewer.addEventListener('close', () => observer.disconnect(), { once: true })
+  viewer.addEventListener('close', function cleanup() {
+    // A queued close may belong to the previous image in this same dialog.
+    if (viewer.open && img.isConnected) return
+    viewer.removeEventListener('close', cleanup)
+    observer.disconnect()
+  })
   img.src = m.file
   draw()
   zoom.onclick = () => magnify(scale + 0.5)
@@ -144,7 +149,7 @@ export function inspectImage(m) {
 export async function readBook(r, passage, host = document.querySelector('#reader')) {
   const isModal = host.id === 'reader'
   const q = (s) => host.querySelector(s)
-  const active = () => (isModal ? host.open : host.isConnected)
+  const active = () => (isModal ? host.open : host.isConnected && !host.hidden)
   const key = 'nepal.read.' + r.id
   host.innerHTML = `<div class="readerhead">
    <div class="bookbar"><strong></strong><button type="button" class="closeReader" ${isModal ? 'autofocus ' : ''}aria-label="${isModal ? 'Close reader' : 'Back to book details'}">${isModal ? icon('x') : `${icon('arrow-left')}<span>Details</span>`}</button></div>
@@ -396,12 +401,10 @@ export async function readBook(r, passage, host = document.querySelector('#reade
   const watcher = new ResizeObserver(restore)
   watcher.observe(article)
   watcher.observe(paper)
-  host.addEventListener(
-    'close',
-    () => {
-      watcher.disconnect()
-      host.onkeydown = null
-    },
-    { once: true },
-  )
+  host.addEventListener('close', function cleanup() {
+    if (isModal && host.open && paper.isConnected) return
+    host.removeEventListener('close', cleanup)
+    watcher.disconnect()
+    if (paper.isConnected) host.onkeydown = null
+  })
 }

@@ -106,8 +106,7 @@ export function createDock() {
   const switches = [...menu.querySelectorAll('button[aria-controls]')]
   const title = $('#browseTitle')
   const homeTitle = title.textContent
-  function showPage(trigger, focus = true) {
-    const animate = focus && motion()
+  function showPage(trigger, focus = true, animate = focus && motion()) {
     const height = animate && getComputedStyle(menu).height
     settlePanes()
     const from = switches.find(b => b.getAttribute('aria-expanded') === 'true')
@@ -117,6 +116,9 @@ export function createDock() {
     back.hidden = !trigger
     title.textContent = trigger?.textContent.trim() || homeTitle
     menu.scrollTop = 0
+    // Focus against the final geometry. Focusing the last button after
+    // shrinking to the first frame scrolls the whole pane under its header.
+    if (focus) (trigger ? back : from || dismiss).focus()
     if (animate) {
       const next = getComputedStyle(menu).height
       if (height !== next) {
@@ -129,7 +131,6 @@ export function createDock() {
       changePane(title, [start, end], 205)
       if (trigger) changePane(back, [{ opacity: 0, transform: 'scale(.9)' }, end], 205)
     }
-    if (focus) (trigger ? back : from || dismiss).focus()
   }
   for (const button of switches) button.onclick = () => showPage(button)
   back.onclick = () => showPage(null)
@@ -146,7 +147,9 @@ export function createDock() {
       settle()
       setCompact(false)
       menu.hidden = false
-      showPage(null, false)
+      // An interrupted close can still show a taller or shorter subpage.
+      // Continue from its current height instead of jumping back to Browse.
+      showPage(null, false, !!current && motion() && (pages[0].hidden || panes.size > 0))
       dismiss.focus({ preventScroll: true })
     }
     if (!motion()) {
@@ -180,6 +183,10 @@ export function createDock() {
     if (compact === value) return
     if (value) settle()
     compact = value
+    // Prepare a deferred field while the bar is still hidden. A tap on
+    // the compact button can focus it without waiting for a scroll frame.
+    if (!compact && !floating && rect(home).bottom < 0)
+      place(getComputedStyle(bar).opacity === '0')
     bar.inert = form.inert = compact
     root.classList.toggle('compactDock', compact)
   }
@@ -207,7 +214,7 @@ export function createDock() {
     animation.onfinish = animation.oncancel = () => flights.delete(animation)
   }
 
-  function move(node, from) {
+  function move(node, from, parentScale = 1) {
     const to = rect(node)
     if (!to.width) return
     if (!from?.width || from.bottom <= 0 || from.top >= innerHeight) {
@@ -222,8 +229,8 @@ export function createDock() {
       )
       return
     }
-    const x = from.left + from.width / 2 - to.left - to.width / 2
-    const y = from.top + from.height / 2 - to.top - to.height / 2
+    const x = (from.left + from.width / 2 - to.left - to.width / 2) / parentScale
+    const y = (from.top + from.height / 2 - to.top - to.height / 2) / parentScale
     const sx = from.width / to.width
     const sy = from.height / to.height
     const distance = Math.hypot(x, y)
@@ -278,6 +285,9 @@ export function createDock() {
     if (!next && query.placeholder !== hint) query.placeholder = hint
     const source = before
     before = null
+    // A long swipe can cross both thresholds together. Let the existing
+    // row fade away without flashing the search bar for a single frame.
+    if (next && compact && !floating) return
     if (!next) setCompact(false)
     if (next === floating) {
       if (resize && floating) align()
@@ -296,7 +306,9 @@ export function createDock() {
     // Only travel across the screen on an explicit submission or clear.
     // Scrolling back into the page shouldn't send a field over the text.
     move(form, source)
-    parts.forEach((node, i) => move(node, origins[i]))
+    // A reversed swipe can catch the bar halfway through shrinking.
+    const scale = root.classList.contains('compactDock') ? rect(bar).width / bar.offsetWidth : 1
+    parts.forEach((node, i) => move(node, origins[i], scale || 1))
   }
 
   function updateScroll() {
@@ -376,7 +388,9 @@ export function createDock() {
     const link = event.target.closest('#glassDock a')
     if (link && (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)) return
     const shuffled = event.target.closest('#newMix')
-    if (link || !event.target.closest('#glassDock') || shuffled) showMenu(false)
+    // Settings may replace a pressed icon or label in its click handler.
+    // The event path still identifies the control that received the tap.
+    if (link || !event.composedPath().includes(bar.parentElement) || shuffled) showMenu(false)
     // The destination is rendered in place. Don't leave keyboard users on
     // an inert link or send the next Tab back through the entire dock.
     if ((link || shuffled) && event.detail === 0) $('#main').focus({ preventScroll: true })

@@ -1,12 +1,12 @@
 import { playMotion, canMove } from './motion.js?v=1'
-import { fromLens, visual, viewParams, viewRoute } from './views.js?v=motion1'
+import { fromLens, visual, viewParams, viewRoute } from './views.js?v=glide1'
 import { sections } from './guide.js'
-import { createDock } from './dock.js?v=motion1'
-import { createDashboard } from './dashboard.js?v=motion1'
+import { createDock } from './dock.js?v=glide1'
+import { createDashboard } from './dashboard.js?v=glide1'
 import { citation, ris } from './citations.js'
-import { handleToolNavigation } from './dialogs.js?v=motion1'
-import { inspectImage } from './viewer.js?v=motion1'
-import { shareURL, shareDialog, currentRoute, routeURL, scanURL } from './library.js?v=motion1'
+import { handleToolNavigation } from './dialogs.js?v=glide1'
+import { inspectImage } from './viewer.js?v=glide1'
+import { shareURL, shareDialog, currentRoute, routeURL, scanURL } from './library.js?v=glide1'
 import { getArchive, normalize } from './catalog.js?v=archive2'
 
 const $ = (s) => document.querySelector(s)
@@ -680,7 +680,7 @@ function runSearch(value, submit = false, followup = false) {
   if (!dashboard) return
   if (submit) dashboard.setEditingSearch(false)
   const state = dashboard.getState()
-  if (committed || !text) window.scrollTo({ top: 0, behavior: 'instant' })
+  if ((committed || !text) && window.scrollY) window.scrollTo({ top: 0, behavior: 'instant' })
   if (state.q !== text || state.expandedHref) {
     if (!followup) previous = []
     if (state.expandedHref)
@@ -1007,6 +1007,7 @@ getArchive()
   .catch((error) => {
     document.body.classList.remove('openingRoute')
     console.error(error)
+    $('#bootLoading')?.remove()
     const status = $('#content')
     if (status) {
       status.innerHTML =

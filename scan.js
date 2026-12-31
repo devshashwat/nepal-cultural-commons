@@ -1,4 +1,5 @@
 import { checkScan, chunkSize as chunk } from './safety.js'
+import { playMotion } from './motion.js?v=1'
 // Fetch only the ranges needed for the open page. Some collection servers allow
 // Range requests but do not expose Accept-Ranges to cross-origin JavaScript.
 const resources = new URL('./assets/pdfjs/', import.meta.url).href
@@ -312,6 +313,7 @@ export async function showScan(reader, r, icons, startScan) {
     const top = frame.scrollTop / Math.max(1, frame.scrollHeight)
     const mid = (frame.scrollLeft + frame.clientWidth / 2) / Math.max(frame.scrollWidth, 1)
     loading('Loading page ' + n + '…')
+    const direction = Math.sign(n - pageNumber)
     pageNumber = n
     refresh()
     try {
@@ -352,18 +354,15 @@ export async function showScan(reader, r, icons, startScan) {
       if (id !== requestId || signal.aborted) return
       renderTask = null
       if (currentPage && currentPage !== p) currentPage.cleanup()
-      if (
-        currentPage &&
-        !keep &&
-        !matchMedia('(prefers-reduced-motion: reduce)').matches &&
-        !document.querySelector('#cycle:not(.running)')
-      ) {
-        canvas.animate([{ opacity: 0.85, transform: 'translateY(5px)' }, { opacity: 1, transform: 'none' }], { duration: 210, easing: 'ease-out' })
-      }
       currentPage = p
       frame.replaceChildren(canvas)
       frame.scrollTop = keep ? frame.scrollHeight * top : 0
       frame.scrollLeft = keep ? mid * frame.scrollWidth - frame.clientWidth / 2 : 0
+      // Only move the viewport. A zoomed scan can be many screens tall.
+      if (!keep) playMotion(frame, [
+        { opacity: .64, transform: `translateX(${direction * 8}px)` },
+        { opacity: 1, transform: 'none' },
+      ], { duration: 205 }, 'scan-page')
       clearTimeout(timer)
       status.hidden = true
       try {

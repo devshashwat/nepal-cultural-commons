@@ -1,11 +1,12 @@
-import { fromLens, visual, viewParams, viewRoute } from './views.js?v=1'
+import { playMotion, canMove } from './motion.js?v=1'
+import { fromLens, visual, viewParams, viewRoute } from './views.js?v=motion1'
 import { sections } from './guide.js'
-import { createDock } from './dock.js?v=lapis1'
-import { createDashboard } from './dashboard.js?v=lapis1'
+import { createDock } from './dock.js?v=motion1'
+import { createDashboard } from './dashboard.js?v=motion1'
 import { citation, ris } from './citations.js'
-import { handleToolNavigation } from './dialogs.js?v=notes1'
-import { inspectImage } from './viewer.js?v=flow1'
-import { shareURL, shareDialog, currentRoute, routeURL, scanURL } from './library.js?v=thread1'
+import { handleToolNavigation } from './dialogs.js?v=motion1'
+import { inspectImage } from './viewer.js?v=motion1'
+import { shareURL, shareDialog, currentRoute, routeURL, scanURL } from './library.js?v=motion1'
 import { getArchive, normalize } from './catalog.js?v=archive2'
 
 const $ = (s) => document.querySelector(s)
@@ -118,7 +119,10 @@ function syncPlayer() {
     const selected = Number(b.dataset.play) === activeTrack
     const playing = selected && !player.paused
     const circle = b.querySelector('.circle')
-    if (circle) circle.innerHTML = icon(playing ? 'pause' : 'play', 16)
+    if (circle && b.classList.contains('playing') !== playing) {
+      circle.innerHTML = icon(playing ? 'pause' : 'play', 16)
+      playMotion(circle, [{scale:.9, opacity:.7},{scale:1,opacity:1}], {duration:180}, 'audio')
+    }
     const clip = archive?.clips[b.dataset.play]
     if (clip) b.setAttribute('aria-label', (playing ? 'Pause ' : 'Play ') + clip.title)
     b.classList.toggle('playing', playing)
@@ -494,10 +498,8 @@ function switchView(next) {
   const scope = view.collection
   const category = q && !['objects','saved'].includes(scope) ? scope : 'all'
   restoreSearch(q)
-  dashboard.update({lens:next,q,view,category,resetLimit:true,animate:false})
+  dashboard.update({lens:next,q,view,category,resetLimit:true,navigate:true,restoreY:0})
   history.pushState({lens:next},'',routeURL(browsing ? viewRoute(next,view) : lensHash(next)))
-  window.scrollTo({top:0,behavior:'instant'})
-  dock.place(true)
   updateActiveNav(next)
   updateTitle(next,null)
   remember()
@@ -514,7 +516,9 @@ function applyLens(nextLens, { push = false, instant = false, colSource, readSlu
     readingSlug: readSlug || 'all',
     collectionSource: colSource || 'all',
     resetLimit: true,
-    animate: !instant,
+    animate: false,
+    navigate: !instant,
+    restoreY: instant ? undefined : 0,
   }
   dashboard.update(patch)
   updateActiveNav(nextLens)
@@ -527,12 +531,6 @@ function applyLens(nextLens, { push = false, instant = false, colSource, readSlu
           ? '#readings/' + readSlug
           : lensHash(nextLens)
     history.pushState({ lens: nextLens, expanded: null }, '', routeURL(dest))
-  }
-  if (!instant) {
-    window.scrollTo({
-      top: 0,
-      behavior: dock.motion() ? 'smooth' : 'instant',
-    })
   }
 }
 
@@ -618,7 +616,14 @@ function syncThemeUI() {
     $('#themeLabel').textContent = label
   }
 }
+let themeTimer
 function toggleTheme() {
+  if (canMove()) {
+    const root = document.documentElement
+    root.classList.add('changingTheme')
+    clearTimeout(themeTimer)
+    themeTimer = setTimeout(() => root.classList.remove('changingTheme'), 300)
+  }
   const sysDark = schemeQuery.matches
   const target = isDarkRendered() ? 'light' : 'dark'
   const matchesSys = (target === 'dark') === sysDark
@@ -673,6 +678,7 @@ function runSearch(value, submit = false, followup = false) {
   if (query.value !== value) query.value = value
   erase.hidden = !value
   if (!dashboard) return
+  if (submit) dashboard.setEditingSearch(false)
   const state = dashboard.getState()
   if (committed || !text) window.scrollTo({ top: 0, behavior: 'instant' })
   if (state.q !== text || state.expandedHref) {
@@ -694,10 +700,7 @@ function runSearch(value, submit = false, followup = false) {
   } else if (moved) {
     dashboard.update({ layoutOnly: true })
   } else dock.place()
-  if (submit) {
-    dashboard.setEditingSearch(false)
-    dashboard.focusResult()
-  }
+  if (submit) dashboard.focusResult()
 }
 
 function searchFor(value, followup = false) {
@@ -737,9 +740,15 @@ function showSuggestions() {
       </button>`
     })
     .join('')
+  const opening = suggestions.hidden
   suggestions.scrollTop = 0
   suggestions.hidden = false
   dock.placeSuggestions()
+  if (opening) {
+    const y = suggestions.classList.contains('above') ? 5 : -5
+    playMotion(suggestions, [{ opacity: .25, translate: '0 ' + y + 'px' },
+      { opacity: 1, translate: 'none' }], {duration:170}, 'suggestions')
+  }
   suggestionStatus.textContent = choices.length === 1 ? '1 suggestion' : choices.length + ' suggestions'
 }
 
@@ -857,6 +866,9 @@ document.addEventListener('click', (e) => {
     e.preventDefault()
     e.stopPropagation()
     toggleSave(button.dataset.save)
+    playMotion(button.querySelector('.icon'), [
+      {scale:.78}, {scale:1.14, offset:.55}, {scale:1},
+    ], {duration:265}, 'save')
     return
   }
   if (button?.dataset.play !== undefined) {

@@ -1,3 +1,4 @@
+import { playMotion } from './motion.js?v=1'
 import { labels, snippet } from './discovery.js?v=guide1'
 import { number, percent } from './figures.js?v=1'
 import { chronology } from './catalog.js?v=archive2'
@@ -295,6 +296,7 @@ export function readingList(el, raw, answer, ui) {
   const { signal } = controller
   const list = el.querySelector('.sourcePicks')
   const render = (ids) => {
+    const replacing = list.childElementCount > 0
     list.innerHTML = ids
       .map((i) => picks[i])
       .map(
@@ -304,6 +306,11 @@ export function readingList(el, raw, answer, ui) {
       <span>${e(text.replace(/\[\d+\]/g, ''))}</span></a>`,
       )
       .join('')
+    if (replacing)
+      playMotion(list, [
+        {opacity: .45, translate: '0 5px'},
+        {opacity: 1, translate: 'none'},
+      ], {duration: 195}, 'sources')
   }
   const fallback = () => render(picks.slice(0, 3).map((_, i) => i))
   fallback()

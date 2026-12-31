@@ -1,11 +1,12 @@
-import { revealTiles } from './tile-motion.js?v=tiles1'
+import { playMotion } from './motion.js?v=1'
+import { revealTiles } from './tile-motion.js?v=motion1'
 import { fold, labels } from './discovery.js?v=guide1'
 import { figures, percent } from './figures.js?v=1'
-import { explorer, readingList, sourcePicks } from './explorer.js?v=lapis1'
+import { explorer, readingList, sourcePicks } from './explorer.js?v=motion1'
 import { externalLink } from './safety.js'
-import { scanURL, routeURL } from './library.js?v=thread1'
+import { scanURL, routeURL } from './library.js?v=motion1'
 const format = (n) => n.toLocaleString('en-US')
-const spring = 'cubic-bezier(.22,1.18,.36,1)'
+const spring = 'cubic-bezier(.22,.88,.28,1)'
 
 // For a comparison give both communities a voice. Each finding comes from a
 // page-checked reading or its own study, never an inference from OCR matches.
@@ -257,8 +258,9 @@ export function createResponse(host, ui, canAnimate, selectType, starters) {
     const lead = host.querySelector('.answerLead')
     const copy = lead.querySelector('.answerCopy')
     const toggle = lead.querySelector('[data-read-answer]')
+    let resize
     function measure() {
-      if (lead.classList.contains('fullAnswer')) return
+      if (resize || lead.classList.contains('fullAnswer')) return
       toggle.hidden = copy.scrollHeight <= copy.clientHeight + 2
     }
     function expand(open) {
@@ -271,7 +273,31 @@ export function createResponse(host, ui, canAnimate, selectType, starters) {
         : (ne ? 'पूरा पढ्नुहोस्' : 'Read full answer')
       copy.scrollTop = 0
     }
-    toggle.onclick = () => expand(toggle.getAttribute('aria-expanded') !== 'true')
+    toggle.onclick = () => {
+      const open = toggle.getAttribute('aria-expanded') !== 'true'
+      const from = lead.offsetHeight
+      resize?.cancel()
+      resize = null
+      lead.classList.remove('resizingAnswer')
+      expand(open)
+      if (!canAnimate()) return
+      const to = lead.offsetHeight
+      if (from === to) return
+      // Keep the same flexible grid tracks while closing as while opening.
+      // A second tap starts at the currently drawn height.
+      const motion = playMotion(lead, [from, to].map(height => ({
+        height: height + 'px', minHeight: '0px', overflow: 'clip',
+      })), {duration: 235}, 'answer')
+      if (!motion) return
+      resize = motion
+      lead.classList.add('resizingAnswer')
+      motion.oncancel = motion.onfinish = () => {
+        if (motion !== resize) return
+        resize = null
+        lead.classList.remove('resizingAnswer')
+        measure()
+      }
+    }
     if (expanded) expand(true)
     copyObserver = new ResizeObserver(measure)
     copyObserver.observe(copy)
@@ -438,7 +464,7 @@ export function createResponse(host, ui, canAnimate, selectType, starters) {
     const ne = /\p{Script=Devanagari}/u.test(active.q)
     return `${prior}<div class="answerHeader">
       ${copy ? `<button type="button" data-read-answer hidden lang="${ne ? 'ne' : 'en'}" aria-expanded="false" aria-controls="answerCopy"><span>${ne ? 'पूरा पढ्नुहोस्' : 'Read full answer'}</span>${icon('chevron-down',16)}</button>` : ''}
-      <span class="tileTop"><img alt="" src="assets/mark.svg?v=lapis1" width="18" height="18">The Nepal Archive</span>
+      <span class="tileTop"><img alt="" src="assets/mark.svg?v=original1" width="18" height="18">The Nepal Archive</span>
       <button type="button" data-edit-query aria-label="Edit search" title="Edit search">${icon('pencil', 16)}</button>
       ${record ? bookmark(record) : ''}
       ${copy ? `<button type="button" data-copy-answer aria-label="Copy answer with references" title="Copy answer with references">${icon('copy', 17)}</button>` : ''}
@@ -694,7 +720,7 @@ export function createResponse(host, ui, canAnimate, selectType, starters) {
       host.querySelectorAll('.barValue').forEach((rect, i) =>
         rect.animate([{ transform: 'scaleX(0)' }, { transform: 'none' }], {
           duration: 350,
-          delay: 125 + i * 35,
+          delay: 60 + Math.min(i, 6) * 18,
           fill: 'backwards',
           easing: 'ease-out',
         }),

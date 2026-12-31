@@ -201,7 +201,7 @@
   -webkit-line-clamp: 4;
 }
 .browseMatches {
-  background: var(--census-bg) url('assets/mark.svg?v=lapis1') no-repeat right -2rem bottom -3rem / 11rem;
+  background: var(--census-bg) url('assets/mark.svg?v=original1') no-repeat right -2rem bottom -3rem / 11rem;
   background-blend-mode: soft-light;
 }
 .browseMatches strong {
@@ -840,12 +840,12 @@
   min-height: 2rem;
 }
 @media (min-width:960px) {
-  #discovery.centeredSearch:has(.answerLead.fullAnswer) {
+  #discovery.centeredSearch:has(.answerLead:is(.fullAnswer,.resizingAnswer)) {
     grid-template-rows: repeat(2,minmax(calc((var(--upper) - var(--tile-gap)) / 2),auto)) 4rem auto minmax(var(--lower),auto);
   }
 }
 @media (max-width:959px) {
-  #discovery.centeredSearch:has(.answerLead.fullAnswer) {
+  #discovery.centeredSearch:has(.answerLead:is(.fullAnswer,.resizingAnswer)) {
     grid-template-rows: minmax(var(--upper),auto) auto auto;
   }
 }

@@ -1,0 +1,75 @@
+/* Motion follows the same controls as photo rotation. Keep the caret, range
+   thumb, pointer hit area and map coordinates independent of visual feedback. */
+:root {
+  --ease-settle: cubic-bezier(.22,.78,.22,1);
+  --ease-press: cubic-bezier(.2,.6,.35,1);
+}
+@media (prefers-reduced-motion:no-preference) {
+  html:has(#cycle.running) :where(main,dialog,footer) :is(button:enabled,summary,a[href],.collectionPicker,.periodPicker):not(.leaflet-container *) {
+    transition-property: color, background-color, border-color, box-shadow, scale, transform;
+    transition-timing-function: var(--ease-settle);
+    transition-duration: .16s, .16s, .16s, .2s, .24s, .22s;
+  }
+  html:has(#cycle.running) :where(main,dialog,footer) :is(button:enabled,summary,a[href],.collectionPicker,.periodPicker):not(.leaflet-container *):active {
+    scale:.968;
+    transition-duration:.08s;
+    transition-timing-function:var(--ease-press);
+  }
+  html:has(#cycle.running) :is(.tileCard,.recordMedia,.boardPhotoWrap,.exhibitStage,.trailCard,.connectionArt) {
+    transition:scale .25s var(--ease-settle), transform .24s var(--ease-settle), box-shadow .22s, background-color .18s;
+  }
+  html:has(#cycle.running) :is(.boardPhoto,.recordLink,.exhibitLink,.connectionLink,.trackTile,.country):active {
+    scale:.99;
+  }
+  html:has(#cycle.running) :is(.exhibitLink,.connectionLink):active :is(.exhibitStage,.connectionArt) {
+    scale:.974; transition-duration:.09s;
+  }
+  html:has(#cycle.running) :is(.tileWall details,dialog details)[open] > :not(summary) {
+    animation:archive-disclose .21s var(--ease-settle) backwards;
+  }
+  html:has(#cycle.running) :is(.savedDot,#savedCount:not(:empty)) {
+    animation:archive-check .27s var(--ease-settle);
+  }
+  html:has(#cycle.running) #toast:not(:empty) {
+    animation:archive-disclose .19s var(--ease-settle) backwards;
+  }
+  html:has(#cycle.running) :is(.periodBars svg,.soundWave rect,.atlas-pin:before) {
+    transition:fill .15s, opacity .15s, background-color .17s, border-color .17s;
+  }
+  html:has(#cycle.running) :is(.atlas-grid,.readingTone,[data-tone],.tileReader,.readerhead,.readerhead input,.scanArea) {
+    transition:color .18s, background-color .18s, border-color .18s;
+  }
+  html:has(#cycle.running) [data-read-answer] svg {
+    transition:transform .22s var(--ease-settle);
+  }
+  html.changingTheme:has(#cycle.running) :is(body,.tile,.tileCard,.finder,.glassTray,.glassBar,#search,.dockCursor,.answerLead,.tileExpanded,.periodPicker,.exhibitSheet,.quick button,footer) {
+    transition:color .19s, background-color .19s, border-color .19s, box-shadow .19s;
+  }
+  /* Native disclosures close at their intrinsic size where supported. */
+  @supports (interpolate-size:allow-keywords) {
+    html:has(#cycle.running) :is(.tileWall,dialog) details::details-content {
+      interpolate-size: allow-keywords;
+      transition: block-size .22s var(--ease-settle), content-visibility .22s allow-discrete;
+      overflow:clip;
+      block-size:0;
+    }
+    html:has(#cycle.running) :is(.tileWall,dialog) details[open]::details-content {block-size:auto}
+  }
+}
+@keyframes archive-disclose {
+  from {opacity:0;translate:0 5px}
+  to {opacity:1;translate:none}
+}
+@keyframes archive-check {
+  from {opacity:.35;scale:.76}
+  65% {scale:1.08}
+  to {opacity:1;scale:1}
+}
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after {animation:none!important;transition:none!important}
+}
+html:has(#cycle:not(.running)) :is(body,body *),
+html:has(#cycle:not(.running)) body *::before,
+html:has(#cycle:not(.running)) body *::after {
+  animation:none!important;transition:none!important;scroll-behavior:auto!important;
+}

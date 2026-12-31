@@ -1,3 +1,4 @@
+import { playMotion } from './motion.js?v=1'
 // Gallery and Timeline use the same catalogue links as Discover. A choice of
 // "Shared subjects" is narrower than the general, ranked recommendations.
 import { fold, labels } from './discovery.js?v=guide1'
@@ -161,7 +162,10 @@ export function mountConnections(host, x, db, recommended, ui, thumbFor, initial
   if (select) select.onchange = () => {
     const group = groups.find(g => g.key === select.value)
     if (!group) return
-    host.querySelector('.connectionRail').innerHTML = tiles(group,ui,thumbFor)
+    const rail = host.querySelector('.connectionRail')
+    rail.innerHTML = tiles(group,ui,thumbFor)
+    playMotion(rail, [{opacity:.45, transform:'translateY(5px)'}, {opacity:1, transform:'none'}],
+      {duration:190}, 'connections')
     host.dataset.connection = group.key
   }
 }

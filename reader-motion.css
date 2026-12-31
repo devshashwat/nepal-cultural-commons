@@ -1,0 +1,82 @@
+@media (prefers-reduced-motion: no-preference) {
+  /* Stepping slides only the article, inside the fixed width of the dialog.
+     Keep tables and rails scrollable without flashing an outer scrollbar. */
+  html:has(#cycle.running) #viewReader {overflow-x: hidden}
+
+  /* A record in the top layer has one snapshot, including its toolbar. */
+  html[data-record-motion="close"] #viewReader .tile.is-expanded {
+    view-transition-name: none;
+  }
+  html[data-record-motion="close"] #viewReader[open] {
+    view-transition-name: record;
+  }
+  html.viewing[data-record-motion="close"]::view-transition-old(record) {
+    animation: readerReturn 165ms cubic-bezier(.36,0,.74,.56) both;
+  }
+  html.viewing[data-record-motion="close"]::view-transition {
+    animation: readerDim 165ms ease-out both;
+  }
+  html:has(#cycle.running) dialog[open]::backdrop {
+    animation: toolDim 195ms ease-out;
+  }
+
+  /* Keep closed tools in the top layer only for their exit, never keep them
+     modal or delay Back, focus changes, pointer input or another open. */
+  @supports (overlay: auto) and (transition-behavior: allow-discrete) {
+    /* display stays flex while [open] is removed. Preserve the column too. */
+    html:has(#cycle.running) #viewer {flex-direction: column; overflow: hidden}
+    html:has(#cycle.running) :is(#viewer, #sharing) {
+      transition: opacity 145ms ease-in, transform 145ms ease-in,
+        display 145ms allow-discrete, overlay 145ms allow-discrete;
+    }
+    html:has(#cycle.running) :is(#viewer, #sharing):not([open]) {
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(6px) scale(.98);
+    }
+    html:has(#cycle.running) :is(#viewer, #sharing)[open] {
+      transition-duration: 235ms;
+      transition-timing-function: cubic-bezier(.22,.78,.22,1);
+    }
+    html:has(#cycle.running) :is(#viewer, #sharing)::backdrop {
+      animation: none;
+      transition: opacity 145ms ease-out, display 145ms allow-discrete, overlay 145ms allow-discrete;
+    }
+    html:has(#cycle.running) :is(#viewer, #sharing):not([open])::backdrop {
+      pointer-events: none;
+      opacity: 0;
+    }
+    @starting-style {
+      html:has(#cycle.running) :is(#viewer, #sharing)[open] {
+        opacity: 0;
+        transform: translateY(8px) scale(.97);
+      }
+      html:has(#cycle.running) :is(#viewer, #sharing)[open]::backdrop {opacity: 0}
+    }
+  }
+  html:has(#cycle.running) .tileArtifactFrame .tileImageBounds img {
+    transition: transform 350ms cubic-bezier(.22,.78,.22,1);
+  }
+  /* Each selection replaces the drawing and its legend in place. */
+  html:has(#cycle.running) :is(.tileMapCanvas .mapBody > svg, .tileMapCanvas .mapText strong,
+      .tileFiguresMount .figureContent > :not(.figureRows)) {
+    animation: readerInk 175ms ease-out;
+  }
+  html:has(#cycle.running) .tileFiguresMount .fillLine {
+    transform-origin: left;
+    animation: growMark 300ms var(--ease-settle);
+  }
+}
+@keyframes readerInk {
+  from {opacity: .55}
+}
+@keyframes readerReturn {
+  to {opacity: 0; transform: translateY(8px) scale(.97)}
+}
+@keyframes readerDim {
+  from {background: #06142ba6}
+  to {background: transparent}
+}
+@keyframes toolDim {
+  from {opacity: 0}
+}

@@ -1,4 +1,5 @@
-import { openTool } from './dialogs.js?v=notes1'
+import { playMotion } from './motion.js?v=1'
+import { openTool } from './dialogs.js?v=motion1'
 import { load, normalize } from './catalog.js?v=archive2'
 
 const province = (name) => name.replace(/ Province$/, '').replace('Sudur Paschim', 'Sudurpashchim')
@@ -243,6 +244,10 @@ export function renderAtlas(container, records, opts = {}) {
         popupLink.replaceChildren(element('strong', title), text)
         popupLink.setAttribute('aria-label', 'Open entry for ' + title + ' in ' + place)
         popup.hidden = false
+        playMotion(popup, [
+          {opacity: .3, translate: '0 6px'},
+          {opacity: 1, translate: 'none'},
+        ], {duration: 195}, 'pin')
         // Reserve room for the controls and the place card, even on short screens.
         map.panInside(marker.getLatLng(), {
           paddingTopLeft: [24, 80],

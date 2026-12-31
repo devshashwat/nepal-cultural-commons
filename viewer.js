@@ -1,6 +1,7 @@
 import { checkPlate } from './safety.js'
-import { openTool } from './dialogs.js?v=notes1'
+import { openTool } from './dialogs.js?v=motion1'
 import { load } from './catalog.js?v=archive2'
+import { canMove, playMotion } from './motion.js?v=1'
 
 const create = (tag, text = '') => {
   const el = document.createElement(tag)
@@ -28,8 +29,10 @@ export function inspectImage(m) {
   let scale = 1,
     x = 0,
     y = 0,
-    tap
-  function draw() {
+    tap,
+    zooming,
+    lastTransform
+  function draw(duration = 0) {
     // Only pan the visible image, excluding the space around a narrow or wide work.
     const bound = (pos, image, frame) => {
       const limit = Math.max(0, (image * scale - frame) / 2)
@@ -37,14 +40,21 @@ export function inspectImage(m) {
     }
     x = bound(x, img.offsetWidth, area.clientWidth)
     y = bound(y, img.offsetHeight, area.clientHeight)
-    img.style.transform = `translate(${x}px,${y}px) scale(${scale})`
+    const target = `translate(${x}px,${y}px) scale(${scale})`
+    if (duration && target !== lastTransform && canMove()) {
+      zooming = playMotion(img, [
+        { transform: getComputedStyle(img).transform }, { transform: target },
+      ], { duration }, 'image-zoom')
+    }
+    img.style.transform = target
+    lastTransform = target
     reset.textContent = Math.round(scale * 100) + '%'
     out.disabled = scale <= 1
     zoom.disabled = scale >= 6
     area.style.cursor = scale === 1 ? 'zoom-in' : pointers.size ? 'grabbing' : 'grab'
   }
   // Keep the point under the cursor or between the fingers stationary during zoom.
-  function magnify(value, from, to = from) {
+  function magnify(value, from, to = from, duration = 200) {
     const next = clamp(value, 1, 6)
     if (from) {
       const rect = area.getBoundingClientRect()
@@ -57,10 +67,10 @@ export function inspectImage(m) {
       y *= next / scale
     }
     scale = next
-    draw()
+    draw(duration)
   }
   openTool(viewer)
-  const observer = new ResizeObserver(draw)
+  const observer = new ResizeObserver(() => draw())
   observer.observe(area)
   observer.observe(img)
   viewer.addEventListener('close', () => observer.disconnect(), { once: true })
@@ -73,7 +83,7 @@ export function inspectImage(m) {
   area.onwheel = (e) => {
     if (e.metaKey || e.ctrlKey || !e.deltaY) return
     e.preventDefault()
-    magnify(scale - Math.sign(e.deltaY) * 0.25, e)
+    magnify(scale - Math.sign(e.deltaY) * 0.25, e, e, 90)
   }
   const geometry = () => {
     const [a, b] = pointers.values()
@@ -86,6 +96,16 @@ export function inspectImage(m) {
   }
   area.onpointerdown = (e) => {
     if (e.button !== 0 || pointers.size === 2) return
+    // Grab the point under the finger even midway through a zoom. Direct
+    // manipulation tracks the pointer one-to-one without an easing delay.
+    if (zooming?.playState === 'running') {
+      const frame = new DOMMatrixReadOnly(getComputedStyle(img).transform)
+      zooming.cancel()
+      x = frame.e
+      y = frame.f
+      scale = frame.a
+      draw()
+    }
     area.setPointerCapture(e.pointerId)
     pointers.set(e.pointerId, e)
     tap = pointers.size === 1 ? e : null
@@ -96,7 +116,7 @@ export function inspectImage(m) {
     pointers.set(e.pointerId, e)
     const after = geometry()
     if (tap && Math.hypot(tap.x - e.x, tap.y - e.y) > 7) tap = null
-    magnify(before.distance ? (scale * after.distance) / before.distance : scale, before, after)
+    magnify(before.distance ? (scale * after.distance) / before.distance : scale, before, after, 0)
   }
   area.onpointercancel =
     area.onlostpointercapture =
@@ -116,7 +136,7 @@ export function inspectImage(m) {
       e.preventDefault()
       x += e.key === 'ArrowLeft' ? 70 : e.key === 'ArrowRight' ? -70 : 0
       y += e.key === 'ArrowUp' ? 70 : e.key === 'ArrowDown' ? -70 : 0
-      draw()
+      draw(145)
     }
   }
 }
@@ -233,6 +253,7 @@ export async function readBook(r, passage, host = document.querySelector('#reade
   data.forEach((s, i) => sel.add(new Option(s.title, i)))
   sel.disabled = query.disabled = false
   function render(i, resume = false) {
+    const direction = Math.sign(i - section)
     searchMode = false
     progress.classList.remove('search-mode')
     query.value = ''
@@ -284,6 +305,10 @@ export async function readBook(r, passage, host = document.querySelector('#reade
       anchor = null
     }
     restore()
+    playMotion(paper, [
+      { opacity: .55, transform: `translateX(${direction * 9}px)` },
+      { opacity: 1, transform: 'none' },
+    ], { duration: 195 }, 'book-section')
   }
   sel.onchange = () => render(+sel.value)
   prev.onclick = () => (searchMode ? render(section, true) : render(section - 1))
@@ -294,6 +319,7 @@ export async function readBook(r, passage, host = document.querySelector('#reade
       render(section, true)
       return
     }
+    if (!searchMode) playMotion(paper, [{ opacity: .6 }, { opacity: 1 }], { duration: 140 }, 'book-section')
     searchMode = true
     article.replaceChildren(create('h2', 'Passages'))
     progress.classList.add('search-mode')

@@ -108,6 +108,7 @@ def run(browser, base, width, height, scheme):
     if width <= 680:
         expect(page.locator("#resumeSearch")).to_be_visible()
         page.evaluate("window.scrollBy(0, -100)")
+    expect(page.locator("#search")).to_be_visible()
     expect(page.locator("#search")).to_have_css("position", "fixed")
     checks = page.evaluate("""() => {
         const rect = s => document.querySelector(s).getBoundingClientRect()

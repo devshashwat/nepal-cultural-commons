@@ -1,3 +1,4 @@
+import { playMotion } from './motion.js?v=1'
 // A Back gesture dismisses just the topmost tool, including plates inside books.
 // Keep each tool's state out of the permanent, shareable record URL.
 const layers = []
@@ -12,9 +13,24 @@ export function openTool(dialog, address = location.href) {
   if (address !== layer.from) state.citationFrom = layer.from
   if (restored) history.replaceState(state, '', address)
   else history.pushState(state, '', address)
+  const trigger = document.activeElement
+  const nativeExit = dialog.matches('#sharing,#viewer') &&
+    CSS.supports('(overlay:auto) and (transition-behavior:allow-discrete)')
   dialog.showModal()
+  // The photograph and sharing panel use reversible native open/close
+  // transitions. Maps and scans can move/clear their DOM immediately on close.
+  if (!nativeExit) {
+    playMotion(dialog, [
+      {opacity:.32, transform:'translateY(9px) scale(.98)'},
+      {opacity:1, transform:'none'},
+    ], {duration:230}, 'tool-open')
+  }
   dialog.onclose = () => {
     if (layers.at(-1) === layer && !dialog.open && location.href === layer.address) history.back()
+    if (!nativeExit && !dialog.open && trigger === document.activeElement && trigger?.matches('button, a')) {
+      playMotion(trigger, [{opacity:.65, scale:.97}, {opacity:1, scale:1}],
+        {duration:170}, 'tool-return')
+    }
   }
 }
 

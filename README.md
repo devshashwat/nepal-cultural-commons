@@ -38,7 +38,7 @@ Search uses the archive’s catalogue, reading notes and census tables. **Top ma
 
 The main result, related readings and charts each have their own tile. When a search matches several record types, **Results by type** appears below these tiles. Its totals include the featured records above. Tap a bar to filter the grid. Tap the same bar again or choose **All** to restore every match. The chart shows up to five types, with the full list and any **Inside books** matches in the filter menu.
 
-Press **Escape** to dismiss suggestions or clear an active search field and **/** to focus search. Open **Browse → Settings** to switch between light and dark themes or pause live tiles. The site respects your device’s reduced motion preference. Search runs locally. The Back button restores the previous view without putting search text in a shared link.
+Press **Escape** to dismiss suggestions or clear an active search field and **/** to focus search. Open **Browse → Settings** to switch between light and dark themes or pause live tiles. Pausing live tiles also stops interface animations. The site respects your device’s reduced motion preference and keeps your Pause choice for the visit. Search runs locally. The Back button restores the previous view without putting search text in a shared link.
 
 - [Archive stories](https://thenepalarchive.org/#stories) contains 63 original introductions with citations, from the measurement of Everest to kinship terms, fieldwork, museum collections and repatriation. Related histories link back to the stories.
 - All 5,491 combined records from the four catalogues have local pages. Search includes accession, medium, credit and provenance fields where recorded for 2,121 museum objects.
@@ -161,6 +161,7 @@ With [Playwright and its browsers installed](tools/check-ui.py), run the followi
 | Command | Coverage |
 | --- | --- |
 | `python tools/check-ui.py --matrix` | Search, charts, motion, reading and directories at four widths in Chromium, Firefox and WebKit |
+| `python tools/check-motion.py` | Menu reversals, expanded answers, rapid view changes, focus return, device preferences and Pause on phone and desktop. Repeat with `--engine firefox` and `--engine webkit` |
 | `python tools/check-views.py` | Gallery and Timeline, collection filters, image zoom, period controls, reload, Back, focus and shared search. Repeat with `--engine firefox` and `--engine webkit` for interface changes |
 | `python tools/check-flow.py` | Opening layout, playback, trails, inline map, timeline, Back and Forward, manual loading and Saved |
 | `python tools/check-dock.py` | Four primary controls, all directory links, Settings, focus return, target sizes and Shuffle in portrait and landscape |

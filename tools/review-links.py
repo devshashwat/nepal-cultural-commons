@@ -23,6 +23,8 @@ GUIDE = Path(__file__).resolve().parents[1] / "data" / "guide.json"
 NEPAL = timezone(timedelta(hours=5, minutes=45))
 SHELLS = {"javascript-required", "little-visible-text"}
 APPS = {
+    "dhm-rainfall-watch": ("https://dhm.gov.np/mfd/#/weather/manual-observation/table",
+        ("Manual Observation", "Station", "Maximum Temp.", "24 hours Rainfall (mm)", "Pokhara")),
     "nepal-air-monitoring": ("https://pollution.gov.np/portal/",
         ("Department of Environment", "Air Quality Monitoring", "Stations", "Air Quality Index", "Particle Pollution")),
     "nepal-egp-projects": ("https://bolpatra.gov.np/projects",
@@ -207,7 +209,7 @@ def render_check(identifier):
     def restrict(route):
         req = route.request
         if (req.method != "GET" or req.resource_type not in ("document", "script", "stylesheet", "xhr", "fetch")
-                or not req.url.startswith(origin) or req.is_navigation_request() and req.url != url):
+                or not req.url.startswith(origin) or req.is_navigation_request() and req.url != url.split("#", 1)[0]):
             return route.abort()
         try:
             response = route.fetch(max_redirects=0, timeout=30000)

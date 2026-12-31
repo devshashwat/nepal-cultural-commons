@@ -78,6 +78,7 @@ for (const [q, id] of Object.entries({
   'janma darta':'ward-registration', 'जन्म दर्ता':'ward-registration', 'birth abroad':'consular-registration',
   'SEE results':'see-exam-notices', 'NEB result':'grade-12-exams', 'health insurance':'health-insurance',
   'weather':'dhm-weather-and-floods', 'मौसम':'dhm-weather-and-floods', 'exchange rate':'nrb-exchange-rates',
+  '24 hour rainfall':'dhm-rainfall-watch', 'नदीको जलसतह':'dhm-stream-flow',
   'Koshi jobs':'jobs-koshi', 'company registration':'company-registration-nepal',
   'emergency':'police-emergency-help', 'ambulance':'ambulance-nepal', 'visa':'nepal-tourist-visa',
   'ambulance in Kathmandu':'kathmandu-emergency-contacts', 'ambulance number in Kirtipur':'kirtipur-emergency-contacts',

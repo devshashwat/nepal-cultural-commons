@@ -2254,12 +2254,12 @@
   {
     "id": "dhm-rainfall-watch",
     "topic": "safety",
-    "title": "Check rainfall by station and district",
-    "ne": "जिल्ला र केन्द्रअनुसार वर्षाको विवरण",
+    "title": "Check 24-hour rainfall and temperature by station",
+    "ne": "केन्द्रअनुसार २४ घण्टाको वर्षा र तापक्रम",
     "source": "Nepal Meteorological Department",
-    "url": "https://dhm.gov.np/hydrology/rainfall-watch-map",
+    "url": "https://dhm.gov.np/mfd/#/weather/manual-observation/table",
     "kind": "government",
-    "summary": "Use the map or table to compare rainfall totals over one, three, six, twelve and twenty-four hours. Check the time and station, then follow official local warnings about landslides and high flows.",
+    "summary": "Check the observation date above the table. Each station lists 24-hour rainfall in millimetres and maximum and minimum temperatures in degrees Celsius. Missing readings do not mean zero rain. For weather and flood information, the department lists 1155.",
     "keywords": [
       "rain",
       "monsoon",
@@ -2269,11 +2269,26 @@
       "barkha",
       "वर्षा",
       "पहिरो",
-      "मनसुन"
+      "मनसुन",
+      "station data",
+      "temperature",
+      "rain gauge",
+      "वर्षाको मात्रा",
+      "तापक्रम"
     ],
-    "evidence": "Rainfall Watch Map shows station, basin, district, accumulation in millimetres and status.",
+    "evidence": "Manual Observation · Station, Maximum Temp. (°C), Minimum Temp. (°C), 24 hours Rainfall (mm) and 1155 hotline",
     "reviewDays": 7,
-    "checked": "2026-12-31"
+    "checked": "2026-12-31",
+    "queries": [
+      "rainfall",
+      "rainfall today",
+      "rainfall by station",
+      "24 hour rainfall",
+      "rainfall data",
+      "वर्षा",
+      "वर्षाको विवरण",
+      "वर्षा मापन"
+    ]
   },
   {
     "id": "dhm-climate-services",
@@ -5245,5 +5260,39 @@
     "evidence": "Ambulance सम्बन्धी विवरण",
     "reviewDays": 30,
     "checked": "2026-12-31"
+  },
+  {
+    "id": "dhm-stream-flow",
+    "topic": "safety",
+    "title": "Check river levels by basin, station and district",
+    "ne": "जलाधार, केन्द्र र जिल्लाअनुसार नदीको जलसतह",
+    "source": "Nepal Meteorological Department",
+    "url": "https://dhm.gov.np/hydrology/realtime-stream",
+    "kind": "government",
+    "summary": "Check the update time and station name before reading the water level in metres. The discharge column uses cubic metres per second and can be blank. Follow the official flood warnings for your area.",
+    "keywords": [
+      "river gauge",
+      "water level",
+      "flood monitoring",
+      "river discharge",
+      "जलप्रवाह",
+      "नदी",
+      "जलसतह",
+      "बाढी",
+      "मापन केन्द्र"
+    ],
+    "evidence": "Real Time Stream Flow · Basin Name, Station Index, Station Name, District Name, Water Level (m), Discharge(m3/s)",
+    "reviewDays": 7,
+    "checked": "2026-12-31",
+    "queries": [
+      "river level",
+      "river levels",
+      "stream flow",
+      "river water level",
+      "river discharge",
+      "नदीको जलसतह",
+      "जलसतह",
+      "nadiko jalasatah"
+    ]
   }
 ]

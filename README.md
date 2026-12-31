@@ -1,10 +1,10 @@
 # The Nepal Archive
 
-[The Nepal Archive](https://thenepalarchive.org/) is an independent, open-source collection about the peoples, languages, history and cultural life of Nepal. Search 8,281 records in English or Nepali, save entries from the core catalogue, copy citations or [download its 797 entries](https://thenepalarchive.org/#about).
+[The Nepal Archive](https://thenepalarchive.org/) is an independent, open-source collection about the peoples, languages, history and cultural life of Nepal. Search 8,282 records in English or Nepali, save entries from the core catalogue, copy citations or [download its 797 entries](https://thenepalarchive.org/#about).
 
 ## Services, local census and open data
 
-Browse the [Nepal guide](https://thenepalarchive.org/#guide) for 203 public resources with Nepali titles across 15 topics. Try **janma darta**, **मेरो कित्ता**, **SEE results 2083** or **Koshi jobs**. The source link opens the publisher. The guide gives the scope and review date. Confirm current rules and notices directly.
+Browse the [Nepal guide](https://thenepalarchive.org/#guide) for 204 public resources with Nepali titles across 15 topics. Try **janma darta**, **मेरो कित्ता**, **SEE results 2083** or **Koshi jobs**. The source link opens the publisher. The guide gives the scope and review date. Confirm current rules and notices directly.
 
 The [local census](https://thenepalarchive.org/#areas) covers seven provinces, 77 districts, 753 local levels and 6,743 wards. Search for **Kathmandu population** to see the district and city separately. Try **पोखरा महानगरपालिका वडा ६** to open the ward count and cited 2021 workbook. The [open datasets](https://thenepalarchive.org/#datasets) directory filters 431 listings by licence and organisation. Try **datasets on tourism**. Each directory has a JSON download.
 

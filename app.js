@@ -1,7 +1,7 @@
 import { fromLens, visual, viewParams, viewRoute } from './views.js?v=1'
 import { sections } from './guide.js'
-import { createDock } from './dock.js?v=views1'
-import { createDashboard } from './dashboard.js?v=views1'
+import { createDock } from './dock.js?v=lapis1'
+import { createDashboard } from './dashboard.js?v=lapis1'
 import { citation, ris } from './citations.js'
 import { handleToolNavigation } from './dialogs.js?v=notes1'
 import { inspectImage } from './viewer.js?v=flow1'
@@ -609,12 +609,13 @@ function isDarkRendered() {
 function syncThemeUI() {
   const dark = isDarkRendered()
   document.documentElement.dataset.resolvedTheme = dark ? 'dark' : 'light'
-  if (themeMeta) themeMeta.content = dark ? '#101215' : '#f6f3ec'
+  if (themeMeta) themeMeta.content = dark ? '#09142a' : '#f4f7fc'
   const btn = $('#themeToggle')
   if (btn) {
     const label = dark ? 'Switch to light mode' : 'Switch to dark mode'
     btn.setAttribute('aria-label', label)
     btn.title = label
+    $('#themeLabel').textContent = label
   }
 }
 function toggleTheme() {

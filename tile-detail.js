@@ -3,7 +3,7 @@
 // and linked-collection item expands directly inside its own tile in #mosaic.
 
 import { renderReading, archiveStories } from './discovery.js?v=guide1'
-import { storyResources, renderCommunityMap, movementNotes } from './community-story.js?v=flow1'
+import { storyResources, renderCommunityMap, movementNotes } from './community-story.js?v=lapis1'
 import { figures, showFigures } from './figures.js?v=1'
 import { historyDetail } from './journey.js?v=flow1'
 import { selections, objectNav } from './gallery.js?v=flow1'

@@ -89,6 +89,7 @@ def shuffle(page):
     photos = page.locator('#mosaic > [data-kind="hero"] a.boardPhoto')
     old_photos = set(photos.evaluate_all("links => links.map(a => a.href)"))
     old = destinations(page)
+    page.locator("#glassStart").click()
     page.locator("#newMix").click()
     expect(first).not_to_have_attribute("data-key", before)
     new_photos = set(photos.evaluate_all("links => links.map(a => a.href)"))
@@ -218,6 +219,7 @@ def more_tiles(page):
 def manual_load(page):
     page.evaluate("window.scrollTo({top:0,behavior:'instant'})")
     page.locator("#glassStart").click()
+    page.locator('[aria-controls="browseSettings"]').click()
     auto = page.locator("#autoLoadTiles")
     expect(auto).to_be_checked()
     auto.uncheck()
@@ -298,6 +300,7 @@ def saved(page):
         button.click()
         expect(button).to_have_attribute("aria-pressed", "true")
     page.evaluate("window.scrollTo({top:0,behavior:'instant'})")
+    page.locator("#glassStart").click()
     page.locator("#savedLink").click()
     expect(page.locator(ROWS)).to_have_count(2)
     page.reload(wait_until="domcontentloaded")

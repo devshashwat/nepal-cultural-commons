@@ -21,7 +21,7 @@
   letter-spacing: -.025em;
 }
 .connections .connectionBar :is(select,span) {
-  color: var(--red);
+  color: var(--brand);
   max-width: 100%;
   font: 600 var(--type-meta)/1.4 var(--sans);
 }
@@ -82,12 +82,12 @@
   -webkit-line-clamp: 2;
   font-size: var(--type-label);
   line-height: 1.45;
-  color: var(--red);
+  color: var(--brand);
 }
 .connections .connectionLink:is(:hover,:focus-visible) strong {
   text-decoration: underline;
   text-underline-offset: .17em;
-  color: var(--red);
+  color: var(--brand);
 }
 /* Keep text-only lists and single recommendations compact. */
 .connections .connectionRail:not(:has(img)) {

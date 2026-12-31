@@ -28,8 +28,8 @@
     <meta name="twitter:image:alt" content="Cover · Youth Labor Migration in Nepal" />
     <!-- /preview -->
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#f7f4ed" />
-    <link rel="icon" href="assets/mark.svg" />
+    <meta name="theme-color" content="#f4f7fc" />
+    <link rel="icon" href="assets/mark.svg?v=lapis1" />
 
     <link
       rel="preload"
@@ -38,22 +38,22 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="style.css?v=center1" />
-    <link rel="stylesheet" href="atlas.css?v=flow1" />
-    <link rel="stylesheet" href="viewer.css?v=flow1" />
-    <link rel="stylesheet" href="library.css?v=flow1" />
-    <link rel="stylesheet" href="readings.css?v=flow1" />
-    <link rel="stylesheet" href="communities.css?v=flow1" />
-    <link rel="stylesheet" href="community-story.css?v=flow1" />
-    <link rel="stylesheet" href="books.css?v=flow1" />
-    <link rel="stylesheet" href="explorer.css?v=tiles1" />
-    <link rel="stylesheet" href="onepage.css?v=polish1" />
-    <link rel="stylesheet" href="response.css?v=phone2" />
-    <link rel="stylesheet" href="flow.css?v=2" />
-    <link rel="stylesheet" href="views.css?v=1" />
-    <link rel="stylesheet" href="exhibit.css?v=1" />
-    <link rel="stylesheet" href="connections.css?v=1" />
-    <script type="module" src="app.js?v=views1"></script>
+    <link rel="stylesheet" href="style.css?v=lapis1" />
+    <link rel="stylesheet" href="atlas.css?v=lapis1" />
+    <link rel="stylesheet" href="viewer.css?v=lapis1" />
+    <link rel="stylesheet" href="library.css?v=lapis1" />
+    <link rel="stylesheet" href="readings.css?v=lapis1" />
+    <link rel="stylesheet" href="communities.css?v=lapis1" />
+    <link rel="stylesheet" href="community-story.css?v=lapis1" />
+    <link rel="stylesheet" href="books.css?v=lapis1" />
+    <link rel="stylesheet" href="explorer.css?v=lapis1" />
+    <link rel="stylesheet" href="onepage.css?v=lapis1" />
+    <link rel="stylesheet" href="response.css?v=lapis1" />
+    <link rel="stylesheet" href="flow.css?v=lapis1" />
+    <link rel="stylesheet" href="views.css?v=lapis1" />
+    <link rel="stylesheet" href="exhibit.css?v=lapis1" />
+    <link rel="stylesheet" href="connections.css?v=lapis1" />
+    <script type="module" src="app.js?v=lapis1"></script>
   </head>
   <body>
     <script src="start.js?v=flow1"></script>
@@ -65,7 +65,7 @@
       <div class="glassBar">
         <span class="dockSurface" aria-hidden="true"></span>
         <a class="homeLink" href="#explore">
-          <img src="assets/mark.svg" alt="" width="23" height="23" />
+          <img src="assets/mark.svg?v=lapis1" alt="" width="23" height="23" />
           <span>Discover</span>
         </a>
         <a class="modeLink" href="#gallery">
@@ -74,166 +74,86 @@
         <a class="modeLink" href="#timeline">
           <span data-icon="history"></span><span>Timeline</span>
         </a>
-        <button type="button" id="newMix" class="direct" aria-label="Shuffle discovery tiles" title="Shuffle discovery tiles">
-          <span data-icon="shapes"></span>
-          <span>Shuffle</span>
-        </button>
-        <button
-          type="button"
-          id="glassStart"
-          aria-expanded="false"
-          aria-controls="glassTray"
-          aria-label="Browse the archive"
-        >
-          <span data-icon="tiles"></span>
-          <span>Browse</span>
+        <button type="button" id="glassStart" aria-expanded="false" aria-controls="glassTray"
+          aria-label="Browse the archive">
+          <span data-icon="tiles"></span><span>Browse</span><b class="savedDot" hidden></b>
         </button>
         <span id="fieldSeat" aria-hidden="true"></span>
-        <a id="savedLink" href="#saved">
-          <span data-icon="bookmark"></span>
-          <span>Saved</span>
-          <b id="savedCount"></b>
-        </a>
       </div>
       <div id="glassTray" class="glassTray" aria-labelledby="browseTitle" role="group" hidden>
         <header>
-          <h2 id="browseTitle">Browse the archive</h2>
+          <button type="button" data-back aria-label="Back to Browse" hidden><span data-icon="arrow-left"></span></button>
+          <h2 id="browseTitle">Browse Nepal</h2>
           <button type="button" data-dismiss aria-label="Close menu"><span data-icon="x"></span></button>
         </header>
-        <div class="smallShortcuts">
-          <a class="modeLink" href="#gallery"><span data-icon="images"></span> Gallery</a>
-          <a class="modeLink" href="#timeline"><span data-icon="history"></span> Timeline</a>
-          <a href="#explore">
-            <span data-icon="tiles"></span>
-            Discover
-          </a>
-          <a href="#books">
-            <span data-icon="book-open"></span>
-            Books
-          </a>
-          <a href="#communities">
-            <span data-icon="users"></span>
-            Communities
-          </a>
-          <a href="#saved">
-            <span data-icon="bookmark"></span>
-            Saved
-            <b class="savedDot" hidden></b>
-          </a>
+        <div id="browseHome">
+          <div class="compactViews">
+            <a href="#explore">Discover</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#timeline">Timeline</a>
+          </div>
+          <div class="browsePicks">
+            <a href="#books"><span data-icon="book-open"></span>Books</a>
+            <a href="#atlas"><span data-icon="map"></span>Map</a>
+            <a href="#communities"><span data-icon="users"></span>Communities</a>
+            <a href="#guide"><span data-icon="globe"></span>Nepal guide</a>
+          </div>
+          <button type="button" class="browseMore" aria-controls="browseCollections" aria-expanded="false">
+            <span data-icon="layers"></span>More collections<span data-icon="chevron-right"></span>
+          </button>
+          <div class="browseTools">
+            <a id="savedLink" href="#saved">
+              <span data-icon="bookmark"></span>Saved<b id="savedCount"></b>
+            </a>
+            <button type="button" id="newMix" aria-label="Shuffle discovery tiles" title="Shuffle discovery tiles">
+              <span data-icon="shapes"></span>Shuffle
+            </button>
+            <button type="button" aria-controls="browseSettings" aria-expanded="false">
+              <span data-icon="filters"></span>Settings
+            </button>
+          </div>
         </div>
-        <div class="groups">
-          <section>
-            <h3>Everyday Nepal</h3>
-            <div>
-              <a href="#guide"><span data-icon="globe"></span>Nepal guide</a>
-              <a href="#areas"><span data-icon="map-pin"></span>Local census</a>
-              <a href="#datasets"><span data-icon="layers"></span>Open datasets</a>
-            </div>
-          </section>
+        <div id="browseCollections" hidden>
           <section>
             <h3>Read &amp; listen</h3>
-            <div>
-              <a href="#readings">
-                <span data-icon="scroll-text"></span>
-                Readings
-              </a>
-              <a href="#stories">
-                <span data-icon="book-open-text"></span>
-                Stories
-              </a>
-              <a href="#research">
-                <span data-icon="library"></span>
-                Research
-              </a>
-              <a href="#sounds">
-                <span data-icon="headphones"></span>
-                Sounds
-              </a>
-            </div>
+            <a href="#readings"><span data-icon="scroll-text"></span>Readings</a>
+            <a href="#stories"><span data-icon="book-open-text"></span>Stories</a>
+            <a href="#research"><span data-icon="library"></span>Research</a>
+            <a href="#sounds"><span data-icon="headphones"></span>Sounds</a>
           </section>
           <section>
-            <h3>Explore Nepal</h3>
-            <div>
-              <a href="#history">
-                <span data-icon="history"></span>
-                History
-              </a>
-              <a href="#artifacts">
-                <span data-icon="landmark"></span>
-                Artifacts
-              </a>
-              <a href="#atlas">
-                <span data-icon="map"></span>
-                Map
-              </a>
-              <a href="#culture">
-                <span data-icon="flower"></span>
-                Living culture
-              </a>
-            </div>
+            <h3>History &amp; culture</h3>
+            <a href="#history"><span data-icon="history"></span>History</a>
+            <a href="#artifacts"><span data-icon="landmark"></span>Artifacts</a>
+            <a href="#culture"><span data-icon="flower"></span>Living culture</a>
           </section>
           <section>
-            <h3>Catalogues</h3>
-            <div>
-              <a href="#all">
-                <span data-icon="list"></span>
-                Curated entries
-              </a>
-              <a href="#collections">
-                <span data-icon="layers"></span>
-                Partner collections
-              </a>
-            </div>
+            <h3>Data &amp; sources</h3>
+            <a href="#areas"><span data-icon="map-pin"></span>Local census</a>
+            <a href="#datasets"><span data-icon="layers"></span>Open datasets</a>
+            <a href="#all"><span data-icon="list"></span>Curated entries</a>
+            <a href="#collections"><span data-icon="library"></span>Partner collections</a>
+            <a href="#sources"><span data-icon="archive"></span>Sources</a>
+            <a href="#about"><span data-icon="info"></span>About</a>
           </section>
         </div>
-        <label class="loadPreference">
-          <input id="autoLoadTiles" type="checkbox" checked />
-          Load more tiles as I scroll
-        </label>
-        <div class="panelEnd">
-          <a href="#sources">
-            <span data-icon="archive"></span>
-            Sources
-          </a>
-          <a href="#about">
-            <span data-icon="info"></span>
-            About
-          </a>
-          <button
-            type="button"
-            id="cycle"
-            class="glassToolBtn glassLive"
-            aria-label="Pause live tiles"
-            hidden
-          ></button>
-          <button
-            type="button"
-            id="themeToggle"
-            class="glassToolBtn"
-            aria-label="Switch color theme"
-            title="Toggle dark or light mode"
-          >
-            <span class="themeSun">
-              <svg aria-hidden="true" class="icon" width="18" height="18" viewBox="0 0 24 24">
-                <circle cx="12" cy="12" r="4" />
-                <path
-                  d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
-                />
-              </svg>
-            </span>
-            <span class="themeMoon">
-              <svg aria-hidden="true" class="icon" width="18" height="18" viewBox="0 0 24 24">
-                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
-              </svg>
-            </span>
+        <div id="browseSettings" hidden>
+          <button type="button" id="themeToggle">
+            <span class="themeSun" data-icon="sun"></span><span class="themeMoon" data-icon="moon"></span>
+            <span id="themeLabel">Switch color theme</span>
           </button>
+          <button type="button" id="cycle" class="glassLive" aria-label="Pause live tiles" hidden></button>
+          <label class="loadPreference">
+            <input id="autoLoadTiles" type="checkbox" checked />
+            Load more tiles as I scroll
+          </label>
         </div>
       </div>
     </nav>
     <main id="main" tabindex="-1">
       <section id="discovery" class="tileWall exploreIdle" aria-label="Explore the archive">
         <div class="finder">
-          <div class="crest" aria-hidden="true"><img src="assets/mark.svg" alt=""></div>
+          <div class="crest" aria-hidden="true"><img src="assets/mark.svg?v=lapis1" alt=""></div>
           <h1>Discover <em>Nepal</em></h1>
           <div id="searchHome"><form role="search" id="search">
             <span data-icon="search"></span>
@@ -295,7 +215,7 @@
     <footer>
       <div class="wrap">
         <a class="brand" href="#explore"
-          ><img width="32" height="32" src="assets/mark.svg" alt="" />The Nepal Archive</a
+          ><img width="32" height="32" src="assets/mark.svg?v=lapis1" alt="" />The Nepal Archive</a
         ><button data-share="archive"><span data-icon="share-2"></span> Share archive</button
         ><a href="#about">About &amp; credits</a><a href="#sources">Source directory</a
         ><a href="https://github.com/devshashwat/nepal-cultural-commons/tree/gh-pages">GitHub</a>

@@ -22,7 +22,7 @@
   font-weight: 600;
   border-radius: 50%;
   background: var(--surface-2);
-  color: var(--red);
+  color: var(--brand);
   width: 24px;
   height: 24px;
   flex: none;
@@ -37,7 +37,7 @@
   gap: 12px;
   flex-wrap: wrap;
   margin: var(--tile-gap) 0;
-  color: var(--red);
+  color: var(--brand);
 }
 .changeCount strong,
 .figureContent > strong {
@@ -65,7 +65,7 @@
   color: var(--muted);
 }
 .tileMapNotes a {
-  color: var(--red);
+  color: var(--brand);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -103,8 +103,20 @@
   background: var(--ink);
   color: var(--surface);
 }
+/* Residence uses tint intensity. Migration distinguishes the two provinces
+   and marks each endpoint with its letter, even when locations overlap. */
 .mapBody {
+  --map-base: #b9cfee;
+  --map-from: #45b5c4;
+  --map-to: #7193e6;
+  --map-unreported: #929eb1;
   width: 100%;
+}
+[data-resolved-theme='dark'] .mapBody {
+  --map-base: #354f7c;
+  --map-from: #127282;
+  --map-to: #4e57b4;
+  --map-unreported: #66758f;
 }
 .mapBody svg {
   display: block;
@@ -115,8 +127,7 @@
   cursor: pointer;
 }
 .csMap:not(:has([data-mode='Account'][aria-pressed='true'])) path[data-region]:hover {
-  stroke: var(--ink);
-  stroke-width: 2;
+  stroke-width: 3;
 }
 .mapText {
   color: var(--muted);
@@ -173,7 +184,7 @@
   width: 100%;
   height: 8px;
   fill: currentColor;
-  color: var(--red);
+  color: var(--brand);
 }
 .figureSwitch {
   margin-top: var(--tile-gap);

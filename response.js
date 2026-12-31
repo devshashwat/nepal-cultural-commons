@@ -1,7 +1,7 @@
 import { revealTiles } from './tile-motion.js?v=tiles1'
 import { fold, labels } from './discovery.js?v=guide1'
 import { figures, percent } from './figures.js?v=1'
-import { explorer, readingList, sourcePicks } from './explorer.js?v=guide1'
+import { explorer, readingList, sourcePicks } from './explorer.js?v=lapis1'
 import { externalLink } from './safety.js'
 import { scanURL, routeURL } from './library.js?v=thread1'
 const format = (n) => n.toLocaleString('en-US')
@@ -438,7 +438,7 @@ export function createResponse(host, ui, canAnimate, selectType, starters) {
     const ne = /\p{Script=Devanagari}/u.test(active.q)
     return `${prior}<div class="answerHeader">
       ${copy ? `<button type="button" data-read-answer hidden lang="${ne ? 'ne' : 'en'}" aria-expanded="false" aria-controls="answerCopy"><span>${ne ? 'पूरा पढ्नुहोस्' : 'Read full answer'}</span>${icon('chevron-down',16)}</button>` : ''}
-      <span class="tileTop"><img alt="" src="assets/mark.svg" width="18" height="18">The Nepal Archive</span>
+      <span class="tileTop"><img alt="" src="assets/mark.svg?v=lapis1" width="18" height="18">The Nepal Archive</span>
       <button type="button" data-edit-query aria-label="Edit search" title="Edit search">${icon('pencil', 16)}</button>
       ${record ? bookmark(record) : ''}
       ${copy ? `<button type="button" data-copy-answer aria-label="Copy answer with references" title="Copy answer with references">${icon('copy', 17)}</button>` : ''}

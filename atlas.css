@@ -97,8 +97,28 @@
 .atlas-canvas {
   isolation: isolate;
   height: 100%;
-  background: #efe9da;
+  --atlas-border: #233f72;
+  --atlas-river: #197aaf;
+  --atlas-selection: #1848ca;
+  --atlas-land: #dfeaff;
+  --atlas-halo: #fff;
+  background: #c9e1ff;
   font-family: var(--sans);
+}
+.atlas-canvas .leaflet-image-layer {
+  /* Neutral hillshade over a cool canvas keeps river and boundary inks distinct. */
+  filter: grayscale(1);
+}
+[data-resolved-theme='dark'] .atlas-canvas {
+  --atlas-border: #e3edff;
+  --atlas-river: #69dfef;
+  --atlas-selection: #69dfef;
+  --atlas-land: #375ea2;
+  --atlas-halo: #071632;
+  background: #142f5d;
+}
+[data-resolved-theme='dark'] .atlas-canvas .leaflet-image-layer {
+  filter: grayscale(1) brightness(.36);
 }
 .atlas-skip {
   position: absolute;
@@ -119,7 +139,7 @@
 }
 .atlas-actions button,
 .atlas-canvas .leaflet-control-zoom {
-  box-shadow: 0 1px 6px #44320920;
+  box-shadow: 0 1px 6px #10204424;
   border: 1px solid var(--line);
   border-radius: 8px;
 }
@@ -154,7 +174,7 @@
 }
 .atlas-actions button:hover,
 .atlas-canvas .leaflet-control-zoom a:hover {
-  color: var(--red);
+  color: var(--brand);
 }
 dialog.atlas-expanded {
   padding: 0;
@@ -178,13 +198,13 @@ dialog.atlas-expanded {
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: #a53323;
+  background: #1848ca;
   color: #fff;
   font: 600 var(--type-meta) var(--sans);
   box-shadow:
-    0 1px 5px #53261370,
-    0 0 0 5px #bb51252a;
-  border: 2px solid #fffaf2;
+    0 1px 5px #112e6466,
+    0 0 0 5px #1848ca29;
+  border: 2px solid #fff;
 }
 .atlas-cluster span {
   width: 35px;
@@ -207,21 +227,21 @@ dialog.atlas-expanded {
 .atlas-cluster:hover span,
 .atlas-pin:hover::before,
 .atlas-chosen::before {
-  background: #24231f;
+  background: #102044;
 }
 .atlas-chosen::before {
   width: 32px;
   height: 32px;
-  box-shadow: 0 0 0 5px #952b2040;
+  box-shadow: 0 0 0 5px #1848ca47;
 }
 .atlas-label span {
   display: inline-block;
   transform: translate(-50%, -50%);
   font: 600 var(--type-meta) var(--serif);
-  color: #4e4537;
+  color: var(--ink);
   text-shadow:
-    0 0 4px #fff,
-    1px 1px 1px #fff;
+    0 0 4px var(--atlas-halo),
+    1px 1px 1px var(--atlas-halo);
   white-space: nowrap;
 }
 .atlas-surface .atlas-popup {
@@ -236,7 +256,7 @@ dialog.atlas-expanded {
   max-width: 340px;
   color: var(--ink);
   background: var(--surface);
-  box-shadow: 0 4px 14px #453a2f38;
+  box-shadow: 0 4px 14px #10204438;
   border-radius: 11px;
   text-align: left;
   padding-right: 4px;
@@ -253,7 +273,7 @@ dialog.atlas-expanded {
   display: flex;
   align-items: center;
   gap: 6px;
-  color: var(--red);
+  color: var(--brand);
 }
 .atlas-popup button,
 .atlas-panel li button {
@@ -292,7 +312,7 @@ dialog.atlas-expanded {
   width: 17px;
   height: 17px;
   margin: 0;
-  accent-color: var(--red);
+  accent-color: var(--brand);
   cursor: pointer;
 }
 .atlas-clear {
@@ -303,7 +323,7 @@ dialog.atlas-expanded {
   font-size: var(--type-meta);
   font-weight: 500;
   min-height: 44px;
-  color: var(--red);
+  color: var(--brand);
 }
 .atlas-panel ul {
   position: relative;
@@ -321,7 +341,7 @@ dialog.atlas-expanded {
   background: var(--surface-2);
 }
 .atlas-panel li.atlas-selected {
-  box-shadow: inset 3px 0 var(--red);
+  box-shadow: inset 3px 0 var(--brand);
 }
 .atlas-panel li a {
   min-width: 0;
@@ -350,7 +370,7 @@ dialog.atlas-expanded {
   margin-top: 3px;
 }
 .atlas-panel li button {
-  color: var(--red);
+  color: var(--brand);
   border-radius: 50%;
 }
 .atlas-panel li button:is(:hover, :focus-visible),
@@ -371,11 +391,11 @@ dialog.atlas-expanded {
 }
 .atlas details summary {
   cursor: pointer;
-  color: var(--red);
+  color: var(--brand);
   padding-block: 10px;
 }
 .atlas details a {
-  color: var(--red);
+  color: var(--brand);
   text-decoration: underline;
   text-underline-offset: 3px;
 }

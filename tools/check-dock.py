@@ -18,39 +18,69 @@ from playwright.sync_api import expect, sync_playwright
 ui = runpy.run_path(str(Path(__file__).with_name("check-ui.py")))
 
 
+def tab_order(page, tray):
+    # Every enabled target should be reachable without being covered by the
+    # sticky heading, even on landscape phones with the directory scrolled.
+    targets = tray.locator("button:enabled:visible, a:visible, input:enabled:visible")
+    expect(targets.first).to_be_focused()
+    for i in range(targets.count()):
+        expect(targets.nth(i)).to_be_focused()
+        state = tray.evaluate("""tray => {
+            const el = document.activeElement, r = el.getBoundingClientRect()
+            const header = tray.querySelector('header').getBoundingClientRect()
+            return {target: el.id || el.href, inside: tray.contains(el),
+                top: r.top - (el.closest('header') ? header.top : header.bottom),
+                bottom: tray.getBoundingClientRect().bottom - r.bottom,
+                width: r.width, height: r.height}
+        }""")
+        assert state["inside"] and min(state["top"], state["bottom"]) >= -1, state
+        assert min(state["width"], state["height"]) >= 44 or targets.nth(i).evaluate(
+            "el => el.closest('label')?.getBoundingClientRect().height >= 44"), state
+        page.keyboard.press("Tab")
+    expect(targets.first).to_be_focused()
+    page.keyboard.press("Shift+Tab")
+    expect(targets.last).to_be_focused()
+    page.keyboard.press("Tab")
+    expect(targets.first).to_be_focused()
+
+
 def check_tray(page):
     browse = page.locator("#glassStart")
     tray = page.locator("#glassTray")
     close = tray.locator("[data-dismiss]")
+    back = tray.locator("[data-back]")
     theme = tray.locator("#themeToggle")
+    settings = tray.locator('[aria-controls="browseSettings"]')
+    more = tray.locator('[aria-controls="browseCollections"]')
     browse.press("Enter")
     expect(close).to_be_focused()
     expect(browse).to_have_attribute("aria-expanded", "true")
     expect(tray).to_be_in_viewport(ratio=0.99)
-    assert tray.evaluate("el => el.scrollWidth <= el.clientWidth")
-    page.keyboard.press("Shift+Tab")
-    expect(theme).to_be_focused()
-    expect(theme).to_be_in_viewport(ratio=0.99)
-    expect(close).to_be_in_viewport(ratio=0.99)
+    assert tray.evaluate("el => el.scrollWidth <= el.clientWidth && el.scrollHeight <= el.clientHeight")
+    expect(tray.locator(".browsePicks a:visible")).to_have_count(4)
+    expect(tray.locator("#browseCollections")).to_be_hidden()
+    expect(theme).to_be_hidden()
+    tab_order(page, tray)
+    more.press("Enter")
+    expect(back).to_be_focused()
+    expect(more).to_have_attribute("aria-expanded", "true")
+    expect(tray.locator("#browseHome")).to_be_hidden()
+    expect(tray.locator("#browseTitle")).to_have_text("More collections")
+    routes = tray.locator("#browseCollections a:visible").evaluate_all(
+        "links => links.map(a => a.getAttribute('href'))")
+    assert set(routes) == {"#readings", "#stories", "#research", "#sounds", "#history", "#artifacts",
+                           "#culture", "#areas", "#datasets", "#all", "#collections", "#sources", "#about"}
+    tab_order(page, tray)
+    back.press("Enter")
+    expect(more).to_be_focused()
+    settings.press("Enter")
+    expect(back).to_be_focused()
+    expect(theme).to_be_visible()
+    tab_order(page, tray)
     label = theme.get_attribute("aria-label")
-    page.keyboard.press("Enter")
+    theme.press("Enter")
     expect(theme).not_to_have_attribute("aria-label", label)
-    page.keyboard.press("Tab")
-    expect(close).to_be_focused()
-
-    # Visit every enabled target in order. A sticky heading must not cover
-    # a link when focus wraps around on a landscape or small phone screen.
-    count = tray.locator("button:enabled:visible, a:visible, input:enabled:visible").count()
-    for _ in range(count - 1):
-        page.keyboard.press("Tab")
-        state = tray.evaluate("""tray => {
-            const el = document.activeElement, r = el.getBoundingClientRect()
-            return {target: el.id || el.href, inside: tray.contains(el),
-                top: r.top - tray.querySelector('header').getBoundingClientRect().bottom,
-                bottom: tray.getBoundingClientRect().bottom - r.bottom}
-        }""")
-        assert state["inside"] and min(state["top"], state["bottom"]) >= -1, state
-    expect(theme).to_be_focused()
+    expect(theme).to_have_text(theme.get_attribute("aria-label"))
     page.keyboard.press("Escape")
     expect(tray).to_be_hidden()
     expect(browse).to_be_focused()
@@ -71,6 +101,9 @@ def run(browser, base, width, height, scheme):
     expect(trail).to_be_visible()
     page.evaluate("document.fonts.ready")
     page.evaluate("window.originalField = document.querySelector('#query')")
+    expect(page.locator(".glassBar > :is(button,a):visible")).to_have_count(4)
+    expect(page.locator("#newMix")).to_be_hidden()
+    expect(page.locator("#savedLink")).to_be_hidden()
     page.evaluate("window.scrollTo(0, 1100)")
     if width <= 680:
         expect(page.locator("#resumeSearch")).to_be_visible()
@@ -78,7 +111,9 @@ def run(browser, base, width, height, scheme):
     expect(page.locator("#search")).to_have_css("position", "fixed")
     checks = page.evaluate("""() => {
         const rect = s => document.querySelector(s).getBoundingClientRect()
-        const controls = ['#newMix', '#glassStart', '#search'].map(rect)
+        const controls = [...document.querySelectorAll('.glassBar > :is(button,a)')]
+            .filter(el => el.getClientRects().length).map(el => el.getBoundingClientRect())
+        controls.push(rect('#search'))
         return controls.every((r,i) => r.width >= 44 && r.height >= 44 &&
             r.left >= 0 && r.right <= innerWidth && r.bottom <= innerHeight &&
             (!i || controls[i-1].right <= r.left + 1))

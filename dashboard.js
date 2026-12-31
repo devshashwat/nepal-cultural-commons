@@ -7,13 +7,13 @@ import { captureTiles, revealTiles } from './tile-motion.js?v=tiles1'
 import { catalogueRows, discovery, fold, labels, snippet } from './discovery.js?v=guide1'
 import { load } from './catalog.js?v=archive2'
 import { ask, textIndex } from './questions.js?v=flow2'
-import { explorer, periodsFor } from './explorer.js?v=guide1'
-import { createResponse } from './response.js?v=flow3'
+import { explorer, periodsFor } from './explorer.js?v=lapis1'
+import { createResponse } from './response.js?v=lapis1'
 import { collections } from './collections.js?v=flow1'
-import { renderAtlas } from './atlas.js?v=flow1'
+import { renderAtlas } from './atlas.js?v=lapis1'
 import { selections } from './gallery.js?v=flow1'
 import { readingPosition, scanURL } from './library.js?v=thread1'
-import { mountTileDetail } from './tile-detail.js?v=flow3'
+import { mountTileDetail } from './tile-detail.js?v=lapis1'
 
 const number = (n) => n.toLocaleString('en-US')
 const BATCH_SIZE = 24
@@ -452,7 +452,7 @@ export function createDashboard(archive, ui) {
     }
     if (name === 'map') {
       return `<div class="tileCard"><a class="country" href="#atlas" data-show-map aria-expanded="false">
-        <div class="tileBg"><img src="assets/provinces.svg" alt=""></div>
+        <div class="tileBg"><img src="assets/provinces.svg?v=lapis1" alt=""></div>
         <div class="tileBody"><span class="tileTop">${icon('map', 16)} Cultural map</span><span class="corner">${corner}</span>
         <strong>7 provinces</strong></div></a></div>`
     }
@@ -1429,7 +1429,7 @@ export function createDashboard(archive, ui) {
     const heading = board.querySelector('h1')
     if (heading.dataset.name !== name) {
       heading.dataset.name = name
-      heading.innerHTML = browsing ? '<img src="assets/mark.svg" width="30" height="30" alt="">' + e(name)
+      heading.innerHTML = browsing ? '<img src="assets/mark.svg?v=lapis1" width="30" height="30" alt="">' + e(name)
         : idle ? 'Discover <em>Nepal</em>' : q ? 'The Nepal <em>Archive</em>' : e(name)
     }
 
@@ -1776,9 +1776,7 @@ export function createDashboard(archive, ui) {
     const label = cycle.disabled ? 'Motion off by device preference' : action + ' live tiles'
     cycle.setAttribute('aria-label', label)
     cycle.title = label
-    cycle.innerHTML =
-      '<span class="liveDot"></span><span class="glassLabel">Live</span>' +
-      icon(playing ? 'pause' : 'play', 13)
+    cycle.innerHTML = icon(playing ? 'pause' : 'play', 18) + '<span>' + label + '</span>'
     cycle.classList.toggle('running', playing && !cycle.disabled)
     if (canAnimate() && !document.hidden && !expandedHref && !q && lens === 'explore')
       timer = setInterval(rotatePhoto, 7200)

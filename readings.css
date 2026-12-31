@@ -13,7 +13,7 @@
   gap: 8px;
   min-height: 44px;
   font: 600 var(--type-meta) / 1.4 var(--sans);
-  color: var(--red);
+  color: var(--brand);
 }
 .profileNotes {
   margin-block: 24px;
@@ -68,7 +68,7 @@
   width: 48px;
   height: 72px;
   object-fit: contain;
-  filter: drop-shadow(1px 2px 2px #371d1433);
+  filter: drop-shadow(1px 2px 2px #112e6433);
 }
 .passageEdition strong {
   display: block;
@@ -78,7 +78,7 @@
   letter-spacing: -0.01em;
 }
 .passageEdition:hover strong {
-  color: var(--red);
+  color: var(--brand);
 }
 .passages p {
   font-size: var(--type-body);
@@ -95,7 +95,7 @@
   padding: 8px 12px;
   border-radius: 8px;
   background: var(--surface);
-  color: var(--red);
+  color: var(--brand);
   font: 650 var(--type-meta) / 1.35 var(--sans);
 }
 .passages .scanJump:hover {

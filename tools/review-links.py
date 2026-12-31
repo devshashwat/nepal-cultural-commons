@@ -9,6 +9,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta, timezone
 from html.parser import HTMLParser
 import json
+import os
 from pathlib import Path
 import re
 import shutil
@@ -20,6 +21,17 @@ from urllib.parse import urlsplit
 
 GUIDE = Path(__file__).resolve().parents[1] / "data" / "guide.json"
 NEPAL = timezone(timedelta(hours=5, minutes=45))
+SHELLS = {"javascript-required", "little-visible-text"}
+APPS = {
+    "nepal-air-monitoring": ("https://pollution.gov.np/portal/",
+        ("Department of Environment", "Air Quality Monitoring", "Stations", "Air Quality Index", "Particle Pollution")),
+    "nepal-egp-projects": ("https://bolpatra.gov.np/projects",
+        ("Published projects", "IFB No.", "Procurement category", "Envelope procedure", "District")),
+    "taxpayer-portal": ("https://taxpayerportal.ird.gov.np/taxpayer/app.html",
+        ("Integrated Tax System", "Registration(PAN,VAT,EXCISE)", "E-TDS")),
+    "ambulance-nepal": ("https://heoc.mohp.gov.np/",
+        ("102 (Ambulance Nepal)", "Health Emergency Operation Center")),
+}
 # Explicitly review new publishers before scheduled jobs contact them.
 PARTNERS = {
     "commons.wikimedia.org", "ctevt.org.np", "danam.cats.uni-heidelberg.de",
@@ -125,7 +137,8 @@ def classify(code, body):
         return "meta-refresh"
     text = " ".join(" ".join(page.text).lower().split())
     intro = text[:500]
-    if re.search(r"access denied|web page blocked|verify you are human|just a moment\.\.\.|checking your browser|"
+    if re.search(r"making sure you['’]re not a bot|access denied|web page blocked|verify you are human|"
+                 r"just a moment\.\.\.|checking your browser|"
                  r"page not found|404 not found|service unavailable|domain (is )?for sale|"
                  r"website suspended|under maintenance|domain (?:has )?expired|"
                  r"buy this domain|online casino|पृष्ठ फेला परेन", intro):
@@ -170,6 +183,65 @@ def review_batch(links):
     return flags
 
 
+def renderable(row, flags):
+    return (row["id"] in APPS and row["url"] == APPS[row["id"]][0]
+            and set(flags).issubset(SHELLS | {"editorial-review-due", "recheck-access-note",
+                                               "no-review-date", "future-review-date"}))
+
+
+def rendered_signals(identifier, text):
+    visible = " ".join(text.lower().split())
+    return all(term.lower() in visible for term in APPS[identifier][1])
+
+
+def render_check(identifier):
+    """Read the approved landing page only. Keep the shell flag on any failure."""
+    try:
+        from playwright.sync_api import sync_playwright, Error
+    except ImportError:
+        return False
+    url, _ = APPS[identifier]
+    origin = "https://" + urlsplit(url).netloc + "/"
+    proxy = os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy")
+
+    def restrict(route):
+        req = route.request
+        if (req.method != "GET" or req.resource_type not in ("document", "script", "stylesheet", "xhr", "fetch")
+                or not req.url.startswith(origin) or req.is_navigation_request() and req.url != url):
+            return route.abort()
+        try:
+            response = route.fetch(max_redirects=0, timeout=30000)
+            if 300 <= response.status < 400:
+                return route.abort()
+            route.fulfill(response=response)
+        except Error:
+            route.abort()
+
+    binary = shutil.which("chromium") or shutil.which("chromium-browser")
+    try:
+        with sync_playwright() as pw, pw.chromium.launch(executable_path=binary) as browser:
+            context = browser.new_context(service_workers="block", accept_downloads=False,
+                                          proxy={"server": proxy} if proxy else None)
+            context.route("**/*", restrict)
+            context.route_web_socket("**/*", lambda ws: ws.close())
+            page = context.new_page()
+            response = page.goto(url, wait_until="domcontentloaded", timeout=40000)
+            if not response or response.status != 200:
+                return False
+            for _ in range(20):
+                text = page.locator("body").inner_text(timeout=3000)
+                # The air dashboard sets a local hash route with a random history key.
+                if page.url != url and not (identifier == "nepal-air-monitoring"
+                        and re.fullmatch(re.escape(url) + r"#/home(?:\?_k=[a-zA-Z0-9_-]+)?", page.url)):
+                    return False
+                if rendered_signals(identifier, text):
+                    return True
+                page.wait_for_timeout(500)
+    except (Error, OSError, AttributeError):
+        return False
+    return False
+
+
 def self_test():
     today = date(2026, 1, 8)
     item = dict(id="a", url="https://example.gov.np/", checked="2026-01-01", reviewDays=7)
@@ -188,6 +260,16 @@ def self_test():
     assert classify(429, b"") == "http-429"
     assert classify(200, b"<script>ignore this</script>Please enable JavaScript") == "javascript-required"
     assert classify(200, b"Access denied") == "possible-error-page"
+    assert classify(200, b"Making sure you're not a bot!") == "possible-error-page"
+    for identifier, (url, signals) in APPS.items():
+        row = dict(id=identifier, url=url)
+        assert renderable(row, [])
+        assert renderable(row, ["javascript-required"])
+        assert not renderable(dict(row, url=url+"other"), ["little-visible-text"])
+        assert not renderable(dict(row, id="untrusted"), ["javascript-required"])
+        assert not renderable(row, ["redirect"])
+        assert rendered_signals(identifier, "\n".join(signals))
+        assert not rendered_signals(identifier, signals[0])
     assert classify(200, b"<main>Publication catalogue with browse and search services.</main>") is None
     print("Guide review tests passed.")
 
@@ -196,6 +278,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("file", nargs="?", type=Path, default=GUIDE)
     parser.add_argument("--offline", action="store_true", help="Check dates and publishers without network access")
+    parser.add_argument("--render", action="store_true", help="Verify known app shells with Playwright and Chromium")
     parser.add_argument("--self-test", action="store_true", help="Run local tests only")
     args = parser.parse_args()
     if args.self_test:
@@ -208,6 +291,7 @@ def main():
     except (OSError, KeyError, TypeError, ValueError):
         print("Invalid guide. Check file, unique IDs, dates, review intervals and HTTPS URLs.", file=sys.stderr)
         return 2
+    rendered = []
     if not args.offline:
         if not shutil.which("curl"):
             print("Online review requires curl.", file=sys.stderr)
@@ -216,8 +300,20 @@ def main():
             for flags in pool.map(review_batch, batches.values()):
                 for identifier, issue in flags.items():
                     problems[identifier].append(issue)
+        if args.render:
+            targets = [r["id"] for r in rows if renderable(r, problems.get(r["id"], []))]
+            with ThreadPoolExecutor(max_workers=4) as pool:
+                for identifier, passed in zip(targets, pool.map(render_check, targets)):
+                    if passed:
+                        rendered.append(identifier)
+                        problems[identifier] = [flag for flag in problems[identifier] if flag not in SHELLS]
+                        if not problems[identifier]:
+                            del problems[identifier]
+                    else:
+                        problems[identifier].append("render-not-verified")
     print(json.dumps({
         "dateNepal": str(today), "records": len(rows), "offline": args.offline,
+        "rendered": rendered,
         "note": "Reachability does not establish accuracy. Review sources before updating checked.",
         "reviewCount": len(problems), "review": dict(sorted(problems.items())),
     }, indent=2))

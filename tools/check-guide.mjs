@@ -66,13 +66,29 @@ for (const x of areas) {
     assert.ok(areaQuestion(db.geography, fold(q))?.found.includes(x), q)
 }
 
+// An alias can be unique in the guide but still lose to an unrelated record.
+// Exercise the same question parser readers use, across all collections.
+for (const [query, target] of db.tasks) {
+  const { answer } = ask(db, query)
+  assert.equal(answer?.x.href, target.href, query)
+  assert.equal(answer.sources[0].url, target.guide.url, query)
+}
 for (const [q, id] of Object.entries({
   'How do I apply for a passport in Nepal?':'passport-steps', 'राहदानी कसरी बनाउने':'passport-steps',
   'janma darta':'ward-registration', 'जन्म दर्ता':'ward-registration', 'birth abroad':'consular-registration',
   'SEE results':'see-exam-notices', 'NEB result':'grade-12-exams', 'health insurance':'health-insurance',
   'weather':'dhm-weather-and-floods', 'मौसम':'dhm-weather-and-floods', 'exchange rate':'nrb-exchange-rates',
   'Koshi jobs':'jobs-koshi', 'company registration':'company-registration-nepal',
-  'emergency':'police-emergency-help', 'ambulance':'kirtipur-emergency-contacts', 'visa':'nepal-tourist-visa',
+  'emergency':'police-emergency-help', 'ambulance':'ambulance-nepal', 'visa':'nepal-tourist-visa',
+  'ambulance in Kathmandu':'kathmandu-emergency-contacts', 'ambulance number in Kirtipur':'kirtipur-emergency-contacts',
+  'विराटनगरमा एम्बुलेन्स':'ambulance-nepal', 'ambulance in Pokhara':'ambulance-nepal',
+  'जन्मदर्ता':'ward-registration', 'राहदानी बनाउने तरिका':'passport-steps',
+  'How do I apply for a social security allowance?':'social-allowance-application',
+  'how to get citizenship in Kaski':'kaski-citizenship-documents',
+  'SEE 2083 results':'see-exam-notices', 'एसईई नतिजा २०८२':'see-exam-notices',
+  'कक्षा १२ रिजल्ट २०८३':'grade-12-exams', 'NEB result 2082':'grade-12-exams',
+  'काठमाडौंको मौसम':'dhm-weather-and-floods', 'Koshi weather today':'dhm-weather-and-floods',
+  'Nepal embassy in Qatar':'nepali-embassy-directory', 'Online Tax':'taxpayer-portal',
 })) {
   const { answer } = ask(db,q)
   assert.equal(answer?.x.guide?.id, id, q)
@@ -97,4 +113,7 @@ for (const [q, field] of [['datasets on tourism','dataset'],['travel Nepal','gui
   const { found } = ask(db,q)
   assert.ok(found.length > 1 && found.every(x => x[field]),q)
 }
-console.log(`Checked ${guides.length} guides, ${datasets.length} datasets, ${areas.length} census areas and 6,743 wards.`)
+assert.equal(ask(db, 'Nepal travel guide').answer.x.href, '#guide')
+assert.equal(ask(db, 'National Archives of Nepal').answer.x.href, '#record/source-national-archives')
+assert.notEqual(ask(db, 'Kathmandu today').answer?.x.guide?.id, 'dhm-weather-and-floods')
+console.log(`Checked ${guides.length} guides, ${db.tasks.size} service searches, ${datasets.length} datasets, ${areas.length} census areas and 6,743 wards.`)

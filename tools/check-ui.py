@@ -221,8 +221,12 @@ def search(page, base):
             return [x, y, el.offsetWidth, el.offsetHeight]
         })"""
     )
-    field = form.bounding_box()
-    field["y"] += page.evaluate("window.scrollY")
+    # Read the viewport offset and scroll position in the same frame. A smooth
+    # scroll can otherwise advance between two separate Playwright calls.
+    field = form.evaluate("""el => {
+        const {x, y, width, height} = el.getBoundingClientRect()
+        return {x, y: y + window.scrollY, width, height}
+    }""")
     assert abs(field["x"] + field["width"] / 2 - page.evaluate("document.body.getBoundingClientRect().width") / 2) < 2
     assert lead[1] + lead[3] <= field["y"] + 1
     width = page.viewport_size["width"]
@@ -422,6 +426,18 @@ def directories(page, base):
         expect(page.locator("#searchSuggestions button").first).to_be_visible()
     query.press("Enter")
     expect(page.locator(".answerLead")).to_contain_text("Register a birth")
+    for phrase, label, host in [
+        ("एसईई नतिजा २०८२", "Grade 10", "see.gov.np"),
+        ("mero kitta", "Mero Kitta", "merokitta.dos.gov.np"),
+        ("ambulance in Pokhara", "Ambulance Nepal", "heoc.mohp.gov.np"),
+    ]:
+        page.keyboard.press("/")
+        query.fill(phrase)
+        query.press("Enter")
+        expect(page.locator(".answerLead")).to_contain_text(label)
+        expect(page.locator(".answerLead .inlineSource")).to_have_attribute(
+            "href", re.compile(r"^https://" + re.escape(host) + r"/"))
+        fits(page)
     page.keyboard.press("/")
     query.fill("पोखरा महानगरपालिका वडा ६")
     query.press("Enter")

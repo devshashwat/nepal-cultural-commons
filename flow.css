@@ -1,0 +1,338 @@
+/* Keep one dock and search field throughout a reading session. */
+#glassDock .smallShortcuts { display:grid }
+#glassDock .smallShortcuts a:is([href="#explore"], [href="#saved"]) { display:none }
+@media (max-width:680px) {
+  #glassDock #newMix {
+    flex-direction:column;
+    justify-content:center;
+    gap:4px;
+    min-height:48px;
+    padding:0 .55rem;
+    line-height:1.1;
+    font-size:.75rem;
+  }
+  .floating #glassDock #newMix { display:none }
+  .floating #glassDock .smallShortcuts a:is([href="#explore"], [href="#saved"]) { display:flex }
+}
+#discovery :is(a,button,input,select) { scroll-margin-block: 1.5rem 6rem }
+#discovery .tile { scroll-margin-bottom:6rem }
+#discovery #mosaic > .tile:is([data-kind=continuation],[data-kind=related]) {
+  grid-column:1/-1;
+  border:0;
+  box-shadow:none;
+  background:transparent;
+}
+#discovery #mosaic > .tile[data-kind=related] { overflow:visible }
+.tile[data-kind=continuation], .nextHead {
+  display:flex;
+  align-items:center;
+  gap:1rem;
+  justify-content:space-between;
+}
+.tile[data-kind=continuation] span, .nextHead h3 {
+  display:flex;
+  align-items:center;
+  gap:.5rem;
+  font:550 var(--type-card)/1.2 var(--serif);
+  letter-spacing:-.02em;
+}
+.tile[data-kind=continuation] button, .nextHead button, .closeMap {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:.5rem;
+  min-height:44px;
+  color:var(--red);
+  font:600 var(--type-meta)/1.25 var(--sans);
+}
+.nextHead button:hover, .closeMap:hover, .tile[data-kind=continuation] button:hover { text-decoration:underline }
+.closeMap { margin: .5rem var(--pad) 0; }
+.nextHead { margin-bottom:.5rem }
+.nextGrid {
+  display:grid;
+  gap:var(--tile-gap);
+  grid-template-columns:repeat(4,minmax(0,1fr));
+}
+.nextLink {
+  display:flex;
+  flex-direction:column;
+  gap:.5rem;
+  padding:1rem;
+  position:relative;
+  border:1px solid var(--line);
+  border-radius:var(--tile-radius);
+  background:var(--surface);
+  overflow:hidden;
+  isolation:isolate;
+  min-height:10rem;
+}
+.nextLink > .icon { position:absolute; top:1rem; right:1rem }
+.nextCopy { margin-top:auto; display:grid; gap:.45rem }
+.nextCopy small { font-size:.75rem; font-weight:600; letter-spacing:.06em; text-transform:uppercase }
+.nextCopy strong {
+  display:-webkit-box;
+  -webkit-line-clamp:3;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+  overflow-wrap:anywhere;
+  font:550 var(--type-card)/1.2 var(--serif);
+}
+.nextLink:hover { box-shadow:var(--shadow-md) }
+.nextLink:hover strong, .trailCard a:hover span:nth-child(2) { text-decoration:underline; text-underline-offset:.16em }
+.nextLink.withArt {
+  background:#352920;
+  color:white;
+  text-shadow:0 1px 4px #10090399;
+  border-color:transparent;
+}
+.nextLink.withArt img,
+.trailIntro img {
+  width:100%;
+  height:100%;
+  position:absolute;
+  inset:0;
+  object-fit:cover;
+  z-index:-2;
+}
+.nextLink.withBook img { object-fit:contain }
+.nextLink.withArt::before, .trailIntro::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background:linear-gradient(#170d075c, #140a020d 22%, #100903f2);
+}
+@media(max-width:959px) {
+  .nextGrid {grid-template-columns:repeat(2, minmax(0,1fr))}
+  .nextLink {min-height:9rem}
+  .nextCopy strong {font-size:1.125rem}
+}
+@media(max-width:500px) {
+  .nextLink {padding:.75rem}
+  .nextHead h3, .tile[data-kind=continuation] span {font-size:1.1875rem}
+  .nextHead button, .tile[data-kind=continuation] button {max-width:45%}
+}
+
+/* The same editorial tile can sit beside a census chart or a service record. */
+.tile[data-kind=trail] { grid-column:span 2 }
+.trailCard {
+  display:grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
+}
+.trailIntro {
+  min-height:14rem;
+  position:relative;
+  isolation:isolate;
+  display:flex;
+  flex-direction:column;
+  padding:var(--pad);
+  color:white;
+  background:#204842;
+  gap:.65rem;
+}
+.trailIntro .tileTop { color:white; margin-bottom:auto; text-shadow:0 1px 4px #130f0a99 }
+.trailIntro h3 { font:550 clamp(1.625rem,2.25vw,2.25rem)/1.05 var(--serif); text-wrap:balance; letter-spacing:-.03em }
+.trailIntro [lang] { font-size:var(--type-body); line-height:1.45 }
+.trailIntro::before { background:linear-gradient(#150c04a6, transparent 30%, #140d04eb 94%) }
+.trailLinks { padding:var(--pad); align-self:center }
+.trailLinks p { font: 450 1.1rem/1.45 var(--serif); color:var(--ink-soft) }
+.trailLinks ol { list-style:none; padding:0; margin:.875rem 0 0 }
+.trailLinks a {
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr) auto;
+  gap:.625rem;
+  align-items:center;
+  min-height:44px;
+  padding:.425rem 0;
+  border-top:1px solid var(--line);
+  font-size:var(--type-meta);
+  font-weight:570;
+  line-height:1.35;
+}
+.trailLinks a span:nth-child(2) {
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+}
+.trailLinks a span:first-child, .trailLinks svg { color:var(--red); font-variant-numeric:tabular-nums }
+@media (max-width:959px) {
+  #discovery.tileWall #mosaic > .tile[data-kind=trail] { grid-column: 1 / -1 }
+}
+@media (max-width:639px) {
+  .trailCard { grid-template-columns:1fr }
+  .trailIntro { min-height:12.5rem }
+  .trailLinks { padding-bottom:.5rem }
+}
+.tileSource {
+  display:flex;
+  gap:.45rem;
+  align-items:center;
+  padding:.25rem var(--pad) var(--pad);
+  font-size:var(--type-label);
+  line-height:1.4;
+  color:var(--muted);
+  margin-top:auto;
+}
+.tileSource svg {flex:none}
+.tileSource span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+.tile[data-type=guide] .recordCopy h3 { -webkit-line-clamp:4 }
+.tile[data-type=guide] .recordSummary { -webkit-line-clamp:5 }
+.tile[data-type=guide] .tileSource { color:var(--ink-soft) }
+.tile[data-type=guide] .tileSource svg { color:var(--red) }
+.tile[data-type=areas] .recordCard {
+  background:#144d47;
+  color:#fff;
+}
+.tile[data-type=areas] .recordLink:hover h3 { color:#ffe4ac }
+.tile[data-type=areas] :is(.recordMeta,.tileSource,.tileTop) { color:#d0ebe4 }
+.tile[data-type=areas] .recordCopy { height:100%; grid-template-rows:auto auto auto 1fr }
+.censusFigure { display:flex; flex-direction:column; gap:.4rem; justify-content:end; margin-top:auto }
+.censusFigure strong {font:500 2.65rem/1 var(--serif); letter-spacing:-.04em; margin-top:.6rem}
+.censusFigure small {font-size:.8125rem; line-height:1.35}
+.miniBars { height:4.3rem; width:100%; fill:#8ed1b7; margin-top:.5rem }
+.tile[data-type=history] .textOnly {background:color-mix(in srgb, var(--surface) 80%, #d1a15d)}
+.yearFigure { font:500 3.25rem/1 var(--serif); letter-spacing:-.05em; color:var(--red) }
+.tile[data-type=books] .recordMedia { background:color-mix(in srgb,var(--surface-2) 80%, #c69355) }
+.tile[data-type=books] .recordMedia img {object-fit:contain}
+.tile[data-type=books] .recordLink {min-height:0}
+.tile[data-type=books] .recordCopy {padding-bottom:.75rem}
+.tile[data-type=books] .recordActions {margin-top:auto}
+.tile[data-type=stories]:has(img) { border:none }
+.tile[data-type=stories] .illustrated .recordMedia {
+  position:absolute;
+  inset:0;
+  height:100%;
+  z-index:-1;
+  background:#49372a;
+}
+.tile[data-type=stories] .illustrated .recordMedia::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(transparent, #1a1006ed 88%);
+}
+.tile[data-type=stories] .illustrated .recordLink { min-height:19rem; justify-content:flex-end }
+.tile[data-type=stories] .illustrated :is(h3, .tileTop, .recordSummary,.recordMeta) { color:#fff }
+.tile[data-type=stories] .illustrated h3 { font-size:var(--type-section) }
+.tile[data-type=stories] .illustrated .recordSummary { display:none }
+.tile[data-type=stories] .illustrated .recordLink:hover h3 { text-decoration:underline }
+.tile[data-type=stories] .illustrated .tileTop { padding-right:0 }
+.tile[data-kind=row] { content-visibility:auto; contain-intrinsic-block-size:auto 21rem }
+
+/* A book jacket stays uncropped and the title remains readable at small sizes. */
+.paper .boardPhoto[href^="#entry/book-"] {
+  background:#99402e;
+  color:#fff9e8;
+  text-shadow:none;
+  container-type:inline-size;
+}
+.paper .boardPhoto[href^="#entry/book-"] .tileBg::after { display:none }
+.paper .boardPhoto[href^="#entry/book-"] .tileBg img {
+  width:41%;
+  height:67%;
+  position:absolute;
+  right:3%;
+  bottom:7%;
+  object-fit:contain;
+  filter:drop-shadow(0 4px 5px #2f101d52);
+  transform:rotate(5deg);
+}
+.paper .boardPhoto[href^="#entry/book-"] .tileCaption {
+  display:block;
+  width:60%;
+}
+.paper .boardPhoto[href^="#entry/book-"] strong { font-size:clamp(1.125rem,8.5cqi,1.75rem); overflow-wrap:anywhere }
+@media(max-width:959px) {
+  .paper .boardPhoto[href^="#entry/book-"] .tileCaption {width:100%}
+  .paper .boardPhoto[href^="#entry/book-"] .tileBg img {
+    height:42%;
+    width:35%;
+    bottom:auto;
+    right:32.5%;
+    top:23%;
+  }
+  .paper .boardPhoto[href^="#entry/book-"] .tileCaption {
+    padding-top:.8rem;
+    background:linear-gradient(transparent,#99402e 22%);
+    position:relative;
+  }
+  .paper .boardPhoto[href^="#entry/book-"] strong {font-size:1.18rem}
+  .paper .boardPhoto[href^="#entry/book-"] .tileCaption span {font-size:.78rem}
+}
+.resultArt.resultLink { color:#fcf6e9; background:#1c534c; text-shadow:none }
+.resultLink:nth-child(even) {background:#efd5a5; color:#4b321e}
+.resultLink::before {display:none}
+.resultLink .suggestedValue {font:500 clamp(1.5rem, 2.7vw, 2.5rem)/1 var(--serif); margin-top:auto}
+.resultLink .tileTop {line-height:1.45; flex-shrink:0}
+.resultLink .tileTop svg {flex:none}
+.resultLink strong {font-size:var(--type-card); overflow-wrap:anywhere}
+.resultLink small {font-size:var(--type-meta); overflow-wrap:anywhere}
+@media(max-width:639px) {
+  .resultLink .suggestedValue, .resultLink small {display:none}
+}
+
+/* Keep the viewport on the reader’s tile when a new batch lands. */
+.tileStatus, footer { overflow-anchor: none; }
+.loadPreference {
+  display:flex;
+  align-items:center;
+  gap:.6rem;
+  font-size:var(--type-meta);
+  min-height:44px;
+  padding:0 .5rem;
+  cursor:pointer;
+}
+.loadPreference input { width:1.125rem; height:1.125rem; accent-color:var(--red) }
+.trailIntro button {
+  display:inline-flex;
+  align-items:center;
+  align-self:start;
+  gap:.4rem;
+  min-height:36px;
+  padding:.3rem .7rem;
+  border:1px solid #ffffffa1;
+  border-radius:2rem;
+  color:white;
+  background:#1f150c69;
+  font-size:.825rem;
+  font-weight:550;
+}
+.trailIntro button:hover {background:#1f150cd9}
+
+/* Five ward labels and the census footnote fit without a nested scrollbar. */
+@media(min-width:640px) {
+  #instant .answerVisual:has(.answerBar:nth-of-type(5)) {gap:.75rem}
+  #instant .answerVisual:has(.answerBar:nth-of-type(5)) .answerBar {
+    grid-template-columns:minmax(0, 36%) minmax(1rem, 1fr) auto;
+    font-size:var(--type-meta);
+  }
+  #instant .answerVisual:has(.answerBar:nth-of-type(5)) .answerBar svg {
+    grid-area:auto;
+    height:.55rem;
+  }
+  #instant .answerVisual:has(.answerBar:nth-of-type(5)) .answerBar b {
+    font-size:var(--type-card);
+    min-width:3.5em;
+  }
+}
+@media(max-width:639px) {
+  /* Keep the chart and first two suggestions ahead of extra side cards. */
+  .centeredSearch #instant :is(.east,.west) { grid-row:6 }
+  .centeredSearch #instant .answerLead:not(:has(.comparison)) {min-height:0}
+}
+@media (min-width:640px) and (max-width:959px) {
+  #discovery.tileWall:is(.centeredSearch,.exploreIdle) #mosaic > .tile:is([data-kind=related],[data-kind=continuation],[data-kind=trail]) {
+    grid-column:1/-1;
+  }
+}
+
+#discovery #mosaic > .tile:has(.readingCompCard) { grid-column:span 2 }
+@media (max-width:639px) {
+  #discovery #mosaic > .tile:has(.readingCompCard) {grid-column:1/-1}
+}
+@media(max-width:639px) {
+  #discovery.centeredSearch:not(:has(.answerPrompts)) #instant :is(.answerVisual,.portrait,.panorama,.south,.east,.west,.browseMatches) {
+    grid-row:auto;
+  }
+}

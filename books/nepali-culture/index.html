@@ -49,7 +49,8 @@
     <link rel="stylesheet" href="explorer.css?v=tiles1" />
     <link rel="stylesheet" href="onepage.css?v=guide1" />
     <link rel="stylesheet" href="response.css?v=phone1" />
-    <script type="module" src="app.js?v=guide1"></script>
+    <link rel="stylesheet" href="flow.css?v=1" />
+    <script type="module" src="app.js?v=flow2"></script>
   </head>
   <body>
     <script src="start.js?v=flow1"></script>
@@ -64,14 +65,10 @@
           <img src="assets/mark.svg" alt="" width="23" height="23" />
           <span>Explore</span>
         </a>
-        <a class="direct" href="#books">
-          <span data-icon="book-open"></span>
-          <span>Books</span>
-        </a>
-        <a class="direct" href="#communities">
-          <span data-icon="users"></span>
-          <span>Communities</span>
-        </a>
+        <button type="button" id="newMix" class="direct" aria-label="Shuffle discovery tiles" title="Shuffle discovery tiles">
+          <span data-icon="shapes"></span>
+          <span>Shuffle</span>
+        </button>
         <button
           type="button"
           id="glassStart"
@@ -178,6 +175,10 @@
             </div>
           </section>
         </div>
+        <label class="loadPreference">
+          <input id="autoLoadTiles" type="checkbox" checked />
+          Load more tiles as I scroll
+        </label>
         <div class="panelEnd">
           <a href="#sources">
             <span data-icon="archive"></span>
@@ -233,7 +234,7 @@
             <span id="suggestionStatus" class="visuallyHidden" role="status"></span>
           </form></div>
           <div class="quick" role="group" aria-label="Suggested searches">
-            <button>Tharu origins</button><button>Everest</button><button lang="ne">मादल</button>
+            <button>Constitution</button><button>Old books</button><button lang="ne">जन्म दर्ता</button>
           </div>
           <span id="announce" role="status" class="visuallyHidden"></span>
         </div>
@@ -243,6 +244,7 @@
         <div id="mosaic"></div>
       </section>
       <div class="wrap tileStatus" id="content">
+        <span id="tileAnnouncement" role="status" class="visuallyHidden"></span>
         <div id="tileSentinel" aria-hidden="true"></div>
         <button type="button" id="loadMoreTiles" class="moreLive" hidden></button>
         <p class="loading" id="bootLoading" role="status">Opening the archive…</p>

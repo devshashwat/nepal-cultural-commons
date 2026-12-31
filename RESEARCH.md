@@ -68,6 +68,8 @@ The review queue contains 44 seven-day guides, 29 fortnightly, 36 monthly, 18 ev
 
 Start from current `main` and check for unfinished releases. Split research across civic and safety services, census and open data, and heritage and community sources. Review the findings together, add verified information and replace broken references only when the destination supports the original claim. Compare search results for English, Nepali and Romanised questions. Add missing tasks and regression tests, especially when a wrong result could send someone to the wrong office or service. Leave uncertain facts out of the change. Record any unresolved sources in the review report.
 
+Check [reading trails](data/trails.json) against the current catalogue. Add a trail or deepen an existing one when verified material connects several records. Preserve both titles, explain the connection and keep the source evidence on each linked record. Test useful next steps and false associations as well as the first result. Keep the [tile stream checks](tools/check-flow.py) in the weekly review, particularly when changing ranking, guide links or catalogue addresses.
+
 Run the checks below, fix failures, then follow the [release procedure](README.md#release-a-reviewed-change). A scheduled review with no verified changes needs no new commit. After deployment, report the source evidence, changed records, test outcomes, pull request, commit and live verification.
 
 ### Reproduce the checks
@@ -82,6 +84,7 @@ python tools/review-links.py --render
 python tools/open-data.py
 python tools/census-areas.py .private/census-review
 python tools/check-ui.py --matrix --engine chromium --chromium /usr/bin/chromium
+python tools/check-flow.py --chromium /usr/bin/chromium
 ```
 
 - The link checker returns 0 for a clear pass, 1 for a review queue and 2 for setup or input errors. Use `--offline` for editorial dates, access notes and host policy only. A host error may defer other links. Retry later. The tool skips redirects and uses at most five concurrent hosts. With `--render` it confirms visible features on five approved JavaScript pages for weather, air quality, procurement, tax and emergency contacts. An inaccessible shell stays in the review queue. This test checks the interface only. It never refreshes editorial dates.

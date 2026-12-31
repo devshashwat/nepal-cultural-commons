@@ -462,7 +462,7 @@ const specials = [
   ],
   [
     'everest',
-    /^(?:(?:(?:what is (?:the )?)?(?:height|elevation) of |how (?:high|tall) (?:is )?)?(?:mount |mt )?(?:everest|sagarmatha)|सगरमाथा)$|everest.*(?:height|elevation)|सगरमाथा.*उचाइ/,
+    /^(?:(?:(?:what is (?:the )?)?(?:height|elevation) of |how (?:high|tall) (?:is )?)?(?:mount |mt )?(?:everest|sagarmatha)|सगरमाथा)$|everest.*(?:height|elevation)|सगरमाथा.*(?:उचाइ|कति अग्लो)/,
   ],
 ]
 const keyFacts = {
@@ -664,7 +664,7 @@ export function ask(db, raw, books, scans) {
   } else if (
     !quoted &&
     db.entries &&
-    /^(?:(?:what is )?(?:the )?(?:history|timeline) of nepal|nepals? history|नेपालको इतिहास)$/.test(
+    /^(?:(?:what is )?(?:the )?(?:history|timeline) of nepal|nepals? history|नेपालको इतिहास|इतिहास|history)$/.test(
       q,
     )
   ) {
@@ -708,6 +708,31 @@ export function ask(db, raw, books, scans) {
         ({ label:'Nepal Tourism Board · ' + db.byHref.get('#record/guide-' + id).title,
           url:db.byHref.get('#record/guide-' + id).guide.url })),
     }
+  } else if (!quoted && db.tasks && /^(?:(?:government|gov|public|citizen) services?|सरकारी सेवा(?:हरू)?)$/.test(q)) {
+    terms = ''
+    filtered = 'guide'
+    found = db.rows.filter(x => x.guide?.topic === 'services')
+    answer = { x:{title:'Government services', ne:'सरकारी सेवा', href:'#guide'}, source:'Nepal guide',
+      text:'Find the issuing office, documents and official application link for each service. Check the office’s latest notice before filing.' }
+  } else if (!quoted && db.byHref && /^(?:evidence|sources|source directory|स्रोत|स्रोतहरू)$/.test(q)) {
+    terms = ''
+    filtered = 'sources'
+    found = db.rows.filter(x => x.source)
+    answer = { x:{title:'Source directory', ne:'स्रोतहरू', href:'#sources'}, source:'The Nepal Archive',
+      text:'Trace a record to the institution that published it. Open a source to find the original site, coverage notes and connected records.' }
+  } else if (!quoted && /^(?:old books|historic books|rare books|पुराना किताब|पुराना पुस्तक)$/.test(q)) {
+    // The publication year belongs to the edition. Never infer it from the
+    // period described in a title. Give readers a chronological shelf.
+    found = db.rows.filter(x => x.type === 'books' && x.r?.year > 0 && x.r.year < 1951)
+      .sort((a,b) => a.r.year - b.r.year || a.href.localeCompare(b.href))
+    terms = ''
+    filtered = 'books'
+  } else if (!quoted && /^(?:map|map of nepal|national map|cultural map|nepal map|नक्सा|नेपालको नक्सा)$/.test(q)) {
+    found = db.rows.filter(x => Number.isFinite(x.r?.lat) && Number.isFinite(x.r?.lon))
+    terms = 'map'
+    filtered = 'places'
+    answer = { x:{title:'Cultural map of Nepal', href:'#atlas'}, source:'Archive map',
+      text:'Explore mapped records in the tiles below. Select a province or search the map for a place in English or Nepali. Locations are approximate.' }
   } else if (latest) {
     found = recent(db.rows)
     terms = 'Recent history'
@@ -785,7 +810,7 @@ export function ask(db, raw, books, scans) {
       )
     }
   }
-  if (!numberOfGroups && !latest && (!filtered || filtered === 'books')) {
+  if (terms && !numberOfGroups && !latest && (!filtered || filtered === 'books')) {
     const words = fold(terms)
     passages(books, words, found, quoted)
     if (!quoted) matchingScans(db, words, scans, found)

@@ -74,6 +74,8 @@ for (const step of [
   ['tools/check-collections.mjs'],
   ['tools/check-discovery.mjs'],
   ['tools/check-questions.mjs'],
+  ['tools/check-recommendations.mjs'],
+  ['tools/check-flow.mjs'],
   ['tools/check-guide.mjs'],
   ['tools/share-pages.mjs', '--check'],
   ['tools/pin-scans.mjs', '--check'],

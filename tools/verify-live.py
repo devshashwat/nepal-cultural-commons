@@ -26,7 +26,8 @@ def check_branches(revision):
 
 
 def published_files():
-    files = {"index.html", "questions.js", "guide.js", "geography.js", "data/guide.json",
+    files = {"flow.css", "flow.js", "recommendations.js", "data/trails.json",
+             "index.html", "questions.js", "guide.js", "geography.js", "data/guide.json",
              "data/sources.json", "data/areas.json", "data/open-data.json", "data/dataset-notes.json"}
     # Include changed data and client code from a merge, even when outside the guide.
     parents = git("rev-list", "--parents", "-1", "HEAD").split()
@@ -67,6 +68,25 @@ def check_search(revision, chromium):
         page.on("pageerror", lambda error: errors.append(str(error)))
         page.set_default_timeout(60000)
         expect.set_options(timeout=30000)
+        page.goto(SITE + "?v=" + revision, wait_until="domcontentloaded")
+        first = page.locator('#mosaic [data-kind="trail"]').first
+        start = first.locator("ol a").first
+        expect(start).to_be_visible(timeout=80000)
+        path = start.get_attribute("href")
+        start.click()
+        expect(page.locator(".is-expanded")).to_have_attribute("data-expanded-href", path)
+        expect(page.locator(".nextLink").first).to_be_visible()
+        page.go_back()
+        expect(page.locator(".is-expanded")).to_have_count(0)
+        expect(start).to_have_attribute("href", path)
+        first.locator("[data-all-trails]").click()
+        expect(page.locator(".answerLead .byline")).to_contain_text(f'{len(rows("trails"))} trails')
+        search = page.locator("#query")
+        search.fill("सगरमाथा कति अग्लो छ?")
+        search.press("Enter")
+        expect(page.locator(".answerLead .inlineSource")).to_have_count(2)
+        expect(page.locator(".answerLead")).to_contain_text("8,848.86")
+        print("Checked a reading trail, related tiles, Back and the Everest citations.", flush=True)
         for section, size in [("areas", len(rows("areas"))), ("datasets", len(rows("open-data"))),
                               ("guide", len(guides))]:
             page.goto(url + section, wait_until="domcontentloaded")

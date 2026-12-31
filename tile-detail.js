@@ -386,10 +386,6 @@ export function mountTileDetail(hostEl, targetHref, ctx) {
     const tables = figures(g, data)
     const index = data.groups.indexOf(g)
     const nextGroup = data.groups[(index + 1) % data.groups.length]
-    const linkedRecord = archive.records.find(
-      (rec) =>
-        rec.category === 'community' && rec.title.toLowerCase().replaceAll(' ', '-') === g.id,
-    )
     const label = (m) =>
       m.crossBorder
         ? e(m.crossBorder) + ' · Regional context'
@@ -409,7 +405,7 @@ export function mountTileDetail(hostEl, targetHref, ctx) {
       <div class="tileDetailBar">
         <span class="tileDetailKicker">${icon('users', 16)} Community history${g.ne ? ` · <span lang="ne">${e(g.ne)}</span>` : ''}</span>
         <div class="tileDetailTools">
-          ${linkedRecord ? bookmark(linkedRecord) : ''}
+          ${bookmark({ id: '#communities/' + g.id, title: g.title })}
           <button type="button" class="tileToolBtn" data-copy-link aria-label="Copy link">${icon('link-2', 16)} <span>Copy link</span></button>
           <a class="tileToolBtn" href="#communities/${e(nextGroup.id)}">Next · ${e(nextGroup.title)} ${icon('arrow-right', 14)}</a>
           <button type="button" class="tileCollapseBtn" data-collapse-tile aria-label="Collapse tile">${icon('x', 19)} <span>Close</span></button>
@@ -565,6 +561,7 @@ export function mountTileDetail(hostEl, targetHref, ctx) {
   }
 
   function renderArticle(path) {
+    const row = db.byHref?.get('#' + path)
     const label = path.startsWith('study/')
       ? 'Research note'
       : path.startsWith('record/')
@@ -574,6 +571,7 @@ export function mountTileDetail(hostEl, targetHref, ctx) {
       <div class="tileDetailBar">
         <span class="tileDetailKicker">${icon('book-open-text', 16)} ${e(label)}</span>
         <div class="tileDetailTools">
+          ${row ? bookmark({ id: row.href, title: row.title }) : ''}
           <button type="button" class="tileToolBtn" data-copy-link aria-label="Copy link">${icon('link-2', 16)} <span>Copy link</span></button>
           <button type="button" class="tileCollapseBtn" data-collapse-tile aria-label="Collapse tile">${icon('x', 19)} <span>Close</span></button>
         </div>

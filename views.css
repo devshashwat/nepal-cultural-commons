@@ -1,0 +1,214 @@
+/* Three views, one dock. On a small screen the scrolling search field uses
+   the space of the view links, which remain available in Browse. */
+#glassTray .smallShortcuts .modeLink {display:none}
+#glassDock .glassBar > .modeLink .icon {width:19px;height:19px}
+#glassDock .glassBar > .modeLink + .direct {margin-left:.4rem}
+#glassDock .glassBar > .modeLink + .direct::before {
+  content:''; position:absolute; left:-.26rem; height:1.35rem; width:1px; background:var(--line)
+}
+@media (max-width:1120px) {
+  .floating #glassDock .glassBar > .modeLink {display:none}
+  .floating #glassTray .smallShortcuts .modeLink {display:flex}
+  .floating #glassDock .glassBar > .modeLink + .direct {margin:0}
+  .floating #glassDock .glassBar > .modeLink + .direct::before {display:none}
+}
+@media (max-width:775px) {
+  #glassDock .glassBar > :is(a,button) {padding-inline:.65rem}
+}
+@media (max-width:680px) {
+  #glassDock .glassBar > .modeLink + .direct {margin:0}
+  #glassDock .glassBar > .modeLink + .direct::before {display:none}
+  html:not(.floating) #glassDock .glassBar > :is(a,button) {
+    font-size:clamp(.66rem,2.97vw,.76rem);letter-spacing:-.015em;flex:1 1 0;min-width:44px
+  }
+  html:not(.floating) #glassDock .glassBar .homeLink {flex-grow:1.14}
+  html:not(.floating) #glassDock .glassBar a[href="#timeline"] {flex-grow:1.12}
+  #savedLink b:not(:empty) {
+    position:absolute;top:0;right:.2rem;
+    background:var(--action);color:white;font-size:.65rem;line-height:1.4;min-width:15px;border-radius:1rem
+  }
+}
+@media(max-width:359px) {
+  html:not(.floating) #glassDock .glassBar > :is(a,button) {font-size:.63rem}
+}
+
+/* Leave a quiet wall around the exhibits. The header holds the same live
+   search, filter count and field as Discover, even during an IME session. */
+.viewing #glassDock .glassBar #newMix {display:none}
+.viewing #discovery.tileWall {
+  display:block; max-width:104rem; margin:0 auto; min-height:calc(100svh - 7rem)
+}
+.viewing .finder {
+  position:sticky; top:0; z-index:10; display:grid;
+  grid-template-columns:1fr minmax(17rem, .98fr) 1fr; gap:1rem;
+  padding:1.125rem 0 1rem;
+}
+.viewing .finder::before,.viewing #periodNav::before {
+  position:absolute;content:''; inset:0 -.75rem;z-index:-1;background:var(--bg);
+  background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(16px)
+}
+.viewing .finder h1 {
+  display:flex;align-items:center;gap:.65rem;letter-spacing:-.048em;font-size:2.05rem;
+}
+.viewing #searchHome {min-height:0;min-width:0;width:100%;align-self:center}
+.viewing #search {width:100%;min-height:3.25rem; padding-block:.2rem}
+.viewing #search .go {width:2.6rem;height:2.6rem}
+#viewTools {display:flex;align-items:center;justify-content:flex-end;gap:.65rem;min-width:0}
+#viewTools :is(button,label),.periodPicker,.readerNav button,#periodNav button {
+  display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
+  position:relative;border:1px solid var(--line);min-height:44px;border-radius:30px;
+  background:var(--surface);color:var(--ink-soft);padding:.4rem .75rem;
+  font:560 .875rem/1.2 var(--sans);
+}
+#viewTools :is(button,label):hover,.periodPicker:hover,.readerNav button:enabled:hover,#periodNav button:enabled:hover {
+  background:var(--surface-2);color:var(--red)
+}
+#viewTools label,#viewTools button {min-width:0}
+#viewTools button {flex:none}
+#viewTools .icon,.periodPicker .icon {flex-shrink:0;width:16px;height:16px}
+#viewTools #illustrated[aria-pressed=true] {background:var(--positive);color:var(--surface)}
+[data-resolved-theme=dark] #viewTools #illustrated[aria-pressed=true] {color:var(--bg)}
+.collectionPicker,.periodPicker {position:relative}
+.collectionPicker select,.periodPicker select {
+  position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;font-size:16px
+}
+.collectionPicker:focus-within,.periodPicker:focus-within {outline:3px solid var(--positive);outline-offset:2px}
+#collectionName,#periodName {white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#viewCount {font:500 .82rem/1.35 var(--sans);color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.viewing #mosaic {
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:2.5rem min(3.75vw,4rem);padding:1.5rem 0 3rem;
+}
+.viewing #mosaic > .tile:is([data-kind=period],[data-kind=notice]) {
+  background:none;box-shadow:none;border:none;border-radius:0;overflow:visible;grid-column:1/-1
+}
+.viewing [data-kind=notice] {text-align:center;padding:4rem 1rem;color:var(--muted)}
+.viewing [data-kind=notice] p {margin-block:1rem}
+.viewing [data-view-reset] {color:var(--red);min-height:44px;gap:.5rem;margin-top:1rem;font-weight:600}
+.viewing #instant {width:min(53rem,100%);margin:.5rem auto;display:block}
+.viewing #instant > :not(.answerLead,#answerPanel) {display:none}
+.viewing #instant .answerLead {min-height:0;max-height:none}
+.viewing #instant .answerCopy {max-height:none}
+.viewing #answerPanel {margin:.75rem 0;scroll-margin-top:8rem}
+.viewing #mosaic > :first-child {scroll-margin-top:8rem}
+.viewing #discovery[data-lens=timeline] #mosaic > :first-child {scroll-margin-top:12rem}
+.viewing #mosaic :is(a,button) {scroll-margin-top:8rem}
+.viewing #discovery[data-lens=timeline] #mosaic :is(a,button) {scroll-margin-top:11rem}
+#periodNav {
+  display:flex;align-items:center;gap:.75rem;position:sticky;top:5.375rem;
+  z-index:5;margin:.25rem auto .5rem;padding:.4rem 0 .7rem;
+}
+#periodNav::before {border-bottom:1px solid var(--line)}
+#periodNav button,.readerNav button {width:44px;padding:0;flex:none}
+#periodNav button:disabled,.readerNav button:disabled {opacity:.47;cursor:default}
+.periodPicker {min-width:8.9rem;background:none;border:0;justify-content:space-between;font:550 1.25rem/1.15 var(--serif);color:var(--ink)}
+#periodNav .dateTrack {position:relative;flex:1;height:44px;min-width:0;display:flex;align-items:center}
+#periodSlider {width:100%;height:44px;position:absolute;inset:0;accent-color:var(--action);cursor:pointer;padding:0;background:none;margin:0}
+@media(forced-colors:none) {
+  #periodSlider {appearance:none}
+  #periodSlider::-webkit-slider-runnable-track {height:2px;background:var(--line);transform:translateY(12px)}
+  #periodSlider::-moz-range-track {height:2px;background:var(--line)}
+  #periodSlider::-webkit-slider-thumb {
+    appearance:none; width:16px; height:16px; border-radius:50%; margin-top:-7px;
+    background:var(--action);box-shadow:0 0 0 2px var(--bg)
+  }
+  #periodSlider::-moz-range-thumb {width:16px;height:16px;border:2px solid var(--bg);border-radius:50%;background:var(--action)}
+  @supports (-moz-appearance:none) { #periodSlider {transform:translateY(12px)} }
+}
+.periodBars {width:100%;display:flex;align-items:flex-end;justify-content:space-between;padding-inline:4px;transform:translateY(-6px)}
+.periodBars svg {width:9px;min-width:1px;height:33px;fill:var(--line)}
+.periodBars .here {fill:var(--red)}
+.periodTitle {display:flex;gap:.875rem;align-items:baseline;flex-wrap:wrap;scroll-margin-top:9.5rem}
+.periodTitle h2 {font:510 2.3rem/1 var(--serif);color:var(--ink);letter-spacing:-.04em}
+.periodTitle span,.periodTitle p {font:500 var(--type-meta)/1.5 var(--sans);color:var(--muted)}
+.periodTitle p {margin-left:auto;font-weight:400}
+.periodTitle span {color:var(--positive)}
+@media(max-width:1240px) {
+  .viewing .finder {grid-template-columns:1fr 1.25fr 1.3fr}
+  #viewTools {gap:.4rem}
+  #viewTools :is(button,label) {padding-inline:.6rem;font-size:.82rem}
+}
+@media(max-width:1099px) {
+  .viewing #mosaic {grid-template-columns:repeat(4,minmax(0,1fr))}
+  .viewing .finder {grid-template-columns:.6fr 1fr 1.3fr}
+  .viewing .finder h1 {font-size:1.7rem}
+  #viewTools label > :first-child {display:none}
+}
+@media(max-width:959px) {
+  .viewing #mosaic {grid-template-columns:repeat(3,minmax(0,1fr))}
+  .viewing .finder {grid-template-columns:auto minmax(0,1fr);max-width:none;padding:.75rem 0 .35rem;row-gap:.5rem}
+  #viewTools {grid-column:1/-1;justify-content:center;gap:.75rem}
+  .viewing .finder h1 {font-size:1.75rem}
+  .viewing #searchHome {justify-self:end;max-width:29rem}
+  #periodNav {top:7.4rem;gap:.5rem;margin:0;padding:0 0 .5rem}
+  .periodTitle {scroll-margin-top:11rem;gap:.5rem}
+  .periodTitle p {width:100%}
+  .viewing #discovery[data-lens=timeline] #mosaic :is(a,button) {scroll-margin-top:12rem}
+}
+@media(max-width:639px) {
+  .viewing #mosaic {grid-template-columns:repeat(2,minmax(0,1fr));gap:2.25rem 5.5vw;padding-top:1rem}
+  .viewing #searchHome {max-width:none}
+  .viewing .finder {column-gap:.6rem}
+  .viewing .finder h1 {font-size:1.36rem;gap:.32rem}
+  .viewing .finder h1 img {width:21px;height:21px}
+  .viewing #discovery #search {min-height:46px}
+  .viewing #query {text-overflow:ellipsis}
+  .viewing #discovery #search:not(:focus-within):has(#erase[hidden]) {padding-right:.7rem}
+  .viewing #viewTools {gap:.4rem}
+  .viewing #viewTools :is(button,label) {font-size:.8rem;min-height:44px;padding-inline:.65rem}
+  #viewCount {font-size:.78rem}
+  #periodNav {top:7.1rem;gap:.25rem}
+  #periodNav button {width:44px;min-height:44px}
+  .periodPicker {min-width:0;padding:.15rem;font-size:1.05rem;width:7.25rem;max-width:40%}
+  .periodTitle h2 {font-size:1.75rem}
+  .periodTitle p {font-size:.8125rem}
+  .viewing .finder:focus-within:has(#search:focus-within) #searchHome,
+  .viewing .hasQuery #searchHome {grid-area:1/1/2/-1}
+  .viewing .finder:has(#search:focus-within) h1,.viewing .hasQuery .finder h1 {display:none}
+}
+@media(max-width:374px) {
+  .viewing .finder h1 img,#viewTools button .icon {display:none}
+  .viewing #viewTools :is(button,label) {padding-inline:.4rem}
+  #viewCount {font-size:.71rem}
+}
+@media(max-height:520px) {
+  .viewing .finder {position:relative}
+  #periodNav {top:0}
+  .periodTitle {scroll-margin-top:4rem}
+}
+
+/* Keep the full record, including its citations, reader, audio and map. */
+#viewReader {
+  padding:0;width:min(80rem,96vw);max-width:96vw;max-height:94dvh;overscroll-behavior:contain;
+  border:0;box-shadow:0 12px 70px #140c0838;scrollbar-width:thin;scroll-padding-top:5rem;
+}
+#viewReader::backdrop {background:#140d05a6;backdrop-filter:blur(6px)}
+.readerNav {
+  display:flex;align-items:center;gap:.6rem;position:sticky;top:0;z-index:25;
+  padding:.6rem var(--pad);background:var(--surface);border-bottom:1px solid var(--line)
+}
+.readerNav button {background:var(--surface-2);border-color:transparent}
+.readerNav.outside :is(#viewBack,#viewNext) {display:none}
+#viewPosition {font:600 var(--type-meta)/1.3 var(--sans);font-variant-numeric:tabular-nums;color:var(--ink-soft)}
+#exitView {margin-left:auto}
+#viewReader .tile.is-expanded {border:0;box-shadow:none}
+#viewReader .tileDetailBar {position:static}
+#viewReader .tileCollapseBtn,#viewReader .caseNav,
+#viewReader .chronology a[aria-label$="event"] {display:none}
+#viewReader .tileDetailGrid {align-items:start}
+#viewReader .tileExpanded .tileArtifactFrame {background:var(--surface-2);padding:1rem;min-height:12rem}
+#viewReader .tileExpanded .tileImageBounds img {max-height:58vh}
+#viewReader .tileExpanded .tileBookStage img {max-height:50vh}
+#viewReader .tileArticleExpanded .connections,#viewReader .tileCommunityStudio .connections {margin:var(--pad)}
+#viewReader .tileEntryExpanded .tileDetailCopy {min-width:0}
+#viewReader .tileExpanded .tileSources {margin-top:1.25rem}
+@media(min-width:960px) {
+  #viewReader .tileExpanded .tileDetailGrid:not(.textEntry,.readerOpen) {
+    grid-template-columns:minmax(18rem,1.07fr) minmax(0,1fr);gap:1.25rem 2.5rem;padding:1.75rem 2rem 2rem;
+  }
+}
+@media(max-width:680px) {
+  #viewReader {width:100vw;max-width:100vw;max-height:100dvh;border-radius:0}
+  #viewReader .readerNav {padding:.5rem .875rem;gap:.45rem}
+  #viewReader .tileExpanded .tileArtifactFrame {padding:.45rem}
+}

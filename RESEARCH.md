@@ -72,6 +72,8 @@ Check [reading trails](data/trails.json) against the current catalogue. Add a tr
 
 Run the checks below, fix failures, then follow the [release procedure](README.md#release-a-reviewed-change). A scheduled review with no verified changes needs no new commit. After deployment, report the source evidence, changed records, test outcomes, pull request, commit and live verification.
 
+When a record changes, check that it opens in [Gallery](https://thenepalarchive.org/#gallery) and [Timeline](https://thenepalarchive.org/#timeline). Keep illustrations attached to their own records. Check publication dates against the publisher when a date looks like a default value. Twelve articles in the Dhaulagiri Journal of Sociology and Anthropology had a placeholder year of 1970. The [issue references](NOTICE.md) establish the dates used by the archive. Leave uncertain dates unassigned.
+
 ### Reproduce the checks
 
 Run from the repository root with Node 22+, Python 3.10+ and curl. The census importer uses openpyxl. Browser checks use Playwright 1.48+ and Chromium. The link checker looks for Chromium on PATH or uses the Playwright installation.
@@ -85,6 +87,7 @@ python tools/open-data.py
 python tools/census-areas.py .private/census-review
 python tools/check-ui.py --matrix --engine chromium --chromium /usr/bin/chromium
 python tools/check-flow.py --chromium /usr/bin/chromium
+python tools/check-views.py --chromium /usr/bin/chromium
 ```
 
 - The link checker returns 0 for a clear pass, 1 for a review queue and 2 for setup or input errors. Use `--offline` for editorial dates, access notes and host policy only. A host error may defer other links. Retry later. The tool skips redirects and uses at most five concurrent hosts. With `--render` it confirms visible features on five approved JavaScript pages for weather, air quality, procurement, tax and emergency contacts. An inaccessible shell stays in the review queue. This test checks the interface only. It never refreshes editorial dates.

@@ -179,7 +179,10 @@ export function createDock() {
     const bounds = rect(home)
     // Dock only after the field has scrolled away. The small return
     // threshold prevents flicker at the top edge.
-    const next = floating ? bounds.top < 8 : bounds.bottom < 0
+    const viewing = root.classList.contains('viewing')
+    const next = !viewing && (floating ? bounds.top < 8 : bounds.bottom < 0)
+    const hint = viewing && bounds.width < 280 ? 'Search…' : prompt
+    if (!next && query.placeholder !== hint) query.placeholder = hint
     const source = before
     before = null
     if (!next) setCompact(false)
@@ -195,7 +198,6 @@ export function createDock() {
     if (floating) align()
     else {
       form.style.left = form.style.width = form.style.bottom = ''
-      query.placeholder = prompt
     }
     if (!animateChange) return
     // Only travel across the screen on an explicit submission or clear.
@@ -211,7 +213,7 @@ export function createDock() {
     if (delta) distance = Math.sign(distance) === Math.sign(delta) ? distance + delta : delta
     const panel = document.activeElement?.closest('#answerPanel')
     const pinned =
-      !phone.matches ||
+      !phone.matches || root.classList.contains('viewing') ||
       y < 32 ||
       !menu.hidden ||
       (panel && rect(panel).top >= -8) ||

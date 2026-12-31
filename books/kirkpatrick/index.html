@@ -50,7 +50,10 @@
     <link rel="stylesheet" href="onepage.css?v=polish1" />
     <link rel="stylesheet" href="response.css?v=phone2" />
     <link rel="stylesheet" href="flow.css?v=2" />
-    <script type="module" src="app.js?v=flow3"></script>
+    <link rel="stylesheet" href="views.css?v=1" />
+    <link rel="stylesheet" href="exhibit.css?v=1" />
+    <link rel="stylesheet" href="connections.css?v=1" />
+    <script type="module" src="app.js?v=views1"></script>
   </head>
   <body>
     <script src="start.js?v=flow1"></script>
@@ -63,7 +66,13 @@
         <span class="dockSurface" aria-hidden="true"></span>
         <a class="homeLink" href="#explore">
           <img src="assets/mark.svg" alt="" width="23" height="23" />
-          <span>Explore</span>
+          <span>Discover</span>
+        </a>
+        <a class="modeLink" href="#gallery">
+          <span data-icon="images"></span><span>Gallery</span>
+        </a>
+        <a class="modeLink" href="#timeline">
+          <span data-icon="history"></span><span>Timeline</span>
         </a>
         <button type="button" id="newMix" class="direct" aria-label="Shuffle discovery tiles" title="Shuffle discovery tiles">
           <span data-icon="shapes"></span>
@@ -92,9 +101,11 @@
           <button type="button" data-dismiss aria-label="Close menu"><span data-icon="x"></span></button>
         </header>
         <div class="smallShortcuts">
+          <a class="modeLink" href="#gallery"><span data-icon="images"></span> Gallery</a>
+          <a class="modeLink" href="#timeline"><span data-icon="history"></span> Timeline</a>
           <a href="#explore">
             <span data-icon="tiles"></span>
-            Explore
+            Discover
           </a>
           <a href="#books">
             <span data-icon="book-open"></span>
@@ -237,11 +248,32 @@
           <div class="quick" role="group" aria-label="Suggested searches">
             <button>Constitution</button><button>Old books</button><button lang="ne">जन्म दर्ता</button>
           </div>
+          <div id="viewTools" hidden>
+            <label class="collectionPicker">
+              <span data-icon="filters"></span>
+              <select id="viewCollection" aria-label="Choose a collection"></select>
+              <span id="collectionName"></span><span data-icon="chevron-down"></span>
+            </label>
+            <button type="button" id="illustrated" aria-pressed="false"><span data-icon="image"></span> Images only</button>
+            <span id="viewCount" role="status"></span>
+          </div>
           <span id="announce" role="status" class="visuallyHidden"></span>
         </div>
         <section id="instant" aria-label="Archive answer" tabindex="-1" hidden></section>
         <div id="answerPanel" hidden></div>
         <section id="tileFacets" aria-label="Search results and filters" tabindex="-1" hidden></section>
+        <nav id="periodNav" aria-label="Browse by date" hidden>
+          <button type="button" id="priorPeriod" aria-label="Previous period"><span data-icon="chevron-left"></span></button>
+          <label class="periodPicker">
+            <select id="periodChoice" aria-label="Go to period"></select>
+            <span id="periodName"></span><span data-icon="chevron-down"></span>
+          </label>
+          <div class="dateTrack">
+            <div class="periodBars" aria-hidden="true"></div>
+            <input id="periodSlider" type="range" min="0" step="1" value="0" aria-label="Period" aria-describedby="dateHelp">
+          </div>
+          <button type="button" id="nextPeriod" aria-label="Next period"><span data-icon="chevron-right"></span></button>
+        </nav>
         <div id="mosaic"></div>
       </section>
       <div class="wrap tileStatus" id="content">
@@ -252,6 +284,14 @@
         <noscript><h2>An Account of the Kingdom of Nepaul</h2><p>William Kirkpatrick · 1811</p><p>Kirkpatrick recorded routes, settlements and court affairs during an East India Company mission in 1793. The engravings and descriptions give a British envoy’s view of Nepal in the early decades of Shah rule.</p><a href="https://archive.org/details/india.history.resource.74736">Open source edition</a></noscript>
       </div>
     </main>
+    <dialog id="viewReader" aria-label="Archive record">
+      <div class="readerNav">
+        <button type="button" id="viewBack" aria-label="Previous record"><span data-icon="arrow-left"></span></button>
+        <span id="viewPosition" role="status"></span>
+        <button type="button" id="viewNext" aria-label="Next record"><span data-icon="arrow-right"></span></button>
+        <button type="button" id="exitView" aria-label="Return to results"><span data-icon="x"></span></button>
+      </div>
+    </dialog>
     <footer>
       <div class="wrap">
         <a class="brand" href="#explore"

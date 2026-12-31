@@ -1,0 +1,127 @@
+/* This rail can sit in the reading column or beneath a full-width record. */
+.connections {
+  min-width: 0;
+  container-type: inline-size;
+  color: var(--ink);
+  border-top: 1px solid var(--line);
+  margin-top: 1.25rem;
+  padding-top: .5rem;
+}
+.connections .connectionBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .125rem .5rem;
+  flex-wrap: wrap;
+  margin-bottom: .5rem;
+}
+.connections .connectionBar h3 {
+  margin: 0;
+  font: 560 1.25rem/1.2 var(--serif);
+  letter-spacing: -.025em;
+}
+.connections .connectionBar :is(select,span) {
+  color: var(--red);
+  max-width: 100%;
+  font: 600 var(--type-meta)/1.4 var(--sans);
+}
+.connections .connectionBar select {
+  background-color: var(--surface);
+  border: solid transparent;
+  border-width: 1px .625rem 1px 1px;
+  box-shadow: 0 0 0 1px var(--line);
+  border-radius: 2rem;
+  min-height: 44px;
+  padding: .5rem .25rem .5rem .75rem;
+}
+.connections .connectionBar select:hover {
+  background-color: var(--accent-soft);
+}
+.connections .connectionRail {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0,1fr));
+  gap: var(--tile-gap);
+}
+.connections .connectionLink {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: .375rem;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.connections .connectionArt {
+  width: 100%;
+  height: clamp(5.5rem, 19cqi, 10.25rem);
+  display: grid;
+  place-items: center;
+  color: var(--positive);
+  background: var(--surface-2);
+  border-radius: .5rem;
+  overflow: hidden;
+  margin-bottom: .25rem;
+}
+.connections .connectionArt img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  object-fit: contain;
+}
+.connections .connectionLink strong,
+.connections .connectionLink small {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  -webkit-line-clamp: 3;
+  color: var(--ink);
+  font: 560 var(--type-meta)/1.35 var(--sans);
+}
+.connections .connectionLink small {
+  -webkit-line-clamp: 2;
+  font-size: var(--type-label);
+  line-height: 1.45;
+  color: var(--red);
+}
+.connections .connectionLink:is(:hover,:focus-visible) strong {
+  text-decoration: underline;
+  text-underline-offset: .17em;
+  color: var(--red);
+}
+/* Keep text-only lists and single recommendations compact. */
+.connections .connectionRail:not(:has(img)) {
+  grid-template-columns: repeat(2, minmax(0,1fr));
+}
+.connections .connectionLink:only-child {
+  grid-column: 1 / -1;
+}
+.connections .connectionRail:not(:has(img)) .connectionLink,
+.connections .connectionLink:only-child {
+  display: grid;
+  grid-template-columns: 3rem minmax(0,1fr);
+  gap: .125rem .625rem;
+  align-content: center;
+}
+.connections .connectionRail:not(:has(img)) .connectionArt,
+.connections .connectionLink:only-child .connectionArt {
+  grid-row: span 2;
+  height: 3rem;
+  margin: 0;
+  align-self: center;
+}
+@container (width < 26rem) {
+  .connections .connectionRail {
+    grid-template-columns: repeat(2, minmax(0,1fr));
+  }
+  .connections .connectionBar h3 {
+    font-size: 1.125rem;
+  }
+  .connections .connectionBar select {
+    padding-inline: .5rem 0;
+    font-size: .8125rem;
+  }
+  .connections .connectionRail:not(:has(img)) {
+    grid-template-columns: 1fr;
+  }
+}

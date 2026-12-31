@@ -23,6 +23,16 @@ On small screens, put the title and reading controls before the cover. Keep the 
 
 Keep figures meaningful at every width. Each history bar uses the exact event count and the same maximum across all eight eras. At phone widths the bars run horizontally so dates and period names fit alongside the counts. On a recording tile, the highlighted part of the waveform and the time remaining follow actual playback.
 
+## Switching views
+
+[Discover](dashboard.js), [Gallery](exhibit.js) and [Timeline](chronology.js) draw on the same local index and use a single search form. Use the record link as the identity of a tile. A recording may have a second index entry pointing to its parent record. Prefer the fuller record while preserving its first search position.
+
+Keep the Gallery background quiet and preserve image proportions. For a printed tile draw from the record itself, such as a publication number, a name in Devanagari or a census chart. A chart compares populations within that area. Show image captions on touch devices and on hover or keyboard focus with a mouse. Keep dates visible throughout Timeline.
+
+Order records by their catalogue dates. Keep the source wording on each tile. Use a representative year for ordering a century and the first specified year for a range. Approximate the start of a modern Bikram Sambat year by subtracting 57 for sorting only. Leave records without a usable date together under Undated. The period picker shows exact counts. The small bars use square-root scaling to keep the smaller groups visible beside large collections of folios and census tables.
+
+The reader uses the same record details and citations as Discover. Keep previous and next controls tied to the filtered order. A [connection](connections.js) opens a new history step. Use Back to restore the previous group and scroll position. Check keyboard focus on both the originating card and links inside a profile.
+
 ## Type
 
 Use DM Sans and Newsreader with the local Noto Devanagari faces. Choose the token by the role of the text. The [GOV.UK type scale](https://design-system.service.gov.uk/styles/type-scale/) explains how a limited scale helps readers follow a hierarchy across screens.

@@ -1,6 +1,7 @@
+import { fromLens, visual, viewParams, viewRoute } from './views.js?v=1'
 import { sections } from './guide.js'
-import { createDock } from './dock.js?v=flow3'
-import { createDashboard } from './dashboard.js?v=flow3'
+import { createDock } from './dock.js?v=views1'
+import { createDashboard } from './dashboard.js?v=views1'
 import { citation, ris } from './citations.js'
 import { handleToolNavigation } from './dialogs.js?v=notes1'
 import { inspectImage } from './viewer.js?v=flow1'
@@ -376,6 +377,7 @@ function parseTileRoute(rawHash = currentRoute()) {
     )
     return { kind: 'lens', lens: 'collections', collectionSource: params.get('source') || 'all' }
   }
+  if (visual(pathPart)) return {kind:'lens',lens:pathPart,view:viewParams(queryPart)}
   if (LENS_SET.has(pathPart)) return { kind: 'lens', lens: pathPart }
   return { kind: 'lens', lens: 'explore' }
 }
@@ -403,6 +405,8 @@ function updateTitle(activeLens, expandedHref) {
   }
   const names = {
     ...sections,
+    gallery: 'Gallery',
+    timeline: 'Timeline',
     books: 'Books',
     artifacts: 'Artifacts',
     history: 'History of Nepal',
@@ -443,31 +447,60 @@ function handleRouteChange(change = {}) {
   }
   if (change.expandedHref !== undefined) {
     if (!change.expandedHref && history.state?.fromArchive) {
-      history.back()
+      if (visual(st.lens) && history.state.depth > 1) history.go(-history.state.depth)
+      else history.back()
       return true
     }
     const scanRec =
       change.scan && change.expandedHref?.startsWith('#entry/')
         ? record(change.expandedHref.slice(7))
         : null
-    let url = routeURL(change.expandedHref || lensHash(st.lens))
+    let url = routeURL(change.expandedHref || (visual(st.lens) ? viewRoute(st.lens,st.view) : lensHash(st.lens)))
     try {
       if (scanRec) url = scanURL(scanRec, change.scan)
     } catch {
       // Unknown scan numbers fall back to the edition address.
     }
     if (change.expandedHref) {
-      history.pushState(
-        { lens: st.lens, fromArchive: true, expanded: change.expandedHref || null,
-          trailId: st.trailId, slot: st.slot },
-        '',
-        url,
-      )
+      const depth = (history.state?.depth || 0) + (change.replace ? 0 : 1)
+      const entry = {lens:st.lens, fromArchive:true, expanded:change.expandedHref,
+        trailId:st.trailId, slot:st.slot, depth}
+      if (change.replace) history.replaceState(entry, '', url)
+      else history.pushState(entry, '', url)
+      if (visual(st.lens)) remember()
     } else {
       history.replaceState({ lens: st.lens, expanded: change.expandedHref || null }, '', url)
     }
     updateTitle(st.lens, change.expandedHref)
   }
+}
+
+function updateViewURL() {
+  const {lens,view} = dashboard.getState()
+  if (!visual(lens)) return
+  history.replaceState({lens},'',routeURL(viewRoute(lens,view)))
+  remember()
+}
+
+// View switches keep the search local to this tab. A copied link shares
+// the collection and period but never includes a reader's question.
+function switchView(next) {
+  const state = dashboard.getState()
+  cancelPendingSearch()
+  remember()
+  const q = query.value.trim()
+  const view = fromLens(state)
+  const browsing = visual(next)
+  const scope = view.collection
+  const category = q && !['objects','saved'].includes(scope) ? scope : 'all'
+  restoreSearch(q)
+  dashboard.update({lens:next,q,view,category,resetLimit:true,animate:false})
+  history.pushState({lens:next},'',routeURL(browsing ? viewRoute(next,view) : lensHash(next)))
+  window.scrollTo({top:0,behavior:'instant'})
+  dock.place(true)
+  updateActiveNav(next)
+  updateTitle(next,null)
+  remember()
 }
 
 function applyLens(nextLens, { push = false, instant = false, colSource, readSlug } = {}) {
@@ -538,6 +571,7 @@ function routeFromLocation({ instant = false } = {}) {
       trailId: restored?.trailId ?? history.state?.trailId,
       trailTrigger: restored?.trailTrigger,
       suggestions: restored?.suggestions,
+      readerState: restored?.readerState,
     })
     updateActiveNav(next)
     updateTitle(next, parsed.href)
@@ -551,6 +585,7 @@ function routeFromLocation({ instant = false } = {}) {
       ...restored,
       lens: next,
       q: text,
+      view: restored?.view ?? parsed.view,
       readingSlug: parsed.readingSlug,
       collectionSource: parsed.collectionSource,
       restoreY: instant ? undefined : (history.state?.y ?? 0),
@@ -629,6 +664,7 @@ function restoreSearch(value, draft = false) {
 
 function runSearch(value, submit = false, followup = false) {
   cancelPendingSearch()
+  if (dashboard?.getState().expandedHref) remember()
   const text = value.trim()
   const committed = !!text && (submit || dock.committed || dock.floating)
   const moved = committed !== dock.committed
@@ -650,8 +686,9 @@ function runSearch(value, submit = false, followup = false) {
     dashboard.update({
       q: value,
       resetLimit: true,
-      ...(state.expandedHref && { lens: state.lens }),
+      ...(state.expandedHref && {lens:state.lens, view:{...state.view,period:''}}),
     })
+    if (visual(state.lens)) updateViewURL()
     updateTitle(state.lens, null)
   } else if (moved) {
     dashboard.update({ layoutOnly: true })
@@ -845,6 +882,11 @@ document.addEventListener('click', (e) => {
   if (!dest?.startsWith('#') || !booted) return
   e.preventDefault()
   const parsed = parseTileRoute(dest)
+  if (visual(parsed.lens) || (parsed.lens === 'explore' && visual(dashboard.getState().lens) &&
+      a.closest('#glassDock'))) {
+    switchView(parsed.lens)
+    return
+  }
   if (parsed.kind === 'expand') {
     dashboard?.openExpanded(parsed.href, { scan: parsed.scan, push: true, trigger: a })
     return
@@ -939,6 +981,7 @@ getArchive()
       download,
       previous: () => previous,
       remember,
+      updateViewURL,
       toast,
     })
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual'

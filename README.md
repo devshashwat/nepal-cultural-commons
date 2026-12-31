@@ -2,6 +2,16 @@
 
 [The Nepal Archive](https://thenepalarchive.org/) is an independent, open-source collection about the peoples, languages, history and cultural life of Nepal. Search 8,282 records in English or Nepali, save entries from the core catalogue, copy citations or [download its 797 entries](https://thenepalarchive.org/#about).
 
+## One search, three views
+
+Try **Pokhara** or **पोखरा**. Move between [Discover](https://thenepalarchive.org/), [Gallery](https://thenepalarchive.org/#gallery) and [Timeline](https://thenepalarchive.org/#timeline) to keep exploring the same search. On a small screen, use **Browse** when the search field occupies the navigation bar. The shared link can include a collection, an image filter and a period. Search text stays in the tab.
+
+- **Discover** mixes records, questions, maps and reading trails. Shuffle the page to get a different starting point.
+- **Gallery** shows illustrations at their natural proportions. Use **Images only** or try the [museum objects](https://thenepalarchive.org/#gallery?type=objects). Records without a picture have a title, a figure or a short source label. Search preserves the order of matches.
+- **Timeline** groups the same collection by date. Use the period menu, arrow buttons or slider to jump to [1119](https://thenepalarchive.org/#timeline?period=1119), the [2021 census](https://thenepalarchive.org/#timeline?type=areas) or [Undated](https://thenepalarchive.org/#timeline?period=undated). The labels preserve ranges and the original calendar. Placement can be approximate.
+
+The 8,282 search entries open 8,275 distinct records across 17 collections. Seven recording links share a destination with another entry. Both visual views show each destination once. Open a tile and use the left and right arrows to step through the results. **Explore more** offers connections such as a shared place or subject. Back retraces those links. Close the reader or press Escape to return to the grid.
+
 ## Services, local census and open data
 
 Browse the [Nepal guide](https://thenepalarchive.org/#guide) for 204 public resources with Nepali titles across 15 topics. Try **janma darta**, **मेरो कित्ता**, **SEE results 2083** or **Koshi jobs**. The source link opens the publisher. The guide gives the scope and review date. Confirm current rules and notices directly.
@@ -151,6 +161,7 @@ With [Playwright and its browsers installed](tools/check-ui.py), run the followi
 | Command | Coverage |
 | --- | --- |
 | `python tools/check-ui.py --matrix` | Search, charts, motion, reading and directories at four widths in Chromium, Firefox and WebKit |
+| `python tools/check-views.py` | Gallery and Timeline, collection filters, image zoom, period controls, reload, Back, focus and shared search. Repeat with `--engine firefox` and `--engine webkit` for interface changes |
 | `python tools/check-flow.py` | Opening layout, playback, trails, inline map, timeline, Back and Forward, manual loading and Saved |
 | `python tools/check-dock.py` | Keyboard order, sticky controls, Shuffle and compact navigation in portrait and landscape |
 | `python tools/check-answer-ui.py` | Bilingual answers, long text, sources and service links in light and dark modes |
@@ -171,7 +182,7 @@ git merge-base --is-ancestor origin/gh-pages "$RELEASE" &&
 git push origin "$RELEASE:refs/heads/gh-pages"
 ```
 
-Wait for the [Pages deployment](https://github.com/devshashwat/nepal-cultural-commons/actions) to succeed. At that exact revision run `python tools/verify-live.py` with Playwright, Chromium and curl. This compares both remote references and selected public files, then checks the live directories and search citations. If the deployment is incomplete, investigate before publishing anything else.
+Wait for the [Pages deployment](https://github.com/devshashwat/nepal-cultural-commons/actions) to succeed. At that exact revision run `python tools/verify-live.py` with Playwright, Chromium and curl. This compares both remote references and selected public files, then checks the live directories, search citations, Gallery reader and census in Timeline. If the deployment is incomplete, investigate before publishing anything else.
 
 ## Earlier Django application
 

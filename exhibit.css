@@ -1,0 +1,160 @@
+/* A print, cover or photograph retains its own edges. The stage reserves
+   its space before the lazy image loads, even on a narrow connection. */
+#mosaic .tile.exhibit {
+  grid-column:auto;
+  align-self:start;
+  border:0;
+  border-radius:0;
+  box-shadow:none;
+  background:none;
+  overflow:visible;
+  container-type:inline-size;
+}
+.exhibit .exhibitLink {
+  position:relative;
+  display:grid;
+  gap:.75rem;
+  color:var(--ink);
+  text-align:center;
+  text-decoration:none;
+  overflow-wrap:anywhere;
+}
+/* The tile itself supplies the focus ring where :has is supported. */
+.exhibit:has(.exhibitLink:focus-visible) .exhibitLink {outline:0}
+.exhibit .exhibitStage {
+  display:grid;
+  min-width:0;
+  grid-template-columns:minmax(0,1fr);
+  grid-template-rows:minmax(0,1fr);
+  height:clamp(10.5rem,110cqi,21rem);
+  justify-items:center;
+  align-items:center;
+}
+.exhibit .exhibitStage:has(.exhibitSheet) {
+  height:auto;
+  grid-template-rows:auto;
+}
+.exhibit .exhibitStage img {
+  width:100%;
+  height:100%;
+  object-fit:contain;
+}
+.exhibit[data-type=books] .exhibitStage img {
+  filter:drop-shadow(0 5px 5px #27150521);
+}
+.exhibit .exhibitCaption {display:grid;gap:.2rem}
+.exhibit .exhibitCaption strong,
+.exhibit .exhibitCaption small,
+.exhibit .exhibitSheet :is(strong,b,small),
+.exhibit .exhibitOverline span {
+  display:-webkit-box;
+  -webkit-box-orient:vertical;
+  -webkit-line-clamp:2;
+  overflow:hidden;
+  text-wrap:pretty;
+}
+.exhibit .exhibitCaption strong {
+  font:530 clamp(1rem,7.6cqi,1.16rem)/1.2 var(--serif);
+  letter-spacing:-.018em;
+}
+.exhibit .exhibitCaption small {
+  font:500 clamp(.79rem,6.3cqi,.9rem)/1.45 var(--sans);
+  color:var(--muted);
+  font-variant-numeric:tabular-nums;
+}
+.exhibit[data-type=archive] .exhibitCaption small {-webkit-line-clamp:3}
+.exhibit .exhibitCaption :lang(ne) {font-size:1.1em}
+@media(hover:hover) and (pointer:fine) and (min-width:640px) {
+  .exhibit .revealLabel:not(:hover,:focus-visible) .exhibitCaption {opacity:0}
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  html:has(#cycle.running) .exhibit .exhibitStage {
+    transition:transform .24s var(--tile-ease);
+  }
+  html:has(#cycle.running) .exhibit .exhibitLink:hover:not(:focus-visible) .exhibitStage {
+    transform:translateY(-.25rem) scale(1.02);
+  }
+  html:has(#cycle.running) .exhibit .exhibitCaption {transition:opacity .15s ease}
+}
+
+/* A catalogue label can be the exhibit. Set off names in Devanagari,
+   historical dates, publication details and local census figures. */
+.exhibit .exhibitSheet {
+  --accent:var(--red);
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  align-items:stretch;
+  gap:clamp(.38rem,5cqi,1rem);
+  width:100%;
+  min-height:clamp(10.5rem,110cqi,21rem);
+  align-self:stretch;
+  padding:clamp(.65rem,9cqi,1.875rem);
+  background:var(--surface-2);
+  color:var(--ink);
+  text-align:left;
+}
+.exhibit[data-type=history] .exhibitSheet,
+.exhibit[data-type=stories] .exhibitSheet {
+  --accent:#9a3926;
+  background:#f0d3a3;
+  color:#452b18;
+}
+.exhibit:is([data-type=areas],[data-type=datasets]) .exhibitSheet {
+  --accent:#bce5d3;
+  color:#fffbee;
+  background:#15554c;
+}
+.exhibit:is([data-type=languages],[data-type=lineages],[data-type=people]) .exhibitSheet {
+  --accent:#ffe1ba;
+  color:#fffbee;
+  background:#923e2c;
+}
+.exhibit:is([data-type=guide],[data-type=studies],[data-type=sources]) .exhibitSheet {
+  --accent:var(--positive);
+  background:color-mix(in srgb,var(--surface) 86%,var(--positive));
+}
+.exhibit .exhibitOverline {
+  display:flex;
+  align-items:flex-start;
+  border-top:1px solid;
+  color:var(--accent);
+  gap:.45rem;
+  font:650 clamp(.7rem,5cqi,.78rem)/1.35 var(--sans);
+  letter-spacing:.05em;
+  padding-top:clamp(.38rem,4cqi,.8rem);
+  text-transform:uppercase;
+}
+.exhibit .exhibitOverline svg {flex:none}
+.exhibit .exhibitSheet strong {
+  font:550 clamp(1.05rem,10cqi,1.625rem)/1.17 var(--serif);
+  letter-spacing:-.025em;
+  -webkit-line-clamp:4;
+}
+.exhibit .exhibitSheet strong:lang(ne) {
+  font:520 clamp(1.55rem,16cqi,3rem)/1.3 var(--serif);
+  letter-spacing:normal;
+}
+.exhibit .exhibitSheet b {
+  font:520 clamp(1.25rem,14cqi,2.6rem)/1.07 var(--serif);
+  letter-spacing:-.045em;
+  color:var(--accent);
+}
+.exhibit .exhibitSheet small {
+  font:500 clamp(.75rem,6cqi,.875rem)/1.3 var(--sans);
+  color:var(--accent);
+}
+.exhibit .exhibitBars {
+  display:block;
+  width:100%;
+  flex:1 0 1.25rem;
+  height:1.25rem;
+  fill:var(--accent);
+}
+@container (max-width:12.5rem) {
+  .exhibit .exhibitSheet strong {-webkit-line-clamp:3}
+  .exhibit .exhibitSheet strong:lang(ne) {-webkit-line-clamp:2}
+  .exhibit .exhibitOverline svg {display:none}
+  .exhibit .exhibitSheet small {-webkit-line-clamp:1}
+  .exhibit[data-type=areas] .exhibitSheet small {-webkit-line-clamp:3}
+}

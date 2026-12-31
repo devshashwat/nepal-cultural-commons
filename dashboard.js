@@ -1,3 +1,5 @@
+import { createViews, visual } from './views.js?v=1'
+import { exhibitTile } from './exhibit.js?v=1'
 import { archiveOrder, firstLook, trailCard, nextTiles, recordFigure, trailSearch, answerContext, trailProgress } from './flow.js?v=2'
 import { recommend } from './recommendations.js'
 import { sections, directoryTiles } from './guide.js'
@@ -184,6 +186,8 @@ const prompts = [
 const lensLabels = {
   ...sections,
   explore: 'Discover',
+  gallery: 'Gallery',
+  timeline: 'Timeline',
   books: 'Books',
   artifacts: 'Artifacts',
   history: 'History',
@@ -835,6 +839,15 @@ export function createDashboard(archive, ui) {
   let trailId = null
   let trailTrigger = false
   let nextSet = [], nextOffset = 0, nextCaption = ''
+  let readerState = {}
+  const views = createViews(ui, thumbFor, {
+    refresh() {
+      visibleCount = BATCH_SIZE
+      renderWall(false)
+    },
+    close: () => collapseExpanded(),
+    navigate: href => openExpanded(href,{replace:true}),
+  })
   const mapTile = { key:'widget-atlas', kind:'widget', widgetType:'atlas' }
   const recentRows = () => recent.map(href => data.byHref?.get(href)).filter(Boolean)
 
@@ -1194,6 +1207,11 @@ export function createDashboard(archive, ui) {
       if (el.firstElementChild) return
       if (desc.widgetType === 'atlas') atlasWidgetMount(el)
       else explorerWidgetMount(el)
+    } else if (desc.kind === 'exhibit') {
+      const previous = rendered.get(el)
+      if (previous?.row === desc.row && previous.date === desc.date) return
+      el.innerHTML = exhibitTile(desc.row,ui,thumbFor,desc.date)
+      rendered.set(el,desc)
     } else if (desc.kind === 'objectStudy') {
       if (el.firstElementChild) return
       el.innerHTML = objectStudyTileMarkup(desc.studyTuple)
@@ -1233,6 +1251,7 @@ export function createDashboard(archive, ui) {
       el.dataset.key = desc.key
       el.dataset.kind = desc.kind
       if (desc.kind === 'hero') el.classList.add(desc.heroName)
+      if (desc.kind === 'exhibit') el.classList.add('exhibit')
       if (desc.row) {
         el.dataset.type = desc.row.type
         if (desc.row.guide) el.dataset.topic = desc.row.guide.topic
@@ -1281,6 +1300,10 @@ export function createDashboard(archive, ui) {
   }
 
   function selectType(key, reveal = true) {
+    if (visual(lens)) {
+      views.chooseCollection(key)
+      return
+    }
     if (!q) {
       const dest = {
         people: 'communities',
@@ -1339,7 +1362,7 @@ export function createDashboard(archive, ui) {
   }
 
   function renderFacets() {
-    facetsBar.hidden = !q || (!resultCount && counts.length < 2)
+    facetsBar.hidden = visual(lens) || !q || (!resultCount && counts.length < 2)
     if (facetsBar.hidden) {
       facetsBar.replaceChildren()
       return
@@ -1390,10 +1413,11 @@ export function createDashboard(archive, ui) {
     const moving = animate && canAnimate() && !expandedHref
     const positions =
       moving && board.dataset.lens === lens ? captureTiles(tileNodes.values()) : undefined
-    stream = buildLensStream()
+    const browsing = visual(lens)
+    stream = views.build(lens, data, q ? found : null, ready, failed) ?? buildLensStream()
     // Keep the same grid tracks and input while typing and after Enter.
     const draft = !!q && ui.isDraft()
-    const centered = !!q && (!draft || lens === 'explore')
+    const centered = !!q && !browsing && (!draft || lens === 'explore')
     const idle = !centered && lens === 'explore'
     board.classList.toggle('draft', draft)
     board.classList.toggle('centeredSearch', centered)
@@ -1401,19 +1425,20 @@ export function createDashboard(archive, ui) {
     board.classList.toggle('exploreIdle', idle)
     board.classList.toggle('hasExpanded', !!expandedHref)
     board.dataset.lens = lens
-    const name = q && !idle ? 'Search' : lensLabels[lens]
+    const name = q && !idle && !browsing ? 'Search' : lensLabels[lens]
     const heading = board.querySelector('h1')
     if (heading.dataset.name !== name) {
       heading.dataset.name = name
-      heading.innerHTML = idle ? 'Discover <em>Nepal</em>' : q ? 'The Nepal <em>Archive</em>' : e(name)
+      heading.innerHTML = browsing ? '<img src="assets/mark.svg" width="30" height="30" alt="">' + e(name)
+        : idle ? 'Discover <em>Nepal</em>' : q ? 'The Nepal <em>Archive</em>' : e(name)
     }
 
     // Results follow their ranking, including across batch boundaries. Expanding
     // a deep link never requires mounting all records between here and its rank.
     const slice = stream.slice(0, visibleCount)
     // A chart never consumes a record slot or changes the result count.
-    if (q && counts.length > 1) slice.unshift({ key: 'types', kind: 'types', html: typeTile() })
-    if (expandedHref) {
+    if (!browsing && q && counts.length > 1) slice.unshift({ key: 'types', kind: 'types', html: typeTile() })
+    if (expandedHref && !browsing) {
       const index = slot == null ? slice.findIndex((d) => d.href === expandedHref) : slot
       const expanded = { key: 'expanded-inline', kind: 'expanded' }
       const insert = index >= 0 && index < slice.length ? index : 0
@@ -1425,6 +1450,8 @@ export function createDashboard(archive, ui) {
       slice.splice(insert, 0, ...details)
     }
     const keep = new Set(slice.map((d) => d.key))
+    if (browsing && expandedHref) keep.add('expanded-inline')
+    else if (views.dialog.open) views.dialog.close()
     for (const [key, node] of tileNodes) {
       if (keep.has(key)) continue
       if (key === 'widget-atlas') {
@@ -1441,6 +1468,11 @@ export function createDashboard(archive, ui) {
       // A retained card can also arrive from several screens below the fold.
       if (isNew || (positions && desc.kind === 'row' && !positions.has(el))) entering.push(el)
     })
+    if (browsing && expandedHref) {
+      const {el} = createOrUpdateTile({key:'expanded-inline',kind:'expanded'})
+      views.open(el,data.byHref?.get(expandedHref),data,nextCaption === 'Explore the archive' ? [] : nextSet,readerState)
+      if (ready || failed) readerState = {}
+    }
     tileNodes.get('hero-map')?.querySelector('a')?.setAttribute('aria-expanded',String(mapOpen))
     renderFacets()
     updateStatusFooter()
@@ -1453,7 +1485,7 @@ export function createDashboard(archive, ui) {
   }
 
   function appendNextBatch(size = BATCH_SIZE) {
-    if (visibleCount >= stream.length) return
+    if (visibleCount >= stream.length || views.dialog.open) return
     personalizeBatch()
     const start = visibleCount
     visibleCount = Math.min(stream.length, visibleCount + size)
@@ -1561,7 +1593,8 @@ export function createDashboard(archive, ui) {
     closingRecord = false
     const previousHref = expandedHref
     const previousScan = expandedScan
-    if (opts.push !== false) {
+    readerState = opts.readerState || {scroll:0}
+    if (opts.push !== false && !opts.replace) {
       trailTrigger = !!opts.trigger?.closest('.trailProgress')
       ui.remember()
     }
@@ -1599,19 +1632,23 @@ export function createDashboard(archive, ui) {
     renderWall(false)
     const exp = tileNodes.get('expanded-inline')
     if (opts.restoreY != null) window.scrollTo({ top: opts.restoreY, behavior: 'instant' })
-    else exp.scrollIntoView({ block: 'start', behavior: 'instant' })
+    else if (!visual(lens)) exp.scrollIntoView({ block: 'start', behavior: 'instant' })
     initialRecordY = ready || opts.restoreY != null ? null : window.scrollY
     let previousLink
     if (opts.restoreY != null && previousHref) {
       const anchor = `a[href="${CSS.escape(previousHref)}"]`
-      if (previousScan && previousHref.startsWith('#entry/'))
-        previousLink = exp.querySelector(`a[data-edition="${CSS.escape(previousHref.slice(7))}"][data-scan="${CSS.escape(String(previousScan))}"]`)
+      if (previousScan && previousHref.startsWith('#entry/')) {
+        const scan = `a[data-edition="${CSS.escape(previousHref.slice(7))}"][data-scan="${CSS.escape(String(previousScan))}"]`
+        previousLink = exp.querySelector('[data-panel]:not([hidden]) ' + scan) || exp.querySelector(scan)
+      }
       if (trailTrigger) {
         previousLink = exp.querySelector('.trailProgress > ' + anchor) ||
           exp.querySelector('.trailProgress ol ' + anchor)
         if (previousLink?.closest('details')) previousLink.closest('details').open = true
       }
       previousLink ||= tileNodes.get('next-tiles')?.querySelector(anchor) ||
+        exp.querySelector('[data-panel]:not([hidden]) ' + anchor) ||
+        exp.querySelector('.connections ' + anchor) ||
         exp.querySelector('.tileExpanded ' + anchor)
     }
     const focus =
@@ -1620,7 +1657,7 @@ export function createDashboard(archive, ui) {
       exp.querySelector('.tileExpanded')
     focus?.focus({ preventScroll: true })
     if (!opts.instant && opts.restoreY == null) settleRecord(exp, true)
-    if (opts.push !== false) onRouteChange({ expandedHref: href, scan: expandedScan })
+    if (opts.push !== false) onRouteChange({ expandedHref: href, scan: expandedScan, replace:opts.replace })
   }
 
   function clearExpansion() {
@@ -1870,6 +1907,7 @@ export function createDashboard(archive, ui) {
     tile?.querySelector('[data-close-map]')?.focus({preventScroll:true})
   })
   mosaic.addEventListener('click', handleControlsClick)
+  views.dialog.addEventListener('click', handleControlsClick)
   facetsBar.addEventListener('click', handleControlsClick)
   facetsBar.addEventListener('change', (ev) => selectType(ev.target.value, false))
   instant.addEventListener('click', handleControlsClick)
@@ -1964,7 +2002,7 @@ export function createDashboard(archive, ui) {
   function update(patch = {}) {
     if (patch.layoutOnly) return renderWall(false)
     const closing = expandedHref && patch.restoreY != null
-    moveRecord(closing, () => {
+    moveRecord(closing && !visual(lens), () => {
       const oldHref = expandedHref
       applyUpdate(patch)
       if (patch.restoreY != null) window.scrollTo({ top: patch.restoreY, behavior: 'instant' })
@@ -1980,8 +2018,10 @@ export function createDashboard(archive, ui) {
       category = 'all'
       desk = {}
     }
+    if (changed) views.resetPeriod()
     if (patch.lens !== undefined) {
       lens = patch.lens
+      if (visual(lens)) views.restore(patch.view)
       mapOpen = !!patch.mapOpen
       if (patch.mixSeed != null && patch.mixSeed !== mixSeed) {
         mixSeed = patch.mixSeed
@@ -2021,18 +2061,18 @@ export function createDashboard(archive, ui) {
       const atHeading = initialRecordY != null && Math.abs(window.scrollY - initialRecordY) < 2
       initialRecordY = null
       if (expandedHref && !expandedHref.startsWith('#entry/')) {
-        const el = mosaic.querySelector('.is-expanded')
+        const el = tileNodes.get('expanded-inline')
         if (el) el.dataset.expandedHref = ''
       }
       search(false)
-      if (expandedHref && atHeading)
+      if (expandedHref && atHeading && !visual(lens))
         mosaic
           .querySelector('.is-expanded')
           ?.scrollIntoView({ block: 'start', behavior: 'instant' })
     } catch (err) {
       console.error(err)
       failed = true
-      const detail = mosaic.querySelector('.is-expanded')
+      const detail = tileNodes.get('expanded-inline')
       if (detail && !expandedHref.startsWith('#entry/')) detail.dataset.expandedHref = ''
       search(false)
       return
@@ -2090,12 +2130,15 @@ export function createDashboard(archive, ui) {
     collapseExpanded,
 
     refreshSaved() {
-      if (lens === 'saved') renderWall(true)
+      if (visual(lens)) views.invalidate()
+      if (lens === 'saved' || (visual(lens) && !expandedHref)) renderWall(false)
       else syncSaved()
     },
     hasSavedRoute: (href) => data.byHref?.has(href),
     getState: () => ({
       lens,
+      view: visual(lens) ? views.snapshot() : undefined,
+      readerState: views.dialog.open ? views.readerState : null,
       q,
       category,
       expandedHref,

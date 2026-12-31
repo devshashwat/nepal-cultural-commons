@@ -807,3 +807,167 @@
     margin-top: var(--tile-gap);
   }
 }
+
+/* Preserve the search field's resting position. A reader can explicitly
+   expand a long answer instead of scrolling inside the lead card. */
+#instant .answerHeader [data-read-answer] {
+  display: inline-flex;
+  width: auto;
+  margin-right: auto;
+  padding-inline: .25rem;
+  border-radius: .5rem;
+  gap: .375rem;
+  font: 650 var(--type-meta)/1.3 var(--sans);
+  background: transparent;
+  color: var(--positive);
+}
+#instant [data-read-answer]:not([hidden]) + .tileTop { display: none }
+#instant [data-read-answer][aria-expanded=true] svg { transform: rotate(180deg) }
+#instant .answerHeader [data-read-answer]:hover { background: var(--surface-2) }
+#instant .answerLead.fullAnswer, #instant .fullAnswer .answerCopy {
+  min-height: min-content;
+  overflow: visible;
+}
+#instant .fullAnswer .answerText { line-height: 1.6 }
+#instant .fullAnswer .answerCopy :is(h3,h4) { margin-top: 1.125rem }
+#instant .answerCopy .inlineSource span {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+#instant .answerCopy .inlineSource {
+  max-width: 100%;
+  margin-top: .3rem;
+  min-height: 2rem;
+}
+@media (min-width:960px) {
+  #discovery.centeredSearch:has(.answerLead.fullAnswer) {
+    grid-template-rows: repeat(2,minmax(calc((var(--upper) - var(--tile-gap)) / 2),auto)) 4rem auto minmax(var(--lower),auto);
+  }
+}
+@media (max-width:959px) {
+  #discovery.centeredSearch:has(.answerLead.fullAnswer) {
+    grid-template-rows: minmax(var(--upper),auto) auto auto;
+  }
+}
+
+/* Devanagari needs room above and below its headline. */
+#instant .answerCopy .nativeTitle {
+  margin: 0;
+  color: inherit;
+  font: 560 .87em/1.4 var(--serif);
+  letter-spacing: normal;
+}
+#instant .answerCopy .otherTitle {
+  margin: .18rem 0 0;
+  display: block;
+  font: 500 var(--type-prose)/1.4 var(--sans);
+  text-wrap: pretty;
+}
+#instant .answerCopy .otherTitle[lang=en] { font-size: var(--type-body) }
+#instant .answerCopy .byline { line-height: 1.35 }
+#instant .answerText, #instant .readingTile p { text-wrap: pretty }
+#instant .answerBar b { font-variant-numeric: tabular-nums }
+#instant .answerTools a { min-width: 0 }
+#instant .answerTools .inlineSource {
+  padding: .45rem .7rem;
+  color: var(--positive);
+  background: color-mix(in srgb, var(--positive) 10%, var(--surface));
+  border-radius: .65rem;
+  gap: .35rem;
+}
+#instant .answerTools .inlineSource .icon { color: inherit }
+#instant .answerTools .inlineSource:hover { text-decoration: underline }
+#instant .answerTools [aria-expanded=true] { text-decoration: underline; text-underline-offset: .3em }
+#instant .answerTools:has(a:nth-of-type(2)) { flex-wrap: nowrap }
+#instant .answerTools a:not(.inlineSource) span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#instant .fullAnswer .answerTools { flex-wrap: wrap }
+#instant .fullAnswer .answerTools a:not(.inlineSource) span { white-space: normal }
+#instant .answerTools button, #instant .answerTools .inlineSource { flex-shrink: 0 }
+#instant .searchNotice { gap: .625rem; margin-block: auto }
+#instant .searchNotice h2 { font-size: clamp(1.35rem,3vw,1.875rem); line-height: 1.25 }
+#instant .searchNotice button {
+  min-height: var(--control);
+  color: var(--positive);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+#instant .resultArt:not(.jacket,.resultLink)::before {
+  background: linear-gradient(#120e0bba, #120e0b0d 38%, #120e0b50 56%, #0c0907ef);
+}
+#instant .resultArt .tileTop { line-height: 1.4 }
+#instant .resultArt strong { line-height: 1.16; padding-bottom: .05em }
+#instant .readingTile h3 { line-height: 1.16 }
+#instant .readingTile .answerCitations a { min-width: 0 }
+#answerPanel { scroll-margin-top: 1rem }
+#answerPanel .sourcePicks a {
+  min-width: 0;
+  border-top: 1px solid var(--line);
+  padding-block: 1rem;
+}
+#answerPanel .sourcePicks { row-gap: 0 }
+#answerPanel .sourcePicks span { max-width: 64ch; line-height: 1.6 }
+#answerPanel .compareName a { width: 2.5rem; height: 2.5rem }
+#answerPanel .compareName select { width: calc(100% - 2.5rem - 2px); height: 2.5rem }
+
+@media (max-width:959px) {
+  #instant .resultArt.resultLink strong {
+    display: block;
+    font-size: 1.125rem;
+    overflow: visible;
+    text-wrap: pretty;
+  }
+  #instant .resultArt.jacket:not(.south) img {
+    position: relative;
+    inset: auto;
+    margin: .25rem auto;
+    height: 5.5rem;
+    width: 85%;
+    order: 1;
+  }
+  #instant .resultArt.jacket:not(.south) strong {
+    order: 2;
+    width: 100%;
+    font-size: 1.0625rem;
+    -webkit-line-clamp: 3;
+  }
+}
+@media (max-width:639px) {
+  #instant .answerCopy h2 { font-size: clamp(1.4rem,6.7vw,1.75rem) }
+  #instant .answerCopy .otherTitle { font-size: 1rem }
+  #instant .answerCopy .byline { font-size: .8125rem }
+  #instant .answerCopy .answerText { line-height: 1.5 }
+  #instant .answerHeader { gap: .125rem }
+  #instant .answerHeader .tileTop { letter-spacing: .05em }
+  #instant .answerHeader [data-read-answer] { font-size: .8125rem; padding-inline: 0 }
+  #instant .answerTools { justify-content: start; column-gap: .875rem }
+  #instant .answerTools:has(a:nth-of-type(2)) {
+    justify-content: space-between;
+    column-gap: .5rem;
+  }
+  #instant .answerTools:has(a:nth-of-type(2)) :not(.inlineSource) > svg { display: none }
+  #instant .answerTools .inlineSource { padding-inline: .5rem }
+  #instant .answerVisual .answerBar b { min-width: 0 }
+  #instant .answerVisual .answerBar {
+    grid-template-columns: minmax(0,1fr) auto;
+    gap: .25rem .5rem;
+  }
+  #instant .answerBar svg { grid-area: 2 / 1 / 3 / -1 }
+  #instant .resultArt:not(.jacket,.resultLink)::before {
+    background: linear-gradient(#120e0bcd, #120e0b24 33%, #120e0b88 62%, #0c0907f0);
+  }
+  #instant .resultArt .tileTop { letter-spacing: .03em; font-size: .6875rem }
+  #instant .resultArt .tileTop svg { flex: none; width: 1rem }
+  #instant .answerPrompts:lang(ne) button { font-size: .925rem; line-height: 1.5 }
+}
+@media (max-width:359px) {
+  #instant .searchNotice h2 { font-size: 1.2rem }
+  #instant .searchNotice { gap: .25rem; font-size: .9375rem }
+  #instant .answerTools:has(a:nth-of-type(2)) { column-gap: .375rem }
+  #instant .answerTools .inlineSource { gap: .15rem }
+  #instant .answerHeader .tileTop { letter-spacing: .025em; font-size: .625rem }
+}

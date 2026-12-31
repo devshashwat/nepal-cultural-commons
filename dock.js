@@ -11,6 +11,7 @@ export function createDock() {
   const home = $('#searchHome')
   const seat = $('#fieldSeat')
   const query = $('#query')
+  const prompt = query.placeholder
   const phone = matchMedia('(max-width: 680px)')
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
   const motion = () => !reduced.matches && $('#cycle').classList.contains('running')
@@ -101,6 +102,8 @@ export function createDock() {
     // Read the untransformed slot rather than an in-flight field.
     form.style.left = rect(bar.parentElement).left + seat.offsetLeft + 'px'
     form.style.width = seat.offsetWidth + 'px'
+    // Keep the hint legible beside Browse and Shuffle on a narrow dock.
+    query.placeholder = seat.offsetWidth < 300 ? 'Search…' : prompt
     form.style.bottom =
       'calc(var(--dock-bottom) + ' + (bar.offsetHeight - seat.offsetHeight) / 2 + 'px)'
   }
@@ -190,7 +193,10 @@ export function createDock() {
     floating = next
     root.classList.toggle('floating', floating)
     if (floating) align()
-    else form.style.left = form.style.width = form.style.bottom = ''
+    else {
+      form.style.left = form.style.width = form.style.bottom = ''
+      query.placeholder = prompt
+    }
     if (!animateChange) return
     // Only travel across the screen on an explicit submission or clear.
     // Scrolling back into the page shouldn't send a field over the text.
@@ -270,7 +276,12 @@ export function createDock() {
   }
   menu.querySelector('[data-dismiss]').onclick = close
   document.addEventListener('click', (event) => {
-    if (!event.target.closest('#glassDock') || event.target.closest('#glassDock a')) showMenu(false)
+    const link = event.target.closest('#glassDock a')
+    if (link && (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)) return
+    if (link || !event.target.closest('#glassDock') || event.target.closest('#newMix')) showMenu(false)
+    // The destination is rendered in place. Don't leave keyboard users on
+    // an inert link or send the next Tab back through the entire dock.
+    if (link && event.detail === 0) $('#main').focus({ preventScroll: true })
   })
   document.addEventListener('focusin', (event) => {
     if (!event.target.closest('#glassDock')) showMenu(false)

@@ -1,6 +1,6 @@
 import { sections } from './guide.js'
-import { createDock } from './dock.js?v=flow2'
-import { createDashboard } from './dashboard.js?v=flow2'
+import { createDock } from './dock.js?v=flow3'
+import { createDashboard } from './dashboard.js?v=flow3'
 import { citation, ris } from './citations.js'
 import { handleToolNavigation } from './dialogs.js?v=notes1'
 import { inspectImage } from './viewer.js?v=flow1'
@@ -126,6 +126,22 @@ function syncPlayer() {
 
 function syncTime() {
   if (activeTrack < 0 || !archive) return
+  $$('.trackTile').forEach((button) => {
+    const i = Number(button.dataset.play)
+    const clip = archive.clips[i]
+    const duration = clip.duration || clip.duration_seconds
+    const elapsed = i === activeTrack && !player.ended ? player.currentTime : 0
+    const bars = button.querySelector('.soundWave').children
+    const point = Math.round(bars.length * elapsed / duration)
+    if (button.dataset.point !== String(point)) {
+      button.dataset.point = String(point)
+      button.classList.toggle('started', elapsed > 0)
+      for (let j = 0; j < bars.length; j++) bars[j].classList.toggle('past', j < point)
+    }
+    const label = button.querySelector('.trackDur')
+    const remaining = minutes(Math.max(0, duration - elapsed))
+    if (label.textContent !== remaining) label.textContent = remaining
+  })
   $$('.progress').forEach((p) => {
     const c = archive.clips[p.dataset.track]
     if (!c) return
@@ -157,7 +173,10 @@ function play(i, t) {
   })
 }
 
-player.onplaying = player.onpause = player.onended = syncPlayer
+player.onplaying = player.onpause = player.onended = () => {
+  syncPlayer()
+  syncTime()
+}
 player.ontimeupdate = syncTime
 
 function credit(m) {
@@ -439,7 +458,8 @@ function handleRouteChange(change = {}) {
     }
     if (change.expandedHref) {
       history.pushState(
-        { lens: st.lens, fromArchive: true, expanded: change.expandedHref || null },
+        { lens: st.lens, fromArchive: true, expanded: change.expandedHref || null,
+          trailId: st.trailId, slot: st.slot },
         '',
         url,
       )
@@ -514,7 +534,9 @@ function routeFromLocation({ instant = false } = {}) {
       instant,
       push: false,
       restoreY: history.state?.y,
-      slot: restored?.slot,
+      slot: restored?.slot ?? history.state?.slot,
+      trailId: restored?.trailId ?? history.state?.trailId,
+      trailTrigger: restored?.trailTrigger,
       suggestions: restored?.suggestions,
     })
     updateActiveNav(next)
@@ -648,7 +670,7 @@ function searchFor(value, followup = false) {
     const text = $$('#instant .answerText .prose')
       .map((el) => el.textContent)
       .join(' ')
-    previous = [...previous, { q, text }].filter((turn) => turn.q !== value).slice(-6)
+    previous = [...previous, { q, text }].filter((turn) => turn.q && turn.q !== value).slice(-6)
     history.pushState({ lens }, '')
   }
   runSearch(value, !!value, followup)
@@ -669,9 +691,10 @@ function showSuggestions() {
   const choices = dashboard.suggest(query.value)
   if (!choices.length) return cancelPendingSearch()
   suggestions.innerHTML = choices
-    .map(({ title, ne }) => {
+    .map(({ title, ne, topic }) => {
+      const preferNe = topic && ne && /[\u0900-\u097F]/.test(query.value)
       const nepali = ne ? `<small lang="ne">${escape(ne)}</small>` : ''
-      return `<button type="button" value="${escape(title)}">
+      return `<button type="button" value="${escape(preferNe ? ne : title)}">
         <span><strong>${escape(title)}</strong>${nepali}</span>${icon('arrow-up-right', 17)}
       </button>`
     })
@@ -715,6 +738,22 @@ dock.phone.addEventListener('change', () => {
 })
 // Keep focus until click. Cancelling pointerdown also cancels the tap in WebKit.
 suggestions.onmousedown = (event) => event.preventDefault()
+// Arrow keys follow the actual visual order, including above the floating dock.
+// Enter still submits the typed text until the reader explicitly selects a row.
+query.form.addEventListener('keydown', event => {
+  if (suggestions.hidden || event.isComposing || composing ||
+      event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
+      !['ArrowUp','ArrowDown'].includes(event.key)) return
+  const items = Array.from(suggestions.querySelectorAll('button'))
+  if (event.target !== query && !items.includes(event.target)) return
+  if (suggestions.classList.contains('above')) items.push(query)
+  else items.unshift(query)
+  const delta = event.key === 'ArrowDown' ? 1 : -1
+  const target = items[(items.indexOf(event.target) + items.length + delta) % items.length]
+  event.preventDefault()
+  target.focus({preventScroll:true})
+  if (target !== query) target.scrollIntoView({block:'nearest',behavior:'instant'})
+})
 suggestions.onclick = (event) => {
   const choice = event.target.closest('button')
   if (choice) searchFor(choice.value)

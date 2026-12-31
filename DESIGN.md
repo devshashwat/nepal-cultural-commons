@@ -19,6 +19,10 @@ Editorial readings and recordings use a wider two-column layout that becomes a s
 
 Use the shared record template in [dashboard.js](dashboard.js) for an ordinary result. Keep a book cover or museum object fully visible within the media area. Photography can fill the frame. Leave the image area out for text-only records. Align actions along the bottom of the card. Check that longer Nepali labels and credits can wrap.
 
+On small screens, put the title and reading controls before the cover. Keep the toolbar in one row when it fits. When returning from a scan, restore focus to the citation that opened it. Below 390 px, stack related records to give longer titles a full line.
+
+Keep figures meaningful at every width. Each history bar uses the exact event count and the same maximum across all eight eras. At phone widths the bars run horizontally so dates and period names fit alongside the counts. On a recording tile, the highlighted part of the waveform and the time remaining follow actual playback.
+
 ## Type
 
 Use DM Sans and Newsreader with the local Noto Devanagari faces. Choose the token by the role of the text. The [GOV.UK type scale](https://design-system.service.gov.uk/styles/type-scale/) explains how a limited scale helps readers follow a hierarchy across screens.
@@ -38,7 +42,7 @@ Use DM Sans and Newsreader with the local Noto Devanagari faces. Choose the toke
 
 - At widths up to 680 px, pause tile motion while editing and keep the field and existing results in place. After a 350 ms pause, offer up to three English or Nepali title matches. Run a full search only on suggestion selection, a tap on the magnifying glass or keyboard submission. Wider screens retain live results and the arrow button.
 - Keep one search form and one input. [The dock](dock.js) measures the form before the layout changes and animates its transform into the reserved space. Pressing Enter submits immediately and leaves the field within the grid. Move it into the dock only when the reader scrolls past it. Let composition finish before searching. A late scan-index response can fill the cache, but only the newest query can update the view.
-- Provide Explore, Books, Communities, Browse and Saved on the home screen. When the field takes up the dock, move any shortcuts that no longer fit into Browse. On phones, shrink the dock to the magnifying glass on a downward scroll. Bring it back on an upward scroll or tap. Preserve access through the keyboard.
+- Keep Explore, Shuffle, Browse and Saved within reach on the home screen. Put Books and Communities at the top of Browse. On phones, shrink the dock to the magnifying glass on a downward scroll. Bring it back on an upward scroll or tap. Keep the close button visible as the menu scrolls and return focus to Browse on Escape.
 - Keep the search field in its opening position as the reader types and submits. From 960 px, pair a wide lead with a portrait or chart, flank the search with readings, and place a wide image below. On phones, keep the input full width between the lead and supporting tiles. Label suggestions drawn from outside the search as **Explore the archive**. Keep long text scrollable within its tile. Place citations next to their claims. Keep full reference names available when the visible label uses an abbreviation. Display page labels and scan numbers separately.
 - A **Related searches** selection creates a browser history entry. Keep the six most recent preceding questions and answers in that history state. Editing or clearing starts a fresh search. Keep search text out of shared URLs.
 - Render complete text in [response.js](response.js) and use the same entrance animation as catalogue tiles. Keep Devanagari characters together. Announce the result count once it changes through the [status region](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html).
@@ -51,6 +55,8 @@ Use DM Sans and Newsreader with the local Noto Devanagari faces. Choose the toke
 ## Choosing the next tile
 
 Recommend a useful next record while preserving the route to its evidence. A reader can open a scan, compare two census figures, inspect an object and return to the original place with Back. The same search field and record template work throughout the visit. Saved and existing collection addresses still work as shortcuts.
+
+On a reading trail, use the numbered list in the title to show every stop. Mark the current one with `aria-current="step"`. Previous and Next follow the editor’s sequence. Offer **All trails** at the final stop. Keep recommendations below the open record, and leave the trail controls behind when the reader follows a link outside that sequence.
 
 | Reader action | Candidate records | What the reader sees |
 | --- | --- | --- |

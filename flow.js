@@ -57,18 +57,40 @@ export function firstLook(rows) {
 export function trailCard(trail, db, {escape:e, icon}, thumb) {
   const stops = trail.hrefs.map(href => db.byHref.get(href)).filter(Boolean)
   const lead = stops.find(x => x.picture)
-  return `<div class="trailCard tileCard">
-    <div class="trailIntro">
+  return `<div class="trailCard tileCard" data-trail="${e(trail.id || '')}">
+    <div class="trailIntro${lead?.r?.cover ? ' trailJacket' : ''}">
       ${lead ? `<img alt="" src="${e(thumb(lead.picture))}" loading="lazy" decoding="async">` : ''}
-      <span class="tileTop">${icon('network', 16)} Reading trail</span>
+      <span class="tileTop">${icon('network', 16)} Reading trail · ${stops.length} stops</span>
       <h3>${e(trail.title)}</h3>
       <span lang="ne">${e(trail.ne)}</span>
       <button type="button" data-all-trails>All trails ${icon('arrow-right',15)}</button>
     </div>
-    <div class="trailLinks"><p>${e(trail.intro)}</p><ol>${stops.map((x, i) => `<li><a href="${e(x.href)}">
+    <div class="trailLinks"><p>${e(trail.intro)}</p><ol>${stops.map((x, i) => `<li><a href="${e(x.href)}" title="${e(x.title)}">
       <span aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
       <span>${e(x.title)}</span>${icon('arrow-up-right', 15)}
     </a></li>`).join('')}</ol></div></div>`
+}
+
+export function trailProgress(trail, href, db, {escape:e, icon}) {
+  const links = trail.hrefs.filter(link => db.byHref.has(link))
+  const i = links.indexOf(href)
+  if (i < 0) return ''
+  const step = (link, label, direction) => {
+    const name = e(db.byHref.get(link).title)
+    return `<a href="${e(link)}" class="trailStep ${direction}" aria-label="${label} stop, ${name}" title="${name}">
+      ${icon('arrow-' + direction,17)}<span>${label}</span>
+    </a>`
+  }
+  return `<nav class="trailProgress" data-trail="${e(trail.id)}" aria-label="Reading trail, ${e(trail.title)}">
+    <details><summary>
+      <small>${icon('network',15)} Stop ${i + 1} of ${links.length}</small>
+      <strong>${e(trail.title)} ${icon('chevron-down',15)}</strong>
+    </summary><ol>${links.map((link,n) => `<li><a href="${e(link)}" ${n === i ? 'aria-current="step"' : ''}>
+      <span>${n + 1}</span> ${e(db.byHref.get(link).title)}</a></li>`).join('')}</ol></details>
+    ${i ? step(links[i-1], 'Previous','left') : ''}
+    ${i + 1 < links.length ? step(links[i+1], 'Next','right') :
+      `<button type="button" data-all-trails>All trails ${icon('arrow-right',16)}</button>`}
+  </nav>`
 }
 
 export function recordFigure(x, e) {
@@ -93,11 +115,19 @@ export function recordFigure(x, e) {
 }
 
 export function nextTiles(rows, {escape:e, icon}, thumb, title, canChange) {
-  const tile = x => `<a href="${e(x.href)}" class="nextLink ${x.picture ? 'withArt' : ''} ${x.r?.cover ? 'withBook' : ''}">
-    ${x.picture ? `<img src="${e(thumb(x.picture))}" alt="" loading="lazy" decoding="async">` : ''}
-    <span class="nextCopy"><small>${e(labels[x.type] || x.label)}</small>
-      <strong>${e(x.title)}</strong></span>${icon('arrow-up-right', 16)}
+  function tile(x) {
+    const label = x.guide || x.area ? x.label : labels[x.type] || x.label
+    const note = x.area ? x.area.counts[1].toLocaleString('en-US') + ' people · 2021 census' :
+      x.guide?.source || x.ne || x.date
+    const theme = x.area ? 'censusChoice' : x.guide ? 'guideChoice' : x.picture ? 'withArt' : ''
+    return `<a href="${e(x.href)}" title="${e(x.title)}" class="nextLink ${theme} ${x.r?.cover ? 'withBook' : ''}">
+      ${x.picture ? `<img src="${e(thumb(x.picture))}" alt="" loading="lazy" decoding="async">` : ''}
+      <small>${e(label)}</small>
+      <span class="nextCopy"><strong>${e(x.title)}</strong>
+        ${note ? `<span${x.ne && note === x.ne ? ' lang="ne"' : ''}>${e(String(note))}</span>` : ''}
+      </span>${icon('arrow-up-right', 16)}
     </a>`
+  }
   return `<div class="nextHead"><h3>${e(title)}</h3>
     ${canChange ? `<button type="button" data-draw-next>More suggestions ${icon('arrow-right', 16)}</button>` : ''}
     </div><div class="nextGrid">${rows.map(tile).join('')}</div>`

@@ -1,4 +1,4 @@
-import { archiveOrder, firstLook, trailCard, nextTiles, recordFigure, trailSearch, answerContext } from './flow.js'
+import { archiveOrder, firstLook, trailCard, nextTiles, recordFigure, trailSearch, answerContext, trailProgress } from './flow.js?v=2'
 import { recommend } from './recommendations.js'
 import { sections, directoryTiles } from './guide.js'
 import { captureTiles, revealTiles } from './tile-motion.js?v=tiles1'
@@ -6,12 +6,12 @@ import { catalogueRows, discovery, fold, labels, snippet } from './discovery.js?
 import { load } from './catalog.js?v=archive2'
 import { ask, textIndex } from './questions.js?v=flow2'
 import { explorer, periodsFor } from './explorer.js?v=guide1'
-import { createResponse } from './response.js?v=flow2'
+import { createResponse } from './response.js?v=flow3'
 import { collections } from './collections.js?v=flow1'
 import { renderAtlas } from './atlas.js?v=flow1'
 import { selections } from './gallery.js?v=flow1'
 import { readingPosition, scanURL } from './library.js?v=thread1'
-import { mountTileDetail } from './tile-detail.js?v=flow2'
+import { mountTileDetail } from './tile-detail.js?v=flow3'
 
 const number = (n) => n.toLocaleString('en-US')
 const BATCH_SIZE = 24
@@ -322,10 +322,12 @@ export function createDashboard(archive, ui) {
     const recId = rec?.id
     const desc = i === 0 ? 'Balaram Gandarbha · 2012' :
       clip.description || rec?.region || clip.author || 'Field recording'
-    return `<div class="tileCard trackTileWrap">
+    const image = rec?.images[0]?.file
+    return `<div class="tileCard trackTileWrap${image ? ' hasPortrait' : ''}">
       <button type="button" class="trackTile" data-play="${i}" aria-label="Play ${e(clip.title)}">
         <div class="tileBody">
           <span class="tileTop">${icon('headphones', 15)} Field recording</span>
+          ${image ? `<img class="trackPortrait" src="${e(thumbFor(image))}" alt="" loading="lazy" decoding="async">` : ''}
           <span class="trackHeading">
             <strong>${e(i ? clip.title : 'Sarangi')}</strong>
             <small>${e(desc)}</small>
@@ -373,6 +375,7 @@ export function createDashboard(archive, ui) {
   function entryTileMarkup(x) {
     if (x.audio != null) return trackMarkup(x.audio)
     const figure = recordFigure(x, e)
+    const wideYear = x.r?.category === 'history' && figure
     const book = x.r?.cover
     // A community guide and a profile can share a lead photo. Keep the
     // profile illustrated and give the guide its distinct story excerpt.
@@ -391,11 +394,11 @@ export function createDashboard(archive, ui) {
             : x.label || labels[x.type]
     const byline = book
       ? [x.r.authors[0], x.r.year].filter(Boolean).join(' · ')
-      : [x.ne, x.guide || x.area ? '' : x.context || x.date].filter(Boolean).join(' · ')
+      : [x.ne, x.guide || x.area || (wideYear && String(x.date) === String(x.r.year)) ? '' : x.context || x.date].filter(Boolean).join(' · ')
     const summary = !book && !x.area && (!illustration || !byline) ? snippet(x, lookup?.terms || '') : ''
     const citation = x.guide ? x.guide.source : x.dataset ? 'Open Data Nepal · ' + x.dataset.modified :
       x.area ? '2021 census' : x.r?.sources?.[0]?.label
-    const sourceLine = citation ? `<small class="tileSource">${icon('link-2',14)} <span>${e(citation)}</span></small>` : ''
+    const sourceLine = citation ? `<small class="tileSource">${icon('link-2',14)} <span title="${e(citation)}">${e(citation)}</span></small>` : ''
     const read =
       book && x.r.reader
         ? `<button type="button" class="tileMiniRead" data-read-inline="${e(x.r.id)}">${icon('book-open', 16)} ${readingPosition(x.r) ? 'Continue reading' : 'Read'}</button>`
@@ -409,7 +412,7 @@ export function createDashboard(archive, ui) {
         <div class="recordCopy">
           <span class="tileTop">${icon(symbol[x.type] || 'layers', 16)}<span>${e(label || 'Entry')}</span></span>
           ${x.r?.category === 'history' ? figure : ''}
-          <h3>${e(x.title)}</h3>
+          <h3 title="${e(x.title)}">${e(x.title)}</h3>
           ${byline ? `<p class="recordMeta">${e(byline)}</p>` : ''}
           ${x.area ? figure : ''}
           ${summary ? `<p class="recordSummary">${e(summary)}</p>` : ''}
@@ -607,13 +610,17 @@ export function createDashboard(archive, ui) {
       <div class="eraTimeline" role="group" aria-label="Filter history tiles by historical era">
         ${bins
           .map((b, i) => {
-            const pct = b.events.length
-              ? Math.max(12, Math.round((100 * b.events.length) / max))
-              : 4
             const selected = lens === 'history' && eraFilter === i
             return `<button type="button" class="eraCol" data-era-filter="${i}" aria-pressed="${selected}" ${b.events.length ? '' : 'disabled'}>
               <span class="eraCount">${b.events.length}</span>
-              <span class="eraBarTrack"><span class="eraBarFill" data-era-pct="${Math.round(pct / 5) * 5}"></span></span>
+              <span class="eraBarTrack" aria-hidden="true">
+                <svg viewBox="0 0 100 ${max}" preserveAspectRatio="none">
+                  <rect class="eraBarFill" y="${max - b.events.length}" width="100" height="${b.events.length}"/>
+                </svg>
+                <svg viewBox="0 0 ${max} 100" preserveAspectRatio="none">
+                  <rect class="eraBarFill" width="${b.events.length}" height="100"/>
+                </svg>
+              </span>
               <span class="eraNode" aria-hidden="true"></span>
               <strong class="eraYears">${e(b.title)}</strong>
               <span class="eraName">${e(eraNames[i] || '')}</span>
@@ -825,6 +832,8 @@ export function createDashboard(archive, ui) {
   let resultCount = 0
   let mapOpen = false
   let slot = null
+  let trailId = null
+  let trailTrigger = false
   let nextSet = [], nextOffset = 0, nextCaption = ''
   const mapTile = { key:'widget-atlas', kind:'widget', widgetType:'atlas' }
   const recentRows = () => recent.map(href => data.byHref?.get(href)).filter(Boolean)
@@ -868,7 +877,7 @@ export function createDashboard(archive, ui) {
       // Space the interactive material between ordinary records. A bookmark,
       // an object study and a cited scan all open the same inline reader.
       if (i === 10) items.push(...studies.slice(1,3))
-      if (i === 16) items.push({key:'ctrl-eras', kind:'html', html:eraTimelineWidgetMarkup(events)})
+      if (i === 14) items.push({key:'ctrl-eras', kind:'html', html:eraTimelineWidgetMarkup(events)})
       if (i === 35) items.push(...studies.slice(3,5))
       if (i === 60) items.push(studies[5], studies[0])
       if (i % 20 === 12 && Math.floor(i / 20) < readings.length) {
@@ -1253,7 +1262,7 @@ export function createDashboard(archive, ui) {
           archive,
           db: data,
           onCollapse: () => collapseExpanded(),
-          onOpenHref: (href) => openExpanded(href),
+          onOpenHref: (href, trigger) => openExpanded(href, {trigger}),
           onSwitchLens: (nextLens) => onRouteChange({ lens: nextLens }),
           onRefreshShelf: () => {
             if (lens === 'books') renderWall(false)
@@ -1262,6 +1271,10 @@ export function createDashboard(archive, ui) {
           initialPassage: expandedPassage,
           initialOpenReader: expandedOpenReader,
         })
+      }
+      if (ready && trailId && !el.querySelector('.trailProgress')) {
+        const trail = trails.find(t => t.id === trailId)
+        if (trail) el.insertAdjacentHTML('afterbegin', trailProgress(trail, expandedHref, data, ui))
       }
     } else mount(desc, el)
     return { el, isNew }
@@ -1547,7 +1560,11 @@ export function createDashboard(archive, ui) {
   function showRecord(href, opts) {
     closingRecord = false
     const previousHref = expandedHref
-    if (opts.push !== false) ui.remember()
+    const previousScan = expandedScan
+    if (opts.push !== false) {
+      trailTrigger = !!opts.trigger?.closest('.trailProgress')
+      ui.remember()
+    }
     if (!expandedHref) prevFocusedBeforeExpand = opts.trigger || document.activeElement
     expandedCleanup?.()
     expandedCleanup = null
@@ -1560,6 +1577,12 @@ export function createDashboard(archive, ui) {
       slot = parent ? [...mosaic.children].indexOf(parent) : null
       if (parent?.dataset.kind === 'hero') slot = 0
     }
+    // Carry a trail only through its own stops. Opening an unrelated record
+    // returns the reader to the ordinary catalogue controls.
+    const path = opts.trailId ?? opts.trigger?.closest('[data-trail]')?.dataset.trail ??
+      (nested ? trailId : null)
+    trailId = ready ? trails.find(t => t.id === path && t.hrefs.includes(href))?.id : path
+    trailTrigger = !!opts.trailTrigger
     expandedHref = href
     nextOffset = 0
     if (ready && opts.suggestions) {
@@ -1578,11 +1601,19 @@ export function createDashboard(archive, ui) {
     if (opts.restoreY != null) window.scrollTo({ top: opts.restoreY, behavior: 'instant' })
     else exp.scrollIntoView({ block: 'start', behavior: 'instant' })
     initialRecordY = ready || opts.restoreY != null ? null : window.scrollY
-    const previousLink =
-      opts.restoreY != null &&
-      previousHref &&
-      (tileNodes.get('next-tiles')?.querySelector(`a[href="${CSS.escape(previousHref)}"]`) ||
-        exp.querySelector(`a[href="${CSS.escape(previousHref)}"]`))
+    let previousLink
+    if (opts.restoreY != null && previousHref) {
+      const anchor = `a[href="${CSS.escape(previousHref)}"]`
+      if (previousScan && previousHref.startsWith('#entry/'))
+        previousLink = exp.querySelector(`a[data-edition="${CSS.escape(previousHref.slice(7))}"][data-scan="${CSS.escape(String(previousScan))}"]`)
+      if (trailTrigger) {
+        previousLink = exp.querySelector('.trailProgress > ' + anchor) ||
+          exp.querySelector('.trailProgress ol ' + anchor)
+        if (previousLink?.closest('details')) previousLink.closest('details').open = true
+      }
+      previousLink ||= tileNodes.get('next-tiles')?.querySelector(anchor) ||
+        exp.querySelector('.tileExpanded ' + anchor)
+    }
     const focus =
       previousLink ||
       exp.querySelector('.tileReader:not([hidden]) .closeReader') ||
@@ -1599,6 +1630,8 @@ export function createDashboard(archive, ui) {
     expandedCleanup = null
     expandedHref = null
     nextSet = []
+    trailId = null
+    trailTrigger = false
     slot = null
     expandedScan = null
     expandedPassage = null
@@ -1757,7 +1790,8 @@ export function createDashboard(archive, ui) {
     if (!b) return
     const d = b.dataset
     if (b.hasAttribute('data-all-trails')) {
-      ui.searchFor('Reading trails')
+      if (expandedHref) ui.remember()
+      ui.searchFor('Reading trails', !expandedHref)
     } else if (b.hasAttribute('data-draw-next')) {
       nextOffset = nextOffset + 4 >= nextSet.length ? 0 : nextOffset + 4
       const {el} = createOrUpdateTile(relatedDescriptor())
@@ -1913,10 +1947,10 @@ export function createDashboard(archive, ui) {
         )
         if (turn === revision && !expandedHref) search(false, false)
       }, 100)
-    // On phones an immediate submission can focus the lead before the scan
+    // An immediate submission can focus the lead before the scan
     // index finishes. Keep focus if that lead is replaced, never while editing.
     const focused = document.activeElement
-    const keepFocus = ui.phone.matches && focused?.matches('#instant .answerLead')
+    const keepFocus = focused?.matches('#instant .answerLead')
     response.update(q, lookup, data, counts, ready, failed, pending)
     $('#announce').textContent = !q
       ? ''
@@ -2016,11 +2050,18 @@ export function createDashboard(archive, ui) {
   function suggest(value) {
     const term = fold(value)
     if (!term) return []
-    const matches = data.rows.filter((row) => row.names.some((name) => name.includes(term))
+    const topics = [
+      ['Old books','पुराना पुस्तक'], ['Reading trails','पठन यात्रा'],
+      ['Government services','सरकारी सेवा'], ['History','इतिहास'],
+      ['Sources','स्रोत'], ['Map of Nepal','नेपालको नक्सा'],
+    ].map(([title,ne]) => ({title, ne, names:[fold(title),fold(ne)], topic:true}))
+    const options = [...topics, ...trails.map(t => ({title:t.title, ne:t.ne, names:[fold(t.title),fold(t.ne)]}))]
+    const matches = [...options,...data.rows].filter((row) => row.names.some((name) => name.includes(term))
       || (term.length >= 3 && row.aliases?.some(name => name.startsWith(term))))
     function rank(row) {
       if (data.tasks?.get(term) === row) return -1
       if (row.names.includes(term)) return 0
+      if (row.topic && row.names.some(name => name.startsWith(term))) return 0.5
       if (row.names.some((name) => name.startsWith(term))) return 1
       return 2
     }
@@ -2063,7 +2104,7 @@ export function createDashboard(archive, ui) {
       collectionSource,
       limit: visibleCount,
       suggestions: nextSet.length ? {hrefs:nextSet.map(x => x.href), caption:nextCaption, offset:nextOffset} : null,
-      slot, mixSeed, edition, mapOpen, bookGenre, onsiteOnly, communityFilter, collectionImages, eraFilter,
+      slot, trailId, trailTrigger, mixSeed, edition, mapOpen, bookGenre, onsiteOnly, communityFilter, collectionImages, eraFilter,
     }),
     revealTop() {
       window.scrollTo({ top: 0, behavior: canAnimate() ? 'smooth' : 'instant' })

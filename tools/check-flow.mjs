@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { readFileSync, statSync } from 'node:fs'
 import { getArchive } from '../catalog.js?v=archive2'
 import { discovery } from '../discovery.js?v=guide1'
-import { archiveOrder, firstLook, answerContext, trailSearch, nextTiles, recordFigure, trailCard } from '../flow.js'
+import { archiveOrder, firstLook, answerContext, trailSearch, nextTiles, recordFigure, trailCard, trailProgress } from '../flow.js'
 import { ask, textIndex } from '../questions.js?v=guide1'
 import { externalLink } from '../safety.js'
 
@@ -93,6 +93,16 @@ for (const trail of trails) {
   assert.ok(html.includes('lang="ne"'),id)
   for (const text of [title,ne,intro,...rows.map(x => x.title)]) assert.ok(html.includes(escape(text)),id)
   assert.deepEqual([...html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map(m => m[1]),links,id)
+  assert.equal(trailProgress(trail,'#unrelated',db,ui),'')
+  for (const [index, href] of links.entries()) {
+    const nav = trailProgress(trail,href,db,ui)
+    assert.ok(nav.includes(`Stop ${index+1} of ${links.length}`),id)
+    assert.equal(nav.match(/aria-current="step"/g)?.length,1,id)
+    assert.ok(nav.includes(`href="${href}" aria-current="step"`),id)
+    assert.deepEqual([...nav.matchAll(/href="([^"]+)" class="trailStep/g)].map(m => m[1]),
+      [links[index-1],links[index+1]].filter(Boolean),id)
+    assert.equal(nav.includes('data-all-trails'),index === links.length - 1,id)
+  }
 }
 assert.deepEqual(covered,collections,'Trails should reach every collection')
 
@@ -102,6 +112,9 @@ const fake = {href:'#entry/'+unsafe,title:'Stop '+unsafe,type:'other',label:'Kin
 const sample = {title:'Title '+unsafe,ne:'शीर्षक '+unsafe,intro:'Intro '+unsafe,hrefs:[fake.href]}
 const card = trailCard(sample,{byHref:new Map([[fake.href,fake]])},ui,thumb)
 const grid = nextTiles([fake],ui,thumb,sample.title,true)
+const progress = trailProgress({...sample, id:unsafe},fake.href,{byHref:new Map([[fake.href,fake]])},ui)
+assert.ok(!progress.includes(unsafe))
+for (const value of [sample.title,fake.title,fake.href]) assert.ok(progress.includes(escape(value)))
 for (const html of [card,grid]) {
   assert.ok(!html.includes(unsafe))
   for (const value of [sample.title,fake.title,fake.href,fake.picture]) assert.ok(html.includes(escape(value)))

@@ -31,6 +31,57 @@ def destinations(page):
     return links
 
 
+def opening_layout(page):
+    page.evaluate("document.fonts.ready")
+    width = page.viewport_size["width"]
+    quick = page.locator(".quick button")
+    rows = quick.evaluate_all("buttons => buttons.map(b => b.offsetTop)")
+    assert max(rows) - min(rows) <= 2, f"Opening prompts wrap at {width}px"
+    if width < 960:
+        book = page.locator('.paper .boardPhoto[href^="#entry/book-"]')
+        gap = book.evaluate("""tile => tile.querySelector('.tileCaption').getBoundingClientRect().top -
+            tile.querySelector('.tileBg img').getBoundingClientRect().bottom""")
+        assert gap >= 0, f"Cover overlaps the title at {width}px"
+    ui["fits"](page)
+
+
+def opening(page):
+    original = page.viewport_size
+    # Check the breakpoints with a desktop scrollbar as well as touch viewports.
+    if original["width"] == 1440:
+        for width in (320, 640, 781, 959, 960, 1041):
+            page.set_viewport_size({"width": width, "height": 740})
+            opening_layout(page)
+        page.set_viewport_size(original)
+    opening_layout(page)
+    audio = page.locator(".audio .trackTile")
+    expect(audio.locator(".trackPortrait")).to_be_visible()
+    page.locator("#player").evaluate("player => player.muted = true")
+    audio.click()
+    expect(audio).to_have_accessible_name(re.compile("^Pause"))
+    expect(audio.locator(".soundWave .past").first).to_be_attached()
+    audio.click()
+    expect(audio).to_have_accessible_name(re.compile("^Play"))
+    assert page.locator("#player").evaluate("player => player.paused")
+    page.evaluate("scrollTo({top:0,behavior:'instant'})")
+    if page.viewport_size["width"] <= 680:
+        query = page.locator("#query")
+        query.fill("old boo")
+        suggestion = page.locator("#searchSuggestions button").first
+        expect(suggestion).to_contain_text("Old books")
+        query.press("ArrowDown")
+        expect(suggestion).to_be_focused()
+        suggestion.press("Enter")
+        expect(query).to_have_value("Old books")
+        books = json.loads((ui["ROOT"] / "data/books.json").read_text(encoding="utf-8"))
+        earliest = min((b for b in books if b.get("year") and 0 < b["year"] < 1951),
+                       key=lambda b: (b["year"], b["id"]))
+        expect(page.locator(".answerLead")).to_contain_text(earliest["title"])
+        page.locator("#erase").click()
+        query.press("Tab")
+        expect(page.locator("#query")).to_have_value("")
+
+
 def shuffle(page):
     first = page.locator(TRAIL).first
     expect(first).to_be_visible()
@@ -92,6 +143,56 @@ def follow_trail(page, trail_key):
     expect(page.locator(TRAIL).first).to_have_attribute("data-key", trail_key)
     expect(start).to_be_focused()
     assert destinations(page)[:len(before)] == before, "Back reordered visible tiles"
+
+
+def next_stop(page):
+    trail = page.locator(TRAIL).first
+    links = trail.locator("ol a")
+    stops = links.evaluate_all("items => items.map(a => a.hash)")
+    links.first.click()
+    nav = page.locator(".trailProgress")
+    expect(nav.locator("summary")).to_contain_text(f"Stop 1 of {len(stops)}")
+    expect(nav.locator(".left")).to_have_count(0)
+    nav.locator(".right").click()
+    expect(nav.locator("summary")).to_contain_text(f"Stop 2 of {len(stops)}")
+    expect(nav.locator(".left")).to_have_attribute("href", stops[0])
+    expect(nav.locator(".right")).to_have_attribute("href", stops[2])
+    ui["fits"](page)
+    page.go_back()
+    expect(nav.locator(".right")).to_be_focused()
+    page.go_forward()
+    expect(nav.locator("summary")).to_contain_text("Stop 2")
+    nav.locator("summary").click()
+    expect(nav.locator("li a")).to_have_count(len(stops))
+    expect(nav.locator('[aria-current="step"]')).to_have_attribute("href", stops[1])
+    nav.locator("li a").last.click()
+    expect(nav.locator("summary")).to_contain_text(f"Stop {len(stops)} of {len(stops)}")
+    expect(nav.locator("[data-all-trails]")).to_be_visible()
+    ui["fits"](page)
+    page.go_back()
+    expect(nav.locator("li a").last).to_be_focused()
+    page.go_back()
+    expect(nav.locator("summary")).to_contain_text("Stop 1")
+    page.go_back()
+    expect(nav).to_have_count(0)
+    expect(links.first).to_be_focused()
+
+
+def timeline(page):
+    chart = page.locator(".eraTimeline")
+    chart.scroll_into_view_if_needed()
+    columns = chart.locator(".eraCol")
+    expect(columns).to_have_count(8)
+    counts = [int(t) for t in columns.locator(".eraCount").all_inner_texts()]
+    assert sum(counts) == int(page.locator('[data-history-mode="all"] span').inner_text())
+    sizes = columns.evaluate_all("""items => items.map(b => {
+        const svg = [...b.querySelectorAll('svg')].find(x => x.getBoundingClientRect().width)
+        const {width,height} = svg.getBoundingClientRect()
+        const bar = svg.querySelector('rect').getBoundingClientRect()
+        return width > height ? bar.width / width : bar.height / height
+    })""")
+    assert all(abs(size - count / max(counts)) < .015 for size, count in zip(sizes, counts))
+    ui["fits"](page)
 
 
 def more_tiles(page):
@@ -222,10 +323,13 @@ def run(browser, base, width, height):
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.on("response", lambda r: errors.append(f"{r.status} {r.url}") if r.status >= 400 else None)
     ui["visit"](page, base)
+    opening(page)
     trail = shuffle(page)
     inline_map(page)
     follow_trail(page, trail)
+    next_stop(page)
     more_tiles(page)
+    timeline(page)
     manual_load(page)
     search_routes(page)
     saved(page)

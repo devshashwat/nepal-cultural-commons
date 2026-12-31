@@ -1,7 +1,7 @@
 import { revealTiles } from './tile-motion.js?v=tiles1'
-import { fold, labels } from './discovery.js?v=flow1'
+import { fold, labels } from './discovery.js?v=guide1'
 import { figures, percent } from './figures.js?v=1'
-import { explorer, readingList, sourcePicks } from './explorer.js?v=tiles1'
+import { explorer, readingList, sourcePicks } from './explorer.js?v=guide1'
 import { externalLink } from './safety.js'
 import { scanURL, routeURL } from './library.js?v=thread1'
 const format = (n) => n.toLocaleString('en-US')
@@ -308,7 +308,17 @@ export function createResponse(host, ui, canAnimate, selectType, starters) {
       )
       .join('')
   }
-  function chart({ intent, censusYear, people }, data) {
+  function chart({ intent, censusYear, people, answer, ward }, data) {
+    const place = answer?.x.area
+    if (place && ward == null && !answer.parts) {
+      const children = place.wards
+        ? place.wards.map((counts, i) => ['Ward ' + (i + 1), counts[1]])
+        : answer.x.children.map(x => [x.area.name.replace(/ (?:Gaunpalika|Municipality|(?:Sub-)?Metropolitian City)$/, ''), x.area.counts[1]])
+      const group = place.wards ? 'wards' : place.institutional ? 'local levels' : 'districts'
+      const top = children.sort((a,b) => b[1] - a[1]).slice(0, 5)
+      return `<figcaption>Population · 2021 census</figcaption>${bars(top)}
+        <small>Largest ${group} by population · ${top.length} of ${children.length}</small>`
+    }
     if (!censusYear || !people.length) return ''
     if (censusYear !== 2021) {
       const rows = people.map(({ g }) => [
@@ -514,6 +524,11 @@ export function createResponse(host, ui, canAnimate, selectType, starters) {
     ])
     const sameAnswer = signature === key
     if (!changed && sameAnswer) return
+    // Scan matches can change the count after a reader has opened or just
+    // closed a panel. Preserve that reader's place across a same-query redraw.
+    const reopen = !changed && detail
+    const focusedTool = !changed && host.contains(document.activeElement) &&
+      document.activeElement.dataset.panel
     signature = key
     closePanel()
     host.hidden = false
@@ -548,7 +563,7 @@ export function createResponse(host, ui, canAnimate, selectType, starters) {
       ${byline ? `<div class="byline">${e(byline)}</div>` : ''}
       ${split ? `<div class="comparison">${lead}</div>` : lead}</div>
       <div class="answerTools">
-        ${records.map((r) => `<a href="${e(r.href)}">${icon('arrow-up-right', 16)}${e(records.length > 1 ? r.title : r.g ? 'Profile' : r.r?.cover ? 'Book' : 'Entry')}</a>`).join('')}
+        ${records.map((r) => `<a href="${e(r.href)}">${icon('arrow-up-right', 16)}${e(records.length > 1 ? r.title : r.g ? 'Profile' : r.area ? 'Census table' : r.guide ? 'Guide' : r.dataset ? 'Dataset' : r.r?.cover ? 'Book' : 'Entry')}</a>`).join('')}
         ${ready ? tool('data', 'Data', 'layers') : ''}
         ${picks.length > 1 ? tool('sources', 'Sources', 'book-open') : ''}
       </div>
@@ -556,6 +571,8 @@ export function createResponse(host, ui, canAnimate, selectType, starters) {
     ${visual ? `<figure class="tile tileBody answerVisual">${visual}</figure>` : ''}`
     if (ready) showContext(q, lookup, data, counts, picks, records, visual)
     host.insertBefore(panel, host.querySelector('.answerPrompts'))
+    if (reopen && host.querySelector(`[data-panel="${reopen}"]`)) showPanel(reopen)
+    else if (focusedTool) host.querySelector(`[data-panel="${focusedTool}"]`)?.focus({ preventScroll:true })
     if (!sameAnswer && canAnimate()) {
       revealTiles([...host.querySelectorAll('.tile')])
       host.querySelectorAll('.barValue').forEach((rect, i) =>

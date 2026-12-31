@@ -1,0 +1,309 @@
+[
+  {
+    "id": "budget-speeches-data",
+    "topic": "economy",
+    "title": "Compare planned spending by ministry",
+    "ne": "मन्त्रालयअनुसार बजेट अनुमान",
+    "source": "Open Data Nepal",
+    "url": "https://opendatanepal.com/dataset/nepal-budget-speeches-data-package-fy-2076-77-to-2082-83-bs-2019-20-to-2025-26-ad",
+    "kind": "community",
+    "summary": "Compare estimates by ministry, source of funds and spending type from 2019/20 to 2025/26. Use the consolidated government accounts to check what was actually spent.",
+    "keywords": [
+      "budget",
+      "finance ministry",
+      "bajet",
+      "अनुमानित खर्च",
+      "अर्थ मन्त्रालय",
+      "राजस्व"
+    ],
+    "evidence": "Budget by Ministry and Source of Fund table, including BS and AD fiscal years (CC BY).",
+    "reviewDays": 90
+  },
+  {
+    "id": "auditor-general-data",
+    "topic": "economy",
+    "title": "Explore public audit findings",
+    "ne": "महालेखा परीक्षकका प्रतिवेदनको तथ्याङ्क",
+    "source": "Open Data Nepal",
+    "url": "https://opendatanepal.com/dataset/nepal-auditor-general-annual-reports-data-package-fy-2074-75-to-2081-82-bs-2017-18-to-2024",
+    "kind": "community",
+    "summary": "Find outstanding advances and amounts pending action by public entity. Check each table’s reporting year and units before comparing levels of government.",
+    "keywords": [
+      "audit",
+      "OAG",
+      "beruju",
+      "बेरुजु",
+      "पेस्की",
+      "महालेखा"
+    ],
+    "evidence": "Auditor General data package includes Advances Outstanding by Entity (CC BY).",
+    "reviewDays": 90
+  },
+  {
+    "id": "government-spending-tables",
+    "topic": "economy",
+    "title": "Trace actual government spending",
+    "ne": "सरकारको वास्तविक खर्चको विवरण",
+    "source": "Open Data Nepal",
+    "url": "https://opendatanepal.com/dataset/government-of-nepal-consolidated-financial-statements-data-fy-2064-65-to-2081-82-bs-2007-0",
+    "kind": "community",
+    "summary": "Use the consolidated financial statements to compare actual spending with the budget. The actual expenditure CSV records the unit beside each figure, including millions of rupees.",
+    "keywords": [
+      "FCGO",
+      "public spending",
+      "government finance",
+      "kharcha",
+      "सरकारी खर्च",
+      "लेखा"
+    ],
+    "evidence": "Actual Expenditure table with item, fiscal year, unit and value (CC BY).",
+    "reviewDays": 90
+  },
+  {
+    "id": "public-debt-tables",
+    "topic": "economy",
+    "title": "Compare government debt and repayments",
+    "ne": "सार्वजनिक ऋण र ऋण सेवा",
+    "source": "Open Data Nepal",
+    "url": "https://opendatanepal.com/dataset/nepal-public-debt-statistics-data-package-fy-2070-71-to-2083-84-bs-2013-14-to-2026-27-ad",
+    "kind": "community",
+    "summary": "Examine public debt by instrument and year. Use separate tables for the outstanding balance and the cost of servicing debt, and check units such as crore rupees.",
+    "keywords": [
+      "PDMO",
+      "public debt",
+      "national debt",
+      "rin",
+      "ऋण दायित्व",
+      "राष्ट्रिय ऋण"
+    ],
+    "evidence": "Annual Debt Liability and Annual Debt Service CSV tables (CC BY).",
+    "reviewDays": 90
+  },
+  {
+    "id": "economic-survey-tables",
+    "topic": "economy",
+    "title": "Explore the Economic Survey’s statistical tables",
+    "ne": "आर्थिक सर्वेक्षणका तथ्याङ्क तालिका",
+    "source": "Open Data Nepal",
+    "url": "https://opendatanepal.com/dataset/economic-survey-of-nepal-statistical-tables-data-fy-2043-44-to-2082-83-bs-1986-87-to-2025-",
+    "kind": "community",
+    "summary": "Compare capital market indicators and sectoral credit across reporting periods. Keep the period field when comparing full years with shorter observation windows.",
+    "keywords": [
+      "economic survey",
+      "capital market",
+      "credit",
+      "arthik sarvekshan",
+      "आर्थिक सर्वेक्षण",
+      "कर्जा"
+    ],
+    "evidence": "Ministry of Finance survey series, Capital Market Indicators and Credit by Sector (CC BY).",
+    "reviewDays": 90
+  },
+  {
+    "id": "agricultural-census-tables",
+    "topic": "agriculture",
+    "title": "Explore Nepal’s sample agricultural censuses",
+    "ne": "राष्ट्रिय नमुना कृषि गणनाका तालिका",
+    "source": "Open Data Nepal",
+    "url": "https://opendatanepal.com/dataset/national-sample-census-of-agriculture-of-nepal-data-package-census-2018-19-to-2078-79-bs-1",
+    "kind": "community",
+    "summary": "Explore farm credit sources by holding size and agricultural equipment by area. Check the census round on each table before comparing periods.",
+    "keywords": [
+      "agriculture census",
+      "crop census",
+      "krishi ganana",
+      "farm machinery",
+      "कृषि कर्जा",
+      "कृषिगणना"
+    ],
+    "evidence": "Agricultural Credit by Main Source and Size Class table (CC BY).",
+    "reviewDays": 90
+  },
+  {
+    "id": "irrigation-yields",
+    "topic": "agriculture",
+    "title": "Compare reported and projected crop yields",
+    "ne": "सिँचाइ र बालीको अनुमानित उत्पादन",
+    "source": "Open Data Nepal",
+    "url": "https://opendatanepal.com/dataset/irrigation-land-use-and-crop-yield-data-of-nepal-from-the-irrigation-master-plan-2019-upda",
+    "kind": "community",
+    "summary": "The irrigation master plan tables distinguish reported yields from future scenarios through 2043. Use the scenario column to identify projections before charting trends.",
+    "keywords": [
+      "irrigation",
+      "crop yield",
+      "sinchai",
+      "बाली उत्पादन",
+      "सिँचाइ गुरुयोजना"
+    ],
+    "evidence": "Reported and Projected Crop Yield by Crop, with scenario and year columns (CC BY).",
+    "reviewDays": 90
+  },
+  {
+    "id": "coffee-fruit-flowers",
+    "topic": "agriculture",
+    "title": "Research coffee, tea, fruit and flower production",
+    "ne": "कफी, चिया, फलफूल र फूलको उत्पादन",
+    "source": "Open Data Nepal",
+    "url": "https://opendatanepal.com/dataset/national-centre-for-fruit-development-fruits-coffee-tea-and-flowers-statistics-data-packag",
+    "kind": "community",
+    "summary": "Find coffee plantation area, production and smallholder statistics, then explore cut flower area and demand. Keep hectares separate from production measures when making comparisons.",
+    "keywords": [
+      "coffee",
+      "horticulture",
+      "chiya",
+      "phool",
+      "बगान",
+      "कफी खेती",
+      "पुष्प व्यवसाय"
+    ],
+    "evidence": "National Centre for Fruit Development tables include Coffee Plantation Area, Production and Small Farmers (CC BY).",
+    "reviewDays": 90
+  },
+  {
+    "id": "madhesh-crops",
+    "topic": "agriculture",
+    "title": "Compare crop yields in Rautahat and Mahottari",
+    "ne": "रौतहट र महोत्तरीमा बाली उत्पादन",
+    "source": "Open Data Nepal",
+    "url": "https://opendatanepal.com/dataset/madhesh-province-district-agriculture-offices-data-fy-2079-80-to-2082-83",
+    "kind": "community",
+    "summary": "Compare crop area, output and yield by district and year. Rautahat reports spring and monsoon paddy separately in 2079/80, while Mahottari combines them.",
+    "keywords": [
+      "Madhesh",
+      "paddy",
+      "dhaan",
+      "dhan",
+      "मधेश",
+      "धान",
+      "कृषि उत्पादन"
+    ],
+    "evidence": "Crop Area, Production and Yield by District, fiscal year 2079/80 rows (CC BY).",
+    "reviewDays": 90
+  },
+  {
+    "id": "sudurpashchim-cereals",
+    "topic": "agriculture",
+    "title": "Compare cereal balances in Sudurpashchim",
+    "ne": "सुदूरपश्चिमका जिल्लाको अन्न सन्तुलन",
+    "source": "Open Data Nepal",
+    "url": "https://opendatanepal.com/dataset/sudurpashchim-province-agriculture-development-directorate-annual-books-data-package-fy-20",
+    "kind": "community",
+    "summary": "Find the cereal balance by district for 2022/23 and 2023/24. Distinguish figures in metric tonnes from population counts within the same table.",
+    "keywords": [
+      "Sudurpashchim",
+      "Sudurpaschim",
+      "Darchula",
+      "grain",
+      "anna",
+      "अन्नबाली",
+      "दार्चुला",
+      "खाद्यान्न"
+    ],
+    "evidence": "Cereal Balance by District table with rice and maize production (CC BY).",
+    "reviewDays": 90
+  },
+  {
+    "id": "livestock-fisheries",
+    "topic": "agriculture",
+    "title": "Find district livestock and fisheries data",
+    "ne": "जिल्लागत पशुपालन र मत्स्यपालन",
+    "source": "Open Data Nepal",
+    "url": "https://opendatanepal.com/dataset/livestock-and-fisheries-statistics-of-nepal-data-package-fy-2076-77-2080-81-bs-2019-20-202",
+    "kind": "community",
+    "summary": "Compare district-level fish production in ponds across fiscal years or look up livestock breeding counts. Check each file’s period as the tables cover different years.",
+    "keywords": [
+      "fisheries",
+      "livestock",
+      "animal husbandry",
+      "machha",
+      "pashupalan",
+      "माछापालन",
+      "पशुधन"
+    ],
+    "evidence": "Department of Livestock Services collection with district pond fish production (CC BY).",
+    "reviewDays": 90
+  },
+  {
+    "id": "monsoon-history",
+    "topic": "data",
+    "title": "Look up historical monsoon dates from 1968 to 2017",
+    "ne": "मनसुन सुरु र अन्त्य भएका ऐतिहासिक मिति",
+    "source": "Open Data Nepal",
+    "url": "https://opendatanepal.com/dataset/monsoon-onset-and-withdrawal-date",
+    "kind": "community",
+    "summary": "Check the historical onset and withdrawal series. Some withdrawal dates explicitly fall in October even though the column heading says September, so preserve the original entries when cleaning the data.",
+    "keywords": [
+      "monsoon start",
+      "rain season",
+      "mansun",
+      "बर्खा",
+      "मनसुन बहिर्गमन"
+    ],
+    "evidence": "Monsoon Onset and Withdrawal Date, including October entries for 2014–2017 (CC BY).",
+    "reviewDays": 90
+  },
+  {
+    "id": "climate-trends-1971",
+    "topic": "data",
+    "title": "Compare historical temperature and rainfall trends",
+    "ne": "तापक्रम र वर्षाको ऐतिहासिक प्रवृत्ति",
+    "source": "Open Data Nepal",
+    "url": "https://opendatanepal.com/dataset/observed-climate-trend-analysis-of-nepal-1971-2014",
+    "kind": "community",
+    "summary": "Use seasonal and annual data for 1971–2014 to explore temperature and precipitation by district or geographic region. The historical tables use 75 districts, so reconcile boundaries before joining newer data.",
+    "keywords": [
+      "climate change",
+      "rainfall",
+      "temperature",
+      "jalabayu",
+      "जलवायु परिवर्तन",
+      "वर्षा",
+      "तापक्रम"
+    ],
+    "evidence": "Seasonal and Annual Climatic Normals for 75 Districts (CC BY-SA).",
+    "reviewDays": 90
+  },
+  {
+    "id": "climate-survey-2016",
+    "topic": "data",
+    "title": "Explore household views on climate change",
+    "ne": "जलवायु परिवर्तनबारे घरपरिवारका धारणा",
+    "source": "Open Data Nepal",
+    "url": "https://opendatanepal.com/dataset/national-climate-change-impact-survey",
+    "kind": "community",
+    "summary": "Use the 2016 survey to compare how urban and rural respondents perceived changes in monsoon rain. Treat the responses as survey evidence and use station measurements to study observed rainfall.",
+    "keywords": [
+      "climate survey",
+      "rural",
+      "urban",
+      "jalabayu pariwartan",
+      "जलवायु सर्वेक्षण",
+      "मनसुन"
+    ],
+    "evidence": "Change in Monsoon Precipitation CSV with urban and rural responses (CC BY-SA).",
+    "reviewDays": 90
+  },
+  {
+    "id": "station-climatology",
+    "topic": "data",
+    "title": "Compare monthly climate normals at 20 stations",
+    "ne": "२० केन्द्रको मासिक औसत तापक्रम र वर्षा",
+    "source": "Open Data Nepal",
+    "url": "https://opendatanepal.com/dataset/monthly-climate-normal-for-20-different-stations-in-nepal-1980-2010",
+    "kind": "community",
+    "summary": "Compare historical monthly rainfall and temperature normals for 1980–2010 at stations including Jumla, Jomsom, Lumle and Kathmandu Airport. Use the historical baseline separately from the current forecast.",
+    "keywords": [
+      "climate normals",
+      "weather history",
+      "Jumla",
+      "Lumle",
+      "Jomsom",
+      "mausam",
+      "जुम्ला",
+      "जोमसोम",
+      "लुम्ले"
+    ],
+    "evidence": "Climate Normal from year 1980-2010 CSV with individual station columns (CC BY).",
+    "reviewDays": 90
+  }
+]

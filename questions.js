@@ -1,5 +1,7 @@
+import { guideAnswer } from './guide.js'
+import { areaQuestion } from './geography.js'
 import { load, chronology } from './catalog.js?v=archive2'
-import { fold, searchAll, snippet, labels } from './discovery.js?v=flow1'
+import { fold, searchAll, snippet, labels } from './discovery.js?v=guide1'
 import { number, percent } from './figures.js?v=1'
 
 // Search inside transcriptions at paragraph granularity. A passage result carries
@@ -165,7 +167,7 @@ const conversational = (q) =>
     .replace(/ (?:भन्नुहोस्|बताउनुहोस्|बताइदिनुहोस्|गर्नुहोस्)$/, '')
     .replace(/\baccording to (?:the )?(?:(?:nepals?|national) )?(\d{4}) census\b/, '$1')
 
-function profileRequest(names, rest, q) {
+function profileRequest(names, rest, q, geography) {
   const pair =
     names.length === 2 &&
     /\b(v|vs|versus|compare|comparison|compared|and|with)\b|(?:^| )र(?: |$)|तुलना/.test(rest)
@@ -213,7 +215,15 @@ function profileRequest(names, rest, q) {
   const local =
     /how many|population|number of people/.test(rest) &&
     rest.match(/\bin ([a-z]+)(?: district| province)?(?: (?:in )?\d{4})?$/)?.[1]
-  const area = local && local !== 'nepal' ? local : null
+  let area = local && local !== 'nepal' ? local : null
+  if (names.length && geography && /how many|population|जनसंख्या|कति/.test(rest)) {
+    const place = subject.replace(/\b(?:population|people|total|many|live|living)\b/g, ' ')
+      .replace(/(?:^| )(?:जनसंख्या|हो|छन्|जना)(?= |$)/gu, ' ').trim().replace(/ +/g, ' ')
+    const candidates = geography.byName.get(place) || geography.byName.get(place.replace(/(?:मा|को)$/u, ''))
+    const region = candidates?.find(x => x.level !== 'local')
+    if (region) area = region.area.name === 'Sudurpaschim' ? 'sudurpashchim' : fold(region.area.name)
+    else if (candidates || /\b(?:ward|city|municipality)\b|वडा|पालिका/.test(rest)) area = 'local level'
+  }
   if (area && !matches.size) matches.set('place', 0)
   if (/^who (?:are|were)\b/.test(q) && matches.size && !matches.has('origin'))
     matches.set('origin', -1)
@@ -261,6 +271,16 @@ function dateCoverage({ years, topics, area }) {
     return `The archive has no ${missing.join(' or ')} ${metric} figure for this question.`
   if (topics.includes('population') && years.length > 2)
     return 'Compare up to two census years at a time. Ask about the other years in a separate question.'
+}
+
+// Discard only task framing, never words from a quoted title or the main index.
+function guideTerms(q) {
+  return strip(q)
+    .replace(/\b(?:i|my|can|could|you|need|get|apply|online|check|look up|renew|register|download)\b/g, ' ')
+    .replace(/(?:^| )(?:कसरी|गर्ने|बनाउने|पाउने|हेर्ने|चाहिन्छ|लिने)(?= |$)/gu, ' ')
+    .replace(/\blicense\b/g, 'licence')
+    .replace(/\b(?:passports|scholarships|birth certificates?)\b/g, s => s.startsWith('birth') ? 'birth' : s.slice(0,-1))
+    .replace(/\s+/g, ' ').trim()
 }
 
 function sortedMatches(rows, terms) {
@@ -390,6 +410,8 @@ export function profileAnswer(x, intent, data, year = 2021) {
 }
 
 const scopes = [
+  ['datasets', /^(?:open data(?:sets?)?|data(?= (?:on|about|from|for) )|datasets?|तथ्याङ्क)(?: about| on| for| from| of)?(?: |$)/],
+  ['guide', /^(?:nepal guide|public services?|सरकारी सेवा)(?: about| on| for)?(?: |$)/],
   ['archive', /^publications?(?: about| on| by)?(?: |$)/],
   ['books', /^(?:books?|किताब|पुस्तक)(?: about| on| by)?(?: |$)/],
   ['history', /^(?:events?|history|timeline|इतिहास)(?: of| in| about| from)?(?: |$)/],
@@ -536,7 +558,9 @@ function historyOverview(db) {
 
 export function ask(db, raw, books, scans) {
   const quoted = /["“”]|https?:\/\//i.test(raw)
-  const q = quoted ? fold(raw) : conversational(fold(raw))
+  let q = quoted ? fold(raw) : conversational(fold(raw))
+  if (!quoted && /\b(?:population|households?|census|literacy)\b|जनसंख्या|घरपरिवार|जनगणना|साक्षर/.test(q))
+    q = q.replace(/\b2078(?: b ?s)?\b/g, '2021')
   const simple = strip(q)
   const empty = {
     found: [],
@@ -559,13 +583,18 @@ export function ask(db, raw, books, scans) {
   const query = q.replace(/^(?:please |find |show me |show |give me |how many )+/, '')
   const { names, rest } = quoted ? { names: [], rest: q } : named(db, q)
   const focus = names[0]
-  const request = profileRequest(names, rest, q)
+  const request = profileRequest(names, rest, q, db.geography)
   const { pair, year, years, intent, supported } = request
+  const area = !quoted && areaQuestion(db.geography, q)
+  if (area) return { ...empty, ...area, terms:q }
   const scope = !quoted && scopes.find(([, re]) => re.test(query))
   const nationalQuery = q
+    .replace(/\b(?:total|current|latest) /g, '')
     .replace(/\b(?:(?:in|from|between) )?\d{4}\b(?: (?:and|to|vs) (?:in )?\d{4}\b)?/, '')
     .trim()
     .replace(/ +/g, ' ')
+    .replace(/^census of nepal$/, 'census')
+    .replace(/^नेपालको जनसंख्या कति हो$/, 'नेपालको जनसंख्या')
   const feature =
     !quoted &&
     !focus &&
@@ -612,6 +641,18 @@ export function ask(db, raw, books, scans) {
     terms = 'History'
     found = db.rows.filter((x) => x.r?.category === 'history').sort((a, b) => chronology(a.r, b.r))
     filtered = 'history'
+  } else if (!quoted && db.geography &&
+    /^(?:(?:how many |number of )?households?(?: are there)? (?:of |in )?nepal|nepal households?|नेपाल(?:मा|को) (?:कति )?घरपरिवार(?: कति)?(?: छन्)?)$/.test(nationalQuery)) {
+    terms = 'households'
+    found = [...db.geography.byId.values()].filter(x => !x.parent)
+    const total = found.reduce((sum, x) => sum + x.area.counts[0], 0)
+    answer = {
+      x: { title:'Households in Nepal', href:'#areas' }, source:'2021 census',
+      text:(year !== 2021 ? 'This table covers 2021 only. ' : '') +
+        'The 2021 census counted ' + number(total) + ' households across Nepal’s seven provinces.',
+      sources:[{ label:'National Statistics Office · 2021 census · National table, row 6 (XLSX)',
+        url:'https://censusresults.nsonepal.gov.np/files/national/Formated_NR_Indv_Table01_HouseholdAndPop.xlsx' }],
+    }
   } else if (numberOfGroups && db.profiles) {
     found = [...db.profiles.values()]
     terms = 'Communities'
@@ -626,6 +667,16 @@ export function ask(db, raw, books, scans) {
     const x = db.entries.get('history-valley')
     found = lead(searchAll(db.rows, terms), [x])
     answer = { x, text: x.text, source: 'Gorkha and the valley', sources: x.r.sources }
+  } else if (!quoted && db.tasks && /^(?:(?:visit|travel|travel to|travel in|tourism in) nepal|nepal (?:travel|tourism)|travel|tourism|tourist places)$/.test(q)) {
+    terms = 'travel'
+    found = db.rows.filter(x => x.guide?.topic === 'travel')
+    answer = {
+      x: { title:'Travel in Nepal', href:'#guide' }, source:'Nepal guide',
+      text:'Browse destinations in all seven provinces, visa guidance, transport and trekking permits. Confirm rules with the relevant authority for your route and travel dates.',
+      sources:['nepal-tourist-visa','nepal-trekking-regions'].map(id =>
+        ({ label:'Nepal Tourism Board · ' + db.byHref.get('#record/guide-' + id).title,
+          url:db.byHref.get('#record/guide-' + id).guide.url })),
+    }
   } else if (latest) {
     found = recent(db.rows)
     terms = 'Recent history'
@@ -682,6 +733,21 @@ export function ask(db, raw, books, scans) {
       terms = simple
       found = searchAll(db.rows, simple)
     }
+    if (!quoted && !focus) {
+      const task = guideTerms(q)
+      const taskPlace = task.replace(/(?:^| )(?:weather|forecast|today|मौसम|आजको)(?= |$)/gu, ' ').trim()
+      const forecast = /weather|मौसम/.test(task) && db.geography?.byName.has(taskPlace)
+      const target = db.tasks?.get(q) || db.tasks?.get(task) || (forecast && db.tasks.get('weather'))
+      if (target && !found[0]?.names.includes(q)) {
+        found = lead(found, [target])
+      } else if (task && task !== fold(terms)) {
+        const guides = sortedMatches(db.rows.filter(x => x.guide), task)
+        if (guides.length && (!found.length || guides[0].hay.includes(' ' + task + ' '))) {
+          found = lead(found, guides)
+          terms = task
+        }
+      }
+    }
     if (focus && !supported && (questions.test(q) || intent || pair)) found = lead(found, names)
     if (!quoted && /^(?:what happened in |events in )?\d{4}$/.test(q)) {
       found = lead(
@@ -697,7 +763,7 @@ export function ask(db, raw, books, scans) {
   }
   if (!answer && found.length) {
     const x = found[0]
-    answer = {
+    answer = guideAnswer(x) || {
       x,
       text: clean(x.r?.year === Number(q.slice(-4)) ? x.text : snippet(x, terms)),
       source: x.item ? x.label : labels[x.type],

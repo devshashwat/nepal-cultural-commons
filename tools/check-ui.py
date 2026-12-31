@@ -386,6 +386,55 @@ def reading(page, base):
     fits(page)
 
 
+
+def directories(page, base):
+    visit(page, base + "#guide")
+    topic = page.locator('select[data-directory="topic"]')
+    topic.select_option("education")
+    page.locator('[data-directory="kind"]').select_option("government")
+    page.locator('a.recordLink[href="#record/guide-see-exam-notices"]').click()
+    detail = page.locator(".tileExpanded")
+    expect(detail).to_contain_text("Grade 10")
+    expect(detail.locator('a[href*="see.gov.np"]').first).to_be_visible()
+    fits(page)
+    page.go_back()
+    expect(topic).to_have_value("education")
+    page.locator('.guideControls a[href="#areas"]').click()
+    page.locator('[data-directory="province"]').select_option("4")
+    page.locator('[data-directory="level"]').select_option("district")
+    expect(page.locator(".recordLink")).to_have_count(11)
+    page.locator('a.recordLink[href="#record/area-kaski"]').click()
+    expect(detail).to_contain_text("600,051")
+    detail.locator('a[href="#record/area-kaski-4"]').click()
+    expect(detail).to_contain_text("513,504")
+    expect(detail.locator("tbody tr")).to_have_count(33)
+    fits(page)
+    page.goto(base + "#datasets")
+    page.locator('[data-directory="license"]').select_option("cc-zero")
+    expect(page.locator("a.recordLink").first).to_be_visible()
+    fits(page)
+    page.locator("#glassStart").click()
+    page.locator('#glassTray a[href="#guide"]').click()
+    page.keyboard.press("/")
+    query = page.locator("#query")
+    query.fill("janma darta")
+    if page.viewport_size["width"] <= 680:
+        expect(page.locator("#searchSuggestions button").first).to_be_visible()
+    query.press("Enter")
+    expect(page.locator(".answerLead")).to_contain_text("Register a birth")
+    page.keyboard.press("/")
+    query.fill("पोखरा महानगरपालिका वडा ६")
+    query.press("Enter")
+    expect(page.locator(".answerLead")).to_contain_text("ward 6")
+    expect(page.locator(".answerLead .inlineSource")).to_have_attribute("href", re.compile("files/ward/P4/"))
+    page.keyboard.press("/")
+    query.fill("Pokhara population")
+    query.press("Enter")
+    expect(page.locator(".answerVisual")).to_contain_text("Largest wards")
+    expect(page.locator(".answerVisual .answerBar")).to_have_count(5)
+    fits(page)
+
+
 def run(browser, base, width, height):
     errors = []
     engine = browser.browser_type.name
@@ -404,6 +453,7 @@ def run(browser, base, width, height):
     page.emulate_media(reduced_motion="reduce", color_scheme="dark")
     dock(page, base)
     reading(page, base)
+    directories(page, base)
     assert not errors, errors
     page.close()
     print(engine, width, height, "browser checks passed", flush=True)

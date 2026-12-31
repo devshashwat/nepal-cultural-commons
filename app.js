@@ -1,5 +1,6 @@
+import { sections } from './guide.js'
 import { createDock } from './dock.js?v=phone1'
-import { createDashboard } from './dashboard.js?v=phone1'
+import { createDashboard } from './dashboard.js?v=guide1'
 import { citation, ris } from './citations.js'
 import { handleToolNavigation } from './dialogs.js?v=notes1'
 import { inspectImage } from './viewer.js?v=flow1'
@@ -37,6 +38,7 @@ const recordsById = new Map()
 const record = (id) => recordsById.get(id)
 
 const LENS_SET = new Set([
+  ...Object.keys(sections),
   'explore',
   'books',
   'artifacts',
@@ -328,7 +330,10 @@ function parseTileRoute(rawHash = currentRoute()) {
     return {
       kind: 'expand',
       href: '#' + pathPart,
-      lens: pathPart.startsWith('record/source-') ? 'sources' : 'stories',
+      lens: pathPart.startsWith('record/source-') ? 'sources'
+        : pathPart.startsWith('record/guide-') ? 'guide'
+        : pathPart.startsWith('record/area-') ? 'areas'
+        : pathPart.startsWith('record/dataset-') ? 'datasets' : 'stories',
     }
   }
   if (pathPart === 'artifacts/index') return { kind: 'lens', lens: 'artifacts' }
@@ -369,6 +374,7 @@ function updateTitle(activeLens, expandedHref) {
     }
   }
   const names = {
+    ...sections,
     books: 'Books',
     artifacts: 'Artifacts',
     history: 'History of Nepal',

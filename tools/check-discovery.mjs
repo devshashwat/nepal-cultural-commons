@@ -36,7 +36,8 @@ const studies = data.groups.flatMap((g) => g.studies)
 for (const [items,min,name] of [[stories,63,'stories'],[data.groups,153,'profiles'],[studies,268,'studies'],[records,5491,'records']])
   assert.ok(items.length >= min, `Expected at least ${min} ${name}, got ${items.length}`)
 assert.equal(db.rows.length, archive.records.length + stories.length + data.groups.length + studies.length +
-  records.length + archive.sources.length + archive.clips.length)
+  records.length + archive.sources.length + archive.clips.length +
+  ['areas','guide','open-data'].reduce((n, key) => n + json('data/' + key + '.json').length, 0))
 assert.equal(db.essays.length, stories.length)
 assert.equal(db.profiles.size, data.groups.length)
 assert.equal(db.entries.size, archive.records.length)

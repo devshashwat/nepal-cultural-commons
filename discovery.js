@@ -1,10 +1,11 @@
+import { addGuide, guidePage, sections } from './guide.js'
 import { load, normalize, topics, indexedText } from './catalog.js?v=archive2'
 import { directory } from './communities.js?v=flow1'
 import { combine, getCollections, collections, recordPath } from './collections.js?v=flow1'
 import { externalLink } from './safety.js'
 
 export const labels = {
-  all:'Everything', people:'Communities', stories:'Stories', books:'Books', heritage:'Artifacts',
+  ...sections, all:'Everything', people:'Communities', stories:'Stories', books:'Books', heritage:'Artifacts',
   places:'Places', history:'History', culture:'Culture', studies:'Research', lineages:'Names',
   languages:'Languages', sound:'Sound', archive:'Publications', himalaya:'Field collections', sources:'Sources',
 }
@@ -117,7 +118,8 @@ async function build(archive) {
   for (const [index,r] of archive.clips.entries()) add({
     href:'#entry/'+archive.records.find((x) => x.audio === r).id, title:r.title, label:'Recording', type:'sound',text:r.description || r.title, tags:r.author, audio:index,
   })
-  return {rows, essays, profiles, entries, illustrated, directory:data, byHref:new Map(rows.filter((x) => x.audio == null).map((x) => [x.href,x]))}
+  const directories = await addGuide(add, fold)
+  return {...directories, rows, essays, profiles, entries, illustrated, directory:data, byHref:new Map(rows.filter((x) => x.audio == null).map((x) => [x.href,x]))}
 }
 export function searchAll(rows,query) {
   const q = fold(query.replace(/^https?:\/\/(?:dx\.)?doi\.org\//i,''))
@@ -200,6 +202,10 @@ export function renderReading(main, path, db, { escape:e, link, icon, inspectIma
   }
   if (!item) {
     main.innerHTML = '<h1>Record unavailable</h1><a href="#explore">Search the archive</a>'
+    return
+  }
+  if (item.area || item.dataset || item.guide) {
+    main.innerHTML = guidePage(item, db, {escape:e, link, icon})
     return
   }
   const {story, study, profile, item:x, object, original, picture, source:provider} = item

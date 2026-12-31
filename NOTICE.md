@@ -1,6 +1,12 @@
 # Attribution and reuse
 
-Original software in this branch is available under [Apache 2.0](LICENSE). Original descriptive text and catalogue metadata are dedicated to the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) to the extent rights can be waived.
+Original software in this branch is available under [Apache 2.0](LICENSE). Original descriptive text and original catalogue metadata are dedicated to the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) to the extent rights can be waived.
+
+## Source guide, local census and open datasets
+
+- [The Nepal guide](data/guide.json) contains editorial summaries and short descriptive labels with the publisher, URL and review date. Source pages, government notices, logos, forms, reports, datasets and third-party media retain their original terms. A link implies no endorsement.
+- [Local census counts](data/areas.json) come from the Government of Nepal, National Statistics Office, [National Population and Housing Census 2021](https://censusresults.nsonepal.gov.np/). See [the extraction notes](RESEARCH.md#what-the-census-supports) and the precise table links in each entry. These are selected facts. The original workbooks and maps are hosted by the office.
+- The [Open Data Nepal index](data/open-data.json) contains selected bibliographic metadata from the [CKAN catalogue](https://api.opendatanepal.com/api/3/action/package_search). The original package address is https://opendatanepal.com/dataset/ followed by its `id`. Each listing credits the catalogue, carries the original organisation slug where available and preserves the package licence identifier. CC BY, CC BY-SA, CC0, ODC BY and other public-domain labels are publisher declarations. Respect the stated attribution and share-alike obligations and check each file's terms. Third-party material is excluded from the archive's CC0 dedication. The [additional reading notes](data/dataset-notes.json) are editorial summaries.
 
 ## Linked collections
 

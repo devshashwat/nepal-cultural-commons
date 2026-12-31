@@ -1,4 +1,4 @@
-import { labels, snippet } from './discovery.js?v=flow1'
+import { labels, snippet } from './discovery.js?v=guide1'
 import { number, percent } from './figures.js?v=1'
 import { chronology } from './catalog.js?v=archive2'
 

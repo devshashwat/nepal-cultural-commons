@@ -1,14 +1,15 @@
+import { sections, directoryTiles } from './guide.js'
 import { captureTiles, revealTiles } from './tile-motion.js?v=tiles1'
-import { catalogueRows, discovery, fold, labels, snippet } from './discovery.js?v=flow1'
+import { catalogueRows, discovery, fold, labels, snippet } from './discovery.js?v=guide1'
 import { load } from './catalog.js?v=archive2'
-import { ask, textIndex } from './questions.js?v=thread1'
-import { explorer, periodsFor } from './explorer.js?v=tiles1'
-import { createResponse } from './response.js?v=wrap1'
+import { ask, textIndex } from './questions.js?v=guide1'
+import { explorer, periodsFor } from './explorer.js?v=guide1'
+import { createResponse } from './response.js?v=guide1'
 import { collections } from './collections.js?v=flow1'
 import { renderAtlas } from './atlas.js?v=flow1'
 import { selections } from './gallery.js?v=flow1'
 import { readingPosition, scanURL } from './library.js?v=thread1'
-import { mountTileDetail } from './tile-detail.js?v=thread1'
+import { mountTileDetail } from './tile-detail.js?v=guide1'
 
 const number = (n) => n.toLocaleString('en-US')
 const BATCH_SIZE = 24
@@ -31,6 +32,7 @@ const eraNames = [
 ]
 
 const symbol = {
+  guide: 'globe', areas: 'map-pin', datasets: 'layers',
   books: 'book-open',
   heritage: 'landmark',
   places: 'map-pin',
@@ -178,6 +180,7 @@ const prompts = [
   'मादल',
 ]
 const lensLabels = {
+  ...sections,
   explore: 'Discover',
   books: 'Books',
   artifacts: 'Artifacts',
@@ -245,6 +248,7 @@ export function createDashboard(archive, ui) {
   let category = 'all'
   let onsiteOnly = false
   let bookGenre = ''
+  let directoryFilters = {}
   let communityFilter = 'all'
   let collectionSource = 'all'
   let collectionImages = false
@@ -739,7 +743,7 @@ export function createDashboard(archive, ui) {
         html: `<div class="tileCard aboutCard"><div class="tileBody">
           <span class="tileTop">${icon('info', 16)} About The Nepal Archive</span>
           <h2>About the collection</h2>
-          <p>An independent, open-source archive connecting ${number(archive.records.length)} curated records, 153 illustrated community histories, 63 stories, 7 field recordings, and 5,491 entries from four partner catalogues.</p>
+          <p>An independent, open-source archive connecting ${number(archive.records.length)} curated records, a <a href="#guide">Nepal guide</a>, the <a href="#areas">2021 local census</a>, <a href="#datasets">open datasets</a>, 153 illustrated community histories, 63 stories, 7 field recordings, and 5,491 entries from four partner catalogues.</p>
           <p>Search in English or Nepali. Search results include passages, scanned pages and interactive charts. Follow the links to check each source.</p>
         </div></div>`,
       },
@@ -759,7 +763,7 @@ export function createDashboard(archive, ui) {
         html: `<div class="tileCard aboutCard"><div class="tileBody">
           <span class="tileTop">${icon('download', 16)} Open catalogue</span>
           <h3>Reuse &amp; source code</h3>
-          <p>Original code is Apache 2.0. Structured metadata is CC0. Photographs, museum images, and recordings retain their cited licenses.</p>
+          <p>Original code is Apache 2.0. Original catalogue metadata is CC0. Check each linked dataset for its own terms. Photographs, museum images, and recordings retain their cited licenses.</p>
           <div class="studioInlineTools">
             <button type="button" class="tileActionBtn" data-download-json>${icon('download', 15)} Download catalogue JSON</button>
             <a class="tileToolBtn" href="${github}/tree/gh-pages" target="_blank" rel="noopener noreferrer">GitHub ${icon('arrow-up-right', 14)}</a>
@@ -798,6 +802,7 @@ export function createDashboard(archive, ui) {
     usedHrefs.add('#atlas')
 
     const buckets = {
+      guide: [],
       stories: [],
       people: [],
       books: [],
@@ -838,6 +843,7 @@ export function createDashboard(archive, ui) {
     const interleaved = []
     const order = [
       'stories',
+      'guide',
       'people',
       'books',
       'heritage',
@@ -877,6 +883,11 @@ export function createDashboard(archive, ui) {
       return found.filter(show).map(rowToDescriptor)
     }
     if (lens === 'explore') return buildExploreIdleStream()
+    if (Object.hasOwn(sections, lens)) {
+      if (!ready) return [{ key:'ctrl-wait', kind:'html',
+        html: failed ? 'Unable to load this directory. Please reload.' : 'Loading directory…' }]
+      return directoryTiles(lens, data.rows, directoryFilters, e, rowToDescriptor)
+    }
 
     if (lens === 'books') {
       const allBooks = data.rows.filter((x) => x.r?.category === 'book')
@@ -1647,7 +1658,11 @@ export function createDashboard(archive, ui) {
 
   mosaic.addEventListener('change', (ev) => {
     const t = ev.target
-    if (t.hasAttribute('data-onsite-toggle')) {
+    if (t.dataset.directory) {
+      directoryFilters = { ...directoryFilters, [t.dataset.directory]:t.value }
+      visibleCount = BATCH_SIZE
+      renderWall(true)
+    } else if (t.hasAttribute('data-onsite-toggle')) {
       onsiteOnly = t.checked
       visibleCount = BATCH_SIZE
       renderWall(true)
@@ -1738,6 +1753,7 @@ export function createDashboard(archive, ui) {
     }
     if (patch.lens !== undefined) {
       lens = patch.lens
+      directoryFilters = patch.directoryFilters || {}
       if (lens !== 'atlas') {
         atlasVisibleIds = null
         atlasHasFilter = false
@@ -1785,13 +1801,15 @@ export function createDashboard(archive, ui) {
     }
   }
 
-  // Only scan the pre-folded titles for phone suggestions. Full answers,
+  // Scan pre-folded titles and service aliases for phone suggestions. Full answers,
   // filtering and the book index stay tied to the submitted search.
   function suggest(value) {
     const term = fold(value)
     if (!term) return []
-    const matches = data.rows.filter((row) => row.names.some((name) => name.includes(term)))
+    const matches = data.rows.filter((row) => row.names.some((name) => name.includes(term))
+      || (term.length >= 3 && row.aliases?.some(name => name.startsWith(term))))
     function rank(row) {
+      if (data.tasks?.get(term) === row) return -1
       if (row.names.includes(term)) return 0
       if (row.names.some((name) => name.startsWith(term))) return 1
       return 2
@@ -1830,6 +1848,7 @@ export function createDashboard(archive, ui) {
       category,
       expandedHref,
       readingSlug,
+      directoryFilters,
       collectionSource,
       limit: visibleCount,
     }),

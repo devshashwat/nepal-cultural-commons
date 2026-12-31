@@ -1999,3 +1999,81 @@
     transform: translateY(10px);
   }
 }
+
+/* Public guides and local census tables */
+.guideControls nav, .guideFilters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+  font: 550 var(--type-meta) / 1.45 var(--sans);
+}
+.guideFilters { width: 100%; }
+.guideFilters label {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  max-width: 100%;
+}
+.guideControls a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--red);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.guideFilters select {
+  min-height: 44px;
+  padding: 6px 10px;
+  max-width: min(100%, 20rem);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+.areaScroll {
+  overflow-x: auto;
+  max-width: 100%;
+  font-size: var(--type-meta);
+}
+.areaScroll table {
+  min-width: 34rem;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.areaScroll :is(td, th) {
+  text-align: right;
+  padding: 10px 7px;
+  border-bottom: 1px solid var(--line);
+}
+.areaScroll th:first-child { text-align: left; }
+.longRead .areaScroll table td:first-of-type { width: auto; }
+.areaScroll tfoot { font-weight: 700; }
+
+@media (max-width: 680px) {
+  .guideFilters label {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 6rem minmax(0, 1fr);
+  }
+  .guideFilters select { width: 100%; font-size: 1rem; }
+  .guideFilters { justify-content: space-between; }
+  .areaScroll table {
+    min-width: 0;
+    font-size: var(--type-label);
+    line-height: 1.35;
+  }
+  .areaScroll :is(th, td) { padding-inline: 3px; }
+  .longRead .areaScroll table td:first-of-type { padding-inline: 3px; }
+  .areaScroll td { white-space: nowrap; }
+  .areaScroll th { overflow-wrap: normal; }
+  .areaScroll th:first-child { min-width: 4.5rem; }
+  .areaScroll tbody th:first-child {
+    position: sticky;
+    left: 0;
+    background: var(--surface);
+  }
+}

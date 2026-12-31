@@ -172,12 +172,12 @@ export function renderAtlas(container, records, opts = {}) {
           [22.001575, 72],
           [35, 96],
         ],
-        { opacity: 0.78 },
+        { opacity: 0.64 },
       ).addTo(map)
       L.polyline(L.GeoJSON.coordsToLatLngs(geo.rivers, 1), {
         interactive: false,
         weight: 1,
-        color: '#769899',
+        color: 'var(--atlas-river)',
         opacity: 0.56,
       }).addTo(map)
       const areas = Object.entries(geo.areas)
@@ -187,7 +187,7 @@ export function renderAtlas(container, records, opts = {}) {
           const shape = L.polygon(L.GeoJSON.coordsToLatLngs(rings, 2), {
             interactive: false,
             weight: level === 1 ? 1.8 : level === 2 ? 1 : 0.65,
-            color: '#675942',
+            color: 'var(--atlas-border)',
             opacity: level === 3 ? 0.48 : 0.84,
             dashArray: level === 3 ? '3 4' : null,
             fillOpacity: 0,
@@ -371,7 +371,7 @@ export function renderAtlas(container, records, opts = {}) {
         matches = search()
         for (const a of provinces) {
           a.shape.setStyle({
-            fillColor: a === selected ? '#cd663b' : '#fff1b2',
+            fillColor: a === selected ? 'var(--atlas-selection)' : 'var(--atlas-land)',
             fillOpacity: a === selected ? 0.23 : 0.1,
           })
         }

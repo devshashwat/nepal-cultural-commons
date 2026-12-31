@@ -20,8 +20,8 @@ HTML = """<!doctype html>
 <link rel="stylesheet" href="style.css">
 <style>
 html {scrollbar-gutter:auto}
-body {position:relative;height:630px;color:#2d261e;
-      background:linear-gradient(106deg,#fdfbf5 0%,#faf6eb 44%,#e1d2b7 112%)}
+body {position:relative;height:630px;color:var(--ink);
+      background:linear-gradient(106deg,var(--surface),var(--bg) 44%,var(--accent-soft))}
 main {position:absolute;inset:62px auto 62px 73px;width:593px}
 header {position:static;border:0;background:none;display:flex;align-items:center;gap:14px;font:550 38px/1 var(--serif);letter-spacing:-1px}
 header span {padding-top:7px}
@@ -30,17 +30,17 @@ section {position:absolute;top:83px;bottom:68px;width:100%;display:flex;
          flex-direction:column;justify-content:center}
 h1,p {flex:none;text-wrap:balance}
 h1 {font:520 90px/1.02 var(--serif);letter-spacing:-.032em;margin-left:-2px}
-p {font:480 32px/1.25 var(--sans);letter-spacing:-.015em;margin-top:20px;color:#584939}
+p {font:480 32px/1.25 var(--sans);letter-spacing:-.015em;margin-top:20px;color:var(--ink-soft)}
 h1.devanagari {line-height:1.33;letter-spacing:normal}
 p.devanagari {line-height:1.4;letter-spacing:normal}
 footer {padding:0;background:none;border:0;position:absolute;bottom:0;display:flex;align-items:center;gap:17px;
-        color:#a63223;font:570 27px/1.25 var(--sans);letter-spacing:-.015em}
+        color:var(--brand);font:570 27px/1.25 var(--sans);letter-spacing:-.015em}
 footer::before {content:"";width:38px;height:2px;background:currentColor}
 figure {position:absolute;right:75px;top:55px;width:397px;height:520px;
         display:grid;place-items:center}
 figure img {width:397px;height:auto;max-height:506px;max-width:100%;
             transform:rotate(-5deg);
-            box-shadow:-4px 5px 5px #36251246,-11px 15px 20px #412f152e,0 0 1px 1px #47341e44}
+            box-shadow:-4px 5px 5px #10204442,-11px 15px 20px #112e642b,0 0 1px 1px #0d285a36}
 </style></head>
 <body><main>
 <header><img src="assets/mark.svg" alt=""><span>The Nepal Archive</span></header>
@@ -100,6 +100,7 @@ LAYOUT = r"""async book => {
 # Reuse the book template's header, fonts and viewport for the two directory cards.
 SITE_LAYOUT = """async kind => {
     const archive = kind === 'archive'
+    document.documentElement.dataset.resolvedTheme = archive ? 'dark' : 'light'
     document.body.className = kind
     document.querySelector('section').innerHTML = archive
         ? '<h1>Nepal’s history<br>&amp; <em>heritage</em></h1><p>Books, artifacts and stories from<br>communities across Nepal</p>'
@@ -119,18 +120,16 @@ figure {display:block;inset:0;width:100%;height:100%}
 figure img {position:absolute;max-height:none}
 section {top:141px;bottom:auto}
 h1,p {text-wrap:nowrap}
-.archive {color:#fffaf0}
-.archive header img {filter:brightness(0) saturate(100%) invert(90%) sepia(34%)}
 .archive figure img {width:100%;height:100%;object-fit:cover;object-position:left;transform:none}
 .archive figure::after {content:"";position:absolute;inset:0;
-  background:linear-gradient(90deg,#21150de8,transparent 85%),linear-gradient(transparent 50%,#281508c9)}
+  background:linear-gradient(90deg,#06132ff5,#0a1e43c9 39%,transparent 80%),linear-gradient(transparent 49%,#04112bd9)}
 .archive small {position:absolute;right:42px;bottom:40px;z-index:1;font-size:18px}
 .archive h1 {font-size:96px}
-.archive em {color:#ffe8ba}
+.archive em {color:var(--positive)}
 .archive p {color:inherit;font-size:30px;margin-top:38px}
 .library section {top:125px}
 .library h1 {font-size:115px;line-height:.99}
-.library em {color:var(--red)}
+.library em {color:var(--brand)}
 .library p {margin-top:54px}
 .library figure {display:grid;grid-template-columns:repeat(2,248px);gap:26px;
   inset:-42px auto auto 606px;width:auto;height:auto;transform:rotate(-9deg)}

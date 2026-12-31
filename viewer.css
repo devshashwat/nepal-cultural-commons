@@ -9,8 +9,8 @@
   padding-block: env(safe-area-inset-top) env(safe-area-inset-bottom);
   border: 0;
   border-radius: 0;
-  background: #181612;
-  color: #fffdf7;
+  background: #081326;
+  color: #f4f7fc;
 }
 #viewer[open] {
   display: flex;
@@ -44,10 +44,10 @@
   border-radius: 50%;
 }
 #viewer button:hover {
-  color: #ffdfa7;
+  color: #69dfef;
 }
 #viewer button:focus-visible {
-  outline-color: #ffdfa7;
+  outline-color: #69dfef;
 }
 #viewer .magnify,
 #viewer .lightbar > button {

@@ -48,6 +48,26 @@ export function createDock() {
     attributeFilter: ['class'],
   })
 
+  // Keep the archive links in one place. Only the active pane participates in
+  // tab order, including when a reader opens Browse from the small search dock.
+  const pages = [$('#browseHome'), $('#browseCollections'), $('#browseSettings')]
+  const back = menu.querySelector('[data-back]')
+  const dismiss = menu.querySelector('[data-dismiss]')
+  const switches = [...menu.querySelectorAll('button[aria-controls]')]
+  const title = $('#browseTitle')
+  const homeTitle = title.textContent
+  function showPage(trigger, focus = true) {
+    const from = switches.find(b => b.getAttribute('aria-expanded') === 'true')
+    const active = trigger ? $('#' + trigger.getAttribute('aria-controls')) : pages[0]
+    for (const page of pages) page.hidden = page !== active
+    for (const button of switches) button.setAttribute('aria-expanded', String(button === trigger))
+    back.hidden = !trigger
+    title.textContent = trigger?.textContent.trim() || homeTitle
+    menu.scrollTop = 0
+    if (focus) (trigger ? back : from || dismiss).focus()
+  }
+  for (const button of switches) button.onclick = () => showPage(button)
+  back.onclick = () => showPage(null)
   function showMenu(open) {
     if (open === (browse.getAttribute('aria-expanded') === 'true')) return
     browse.setAttribute('aria-expanded', String(open))
@@ -61,8 +81,8 @@ export function createDock() {
       settle()
       setCompact(false)
       menu.hidden = false
-      menu.scrollTop = 0
-      menu.querySelector('[data-dismiss]').focus({ preventScroll: true })
+      showPage(null, false)
+      dismiss.focus({ preventScroll: true })
     }
     if (!motion()) {
       menu.hidden = !open
@@ -102,7 +122,7 @@ export function createDock() {
     // Read the untransformed slot rather than an in-flight field.
     form.style.left = rect(bar.parentElement).left + seat.offsetLeft + 'px'
     form.style.width = seat.offsetWidth + 'px'
-    // Keep the hint legible beside Browse and Shuffle on a narrow dock.
+    // Leave room for Browse in the narrow search dock.
     query.placeholder = seat.offsetWidth < 300 ? 'Search…' : prompt
     form.style.bottom =
       'calc(var(--dock-bottom) + ' + (bar.offsetHeight - seat.offsetHeight) / 2 + 'px)'
@@ -276,14 +296,15 @@ export function createDock() {
     showMenu(false)
     browse.focus({ preventScroll: true })
   }
-  menu.querySelector('[data-dismiss]').onclick = close
+  dismiss.onclick = close
   document.addEventListener('click', (event) => {
     const link = event.target.closest('#glassDock a')
     if (link && (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)) return
-    if (link || !event.target.closest('#glassDock') || event.target.closest('#newMix')) showMenu(false)
+    const shuffled = event.target.closest('#newMix')
+    if (link || !event.target.closest('#glassDock') || shuffled) showMenu(false)
     // The destination is rendered in place. Don't leave keyboard users on
     // an inert link or send the next Tab back through the entire dock.
-    if (link && event.detail === 0) $('#main').focus({ preventScroll: true })
+    if ((link || shuffled) && event.detail === 0) $('#main').focus({ preventScroll: true })
   })
   document.addEventListener('focusin', (event) => {
     if (!event.target.closest('#glassDock')) showMenu(false)

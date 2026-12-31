@@ -50,7 +50,7 @@
   font-size: var(--type-body);
 }
 .facetMenu:hover {
-  border-color: var(--red);
+  border-color: var(--brand);
 }
 .facetMenu:focus-within {
   outline: 3px solid var(--positive);
@@ -120,13 +120,13 @@
 }
 .typeRows button[aria-pressed='true'] {
   background: var(--surface-2);
-  color: var(--red);
+  color: var(--brand);
 }
 .typeRows button[aria-pressed='true'] svg {
   color: currentColor;
 }
 .typeHeading button[aria-pressed='true'] {
-  color: var(--red);
+  color: var(--brand);
   background: var(--accent-soft);
 }
 .typeChart small {
@@ -144,7 +144,7 @@
 @media (hover: hover) {
   .typeChart button:hover {
     background: var(--surface-2);
-    color: var(--red);
+    color: var(--brand);
   }
 }
 
@@ -194,7 +194,7 @@
 }
 .scopeSwitch button[aria-pressed='true'] {
   color: white;
-  background: #174d41;
+  background: var(--action);
 }
 .scopeBody {
   border-top: 1px solid var(--line);
@@ -208,7 +208,7 @@
   margin: 17px 0 0;
 }
 .scopeBody p a {
-  color: var(--red);
+  color: var(--brand);
   font-weight: 520;
 }
 .compareGrid,
@@ -229,8 +229,8 @@
 }
 .measureList button[aria-pressed='true'] {
   background: var(--accent-soft);
-  border-color: var(--red);
-  color: var(--red);
+  border-color: var(--brand);
+  color: var(--brand);
 }
 .compareNames {
   margin: 26px 0 0;
@@ -278,7 +278,7 @@
   color: var(--positive);
 }
 .side1 {
-  color: var(--red);
+  color: var(--brand);
 }
 .doubleChart {
   display: grid;
@@ -348,7 +348,7 @@
 }
 .timeChart button[aria-pressed='true'],
 .timeChart button:enabled:hover {
-  color: var(--red);
+  color: var(--brand);
 }
 .timeChart button:disabled {
   opacity: 0.55;
@@ -383,7 +383,7 @@
 }
 .timeEntries a:hover,
 .countGrid button:hover {
-  color: var(--red);
+  color: var(--brand);
 }
 .countGrid {
   display: grid;
@@ -405,7 +405,7 @@
   color: var(--positive);
 }
 .countGrid button:hover svg {
-  color: var(--red);
+  color: var(--brand);
 }
 .sourcePicks {
   display: grid;
@@ -424,7 +424,7 @@
 }
 .sourcePicks strong {
   font: 550 var(--type-card) / 1.3 var(--serif);
-  color: var(--red);
+  color: var(--brand);
 }
 .sourcePicks a:hover strong {
   text-decoration: underline;

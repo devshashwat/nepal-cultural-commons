@@ -40,7 +40,7 @@
   object-fit:contain;
 }
 .exhibit[data-type=books] .exhibitStage img {
-  filter:drop-shadow(0 5px 5px #27150521);
+  filter:drop-shadow(0 5px 5px #0b245521);
 }
 .exhibit .exhibitCaption {display:grid;gap:.2rem}
 .exhibit .exhibitCaption strong,
@@ -80,7 +80,7 @@
 /* A catalogue label can be the exhibit. Set off names in Devanagari,
    historical dates, publication details and local census figures. */
 .exhibit .exhibitSheet {
-  --accent:var(--red);
+  --accent:var(--brand);
   display:flex;
   flex-direction:column;
   justify-content:space-between;
@@ -96,23 +96,21 @@
 }
 .exhibit[data-type=history] .exhibitSheet,
 .exhibit[data-type=stories] .exhibitSheet {
-  --accent:#9a3926;
-  background:#f0d3a3;
-  color:#452b18;
+  background:var(--history-bg);
 }
 .exhibit:is([data-type=areas],[data-type=datasets]) .exhibitSheet {
-  --accent:#bce5d3;
-  color:#fffbee;
-  background:#15554c;
+  --accent:var(--census-plot);
+  color:white;
+  background:var(--census-bg);
 }
 .exhibit:is([data-type=languages],[data-type=lineages],[data-type=people]) .exhibitSheet {
-  --accent:#ffe1ba;
-  color:#fffbee;
-  background:#923e2c;
+  --accent:var(--language-ink);
+  color:var(--language-ink);
+  background:var(--language-bg);
 }
 .exhibit:is([data-type=guide],[data-type=studies],[data-type=sources]) .exhibitSheet {
   --accent:var(--positive);
-  background:color-mix(in srgb,var(--surface) 86%,var(--positive));
+  background:color-mix(in srgb,var(--surface) 92%,var(--positive));
 }
 .exhibit .exhibitOverline {
   display:flex;

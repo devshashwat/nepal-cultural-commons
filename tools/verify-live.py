@@ -26,7 +26,9 @@ def check_branches(revision):
 
 
 def published_files():
-    files = {"flow.css", "flow.js", "recommendations.js", "data/trails.json",
+    files = {"assets/mark.svg", "assets/provinces.svg", "assets/share/archive.jpg",
+             "assets/share/library.jpg", "assets/share/books/brown.jpg",
+             "flow.css", "flow.js", "recommendations.js", "data/trails.json",
              "index.html", "questions.js", "guide.js", "geography.js", "data/guide.json",
              "data/sources.json", "data/areas.json", "data/open-data.json", "data/dataset-notes.json"}
     # Include changed data and client code from a merge, even when outside the guide.
@@ -72,6 +74,20 @@ def check_search(revision, chromium):
         first = page.locator('#mosaic [data-kind="trail"]').first
         start = first.locator("ol a").first
         expect(start).to_be_visible(timeout=80000)
+        expect(page.locator(".glassBar > :is(a,button):visible")).to_have_count(4)
+        page.locator("#glassStart").click()
+        tray = page.locator("#glassTray")
+        expect(tray.locator(".browsePicks a:visible")).to_have_count(4)
+        expect(tray.locator("#browseCollections")).to_be_hidden()
+        tray.locator(".browseMore").click()
+        expect(tray.locator('[href="#datasets"]')).to_be_visible()
+        tray.locator("[data-back]").click()
+        expect(tray.locator(".browseMore")).to_be_focused()
+        tray.locator('[aria-controls="browseSettings"]').click()
+        expect(tray.locator("#themeToggle")).to_be_visible()
+        page.keyboard.press("Escape")
+        expect(page.locator("#glassStart")).to_be_focused()
+        print("Checked Browse, the collections directory and Settings.", flush=True)
         path = start.get_attribute("href")
         second = first.locator("ol a").nth(1).get_attribute("href")
         start.click()

@@ -4,7 +4,8 @@
   --bar: var(--surface-2);
   --desk: var(--surface-2);
   --control: color-mix(in srgb, var(--ink) 8%, transparent);
-  --reader-accent: var(--red);
+  --reader-accent: var(--brand);
+  --positive: var(--reader-accent);
   background: var(--bar);
   color: var(--ink);
   flex-direction: column;
@@ -27,13 +28,13 @@
   border-radius: var(--tile-radius);
 }
 :is(#reader, .tileReader)[data-tone='paper'] {
-  --sheet: #fffdf7;
-  --bar: #f7f3e9;
-  --desk: #e9e4d9;
-  --line: #d9d3c5;
-  --muted: #635e54;
-  --ink: #25231e;
-  --reader-accent: #952b20;
+  --sheet: #fff;
+  --bar: #f4f7fc;
+  --desk: #e3ebfa;
+  --line: #c7d4e9;
+  --muted: #4d607e;
+  --ink: #102044;
+  --reader-accent: #1848ca;
   color-scheme: light;
 }
 :is(#reader, .tileReader)[data-tone='sepia'] {
@@ -43,17 +44,17 @@
   --line: #ceba96;
   --muted: #645038;
   --ink: #3f2b1d;
-  --reader-accent: #823021;
+  --reader-accent: #203d89;
   color-scheme: light;
 }
 :is(#reader, .tileReader)[data-tone='night'] {
-  --sheet: #222729;
-  --bar: #1b1f21;
-  --desk: #13191a;
-  --line: #44494a;
-  --ink: #ede8dc;
-  --muted: #bebbb1;
-  --reader-accent: #f0b786;
+  --sheet: #101e39;
+  --bar: #0d1930;
+  --desk: #081326;
+  --line: #34486a;
+  --ink: #eaf0ff;
+  --muted: #b9c9e4;
+  --reader-accent: #82def5;
   color-scheme: dark;
 }
 :is(#reader, .tileReader) button {
@@ -276,8 +277,8 @@
 }
 :is(#reader, .tileReader) .paper .matched,
 :is(#reader, .tileReader) .paper mark {
-  color: #39200e;
-  background: #ffdfa7;
+  color: #0b2151;
+  background: #95e7fa;
 }
 #progress {
   display: flex;

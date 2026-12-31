@@ -67,10 +67,14 @@ function mapping(box,entry,data,areas,counts,e){
     const body=box.querySelector('.mapBody')
     const layers=sections.map(({province:i,name,d})=>{
       const intensity=local&&population[i]!=null?(.15+.74*Math.sqrt(population[i]/Math.max(...population))).toFixed(2):0
-      const fill=history?'#e2d5b1':local? (population[i]==null?'#bdb8ae':'#216b5a'):i===dest[1]?'#1a6659':i===prior[1]?'#e9ba7a':'#dcdac8'
-      return `<path d="${d}" fill="${fill}" fill-opacity="${local&&population[i]!=null?intensity:1}" stroke="${local&&i===province?'#173f36':'#fffcec'}" stroke-width="${local&&i===province?1.35:.83}" data-region="${i}"><title>${e(name)} · ${provinces[i]}</title></path>`
+      const fill=history ? 'var(--map-base)'
+        : local ? (population[i]==null ? 'var(--map-unreported)' : 'var(--brand)')
+        : i===dest[1] ? 'var(--map-to)' : i===prior[1] ? 'var(--map-from)' : 'var(--map-base)'
+      // Reverse the district outlines where the population tint is strongest.
+      const stroke=local && intensity>.65 ? 'var(--surface)' : 'var(--ink)'
+      return `<path d="${d}" fill="${fill}" fill-opacity="${local&&population[i]!=null?intensity:1}" stroke="${stroke}" stroke-width="${local&&i===province?2:.83}" data-region="${i}"><title>${e(name)} · ${provinces[i]}</title></path>`
     }).join('')
-    const dot=([x,y],n='')=>`<circle cx="${x}" cy="${y}" r="10" stroke="white" stroke-width="3" fill="#a53323"/>${n?`<text x="${x}" y="${y+5}" text-anchor="middle" font-size="14" fill="white">${n}</text>`:''}`
+    const dot=([x,y],n='')=>`<circle cx="${x}" cy="${y}" r="10" stroke="white" stroke-width="3" fill="#112e64"/>${n?`<text x="${x}" y="${y+5}" text-anchor="middle" font-size="14" fill="white">${n}</text>`:''}`
     let trace='',caption=''
     if(local) {
       trace=top.map((name,i)=>dot(sections.find(d=>d.name===name).pt,i+1)).join('')
@@ -80,7 +84,7 @@ function mapping(box,entry,data,areas,counts,e){
       const p=kms(a),q=kms(b)
       const bend=Math.min(70,Math.hypot(p[0]-q[0],p[1]-q[1])*.42)
       const c=[(p[0]+q[0])/2+(Math.abs(p[0]-q[0])<55?bend:0),Math.max(8,(p[1]+q[1])/2-bend)]
-      trace=`<path d="M${p} Q${c} ${q}" stroke="#ab3421" fill="none" stroke-width="4.5" stroke-linecap="round" class="movement" pathLength="1"/>${dot(p,'A')}${dot(q,'B')}`
+      trace=`<path d="M${p} Q${c} ${q}" stroke="var(--ink)" fill="none" stroke-width="4.5" stroke-linecap="round" class="movement" pathLength="1"/>${dot(p,'A')}${dot(q,'B')}`
       caption=`<strong>${e(from)} → ${e(to)}</strong>${history?e(historical[4])+' · approximate':dest[4]+'% of '+fmt(dest[2])+' arrivals · all groups'}`
     }
     body.innerHTML=`<svg viewBox="0 0 657 396" aria-label="Map of Nepal · ${mode}" role="img">${layers}<g pointer-events="none">${trace}</g></svg>`

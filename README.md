@@ -6,7 +6,7 @@
 
 Try **Pokhara** or **पोखरा**. Move between [Discover](https://thenepalarchive.org/), [Gallery](https://thenepalarchive.org/#gallery) and [Timeline](https://thenepalarchive.org/#timeline) to keep exploring the same search. On a small screen, use **Browse** when the search field occupies the navigation bar. The shared link can include a collection, an image filter and a period. Search text stays in the tab.
 
-- **Discover** mixes records, questions, maps and reading trails. Shuffle the page to get a different starting point.
+- **Discover** mixes records, questions, maps and reading trails. Choose **Browse → Shuffle** for a different starting point.
 - **Gallery** shows illustrations at their natural proportions. Use **Images only** or try the [museum objects](https://thenepalarchive.org/#gallery?type=objects). Records without a picture have a title, a figure or a short source label. Search preserves the order of matches.
 - **Timeline** groups the same collection by date. Use the period menu, arrow buttons or slider to jump to [1119](https://thenepalarchive.org/#timeline?period=1119), the [2021 census](https://thenepalarchive.org/#timeline?type=areas) or [Undated](https://thenepalarchive.org/#timeline?period=undated). The labels preserve ranges and the original calendar. Placement can be approximate.
 
@@ -22,7 +22,7 @@ See the [source audit, research findings and update instructions](RESEARCH.md) a
 
 ## [Discover Nepal](https://thenepalarchive.org/)
 
-Scroll through one continuous page of photos, data, historic books, research, government guides and recordings. Open the **Cultural map** tile to explore the map in place. **Shuffle** changes the opening and the order below it. In **Browse**, turn off **Load more tiles as I scroll** to advance manually.
+Scroll through one continuous page of photos, data, historic books, research, government guides and recordings. Open the **Cultural map** tile to explore the map in place. Open **Browse** for direct links to Books, Map, Communities and Nepal guide. **More collections** lists the other destinations, including History, Research and Sources. Choose **Saved** for bookmarks or **Shuffle** to change the opening and the order below it. In **Browse → Settings**, turn off **Load more tiles as I scroll** to advance manually.
 
 Choose **All trails** on a reading tile or search for **Reading trails** or **पठन यात्रा**. Thirty trails connect 146 records across all 17 collections. Each has English and Nepali titles, an English introduction and numbered stops. Open any stop and use the arrows above the record to move along the trail. Tap the trail title to jump to another stop. The tiles below the record offer [more suggestions](DESIGN.md#choosing-the-next-tile). Back returns to the previous record.
 
@@ -38,7 +38,7 @@ Search uses the archive’s catalogue, reading notes and census tables. **Top ma
 
 The main result, related readings and charts each have their own tile. When a search matches several record types, **Results by type** appears below these tiles. Its totals include the featured records above. Tap a bar to filter the grid. Tap the same bar again or choose **All** to restore every match. The chart shows up to five types, with the full list and any **Inside books** matches in the filter menu.
 
-Press **Escape** to dismiss suggestions or clear an active search field and **/** to focus search. The **Live** control inside **Browse** pauses motion. The site respects your device’s reduced motion preference. Search runs locally. The Back button restores the previous view without putting search text in a shared link.
+Press **Escape** to dismiss suggestions or clear an active search field and **/** to focus search. Open **Browse → Settings** to switch between light and dark themes or pause live tiles. The site respects your device’s reduced motion preference. Search runs locally. The Back button restores the previous view without putting search text in a shared link.
 
 - [Archive stories](https://thenepalarchive.org/#stories) contains 63 original introductions with citations, from the measurement of Everest to kinship terms, fieldwork, museum collections and repatriation. Related histories link back to the stories.
 - All 5,491 combined records from the four catalogues have local pages. Search includes accession, medium, credit and provenance fields where recorded for 2,121 museum objects.
@@ -163,7 +163,7 @@ With [Playwright and its browsers installed](tools/check-ui.py), run the followi
 | `python tools/check-ui.py --matrix` | Search, charts, motion, reading and directories at four widths in Chromium, Firefox and WebKit |
 | `python tools/check-views.py` | Gallery and Timeline, collection filters, image zoom, period controls, reload, Back, focus and shared search. Repeat with `--engine firefox` and `--engine webkit` for interface changes |
 | `python tools/check-flow.py` | Opening layout, playback, trails, inline map, timeline, Back and Forward, manual loading and Saved |
-| `python tools/check-dock.py` | Keyboard order, sticky controls, Shuffle and compact navigation in portrait and landscape |
+| `python tools/check-dock.py` | Four primary controls, all directory links, Settings, focus return, target sizes and Shuffle in portrait and landscape |
 | `python tools/check-answer-ui.py` | Bilingual answers, long text, sources and service links in light and dark modes |
 | `python tools/check-reading-ui.py` | Reading controls, citations, scan return, keyboard navigation and community panels |
 

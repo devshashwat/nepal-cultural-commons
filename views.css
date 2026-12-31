@@ -1,40 +1,5 @@
-/* Three views, one dock. On a small screen the scrolling search field uses
-   the space of the view links, which remain available in Browse. */
-#glassTray .smallShortcuts .modeLink {display:none}
-#glassDock .glassBar > .modeLink .icon {width:19px;height:19px}
-#glassDock .glassBar > .modeLink + .direct {margin-left:.4rem}
-#glassDock .glassBar > .modeLink + .direct::before {
-  content:''; position:absolute; left:-.26rem; height:1.35rem; width:1px; background:var(--line)
-}
-@media (max-width:1120px) {
-  .floating #glassDock .glassBar > .modeLink {display:none}
-  .floating #glassTray .smallShortcuts .modeLink {display:flex}
-  .floating #glassDock .glassBar > .modeLink + .direct {margin:0}
-  .floating #glassDock .glassBar > .modeLink + .direct::before {display:none}
-}
-@media (max-width:775px) {
-  #glassDock .glassBar > :is(a,button) {padding-inline:.65rem}
-}
-@media (max-width:680px) {
-  #glassDock .glassBar > .modeLink + .direct {margin:0}
-  #glassDock .glassBar > .modeLink + .direct::before {display:none}
-  html:not(.floating) #glassDock .glassBar > :is(a,button) {
-    font-size:clamp(.66rem,2.97vw,.76rem);letter-spacing:-.015em;flex:1 1 0;min-width:44px
-  }
-  html:not(.floating) #glassDock .glassBar .homeLink {flex-grow:1.14}
-  html:not(.floating) #glassDock .glassBar a[href="#timeline"] {flex-grow:1.12}
-  #savedLink b:not(:empty) {
-    position:absolute;top:0;right:.2rem;
-    background:var(--action);color:white;font-size:.65rem;line-height:1.4;min-width:15px;border-radius:1rem
-  }
-}
-@media(max-width:359px) {
-  html:not(.floating) #glassDock .glassBar > :is(a,button) {font-size:.63rem}
-}
-
 /* Leave a quiet wall around the exhibits. The header holds the same live
    search, filter count and field as Discover, even during an IME session. */
-.viewing #glassDock .glassBar #newMix {display:none}
 .viewing #discovery.tileWall {
   display:block; max-width:104rem; margin:0 auto; min-height:calc(100svh - 7rem)
 }
@@ -61,7 +26,7 @@
   font:560 .875rem/1.2 var(--sans);
 }
 #viewTools :is(button,label):hover,.periodPicker:hover,.readerNav button:enabled:hover,#periodNav button:enabled:hover {
-  background:var(--surface-2);color:var(--red)
+  background:var(--surface-2);color:var(--brand)
 }
 #viewTools label,#viewTools button {min-width:0}
 #viewTools button {flex:none}
@@ -84,7 +49,7 @@
 }
 .viewing [data-kind=notice] {text-align:center;padding:4rem 1rem;color:var(--muted)}
 .viewing [data-kind=notice] p {margin-block:1rem}
-.viewing [data-view-reset] {color:var(--red);min-height:44px;gap:.5rem;margin-top:1rem;font-weight:600}
+.viewing [data-view-reset] {color:var(--brand);min-height:44px;gap:.5rem;margin-top:1rem;font-weight:600}
 .viewing #instant {width:min(53rem,100%);margin:.5rem auto;display:block}
 .viewing #instant > :not(.answerLead,#answerPanel) {display:none}
 .viewing #instant .answerLead {min-height:0;max-height:none}
@@ -117,7 +82,7 @@
 }
 .periodBars {width:100%;display:flex;align-items:flex-end;justify-content:space-between;padding-inline:4px;transform:translateY(-6px)}
 .periodBars svg {width:9px;min-width:1px;height:33px;fill:var(--line)}
-.periodBars .here {fill:var(--red)}
+.periodBars .here {fill:var(--brand)}
 .periodTitle {display:flex;gap:.875rem;align-items:baseline;flex-wrap:wrap;scroll-margin-top:9.5rem}
 .periodTitle h2 {font:510 2.3rem/1 var(--serif);color:var(--ink);letter-spacing:-.04em}
 .periodTitle span,.periodTitle p {font:500 var(--type-meta)/1.5 var(--sans);color:var(--muted)}
@@ -180,9 +145,9 @@
 /* Keep the full record, including its citations, reader, audio and map. */
 #viewReader {
   padding:0;width:min(80rem,96vw);max-width:96vw;max-height:94dvh;overscroll-behavior:contain;
-  border:0;box-shadow:0 12px 70px #140c0838;scrollbar-width:thin;scroll-padding-top:5rem;
+  border:0;box-shadow:0 12px 70px #06142b38;scrollbar-width:thin;scroll-padding-top:5rem;
 }
-#viewReader::backdrop {background:#140d05a6;backdrop-filter:blur(6px)}
+#viewReader::backdrop {background:#06142ba6;backdrop-filter:blur(6px)}
 .readerNav {
   display:flex;align-items:center;gap:.6rem;position:sticky;top:0;z-index:25;
   padding:.6rem var(--pad);background:var(--surface);border-bottom:1px solid var(--line)

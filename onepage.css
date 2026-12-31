@@ -1,3 +1,24 @@
+/* Match a record's colors across the opening page, search and both visual views.
+   Census labels and graphs always sit on the same navy field. */
+:root {
+  --census-bg: #112e64;
+  --census-label: #ccebff;
+  --census-plot: #69dfef;
+  --photo-bg: #0d1c36;
+  --language-bg: #e0e2ff;
+  --language-ink: #292864;
+  --history-bg: #dfeaff;
+  --map-bg: #d3f2f6;
+  --map-ink: #0c3851;
+}
+html:is([data-resolved-theme='dark'], [data-theme='dark']) {
+  --language-bg: #272d59;
+  --language-ink: #e2e4ff;
+  --history-bg: #172f5b;
+  --map-bg: #103747;
+  --map-ink: #c6f6ff;
+}
+
 /* Opening photographs and featured results surround a shared search field. */
 .tileWall {
   width: var(--measure);
@@ -98,14 +119,29 @@
 }
 .boardPhoto {
   color: white;
-  text-shadow: 0 1px 5px #21130390;
-  background: #373028;
+  text-shadow: 0 1px 5px #030d2499;
+  background: var(--photo-bg);
 }
 .boardPhoto .tileBg::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, #090600aa, transparent 44%, #080600c7);
+  background: linear-gradient(#041129c5, #04112995 2.2rem, transparent 5rem);
+}
+/* Follow a wrapping title instead of tinting the middle of a tall photograph. */
+.boardPhoto:not([href^="#entry/book-"]) .tileCaption {
+  position: relative;
+  isolation: isolate;
+}
+.boardPhoto:not([href^="#entry/book-"]) .tileCaption::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -3rem -2rem -1.5rem;
+  background: linear-gradient(transparent, #020e248f 3rem, #020e24e0);
+}
+:is(.temple,.city) .boardPhoto .tileCaption::before {
+  mask-image: linear-gradient(to right, black 55%, transparent);
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   html:has(#cycle.running) :is(.boardPhoto:hover img, .recordLink:hover .recordMedia:not(.bookPedestal) img) {
@@ -150,7 +186,7 @@
   display: none;
 }
 .populationTile {
-  background: #10574f;
+  background: var(--census-bg);
   color: white;
 }
 .populationTile .sparkline {
@@ -158,7 +194,7 @@
   bottom: 0;
   width: 100%;
   height: 38%;
-  color: #9cdebf;
+  color: var(--census-plot);
 }
 .tile .populationTile .tileBody {
   justify-content: flex-start;
@@ -173,8 +209,8 @@
   margin-top: 1rem;
 }
 .lingua {
-  background: #efd399;
-  color: #4b3119;
+  background: var(--language-bg);
+  color: var(--language-ink);
 }
 .lingua .tileTop {
   margin-bottom: auto;
@@ -187,12 +223,12 @@
   right: -0.08em;
   bottom: -0.14em;
   font: 600 clamp(6.25rem, 9vw, 11rem) / 1 var(--serif);
-  color: #a97324;
-  opacity: 0.24;
+  color: var(--language-ink);
+  opacity: 0.15;
 }
 .country {
-  background: #d8e5d4;
-  color: #173e32;
+  background: var(--map-bg);
+  color: var(--map-ink);
 }
 .country .tileBg img {
   width: 75%;
@@ -242,7 +278,7 @@
   height: 2.5rem;
   width: 100%;
   min-width: 0;
-  color: var(--red);
+  color: var(--brand);
 }
 .trackDur {
   flex: none;
@@ -454,7 +490,7 @@
 }
 .finder em {
   font-weight: 500;
-  color: var(--red);
+  color: var(--brand);
 }
 .crest,
 .quick {
@@ -484,7 +520,7 @@
   content: '';
   width: 3.5rem;
   height: 1px;
-  background: linear-gradient(90deg, transparent, #bf9073);
+  background: linear-gradient(90deg, transparent, var(--brand));
 }
 .crest::after {
   transform: rotate(180deg);
@@ -506,7 +542,7 @@
   transition: box-shadow 0.2s;
 }
 #search:focus-within {
-  border-color: var(--red);
+  border-color: var(--brand);
   box-shadow:
     0 0 0 3px var(--accent-soft),
     var(--shadow-sm);
@@ -538,7 +574,7 @@
   flex: none;
 }
 .go:hover {
-  background: #862519;
+  background: #10369b;
 }
 .exploreIdle:not(.hasExpanded) #search {
   min-height: 4rem;
@@ -585,7 +621,7 @@
 .scanMatch,
 .searchNotice button,
 .aiControls button {
-  color: var(--red);
+  color: var(--brand);
   background: var(--accent-soft);
   border-color: transparent;
 }
@@ -600,8 +636,8 @@
   .readerTags button,
   .aiControls button
 ):hover {
-  border-color: var(--red);
-  color: var(--red);
+  border-color: var(--brand);
+  color: var(--brand);
 }
 .chipBtn[aria-pressed='true'] {
   color: white;
@@ -685,7 +721,7 @@
 }
 .bookPedestal img {
   padding: 1rem;
-  filter: drop-shadow(0 3px 4px #362a1d33);
+  filter: drop-shadow(0 3px 4px #09214c33);
 }
 .recordCopy {
   display: grid;
@@ -701,7 +737,7 @@
 }
 .recordLink:hover h3,
 .readingCiteRow > a:hover b {
-  color: var(--red);
+  color: var(--brand);
 }
 .recordMeta,
 .scanMore,
@@ -752,7 +788,7 @@
 .studyFoot {
   justify-content: space-between;
   font-size: var(--type-meta);
-  color: var(--red);
+  color: var(--brand);
   font-weight: 650;
 }
 .studyFoot a,
@@ -827,9 +863,9 @@
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  background: #fffefaf0;
-  color: #ad3121;
-  border: 2px solid #ad3121;
+  background: #fffffff5;
+  color: var(--action);
+  border: 2px solid var(--action);
   font: 700 var(--type-label) / 1 var(--sans);
   box-shadow: 0 3px 12px #0006;
   transition:
@@ -839,8 +875,8 @@
 }
 .hotspotPin[aria-pressed='true'],
 .hotspotPin:hover {
-  background: #ad3121;
-  color: #fffaf1;
+  background: var(--action);
+  color: #fff;
   transform: translate(-50%, -50%) scale(1.14);
 }
 .widgetHead {
@@ -894,7 +930,7 @@
   text-align: left;
 }
 .resumeChip b {
-  color: var(--red);
+  color: var(--brand);
 }
 .resumeChip span {
   color: var(--muted);
@@ -919,7 +955,7 @@
   gap: 12px;
 }
 .eraHeader .tileTop {
-  color: var(--red);
+  color: var(--brand);
   margin-bottom: 4px;
 }
 .eraHeader h2 {
@@ -978,7 +1014,7 @@
 }
 .eraCol[aria-pressed='true'] {
   background: var(--accent-soft);
-  border-color: color-mix(in srgb, var(--red) 45%, transparent);
+  border-color: color-mix(in srgb, var(--brand) 45%, transparent);
 }
 .eraCol:disabled {
   opacity: 0.4;
@@ -991,7 +1027,7 @@
 }
 .eraCol[aria-pressed='true'] .eraCount,
 .eraCol:hover:enabled .eraCount {
-  color: var(--red);
+  color: var(--brand);
 }
 .eraBarTrack {
   width: 24px;
@@ -1004,7 +1040,7 @@
   padding: 2px;
 }
 .eraCol[aria-pressed='true'] .eraBarTrack {
-  background: color-mix(in srgb, var(--red) 16%, var(--surface));
+  background: color-mix(in srgb, var(--brand) 16%, var(--surface));
 }
 .eraBarTrack svg { width:100%; height:100% }
 .eraBarFill {
@@ -1013,7 +1049,7 @@
   transition:fill .16s ease;
 }
 .eraCol[aria-pressed='true'] .eraBarFill,
-.eraCol:hover:enabled .eraBarFill { fill:var(--red) }
+.eraCol:hover:enabled .eraBarFill { fill:var(--brand) }
 .eraNode {
   position: relative;
   z-index: 1;
@@ -1026,7 +1062,7 @@
 }
 .eraCol[aria-pressed='true'] .eraNode,
 .eraCol:hover:enabled .eraNode {
-  border-color: var(--red);
+  border-color: var(--brand);
   background: var(--action);
 }
 .eraYears {
@@ -1053,7 +1089,7 @@
   padding: 10px 14px;
   border-radius: 12px;
   background: var(--accent-soft);
-  border: 1px solid color-mix(in srgb, var(--red) 25%, transparent);
+  border: 1px solid color-mix(in srgb, var(--brand) 25%, transparent);
   font-size: var(--type-meta);
   color: var(--ink);
 }
@@ -1063,7 +1099,6 @@
 
 /* Expanded records */
 .tileExpanded {
-  --forest: #153e36;
   padding: 0;
   color: var(--ink);
   background: var(--surface);
@@ -1088,7 +1123,7 @@
   font: 680 var(--type-label) / 1.2 var(--sans);
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: var(--red);
+  color: var(--brand);
 }
 .tileDetailTools {
   display: flex;
@@ -1099,7 +1134,7 @@
 .tileDetailTools .bookmark[aria-pressed='true'] {
   background: var(--action);
   color: #fff;
-  border-color: var(--red);
+  border-color: var(--brand);
 }
 .tileToolBtn,
 .tileCollapseBtn {
@@ -1119,8 +1154,8 @@
     color 0.16s;
 }
 .tileToolBtn:hover {
-  border-color: var(--red);
-  color: var(--red);
+  border-color: var(--brand);
+  color: var(--brand);
 }
 .tileCollapseBtn {
   background: var(--ink);
@@ -1129,7 +1164,7 @@
 }
 .tileCollapseBtn:hover {
   background: var(--action);
-  border-color: var(--red);
+  border-color: var(--brand);
   color: #fff;
 }
 
@@ -1158,7 +1193,7 @@
   position: relative;
   border-radius: 14px;
   overflow: hidden;
-  background: #181613;
+  background: var(--photo-bg);
   aspect-ratio: 4 / 3;
 }
 .tileArtifactFrame img {
@@ -1190,12 +1225,12 @@
 }
 .tileHotspotCaption strong {
   display: block;
-  color: var(--red);
+  color: var(--brand);
   margin-bottom: 3px;
 }
 .miniReset {
   margin-top: 6px;
-  color: var(--red);
+  color: var(--brand);
   font: 600 var(--type-label) / 1 var(--sans);
   text-decoration: underline;
 }
@@ -1283,7 +1318,7 @@
     background-color 0.16s ease;
 }
 .tileRelatedCard:hover {
-  border-color: var(--red);
+  border-color: var(--brand);
   background: var(--surface-3);
   color: var(--ink);
 }
@@ -1299,7 +1334,7 @@
 .tileRelatedIcon {
   display: grid;
   place-items: center;
-  color: var(--red);
+  color: var(--brand);
 }
 .tileRelatedMeta {
   display: flex;
@@ -1312,7 +1347,7 @@
   font: 640 var(--type-label) / 1.2 var(--sans);
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--red);
+  color: var(--brand);
 }
 .tileRelatedMeta strong {
   font: 560 var(--type-body) / 1.25 var(--serif);
@@ -1348,8 +1383,8 @@
   transition: border-color 0.16s ease;
 }
 .citedInCard:hover {
-  border-color: var(--red);
-  color: var(--red);
+  border-color: var(--brand);
+  color: var(--brand);
 }
 .citedInCard span {
   font: 600 var(--type-label) / 1.3 var(--sans);
@@ -1367,7 +1402,7 @@
 .tileSources summary {
   cursor: pointer;
   font-weight: 620;
-  color: var(--red);
+  color: var(--brand);
 }
 .tileThumbs {
   display: flex;
@@ -1394,7 +1429,7 @@
   border-radius: 14px;
   overflow: hidden;
   aspect-ratio: 16 / 11;
-  background: #1b1814;
+  background: var(--photo-bg);
   cursor: zoom-in;
 }
 .tileCommunityPhoto img {
@@ -1409,8 +1444,8 @@
   bottom: 10px;
   padding: 5px 10px;
   border-radius: 999px;
-  background: #140d07b5;
-  color: #fffaf1;
+  background: #041129cf;
+  color: #fff;
   font-size: var(--type-label);
   text-align: left;
   white-space: nowrap;
@@ -1436,7 +1471,7 @@
 }
 .tileStat b {
   font: 600 var(--type-prose) / 1.1 var(--sans);
-  color: var(--red);
+  color: var(--brand);
 }
 .tileStat small {
   font-size: var(--type-label);
@@ -1460,7 +1495,7 @@
 }
 .tileStudioTabs button[aria-selected='true'] {
   background: var(--action);
-  border-color: var(--red);
+  border-color: var(--brand);
   color: #fff;
 }
 .tileStudioPanel {
@@ -1496,7 +1531,7 @@
   border: 1px solid var(--line);
 }
 .tileTimelineList strong {
-  color: var(--red);
+  color: var(--brand);
   display: block;
   margin-bottom: 4px;
 }
@@ -1518,7 +1553,7 @@
   font: 560 var(--type-prose) / 1.2 var(--serif);
 }
 .tileMiniCard small {
-  color: var(--red);
+  color: var(--brand);
   font-weight: 600;
 }
 .tileMiniActions {
@@ -1555,7 +1590,7 @@
 .eventDates {
   margin: 25px 0 12px 6px;
   padding: 0;
-  border-left: 1px solid #d2b99b;
+  border-left: 1px solid var(--line);
   list-style: none;
 }
 .eventDates li {
@@ -1574,7 +1609,7 @@
   top: 7px;
 }
 .eventDates strong {
-  color: var(--red);
+  color: var(--brand);
   font-size: var(--type-body);
 }
 .eventDates li p {
@@ -1586,7 +1621,7 @@
 .eventDates sup {
   line-height: 0;
   font-size: 0.75em;
-  color: var(--red);
+  color: var(--brand);
   margin-inline: 2px;
 }
 .eventEssay sup .icon {
@@ -1674,7 +1709,7 @@
   margin-bottom: 0.55em;
 }
 .longRead a {
-  color: var(--red);
+  color: var(--brand);
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 4px;
@@ -1784,7 +1819,7 @@
   display: flex;
   gap: 0.5rem;
   align-items: center;
-  color: var(--red);
+  color: var(--brand);
   font-size: var(--type-meta);
   min-height: var(--control);
 }
@@ -1864,7 +1899,7 @@
   font: 560 var(--type-card) / 1.25 var(--serif);
 }
 .essayCard small {
-  color: var(--red);
+  color: var(--brand);
 }
 .essayCard span span {
   display: block;
@@ -1948,7 +1983,7 @@
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  color: var(--red);
+  color: var(--brand);
   text-decoration: underline;
   text-underline-offset: 4px;
 }
@@ -2147,7 +2182,7 @@
   margin-bottom: .625rem;
 }
 .tileExpanded sup a {
-  color: var(--red);
+  color: var(--brand);
   font: 600 var(--type-label)/1 var(--sans);
   padding: .2rem .125rem;
   text-decoration: none;

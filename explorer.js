@@ -194,7 +194,7 @@ export function explorer(el, db, query, answer, ui, state, showType) {
           ([k, v]) =>
             `<button data-kind="${k}"><span>${e(labels[k])}</span><b>${number(v)}</b>
           <svg viewBox="0 0 200 6" preserveAspectRatio="none" aria-hidden="true">
-            <rect rx="2" width="200" height="6" fill="#dbd8c9"/><rect class="fillLine" width="${Math.max(1, (200 * v) / counts[0][1])}" height="6" fill="currentColor" rx="2"/></svg></button>`,
+            <rect rx="2" width="200" height="6" fill="var(--line)"/><rect class="fillLine" width="${Math.max(1, (200 * v) / counts[0][1])}" height="6" fill="currentColor" rx="2"/></svg></button>`,
         )
         .join('')}</div>
        <p>${number(matched.length)} records · Each bar is scaled to the largest collection. A subject can appear in several records.</p>`

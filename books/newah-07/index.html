@@ -47,10 +47,10 @@
     <link rel="stylesheet" href="community-story.css?v=flow1" />
     <link rel="stylesheet" href="books.css?v=flow1" />
     <link rel="stylesheet" href="explorer.css?v=tiles1" />
-    <link rel="stylesheet" href="onepage.css?v=guide1" />
-    <link rel="stylesheet" href="response.css?v=phone1" />
-    <link rel="stylesheet" href="flow.css?v=1" />
-    <script type="module" src="app.js?v=flow2"></script>
+    <link rel="stylesheet" href="onepage.css?v=polish1" />
+    <link rel="stylesheet" href="response.css?v=phone2" />
+    <link rel="stylesheet" href="flow.css?v=2" />
+    <script type="module" src="app.js?v=flow3"></script>
   </head>
   <body>
     <script src="start.js?v=flow1"></script>
@@ -227,7 +227,8 @@
           <div id="searchHome"><form role="search" id="search">
             <span data-icon="search"></span>
             <button class="phoneSubmit" type="submit" aria-label="Show search results"><span data-icon="search"></span></button>
-            <input type="search" id="query" aria-label="Search the archive in English or Nepali" placeholder="Ask in English or Nepali…" enterkeyhint="search" autocomplete="off" spellcheck="false">
+            <input type="search" id="query" aria-keyshortcuts="/" aria-controls="searchSuggestions" aria-label="Search the archive in English or Nepali" placeholder="Ask in English or Nepali…" enterkeyhint="search" autocomplete="off" spellcheck="false">
+            <kbd class="searchKey" aria-hidden="true">/</kbd>
             <button id="erase" type="button" aria-label="Clear search" hidden><span data-icon="x"></span></button>
             <button class="go" aria-label="Show search results"><span data-icon="arrow-right"></span></button>
             <div id="searchSuggestions" role="group" aria-label="Search suggestions" hidden></div>

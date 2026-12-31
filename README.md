@@ -14,11 +14,11 @@ See the [source audit, research findings and update instructions](RESEARCH.md) a
 
 Scroll through one continuous page of photos, data, historic books, research, government guides and recordings. Open the **Cultural map** tile to explore the map in place. **Shuffle** changes the opening and the order below it. In **Browse**, turn off **Load more tiles as I scroll** to advance manually.
 
-Choose **All trails** on a reading tile or search for **Reading trails** or **पठन यात्रा**. Thirty trails connect 146 records across all 17 collections. Each has English and Nepali titles, an English introduction and numbered stops. Open a stop and use the suggestions underneath to keep exploring. Back returns to the previous record. See [how the next tiles are chosen](DESIGN.md#choosing-the-next-tile).
+Choose **All trails** on a reading tile or search for **Reading trails** or **पठन यात्रा**. Thirty trails connect 146 records across all 17 collections. Each has English and Nepali titles, an English introduction and numbered stops. Open any stop and use the arrows above the record to move along the trail. Tap the trail title to jump to another stop. The tiles below the record offer [more suggestions](DESIGN.md#choosing-the-next-tile). Back returns to the previous record.
 
 Try **Old books** or **पुराना पुस्तक** for dated editions published before 1951, **इतिहास** for the historical overview, **government services** for citizen services and **sources** for the directory of publishers. Try **पोखराको जनसंख्या** to see the ward chart and follow the district link. Related records and general suggestions are separate from the search totals and the citations supporting the answer.
 
-On phones, pause while typing to see up to three suggestions. Tap a suggestion, the magnifying glass in the field or **Search** on the keyboard to see full results. On larger screens, photos, readings and figures appear as you type. Press **Enter** to focus the main result.
+On phones, pause while typing to see up to three suggestions. Tap a suggestion or use the arrow keys and **Enter**. The magnifying glass and the keyboard’s **Search** key submit your own words. On larger screens, photos, readings and figures appear as you type. Press **Enter** to focus the main result. Use **Read full answer** or **पूरा पढ्नुहोस्** when an answer continues beyond its tile.
 
 Scroll past the field to move it into the navigation bar. On a phone, tap the floating magnifying glass to resume searching. Clear the query to return to the starting layout.
 
@@ -28,7 +28,7 @@ Search uses the archive’s catalogue, reading notes and census tables. **Top ma
 
 The main result, related readings and charts each have their own tile. When a search matches several record types, **Results by type** appears below these tiles. Its totals include the featured records above. Tap a bar to filter the grid. Tap the same bar again or choose **All** to restore every match. The chart shows up to five types, with the full list and any **Inside books** matches in the filter menu.
 
-Press **Escape** to clear an active search field and **/** to focus search. The **Live** control inside **Browse** pauses motion. The site respects your device’s reduced motion preference. Search runs locally. The Back button restores the previous view without putting search text in a shared link.
+Press **Escape** to dismiss suggestions or clear an active search field and **/** to focus search. The **Live** control inside **Browse** pauses motion. The site respects your device’s reduced motion preference. Search runs locally. The Back button restores the previous view without putting search text in a shared link.
 
 - [Archive stories](https://thenepalarchive.org/#stories) contains 63 original introductions with citations, from the measurement of Everest to kinship terms, fieldwork, museum collections and repatriation. Related histories link back to the stories.
 - All 5,491 combined records from the four catalogues have local pages. Search includes accession, medium, credit and provenance fields where recorded for 2,121 museum objects.
@@ -146,9 +146,15 @@ Run `node tools/check-security.mjs` with Node 22 or newer to validate the catalo
 
 ### Interface checks
 
-Run `python tools/check-flow.py --chromium /usr/bin/chromium` with Playwright, adjusting the executable path if needed. It exercises the tile stream, reading trails, inline map, nested Back navigation, safety queries and Saved at four viewport widths. The offline ranking and coverage checks run inside `node tools/check-security.mjs`.
+With [Playwright and its browsers installed](tools/check-ui.py), run the following from the project root. The browser tests serve the checkout locally under the Pages path. Each script accepts `--chromium /usr/bin/chromium` to use a system Chromium. The offline ranking, trail navigation and coverage checks run inside `node tools/check-security.mjs`.
 
-Run `python tools/check-ui.py` with Playwright and Chromium installed. See [the test instructions](tools/check-ui.py) for setup or for using an existing Chromium. The test runs locally under the Pages path. It checks the search field and surrounding tiles, quick query changes, agreement between historical counts and charts, mobile controls, and a citation that opens at scan 16.
+| Command | Coverage |
+| --- | --- |
+| `python tools/check-ui.py --matrix` | Search, charts, motion, reading and directories at four widths in Chromium, Firefox and WebKit |
+| `python tools/check-flow.py` | Opening layout, playback, trails, inline map, timeline, Back and Forward, manual loading and Saved |
+| `python tools/check-dock.py` | Keyboard order, sticky controls, Shuffle and compact navigation in portrait and landscape |
+| `python tools/check-answer-ui.py` | Bilingual answers, long text, sources and service links in light and dark modes |
+| `python tools/check-reading-ui.py` | Reading controls, citations, scan return, keyboard navigation and community panels |
 
 See [the interface guide](DESIGN.md) before adding a card, control or search panel.
 

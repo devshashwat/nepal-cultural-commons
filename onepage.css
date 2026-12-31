@@ -1006,19 +1006,14 @@
 .eraCol[aria-pressed='true'] .eraBarTrack {
   background: color-mix(in srgb, var(--red) 16%, var(--surface));
 }
+.eraBarTrack svg { width:100%; height:100% }
 .eraBarFill {
-  display: block;
-  width: 100%;
-  border-radius: 6px;
-  background: color-mix(in srgb, var(--forest) 72%, var(--surface));
-  transition:
-    height 0.25s var(--tile-ease),
-    background-color 0.16s ease;
+  fill:var(--positive);
+  rx:6px;
+  transition:fill .16s ease;
 }
 .eraCol[aria-pressed='true'] .eraBarFill,
-.eraCol:hover:enabled .eraBarFill {
-  background: var(--action);
-}
+.eraCol:hover:enabled .eraBarFill { fill:var(--red) }
 .eraNode {
   position: relative;
   z-index: 1;
@@ -1064,71 +1059,6 @@
 }
 .eraActiveBar .miniReset {
   margin: 0;
-}
-
-/* Data-attribute height steps for CSP-clean histogram bars */
-[data-era-pct='0'] {
-  height: 4%;
-}
-[data-era-pct='5'] {
-  height: 6%;
-}
-[data-era-pct='10'] {
-  height: 10%;
-}
-[data-era-pct='15'] {
-  height: 15%;
-}
-[data-era-pct='20'] {
-  height: 20%;
-}
-[data-era-pct='25'] {
-  height: 25%;
-}
-[data-era-pct='30'] {
-  height: 30%;
-}
-[data-era-pct='35'] {
-  height: 35%;
-}
-[data-era-pct='40'] {
-  height: 40%;
-}
-[data-era-pct='45'] {
-  height: 45%;
-}
-[data-era-pct='50'] {
-  height: 50%;
-}
-[data-era-pct='55'] {
-  height: 55%;
-}
-[data-era-pct='60'] {
-  height: 60%;
-}
-[data-era-pct='65'] {
-  height: 65%;
-}
-[data-era-pct='70'] {
-  height: 70%;
-}
-[data-era-pct='75'] {
-  height: 75%;
-}
-[data-era-pct='80'] {
-  height: 80%;
-}
-[data-era-pct='85'] {
-  height: 85%;
-}
-[data-era-pct='90'] {
-  height: 90%;
-}
-[data-era-pct='95'] {
-  height: 95%;
-}
-[data-era-pct='100'] {
-  height: 100%;
 }
 
 /* Expanded records */
@@ -1955,9 +1885,7 @@
   }
 }
 @media (max-width: 780px) {
-  .eraTimeline {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+  .eraTimeline { gap:.5rem }
   .tileDetailTools .tileToolBtn span {
     display: none;
   }
@@ -2075,5 +2003,288 @@
     position: sticky;
     left: 0;
     background: var(--surface);
+  }
+}
+
+/* Smaller screens read time vertically. The same event counts fill each bar. */
+@media (max-width: 639px) {
+  .eraHeader { align-items:start; gap:.65rem }
+  .eraHeader h2 {font-size:1.55rem}
+  .eraModePills {gap:.35rem}
+  .eraModePills button {padding-inline:.7rem; font-size:.8125rem}
+  .eraTimeline { grid-template-columns:1fr; gap:0; padding:0 }
+  .eraCol {
+    display:grid;
+    grid-template-columns:minmax(0,1.6fr) minmax(2rem,1fr) 2rem;
+    grid-template-areas:"years bar count" "name bar count";
+    padding:.55rem .375rem;
+    gap:.13rem .5rem;
+    text-align:left;
+    border-radius:.625rem;
+  }
+  .eraYears { grid-area:years; font-size:.875rem }
+  .eraName { grid-area:name; text-wrap:pretty }
+  .eraCount { grid-area:count; text-align:right; font-variant-numeric:tabular-nums }
+  .eraNode { display:none }
+  .eraBarTrack { grid-area:bar; height:.75rem; width:100%; padding:0; position:relative }
+  .eraBarTrack svg { position:absolute; inset:0 }
+}
+@media (min-width:640px) { .eraBarTrack svg:last-child {display:none} }
+@media (max-width:639px) { .eraBarTrack svg:first-child {display:none} }
+
+/* Details share one compact toolbar and one title across viewport sizes. */
+.tileExpanded .tileDetailBar {
+  gap: .5rem;
+}
+.tileExpanded .tileDetailTools {
+  margin-inline-start: auto;
+  gap: .375rem;
+}
+.tileExpanded .tileDetailTools > * {
+  justify-content: center;
+}
+.tileExpanded .tileFootMeta a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: .375rem;
+}
+.tileExpanded .tileToolBtn:has(> svg:only-child) {
+  width: var(--control);
+  padding: 0;
+}
+.tileExpanded .tileDetailGrid:not(.readerOpen) {
+  row-gap: var(--pad);
+}
+.tileExpanded .tileDetailGrid > * {
+  min-width: 0;
+}
+.tileEntryHeading h2 {
+  font-size: var(--type-page);
+  letter-spacing: -.03em;
+  text-wrap: pretty;
+}
+.tileEntryHeading :is(.tileNe, .location) {
+  margin: .375rem 0 0;
+  color: var(--muted);
+}
+.tileEntryHeading :is(.readlinks, .chronology) {
+  margin-top: .875rem;
+}
+.tileEntryHeading .readlinks {
+  gap: .375rem 1rem;
+}
+.tileExpanded .tileLeadDesc {
+  margin-block-start: 0;
+}
+.tileExpanded .tileLeadDesc,
+.tileExpanded .tileDescNe,
+.tileExpanded .eventEssay > p {
+  line-height: 1.7;
+  color: var(--ink-soft);
+  margin-bottom: 1rem;
+}
+.tileExpanded .textEntry {
+  max-width: 51rem;
+  margin-inline: auto;
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 800px) {
+  .tileExpanded .tileDetailGrid:not(.textEntry, .readerOpen) {
+    grid-template-columns: minmax(16rem, .9fr) minmax(0, 1.38fr);
+    grid-template-rows: auto 1fr;
+  }
+  .tileExpanded .tileDetailStage {
+    grid-area: 1 / 1 / 3 / 2;
+  }
+}
+.tileExpanded .readerOpen > .tileEntryHeading,
+.tileExpanded .tileHotspotCaption:empty {
+  display: none;
+}
+
+/* The pins refer to coordinates on the image, excluding the surrounding mat. */
+.tileExpanded .tileArtifactFrame {
+  aspect-ratio: auto;
+  display: grid;
+  place-items: center;
+  min-height: 6rem;
+}
+.tileImageBounds {
+  position: relative;
+  max-width: 100%;
+  min-width: 0;
+}
+.tileExpanded .tileImageBounds img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: min(58svh, 30rem);
+}
+.tileExpanded .tileZoomBtn {
+  width: var(--control);
+  height: var(--control);
+}
+.tileExpanded .tileBookStage img {
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+.tileExpanded .tileBookStage small {
+  text-align: center;
+  text-wrap: balance;
+}
+.tileExpanded .tileMeta {
+  grid-template-columns: fit-content(40%) minmax(0, 1fr);
+  row-gap: .5rem;
+}
+.tileExpanded .tileSources ul {
+  padding-inline-start: 1.25rem;
+  margin-top: .5rem;
+}
+.tileExpanded .tileSources li {
+  margin-bottom: .625rem;
+}
+.tileExpanded sup a {
+  color: var(--red);
+  font: 600 var(--type-label)/1 var(--sans);
+  padding: .2rem .125rem;
+  text-decoration: none;
+}
+.tileExpanded sup a:hover {
+  text-decoration: underline;
+}
+.tileExpanded sup a svg {
+  display: none;
+}
+.tileExpanded .tileArticleBody .peopleBack {
+  margin-inline: auto;
+  max-width: 47.25rem;
+  padding-bottom: .5rem;
+}
+.tileExpanded .longRead .eyebrow {
+  margin-bottom: .625rem;
+}
+.tileExpanded .longRead h1 {
+  text-wrap: pretty;
+}
+.tileExpanded .longRead > div[lang] {
+  margin-top: .375rem;
+  line-height: 1.45;
+}
+.tileExpanded .longRead figure button {
+  min-height: 6rem;
+}
+.tileExpanded .longRead figure img {
+  height: auto;
+  margin-inline: auto;
+}
+.tileExpanded .tileStudioTabs {
+  padding-top: .375rem;
+}
+.tileExpanded .tileStudioTabs button {
+  min-height: var(--control);
+}
+.tileExpanded .tileStudioPanel:focus-visible {
+  outline-offset: -4px;
+}
+.tileExpanded :is(.tileTimelineList, .tileStudiesGrid) {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16.25rem), 1fr));
+}
+
+/* Let the reader use the space within its tile. Reserve room for the dock. */
+.tileExpanded .tileReader {
+  max-height: max(20rem, calc(100svh - var(--dock-height) - 7rem));
+}
+@media (max-width: 799px) {
+  .tileExpanded .tileBookStage {
+    padding: 1rem;
+  }
+  .tileExpanded .tileBookStage img {
+    max-height: min(38svh, 17rem);
+  }
+  .tileExpanded .tileEntryHeading h2,
+  .tileExpanded .longRead h1 {
+    font-size: clamp(1.75rem, 6vw, 2rem);
+    line-height: 1.15;
+  }
+  .tileExpanded .longRead .readIntro {
+    font-size: 1.17em;
+  }
+  .tileExpanded .tileDetailTools button.tileToolBtn {
+    width: var(--control);
+    padding: 0;
+  }
+  .tileExpanded .tileToolBtn span {
+    display: none;
+  }
+  .tileExpanded .tileDetailGrid.readerOpen {
+    padding: .5rem;
+  }
+  .tileExpanded .tileReader {
+    border-radius: .75rem;
+  }
+}
+@media (max-width: 560px) {
+  .tileExpanded .tileDetailTools {
+    gap: .25rem;
+  }
+  .tileExpanded .tileCollapseBtn[aria-label] {
+    width: var(--control);
+    padding: 0;
+  }
+  .tileExpanded .tileCollapseBtn[aria-label] span {
+    display: none;
+  }
+  .tileExpanded .tileDetailBar {
+    padding: .625rem;
+  }
+  .tileExpanded .tileDetailTools:has(a) {
+    gap: .375rem;
+  }
+  .tileExpanded .longRead dl div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: .25rem;
+    line-height: 1.5;
+  }
+  .tileExpanded .longRead dt {
+    font-size: var(--type-meta);
+    color: var(--muted);
+  }
+  .tileExpanded .tileStudioTabs {
+    flex-wrap: wrap;
+  }
+  .tileExpanded .tileStudioTabs button {
+    flex: 1 0 auto;
+    padding-inline: .5rem;
+  }
+  .tileExpanded .tileReader .scanTools {
+    justify-content: space-evenly;
+    padding-inline: 0;
+  }
+  .tileExpanded .tileReader .scanTools small {
+    display: none;
+  }
+}
+@media (max-width: 375px) {
+  .tileExpanded .tileDetailBar {
+    padding-inline: .5rem;
+    gap: .375rem;
+  }
+  .tileExpanded .tileDetailKicker {
+    letter-spacing: .045em;
+  }
+  .tileExpanded .tileDetailKicker svg {
+    display: none;
+  }
+  .tileExpanded .tileDetailTools {
+    gap: .125rem;
+  }
+  .tileExpanded .readlinks:has([data-inline-read]) {
+    gap: .25rem .5rem;
+  }
+  .tileExpanded [data-inline-read] {
+    padding-inline: .75rem;
   }
 }

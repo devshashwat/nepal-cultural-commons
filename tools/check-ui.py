@@ -298,10 +298,12 @@ def tile_motion(page):
     jumps = page.evaluate("""async () => {
         const grid = document.querySelector('#mosaic')
         const genre = innerWidth < 640 ? 'History' : 'Ethnography'
-        grid.querySelector('[data-key="ctrl-books"]').scrollIntoView({behavior:'instant'})
         await document.fonts.ready
         await Promise.allSettled(grid.getAnimations({subtree:true})
             .filter(a => a.id === 'tile').map(a => a.finished))
+        // The phone's History book starts in the second row. Set the viewport
+        // after the route transition settles so both leading books are visible.
+        grid.querySelector('[data-kind="row"]').scrollIntoView({block:'start',behavior:'instant'})
         const previous = [...grid.querySelectorAll('[data-kind="row"]')]
             .map(el => [el, el.getBoundingClientRect()])
             .filter(([, r]) => r.top < innerHeight && r.bottom > 0)

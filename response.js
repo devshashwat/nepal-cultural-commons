@@ -160,6 +160,7 @@ export function createResponse(host, ui, canAnimate, selectType, starters) {
   let closeList
   let panelMotion
   let active
+  let copyObserver
   const panel = document.querySelector('#answerPanel')
 
   function closePanel(restore = false) {
@@ -203,6 +204,8 @@ export function createResponse(host, ui, canAnimate, selectType, starters) {
     const { q, lookup, data } = active
     detail = key
     panel.inert = false
+    panel.setAttribute('role', 'region')
+    panel.setAttribute('aria-label', key === 'sources' ? 'Read across sources' : 'Explore the data')
     panel.hidden = false
     const trigger = host.querySelector(`[data-panel="${key}"]`)
     trigger.setAttribute('aria-expanded', 'true')
@@ -248,6 +251,33 @@ export function createResponse(host, ui, canAnimate, selectType, starters) {
     }
   })
 
+  // Keep the search field stationary until the reader explicitly asks for the
+  // full answer. Observe wrapping changes as fonts load and the device rotates.
+  function watchLength(expanded) {
+    const lead = host.querySelector('.answerLead')
+    const copy = lead.querySelector('.answerCopy')
+    const toggle = lead.querySelector('[data-read-answer]')
+    function measure() {
+      if (lead.classList.contains('fullAnswer')) return
+      toggle.hidden = copy.scrollHeight <= copy.clientHeight + 2
+    }
+    function expand(open) {
+      lead.classList.toggle('fullAnswer',open)
+      toggle.hidden = false
+      toggle.setAttribute('aria-expanded',String(open))
+      const ne = toggle.lang === 'ne'
+      toggle.querySelector('span').textContent = open
+        ? (ne ? 'छोट्याउनुहोस्' : 'Show less')
+        : (ne ? 'पूरा पढ्नुहोस्' : 'Read full answer')
+      copy.scrollTop = 0
+    }
+    toggle.onclick = () => expand(toggle.getAttribute('aria-expanded') !== 'true')
+    if (expanded) expand(true)
+    copyObserver = new ResizeObserver(measure)
+    copyObserver.observe(copy)
+    for (const child of copy.children) copyObserver.observe(child)
+  }
+
   function answerText() {
     const lines = [active.q]
     for (const row of host.querySelectorAll(
@@ -267,7 +297,9 @@ export function createResponse(host, ui, canAnimate, selectType, starters) {
     }
     for (const link of host.querySelectorAll('.answerTools a')) {
       const href = link.getAttribute('href')
-      lines.push('The Nepal Archive · ' + link.textContent.trim() + ' — ' + routeURL(href))
+      lines.push(href.startsWith('#')
+        ? 'The Nepal Archive · ' + (link.getAttribute('aria-label') || link.textContent.trim()) + ' — ' + routeURL(href)
+        : link.title + ' — ' + link.href)
     }
     return lines.join('\n\n')
   }
@@ -363,7 +395,7 @@ export function createResponse(host, ui, canAnimate, selectType, starters) {
       <img src="${e(book.cover.file)}" alt="" width="20" height="28" loading="lazy"><span>${e(author)} <small>${e(page)} · Scan ${c.scan}</small></span></a>`
   }
 
-  function sources(list = []) {
+  function sources(list = [], action = '') {
     return list
       .map(({ label, url }) => {
         const local = /^books\/([a-z0-9-]+)\/\?scan=(\d+)$/.exec(url)
@@ -392,7 +424,7 @@ export function createResponse(host, ui, canAnimate, selectType, starters) {
           const ref = name.match(/\b(?:table \d+|pp?\. [\d–-]+)/i)?.[0]
           short = [org, year, ref].filter(Boolean).join(' · ')
         } else if (publisher === 'Wikipedia') short = name.split(' · ')[1] || name
-        return ` <a class="inlineSource" href="${e(url)}" ${attrs} title="${e(name)}" aria-label="${e(name)}"><span>${e(short)}</span>${icon('arrow-up-right', 13)}</a>`
+        return ` <a class="inlineSource" href="${e(url)}" ${attrs} title="${e(name)}" aria-label="${e(action ? action+' · '+name : name)}"><span>${e(action || short)}</span>${icon('arrow-up-right', 13)}</a>`
       })
       .join('')
   }
@@ -403,7 +435,9 @@ export function createResponse(host, ui, canAnimate, selectType, starters) {
       ? `<details class="prior"><summary>${icon('history', 16)} Earlier searches (${turns.length}) ${icon('chevron-down', 14)}</summary>
       ${turns.map(({ q, text }, i) => `<div><button type="button" data-resume="${i}">${e(q)} ${icon('arrow-up-right', 14)}</button><p>${e(text)}</p></div>`).join('')}</details>`
       : ''
+    const ne = /\p{Script=Devanagari}/u.test(active.q)
     return `${prior}<div class="answerHeader">
+      ${copy ? `<button type="button" data-read-answer hidden lang="${ne ? 'ne' : 'en'}" aria-expanded="false" aria-controls="answerCopy"><span>${ne ? 'पूरा पढ्नुहोस्' : 'Read full answer'}</span>${icon('chevron-down',16)}</button>` : ''}
       <span class="tileTop"><img alt="" src="assets/mark.svg" width="18" height="18">The Nepal Archive</span>
       <button type="button" data-edit-query aria-label="Edit search" title="Edit search">${icon('pencil', 16)}</button>
       ${record ? bookmark(record) : ''}
@@ -461,7 +495,7 @@ export function createResponse(host, ui, canAnimate, selectType, starters) {
       if (suggestion && !x.picture) {
         const value = x.area ? format(x.area.counts[1]) : x.r?.year > 0 && String(x.date).includes(String(x.r.year)) ? x.r.year : ''
         const note = x.area ? '2021 census' : x.guide?.source || x.ne || x.date
-        return `<a class="tile resultArt resultLink ${slot}" href="${e(x.href)}">
+        return `<a class="tile resultArt resultLink ${slot}" href="${e(x.href)}" title="${e(x.title)}">
           <span class="tileTop">Related · ${e(labels[x.type] || x.label)} ${icon('arrow-up-right',16)}</span>
           ${value ? `<span class="suggestedValue">${e(String(value))}</span>` : ''}
           <strong>${e(x.title)}</strong>
@@ -473,7 +507,7 @@ export function createResponse(host, ui, canAnimate, selectType, starters) {
       const book = x.r?.cover
       const kind = suggestion ? 'Related · ' + labels[x.type] : book ? 'Book' : x.label || labels[x.type] || 'Archive'
       const style = book ? ' jacket' : x.type === 'heritage' ? ' object' : ''
-      return `<a class="tile resultArt ${slot}${style}" href="${e(href)}">
+      return `<a class="tile resultArt ${slot}${style}" href="${e(href)}" title="${e(title)}">
         <img src="${e(src)}" alt="" decoding="async">
         <span class="tileTop">${e(kind)} ${icon('arrow-up-right', 18)}</span>
         <strong>${e(title)}</strong>
@@ -530,6 +564,7 @@ export function createResponse(host, ui, canAnimate, selectType, starters) {
     if (changed) closePanel()
     active = { q, lookup, data }
     if (!q || (!answer && n) || waiting || !n) {
+      copyObserver?.disconnect()
       for (const motion of host.getAnimations()) motion.cancel()
       closePanel()
       signature = ''
@@ -539,9 +574,18 @@ export function createResponse(host, ui, canAnimate, selectType, starters) {
         host.replaceChildren()
         return
       }
-      const notice = waiting
-        ? '<div class="searchNotice" role="status">Searching the archive…</div>'
-        : `<div class="searchNotice"><h2>No matches for “${e(q)}”</h2><p>${failed ? 'The full index could not load. Try reloading the archive.' : 'Try a name, a place or a shorter phrase in English or Nepali.'}</p><button type="button" data-clear-search>Clear search</button></div>`
+      const ne = /\p{Script=Devanagari}/u.test(q)
+      const query = Array.from(q)
+      const short = e(query.length > 40 ? query.slice(0, 39).join('') + '…' : q)
+      const help = failed
+        ? ne ? 'सबै सामग्री लोड भएन। पृष्ठ फेरि खोल्नुहोस्।' : 'The full index could not load. Try reloading the archive.'
+        : ne ? 'नाम, ठाउँ वा छोटो वाक्यांश लेखेर खोज्नुहोस्।' : 'Try a name, a place or a shorter phrase in English or Nepali.'
+      const notice = `<div class="searchNotice" role="status" lang="${ne ? 'ne' : 'en'}">
+        ${waiting ? (ne ? 'खोजिँदै छ…' : 'Searching the archive…') : `
+          <h2 title="${e(q)}">${ne ? `“${short}” भेटिएन` : `No matches for “${short}”`}</h2>
+          <p>${help}</p>
+          <button type="button" data-clear-search>${ne ? 'खोज हटाउनुहोस्' : 'Clear search'}</button>`}
+      </div>`
       host.innerHTML = `<div class="tile tileBody answerLead" tabindex="-1">${header({ copy: false })}${notice}</div>`
       if (!waiting) surround([], [], false, 0)
       return
@@ -566,6 +610,8 @@ export function createResponse(host, ui, canAnimate, selectType, starters) {
     // Scan matches can change the count after a reader has opened or just
     // closed a panel. Preserve that reader's place across a same-query redraw.
     const reopen = !changed && detail
+    const expanded = !changed && !!host.querySelector('.fullAnswer')
+    copyObserver?.disconnect()
     const focusedTool = !changed && host.contains(document.activeElement) &&
       document.activeElement.dataset.panel
     signature = key
@@ -575,15 +621,26 @@ export function createResponse(host, ui, canAnimate, selectType, starters) {
     featured.clear()
     for (const record of records) featured.add(record.href)
     const title = records.map((r) => r.title).join(' & ')
-    const byline = answer.coverage
-      ? 'Census coverage'
-      : isExcerpt
-        ? ['Top match', source].filter(Boolean).join(' · ')
-        : source === title
-          ? ''
-          : source
+    const service = x.guide && !parts && answer.sources?.length === 1
+    const byline = service
+      ? externalLink(x.guide.url).hostname.replace(/^www\./, '') + ' · Checked ' + x.guide.checked
+      : answer.coverage
+        ? 'Census coverage'
+        : isExcerpt
+          ? ['Top match', source].filter(Boolean).join(' · ')
+          : source === title
+            ? ''
+            : source
+    const ne = /\p{Script=Devanagari}/u.test(q)
+    const action = x.guide?.kind === 'government'
+      ? (ne ? 'सरकारी साइट' : 'Official site')
+      : (ne ? 'स्रोत' : 'Publisher')
+    const bilingual = records.length === 1 && x.ne
+    const heading = bilingual && ne
+      ? `<span class="nativeTitle" lang="ne">${e(x.ne)}</span> <span class="otherTitle" lang="en">${e(title)}</span>`
+      : e(title) + (bilingual ? ` <span class="otherTitle" lang="ne">${e(x.ne)}</span>` : '')
     function paragraph(item) {
-      return `<p class="answerText"><span class="prose">${formattedText(item.coverage || item.text || '')}</span>${sources(item.sources)}</p>`
+      return `<p class="answerText"><span class="prose">${formattedText(item.coverage || item.text || '')}</span>${service && item === answer ? '' : sources(item.sources)}</p>`
     }
     const lead = refs
       .map(
@@ -593,21 +650,41 @@ export function createResponse(host, ui, canAnimate, selectType, starters) {
       )
       .join('')
     const split = visual && refs.length === 2 && refs.every((r) => !r.sections?.length)
+    // Keep identically prefixed links such as Kathmandu District and
+    // Kathmandu Metropolitan City distinguishable even on narrow phones.
+    const differentLevels = records.length === 2 && records.every(r => r.area) &&
+      records[0].level !== records[1].level
+    function recordLabel(r) {
+      if (differentLevels) {
+        if (r.level === 'local') return / City$/.test(r.title) ? 'City' : 'Local level'
+        return r.level === 'district' ? 'District' : 'Province'
+      }
+      if (records.length > 1) return r.title
+      if (r.g) return 'Profile'
+      if (r.area) return 'Census table'
+      if (r.guide) return 'Guide'
+      if (r.dataset) return 'Dataset'
+      if (r.r?.cover) return 'Book'
+      return ({'#atlas':'Map','#explore':'Explore','#guide':'Guide','#sources':'Directory','#history':'History'})[r.href] || 'Entry'
+    }
     const tool = (key, title, symbol) =>
       `<button type="button" data-panel="${key}" aria-controls="answerPanel" aria-expanded="false">${icon(symbol, 16)}${title}</button>`
     host.innerHTML = `<article class="tile tileBody answerLead" tabindex="-1">
       ${header({ record: records.length === 1 && x.r })}
-      <div class="answerCopy">
-      <h2>${e(title)}${records.length === 1 && x.ne ? ` <span lang="ne">${e(x.ne)}</span>` : ''}</h2>
+      <div class="answerCopy" id="answerCopy">
+      <h2>${heading}</h2>
       ${byline ? `<div class="byline">${e(byline)}</div>` : ''}
       ${split ? `<div class="comparison">${lead}</div>` : lead}</div>
       <div class="answerTools">
-        ${records.map((r) => `<a href="${e(r.href)}">${icon('arrow-up-right', 16)}${e(records.length > 1 ? r.title : r.g ? 'Profile' : r.area ? 'Census table' : r.guide ? 'Guide' : r.dataset ? 'Dataset' : r.r?.cover ? 'Book' : ({'#atlas':'Map','#explore':'Explore','#guide':'Guide','#sources':'Directory','#history':'History'})[r.href] || 'Entry')}</a>`).join('')}
+        ${service ? sources(answer.sources, action) : ''}
+        ${records.map((r) => `<a href="${e(r.href)}" title="${e(r.title)}"${differentLevels ? ` aria-label="${e(r.title)}"` : ''}>
+          ${icon('arrow-up-right', 16)}<span>${e(recordLabel(r))}</span></a>`).join('')}
         ${ready ? tool('data', 'Data', 'layers') : ''}
         ${picks.length > 1 ? tool('sources', 'Sources', 'book-open') : ''}
       </div>
     </article>
     ${visual ? `<figure class="tile tileBody answerVisual">${visual}</figure>` : ''}`
+    watchLength(expanded)
     if (ready) showContext(q, lookup, data, counts, picks, records, visual)
     host.insertBefore(panel, host.querySelector('.answerPrompts'))
     if (reopen && host.querySelector(`[data-panel="${reopen}"]`)) showPanel(reopen)

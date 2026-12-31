@@ -47,16 +47,16 @@
     <link rel="stylesheet" href="community-story.css?v=motion1" />
     <link rel="stylesheet" href="books.css?v=motion1" />
     <link rel="stylesheet" href="explorer.css?v=motion1" />
-    <link rel="stylesheet" href="onepage.css?v=motion1" />
+    <link rel="stylesheet" href="onepage.css?v=glide1" />
     <link rel="stylesheet" href="response.css?v=motion1" />
     <link rel="stylesheet" href="flow.css?v=motion1" />
     <link rel="stylesheet" href="views.css?v=motion1" />
     <link rel="stylesheet" href="exhibit.css?v=motion1" />
     <link rel="stylesheet" href="connections.css?v=motion1" />
     <link rel="stylesheet" href="motion.css?v=1" />
-    <link rel="stylesheet" href="dock-motion.css?v=1" />
+    <link rel="stylesheet" href="dock-motion.css?v=glide1" />
     <link rel="stylesheet" href="reader-motion.css?v=1" />
-    <script type="module" src="app.js?v=motion1"></script>
+    <script type="module" src="app.js?v=glide1"></script>
   </head>
   <body>
     <script src="start.js?v=flow1"></script>
@@ -170,6 +170,7 @@
           </form></div>
           <div class="quick" role="group" aria-label="Suggested searches">
             <button>Constitution</button><button>Old books</button><button lang="ne">जन्म दर्ता</button>
+            <button type="button" disabled class="shuffle" title="Surprise me" aria-label="Surprise me"><svg aria-hidden="true" class="icon" width="14" height="14"><use href="assets/icons.svg?v=thread1#sparkles"/></svg> Surprise me</button>
           </div>
           <div id="viewTools" hidden>
             <label class="collectionPicker">
@@ -197,13 +198,18 @@
           </div>
           <button type="button" id="nextPeriod" aria-label="Next period"><span data-icon="chevron-right"></span></button>
         </nav>
-        <div id="mosaic"></div>
+        <div id="mosaic">
+          <div id="bootLoading">
+            <div class="peak" aria-hidden="true"></div>
+            <div class="trend" role="status">Opening the archive…</div>
+            <div class="temple" aria-hidden="true"></div>
+          </div>
+        </div>
       </section>
       <div class="wrap tileStatus" id="content">
         <span id="tileAnnouncement" role="status" class="visuallyHidden"></span>
         <div id="tileSentinel" aria-hidden="true"></div>
         <button type="button" id="loadMoreTiles" class="moreLive" hidden></button>
-        <p class="loading" id="bootLoading" role="status">Opening the archive…</p>
         <noscript><h2>नेपाली भाषा साहित्य-संस्कृतिः आलोचना र अनुसन्धान</h2><p>Nawa Raj Subba · 2025</p><p>This Nepali collection of essays moves from the interpretation of poetry to the naming of Madhesh. One essay compares the landscapes remembered in Mundhum and Palam, two forms of Limbu oral expression. An English edition can also be found under Critical Approaches to Nepali Language, Literature, and Culture.</p><a href="https://zenodo.org/api/records/17595257/files/%E0%A4%A8%E0%A5%87%E0%A4%AA%E0%A4%BE%E0%A4%B2%E0%A5%80-%E0%A4%AD%E0%A4%BE%E0%A4%B7%E0%A4%BE-%E0%A4%B8%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%A4%E0%A5%8D%E0%A4%AF-%E0%A4%B8%E0%A4%82%E0%A4%B8%E0%A5%8D%E0%A4%95%E0%A4%A4%E0%A4%BF_%E0%A4%86%E0%A4%B2%E0%A5%8B%E0%A4%9A%E0%A4%A8%E0%A4%BE-%E0%A4%B0-%E0%A4%85%E0%A4%A8%E0%A5%81%E0%A4%B8%E0%A4%A8%E0%A5%8D%E0%A4%A7%E0%A4%BE%E0%A4%A8-compressed.pdf/content">Open source edition</a></noscript>
       </div>
     </main>

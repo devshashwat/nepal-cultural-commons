@@ -47,6 +47,8 @@ def book(page, base):
     expect(cover).to_be_visible()
     assert cover.evaluate("el => el.offsetWidth <= el.parentElement.clientWidth")
     assert detail.locator(".tileFootMeta a").bounding_box()["height"] >= 44
+    read.focus()
+    origin = read.bounding_box()["y"]
     read.press("Enter")
     reader = detail.locator(".tileReader")
     expect(reader.locator(".paper h2").first).to_be_visible()
@@ -64,6 +66,23 @@ def book(page, base):
     expect(reader).to_be_hidden()
     expect(read).to_be_focused()
     in_front(read)
+    assert abs(read.bounding_box()["y"] - origin) < 2, "The new Continue reading shelf moved the book"
+
+    # A second tap can arrive before the native dialog's close event. It
+    # should take a single Back gesture to return to the same book.
+    share = detail.locator("[data-share]")
+    share.evaluate("""button => {
+        button.focus()
+        button.click()
+        document.querySelector('#sharing .close').click()
+        button.click()
+    }""")
+    expect(page.locator("#sharing")).to_be_visible()
+    assert page.evaluate("history.state.tool") == 1
+    page.go_back()
+    expect(page.locator("#sharing")).to_be_hidden()
+    expect(share).to_be_focused()
+    assert page.evaluate("!history.state?.tool")
 
 
 def sections(page, base):
@@ -83,6 +102,25 @@ def sections(page, base):
     detail.locator("[data-reset-pin]").press("Enter")
     expect(pin).to_be_focused()
     expect(pin).to_have_attribute("aria-pressed", "false")
+    # Reopen during the native close event, after Back is requested and
+    # before popstate. The stale navigation must leave the new image usable.
+    zoom = detail.locator("[data-enlarge]").first
+    zoom.evaluate("""button => {
+        button.focus()
+        button.click()
+        const viewer = document.querySelector('#viewer')
+        viewer.addEventListener('close', () => button.click(), {once:true})
+        window.addEventListener('popstate', () => window.imageReturned = true, {once:true})
+        viewer.close()
+    }""")
+    page.wait_for_function("window.imageReturned", timeout=5000)
+    viewer = page.locator("#viewer")
+    expect(viewer).to_be_visible()
+    viewer.locator('[aria-label="Zoom in"]').click()
+    expect(viewer.locator('[aria-label="Reset zoom"]')).to_have_text("150%")
+    page.keyboard.press("Escape")
+    expect(zoom).to_be_focused()
+    page.wait_for_function("!history.state?.tool", timeout=5000)
     for path in ("stories/everest", "entry/history-tilaurakot"):
         citation = check_panel(page, base, path).locator("sup a").first
         expect(citation).to_have_attribute("aria-label", re.compile(r"Source .{12,}"))

@@ -1,7 +1,7 @@
 import { guideAnswer } from './guide.js'
 import { areaQuestion } from './geography.js'
 import { load, chronology } from './catalog.js?v=archive2'
-import { fold, searchAll, snippet, labels } from './discovery.js?v=guide1'
+import { fold, searchAll, snippet, labels } from './discovery.js?v=glide1'
 import { number, percent } from './figures.js?v=1'
 
 // Search inside transcriptions at paragraph granularity. A passage result carries

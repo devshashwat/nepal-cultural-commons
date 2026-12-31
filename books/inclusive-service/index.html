@@ -47,16 +47,16 @@
     <link rel="stylesheet" href="community-story.css?v=motion1" />
     <link rel="stylesheet" href="books.css?v=motion1" />
     <link rel="stylesheet" href="explorer.css?v=motion1" />
-    <link rel="stylesheet" href="onepage.css?v=motion1" />
+    <link rel="stylesheet" href="onepage.css?v=glide1" />
     <link rel="stylesheet" href="response.css?v=motion1" />
     <link rel="stylesheet" href="flow.css?v=motion1" />
     <link rel="stylesheet" href="views.css?v=motion1" />
     <link rel="stylesheet" href="exhibit.css?v=motion1" />
     <link rel="stylesheet" href="connections.css?v=motion1" />
     <link rel="stylesheet" href="motion.css?v=1" />
-    <link rel="stylesheet" href="dock-motion.css?v=1" />
+    <link rel="stylesheet" href="dock-motion.css?v=glide1" />
     <link rel="stylesheet" href="reader-motion.css?v=1" />
-    <script type="module" src="app.js?v=motion1"></script>
+    <script type="module" src="app.js?v=glide1"></script>
   </head>
   <body>
     <script src="start.js?v=flow1"></script>
@@ -170,6 +170,7 @@
           </form></div>
           <div class="quick" role="group" aria-label="Suggested searches">
             <button>Constitution</button><button>Old books</button><button lang="ne">जन्म दर्ता</button>
+            <button type="button" disabled class="shuffle" title="Surprise me" aria-label="Surprise me"><svg aria-hidden="true" class="icon" width="14" height="14"><use href="assets/icons.svg?v=thread1#sparkles"/></svg> Surprise me</button>
           </div>
           <div id="viewTools" hidden>
             <label class="collectionPicker">
@@ -197,13 +198,18 @@
           </div>
           <button type="button" id="nextPeriod" aria-label="Next period"><span data-icon="chevron-right"></span></button>
         </nav>
-        <div id="mosaic"></div>
+        <div id="mosaic">
+          <div id="bootLoading">
+            <div class="peak" aria-hidden="true"></div>
+            <div class="trend" role="status">Opening the archive…</div>
+            <div class="temple" aria-hidden="true"></div>
+          </div>
+        </div>
       </section>
       <div class="wrap tileStatus" id="content">
         <span id="tileAnnouncement" role="status" class="visuallyHidden"></span>
         <div id="tileSentinel" aria-hidden="true"></div>
         <button type="button" id="loadMoreTiles" class="moreLive" hidden></button>
-        <p class="loading" id="bootLoading" role="status">Opening the archive…</p>
         <noscript><h2>Effects of Reservation Policy for the Inclusive Civil Service of Nepal</h2><p>Baburam Bhul · 2020</p><p>This MPhil thesis examines the representation of historically excluded groups in Nepal’s civil service. Bhul studies recruitment and the effects of reserved positions on access to government employment. The findings concern a particular period in the reform of the civil service.</p><a href="https://zenodo.org/api/records/12760062/files/INCLUSIVE%20CIVIL%20SERVICE%20OF%20NEPAL%20-%20M.Phil.%20Thesis%20Baburam%20Bhul,%20CDPA,%202020.pdf/content">Open source edition</a></noscript>
       </div>
     </main>

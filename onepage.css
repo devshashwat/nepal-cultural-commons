@@ -30,8 +30,30 @@ html:is([data-resolved-theme='dark'], [data-theme='dark']) {
   align-content: start;
   overflow-anchor: none;
 }
-#mosaic {
+#mosaic, #bootLoading {
   display: contents;
+}
+/* Reserve the opening row and keep the footer below the fold while the
+   catalogue arrives. Use the same crops as the live links that replace it. */
+#discovery:has(#bootLoading) {min-height:100svh}
+#bootLoading > div {
+  border-radius:var(--tile-radius);
+  background:var(--photo-bg) center / cover no-repeat;
+  min-width:0;
+}
+#bootLoading .trend {
+  display:grid;
+  place-items:center;
+  padding:.75rem;
+  font-size:var(--type-meta);
+  text-align:center;
+  background:var(--census-bg);
+  color:var(--census-label);
+}
+body:not(.openingRoute) #bootLoading .peak {background-image:url('assets/photos/everest.jpg')}
+body:not(.openingRoute) #bootLoading .temple {background-image:url('data/media/stupa.webp')}
+@media (max-width:959px) {
+  #bootLoading .temple {min-height:var(--tile-row)}
 }
 .tileWall > :where(:not(#mosaic)),
 .tile.is-widget,

@@ -46,20 +46,26 @@ export function archiveStories() {
 }
 
 let pending
-export function discovery(archive) {
-  if (!pending) pending = build(archive).catch((e) => {
+export function discovery(archive, initialRows) {
+  if (!pending) pending = build(archive, initialRows).catch((e) => {
     pending = null
     featuresPromise = null
     throw e
   })
   return pending
 }
-async function build(archive) {
+// Keep the small opening index usable while preparing the full catalogue.
+// Yield to interaction even in browsers without the Scheduling API.
+const yieldToPage = () => globalThis.scheduler?.yield
+  ? scheduler.yield()
+  : new Promise(resolve => setTimeout(resolve, 0))
+
+async function build(archive, initialRows) {
   const [data,volumes,holdings,issues,features] = await Promise.all([
     directory(archive), getCollections(), load('holdings'), load('issue-contents'),
     archiveStories(),
   ])
-  const rows = catalogueRows(archive)
+  const rows = initialRows ? initialRows.slice() : catalogueRows(archive)
   const illustrated = new Map(rows.filter((x) => x.picture).map((x) => [x.picture, x]))
   const entries = new Map(rows.map((x) => [x.r.id, x]))
   const scans = new Map(rows.filter((x) => fileKey(x.r.scan?.url)).map((x) => [fileKey(x.r.scan.url), x]))
@@ -83,9 +89,10 @@ async function build(archive) {
       title:s.title, text:s.text, date:s.year, tags:g.title+' '+g.ne, detail:s.text+' '+s.label, study:s, profile,
     })
   }
+  await yieldToPage()
   const catalogues = combine(volumes)
   for (const x of catalogues) {
-    if (rows.length % 250 === 0 && globalThis.scheduler?.yield) await scheduler.yield()
+    if (rows.length % 250 === 0) await yieldToPage()
     const contents = issues[x.url]
     if (contents) externalLink(contents.source)
     const id = x.url.split('#object=')[1]

@@ -1,6 +1,6 @@
 // Similarity uses catalogue metadata and editorial links only. Cache the catalogue,
 // never the reader's history or queries. A refreshed discovery DB gets a new index.
-import { fold } from './discovery.js?v=guide1'
+import { fold } from './discovery.js?v=glide1'
 
 const indexes = new WeakMap()
 const ambiguous = new Set(['mount','valley','new','old','high','great','first','early','central','eastern','western',
@@ -60,10 +60,23 @@ function index(db,withTerms) {
     indexes.set(db,{catalog,profiles,features})
   }
   const idx = indexes.get(db)
-  if (!withTerms || idx.postings) return idx
+  if (withTerms && !idx.postings) {
+    idx.work ||= buildTerms(db,idx)
+    // An early tap finishes the same work, never reads a partial index.
+    while (!idx.work.next().done) {}
+    delete idx.work
+  }
+  return idx
+}
+
+// Share the exact same iteration order with synchronous indexing: tied
+// recommendations must not depend on how much idle time the page had.
+function* buildTerms(db,idx) {
   const {catalog,profiles,features} = idx
+  let count = 0
   const postings = new Map(), titles = new Map(), links = new Map()
   for (const x of catalog) {
+    if (++count % 128 === 0) yield
     const f = features.get(x)
     const names = new Set(words(f.title+' '+(x.names?.[1] || fold(x.ne || ''))))
     // In long citations, surname, institution and publication city are often
@@ -84,6 +97,7 @@ function index(db,withTerms) {
     append(links,b,a)
   }
   for (const x of catalog) {
+    if (++count % 256 === 0) yield
     connect(x,x.parent)
     connect(x,x.profile)
     for (const id of x.r?.links || []) {
@@ -98,7 +112,38 @@ function index(db,withTerms) {
     const rows = group.split(' ').map(id => db.byHref.get('#record/guide-'+id)).filter(Boolean)
     rows.forEach((a,i) => rows.slice(i+1).forEach(b => connect(a,b)))
   }
-  return Object.assign(idx,{postings,links,tasks:db.tasks})
+  Object.assign(idx,{postings,links,tasks:db.tasks})
+}
+
+// Prepare only the public catalogue, in short idle slices. Browsers without
+// idle callbacks can yield between chunks on their background task queue.
+const warming = new WeakSet()
+export function prepareRecommendations(db) {
+  if (warming.has(db) || indexes.get(db)?.postings) return
+  warming.add(db)
+  warmIndex(prepare())
+  function* prepare() {
+    const idx = index(db,false)
+    if (idx.postings) return
+    idx.work ||= buildTerms(db,idx)
+    yield* idx.work
+    delete idx.work
+  }
+}
+
+export function warmIndex(work) {
+  const schedule = () => {
+    if (globalThis.requestIdleCallback) requestIdleCallback(step)
+    else setTimeout(step, 20)
+  }
+  function step(deadline) {
+    const end = performance.now() + Math.min(5, deadline?.timeRemaining() ?? 5)
+    while (performance.now() < end) {
+      if (work.next().done) return
+    }
+    schedule()
+  }
+  schedule()
 }
 
 // Seed affects cold starts and breaks ties, never changes evidence strength.

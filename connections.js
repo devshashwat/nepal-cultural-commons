@@ -1,8 +1,8 @@
 import { playMotion } from './motion.js?v=1'
 // Gallery and Timeline use the same catalogue links as Discover. A choice of
 // "Shared subjects" is narrower than the general, ranked recommendations.
-import { fold, labels } from './discovery.js?v=guide1'
-import { recommend } from './recommendations.js'
+import { fold, labels } from './discovery.js?v=glide1'
+import { recommend, warmIndex } from './recommendations.js?v=glide1'
 import { chronology, dateLabel } from './chronology.js?v=1'
 
 const records = /^#(?:(?:entry|stories|record|communities)\/[\w-]+|study\/[\w-]+\/\d+)$/
@@ -22,8 +22,24 @@ function subjects(row) {
   return new Map(tags.map(tag => [fold(tag),tag]).filter(([key]) => key && !general.has(key)))
 }
 
+const building = new WeakMap()
+export function prepareConnections(db) {
+  if (indexes.has(db) || building.has(db)) return
+  const work = buildIndex(db)
+  building.set(db,work)
+  warmIndex(work)
+}
+
 function index(db) {
-  if (indexes.has(db)) return indexes.get(db)
+  if (!indexes.has(db)) {
+    const work = building.get(db) || buildIndex(db)
+    while (!work.next().done) {}
+  }
+  return indexes.get(db)
+}
+
+function* buildIndex(db) {
+  let count = 0
   const tags = new Map(), facets = new Map()
   function add(key, value, row) {
     if (!value) return
@@ -32,6 +48,7 @@ function index(db) {
     facets.get(id).push(row)
   }
   for (const row of db.byHref.values()) {
+    if (++count % 128 === 0) yield
     if (row.original || row.guide) continue
     const terms = subjects(row)
     if (terms.size) tags.set(row,terms)
@@ -54,7 +71,7 @@ function index(db) {
   }
   const idx = {tags,facets,periods}
   indexes.set(db,idx)
-  return idx
+  building.delete(db)
 }
 
 // Resolve every destination against the live catalogue. Skip duplicate record

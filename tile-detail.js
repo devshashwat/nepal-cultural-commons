@@ -2,12 +2,12 @@
 // Every record, book reader, PDF scan, artifact study, community profile, story,
 // and linked-collection item expands directly inside its own tile in #mosaic.
 
-import { renderReading, archiveStories } from './discovery.js?v=guide1'
+import { renderReading, archiveStories } from './discovery.js?v=glide1'
 import { storyResources, renderCommunityMap, movementNotes } from './community-story.js?v=lapis1'
 import { figures, showFigures } from './figures.js?v=1'
 import { historyDetail } from './journey.js?v=flow1'
 import { selections, objectNav } from './gallery.js?v=flow1'
-import { readVolume, readingPosition, shareURL, routeURL } from './library.js?v=motion1'
+import { readVolume, readingPosition, shareURL, routeURL } from './library.js?v=glide1'
 import { citation } from './citations.js'
 import { chronology, topics } from './catalog.js?v=archive2'
 import { externalLink } from './safety.js'
@@ -341,15 +341,23 @@ export function mountTileDetail(hostEl, targetHref, ctx) {
       const pane = hostEl.querySelector('.tileReader')
       if (!pane || !grid) return
       if (activeReaderPane) closeInlineReader()
+      const read = hostEl.querySelector('[data-inline-read]')
+      const origin = !initial && read?.getBoundingClientRect()
       pane.hidden = false
       activeReaderPane = pane
       pane.onCloseReader = () => {
         closeInlineReader()
         pane.hidden = true
-        const read = hostEl.querySelector('[data-inline-read]')
         if (read) {
           read.querySelector('span').textContent = readingPosition(r) ? 'Continue reading' : 'Read book'
-          read.focus()
+          // Saving the first reading position can insert a shelf above this
+          // record. Restore the button's position and stop any opening scroll.
+          if (origin && origin.top >= 0 && origin.bottom <= innerHeight) {
+            const scroller = hostEl.closest('dialog') || document.scrollingElement
+            const shift = read.getBoundingClientRect().top - origin.top
+            scroller.scrollTo({ top: scroller.scrollTop + shift, behavior: 'instant' })
+            read.focus({ preventScroll: true })
+          } else read.focus()
         }
         revealDetail(grid, -7)
       }

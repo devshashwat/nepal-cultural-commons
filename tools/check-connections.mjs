@@ -3,9 +3,9 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { getArchive } from '../catalog.js?v=archive2'
 import { discovery, fold } from '../discovery.js?v=guide1'
-import { connectionGroups, mountConnections } from '../connections.js'
+import { connectionGroups, mountConnections, prepareConnections } from '../connections.js'
 import { chronology, dateLabel } from '../chronology.js?v=1'
-import { recommend } from '../recommendations.js'
+import { recommend, prepareRecommendations } from '../recommendations.js?v=glide1'
 
 const root = new URL('../', import.meta.url)
 globalThis.fetch = async path => {
@@ -108,3 +108,43 @@ assert.ok(host.innerHTML.includes(escape(unsafe)))
 assert.doesNotMatch(host.innerHTML,/<script>|javascript:|untrusted\.example/)
 assert.match(host.innerHTML,/href="#entry\/test"/)
 console.log('Verified connection groups for',types.size,'collections, source labels, guide boundaries and Back restoration.')
+
+// A click must return the same recommendations whether the browser has
+// completed the background work, paused partway through, or never started it.
+function snapshot(catalogue) {
+  return ['#stories/everest', '#entry/object-met-78187', '#record/area-kathmandu-8'].map(href => {
+    const anchor = get(href)
+    const related = recommend(catalogue, {anchors:[anchor]})
+    return [
+      related.map(row => row.href),
+      connectionGroups(anchor, catalogue, related).map(group =>
+        [group.key, group.items.map(item => item.row.href)]),
+    ]
+  })
+}
+const expected = snapshot(db)
+const pending = []
+const clock = globalThis.performance
+let tick = 0
+try {
+  globalThis.requestIdleCallback = fn => pending.push(fn)
+  globalThis.performance = {now:() => ++tick}
+  const step = () => pending.shift()({timeRemaining:() => 3})
+  for (const before of [0, 2, 36, 500]) {
+    const catalogue = {...db}
+    for (const prepare of [prepareRecommendations,prepareConnections]) {
+      prepare(catalogue)
+      prepare(catalogue)
+    }
+    assert.equal(pending.length,2)
+    for (let i = 0; i < before && pending.length; i++) step()
+    assert.deepEqual(snapshot(catalogue),expected)
+    for (let i = 0; i < 500 && pending.length; i++) step()
+    assert.equal(pending.length,0)
+    assert.deepEqual(snapshot(catalogue),expected)
+  }
+} finally {
+  globalThis.performance = clock
+  delete globalThis.requestIdleCallback
+}
+console.log('Interrupted background indexing preserved recommendation and connection order.')

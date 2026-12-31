@@ -47,16 +47,16 @@
     <link rel="stylesheet" href="community-story.css?v=motion1" />
     <link rel="stylesheet" href="books.css?v=motion1" />
     <link rel="stylesheet" href="explorer.css?v=motion1" />
-    <link rel="stylesheet" href="onepage.css?v=motion1" />
+    <link rel="stylesheet" href="onepage.css?v=glide1" />
     <link rel="stylesheet" href="response.css?v=motion1" />
     <link rel="stylesheet" href="flow.css?v=motion1" />
     <link rel="stylesheet" href="views.css?v=motion1" />
     <link rel="stylesheet" href="exhibit.css?v=motion1" />
     <link rel="stylesheet" href="connections.css?v=motion1" />
     <link rel="stylesheet" href="motion.css?v=1" />
-    <link rel="stylesheet" href="dock-motion.css?v=1" />
+    <link rel="stylesheet" href="dock-motion.css?v=glide1" />
     <link rel="stylesheet" href="reader-motion.css?v=1" />
-    <script type="module" src="app.js?v=motion1"></script>
+    <script type="module" src="app.js?v=glide1"></script>
   </head>
   <body>
     <script src="start.js?v=flow1"></script>
@@ -170,6 +170,7 @@
           </form></div>
           <div class="quick" role="group" aria-label="Suggested searches">
             <button>Constitution</button><button>Old books</button><button lang="ne">जन्म दर्ता</button>
+            <button type="button" disabled class="shuffle" title="Surprise me" aria-label="Surprise me"><svg aria-hidden="true" class="icon" width="14" height="14"><use href="assets/icons.svg?v=thread1#sparkles"/></svg> Surprise me</button>
           </div>
           <div id="viewTools" hidden>
             <label class="collectionPicker">
@@ -197,13 +198,18 @@
           </div>
           <button type="button" id="nextPeriod" aria-label="Next period"><span data-icon="chevron-right"></span></button>
         </nav>
-        <div id="mosaic"></div>
+        <div id="mosaic">
+          <div id="bootLoading">
+            <div class="peak" aria-hidden="true"></div>
+            <div class="trend" role="status">Opening the archive…</div>
+            <div class="temple" aria-hidden="true"></div>
+          </div>
+        </div>
       </section>
       <div class="wrap tileStatus" id="content">
         <span id="tileAnnouncement" role="status" class="visuallyHidden"></span>
         <div id="tileSentinel" aria-hidden="true"></div>
         <button type="button" id="loadMoreTiles" class="moreLive" hidden></button>
-        <p class="loading" id="bootLoading" role="status">Opening the archive…</p>
         <noscript><h2>The Evolution of Local Participatory Democracy in Nepal</h2><p>Thaneshwar Bhusal, Michael G. Breen, Vijayendra Rao · 2025</p><p>Tracing the roots of local government in Nepal, the authors compare Indigenous practices of public participation with institutions introduced by development projects. They follow shifts in local authority through the 2015 constitution.</p><a href="https://openknowledge.worldbank.org/server/api/core/bitstreams/0f5d8bd9-3f19-4b82-9df4-7d7266b269cc/content">Open source edition</a></noscript>
       </div>
     </main>

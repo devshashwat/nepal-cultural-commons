@@ -161,12 +161,12 @@ With [Playwright and its browsers installed](tools/check-ui.py), run the followi
 | Command | Coverage |
 | --- | --- |
 | `python tools/check-ui.py --matrix` | Search, charts, motion, reading and directories at four widths in Chromium, Firefox and WebKit |
-| `python tools/check-motion.py` | Menu reversals, expanded answers, rapid view changes, focus return, device preferences and Pause on phone and desktop. Repeat with `--engine firefox` and `--engine webkit` |
-| `python tools/check-views.py` | Gallery and Timeline, collection filters, image zoom, period controls, reload, Back, focus and shared search. Repeat with `--engine firefox` and `--engine webkit` for interface changes |
+| `python tools/check-motion.py` | Menu reversals, late scan matches, trail return, expanded answers, rapid view changes, focus, device preferences and Pause on phone and desktop. Repeat with `--engine firefox` and `--engine webkit` |
+| `python tools/check-views.py` | Gallery and Timeline, collection filters, image zoom, interrupted timeline drags, reload, Back, focus and shared search. Repeat with `--engine firefox` and `--engine webkit` for interface changes |
 | `python tools/check-flow.py` | Opening layout, playback, trails, inline map, timeline, Back and Forward, manual loading and Saved |
-| `python tools/check-dock.py` | Four primary controls, all directory links, Settings, focus return, target sizes and Shuffle in portrait and landscape |
+| `python tools/check-dock.py` | Four primary controls, all directory links, Settings, long swipes, interrupted menu transitions, focus return, target sizes and Shuffle in portrait and landscape |
 | `python tools/check-answer-ui.py` | Bilingual answers, long text, sources and service links in light and dark modes |
-| `python tools/check-reading-ui.py` | Reading controls, citations, scan return, keyboard navigation and community panels |
+| `python tools/check-reading-ui.py` | Reading controls, citation return, rapid reopening, keyboard navigation and community panels |
 
 See [the interface guide](DESIGN.md) before adding a card, control or search panel.
 

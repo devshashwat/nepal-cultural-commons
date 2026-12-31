@@ -1,7 +1,7 @@
 // The home feed is a permutation of the catalogue. The smaller ranked sets can
 // change what's next, but they never determine whether a record is reachable.
-import { recommend } from './recommendations.js'
-import { labels, fold } from './discovery.js?v=guide1'
+import { recommend } from './recommendations.js?v=glide1'
+import { labels, fold } from './discovery.js?v=glide1'
 
 function shuffle(list, random) {
   for (let i = list.length - 1; i > 0; i--) {

@@ -1,5 +1,5 @@
 import { playMotion } from './motion.js?v=1'
-import { openTool } from './dialogs.js?v=motion1'
+import { openTool } from './dialogs.js?v=glide1'
 import { load, normalize } from './catalog.js?v=archive2'
 
 const province = (name) => name.replace(/ Province$/, '').replace('Sudur Paschim', 'Sudurpashchim')
@@ -458,9 +458,11 @@ export function renderAtlas(container, records, opts = {}) {
         height = canvas.clientHeight
       const refreshSize = () => {
         if (disposed || !canvas.clientWidth || !canvas.clientHeight) return
-        map.invalidateSize({ animate: false })
         const changed =
           Math.abs(canvas.clientWidth - width) > 24 || Math.abs(canvas.clientHeight - height) > 50
+        // Let the new fit settle before Leaflet enforces the map boundaries.
+        // Otherwise the old viewport starts a competing pan on tall phones.
+        map.invalidateSize({ animate: false, debounceMoveend: changed })
         if (changed) {
           width = canvas.clientWidth
           height = canvas.clientHeight

@@ -1,10 +1,10 @@
 # The Nepal Archive
 
-[The Nepal Archive](https://thenepalarchive.org/) is an independent, open-source collection about the peoples, languages, history and cultural life of Nepal. Search 8,270 records in English or Nepali, save entries from the core catalogue, copy citations or [download its 797 entries](https://thenepalarchive.org/#about).
+[The Nepal Archive](https://thenepalarchive.org/) is an independent, open-source collection about the peoples, languages, history and cultural life of Nepal. Search 8,282 records in English or Nepali, save entries from the core catalogue, copy citations or [download its 797 entries](https://thenepalarchive.org/#about).
 
 ## Services, local census and open data
 
-Browse the [Nepal guide](https://thenepalarchive.org/#guide) for 192 public resources with Nepali titles across 15 topics. Try **janma darta**, **weather**, **SEE results** or **Koshi jobs**. The source link opens the publisher. The guide gives the scope and review date. Confirm current rules and notices directly.
+Browse the [Nepal guide](https://thenepalarchive.org/#guide) for 204 public resources with Nepali titles across 15 topics. Try **janma darta**, **मेरो कित्ता**, **SEE results 2083** or **Koshi jobs**. The source link opens the publisher. The guide gives the scope and review date. Confirm current rules and notices directly.
 
 The [local census](https://thenepalarchive.org/#areas) covers seven provinces, 77 districts, 753 local levels and 6,743 wards. Search for **Kathmandu population** to see the district and city separately. Try **पोखरा महानगरपालिका वडा ६** to open the ward count and cited 2021 workbook. The [open datasets](https://thenepalarchive.org/#datasets) directory filters 431 listings by licence and organisation. Try **datasets on tourism**. Each directory has a JSON download.
 
@@ -146,15 +146,18 @@ See [the interface guide](DESIGN.md) before adding a card, control or search pan
 
 ### Release a reviewed change
 
-After checks pass on `main`, a maintainer can publish that exact revision from a clone of this repository. The following commands stop if the publishing branch has separate changes. Review any divergence before continuing.
+Review the [source checks](RESEARCH.md#reproduce-the-checks) and diff on a branch from the latest `main`. Open a pull request. Wait for all checks, including `verify`, on the exact head before merging. If the base or head changes, recheck the combined tree. Confirm the merged tree matches the tested tree and wait for CI and code scanning on `main`.
+
+Set `RELEASE` to the full merged commit ID whose checks passed. Run from a clean checkout. The following commands stop on branch divergence or a moved base.
 
 ```sh
-git fetch origin main gh-pages &&
-git merge-base --is-ancestor origin/gh-pages origin/main &&
-git push origin refs/remotes/origin/main:refs/heads/gh-pages
+git fetch origin refs/heads/main:refs/remotes/origin/main refs/heads/gh-pages:refs/remotes/origin/gh-pages &&
+test "$(git rev-parse origin/main)" = "$RELEASE" &&
+git merge-base --is-ancestor origin/gh-pages "$RELEASE" &&
+git push origin "$RELEASE:refs/heads/gh-pages"
 ```
 
-For a direct release from a reviewed local commit, `git push --atomic origin HEAD:main HEAD:gh-pages` updates both branches together if both updates are allowed. Check the [Pages deployment](https://github.com/devshashwat/nepal-cultural-commons/actions) after publishing.
+Wait for the [Pages deployment](https://github.com/devshashwat/nepal-cultural-commons/actions) to succeed. At that exact revision run `python tools/verify-live.py` with Playwright, Chromium and curl. This compares both remote references and selected public files, then checks the live directories and search citations. If the deployment is incomplete, investigate before publishing anything else.
 
 ## Earlier Django application
 

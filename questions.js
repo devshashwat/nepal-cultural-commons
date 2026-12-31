@@ -277,10 +277,41 @@ function dateCoverage({ years, topics, area }) {
 function guideTerms(q) {
   return strip(q)
     .replace(/\b(?:i|my|can|could|you|need|get|apply|online|check|look up|renew|register|download)\b/g, ' ')
-    .replace(/(?:^| )(?:कसरी|गर्ने|बनाउने|पाउने|हेर्ने|चाहिन्छ|लिने)(?= |$)/gu, ' ')
+    .replace(/(?:^| )(?:कसरी|गर्ने|बनाउने|पाउने|हेर्ने|चाहिन्छ|लिने|तरिका)(?= |$)/gu, ' ')
     .replace(/\blicense\b/g, 'licence')
     .replace(/\b(?:passports|scholarships|birth certificates?)\b/g, s => s.startsWith('birth') ? 'birth' : s.slice(0,-1))
     .replace(/\s+/g, ' ').trim()
+}
+
+// Limit simplification to known service questions. Keep dates in historical
+// searches and keep legal, geographic and quoted queries intact.
+function serviceTarget(db, q, task) {
+  if (!db.tasks) return
+  const exact = db.tasks.get(q) || db.tasks.get(task)
+  if (exact) return exact
+  const undated = task.replace(/(?:^| )\d{4}(?= |$)/g, '').trim()
+  if (undated !== task) {
+    const exam = db.tasks.get(undated)
+    if (['see-exam-notices', 'grade-12-exams'].includes(exam?.guide.id)) return exam
+  }
+  if (/^(?:where is (?:the )?)?(?:nepal|nepali|nepalese) embassy (?:in|for) .+$/.test(q))
+    return db.tasks.get('embassy')
+  // Require a known place before dropping it. A national listing makes no
+  // promise that an ambulance is available in a particular municipality.
+  for (const [key, pattern] of [
+    ['weather', /(?:^| )(?:weather|forecast|mausam|today|मौसम|आजको|पूर्वानुमान)(?= |$)/gu],
+    ['ambulance', /(?:^| )(?:ambulance|number|phone|एम्बुलेन्स|एम्बुलेन्सको|नम्बर)(?= |$)/gu],
+  ]) {
+    if (key === 'weather' && !/\b(?:weather|mausam|forecast)\b|मौसम/.test(task)) continue
+    if (key === 'ambulance' && !/\bambulance\b|एम्बुलेन्स/.test(task)) continue
+    const place = task.replace(pattern, ' ').replace(/ +/g, ' ').trim()
+    const names = db.geography?.byName
+    const local = names?.has(place) ? place : tidy(place)
+    if (place !== task && names?.has(local)) {
+      const service = task.includes('एम्बुलेन्स') ? 'एम्बुलेन्स' : key
+      return db.tasks.get(local + ' ' + service) || db.tasks.get(key)
+    }
+  }
 }
 
 function sortedMatches(rows, terms) {
@@ -667,7 +698,7 @@ export function ask(db, raw, books, scans) {
     const x = db.entries.get('history-valley')
     found = lead(searchAll(db.rows, terms), [x])
     answer = { x, text: x.text, source: 'Gorkha and the valley', sources: x.r.sources }
-  } else if (!quoted && db.tasks && /^(?:(?:visit|travel|travel to|travel in|tourism in) nepal|nepal (?:travel|tourism)|travel|tourism|tourist places)$/.test(q)) {
+  } else if (!quoted && db.tasks && /^(?:(?:visit|travel|travel to|travel in|tourism in) nepal|nepal (?:travel|tourism)(?: guide)?|travel|tourism|tourist places)$/.test(q)) {
     terms = 'travel'
     found = db.rows.filter(x => x.guide?.topic === 'travel')
     answer = {
@@ -735,10 +766,8 @@ export function ask(db, raw, books, scans) {
     }
     if (!quoted && !focus) {
       const task = guideTerms(q)
-      const taskPlace = task.replace(/(?:^| )(?:weather|forecast|today|मौसम|आजको)(?= |$)/gu, ' ').trim()
-      const forecast = /weather|मौसम/.test(task) && db.geography?.byName.has(taskPlace)
-      const target = db.tasks?.get(q) || db.tasks?.get(task) || (forecast && db.tasks.get('weather'))
-      if (target && !found[0]?.names.includes(q)) {
+      const target = serviceTarget(db, q, task)
+      if (target && (db.tasks.has(q) || !found[0]?.names.includes(q))) {
         found = lead(found, [target])
       } else if (task && task !== fold(terms)) {
         const guides = sortedMatches(db.rows.filter(x => x.guide), task)

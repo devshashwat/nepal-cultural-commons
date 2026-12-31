@@ -29,7 +29,12 @@
       "rahdani",
       "passport appointment",
       "passport application",
-      "passport renewal"
+      "passport renewal",
+      "राहदानी नवीकरण",
+      "पासपोर्ट नवीकरण",
+      "राहदानी नविकरण",
+      "पासपोर्ट नविकरण",
+      "rahadani banaune tarika"
     ]
   },
   {
@@ -122,7 +127,21 @@
       "janma darta",
       "जन्म दर्ता",
       "marriage registration",
-      "death registration"
+      "death registration",
+      "birth registration certificate",
+      "janmadarta",
+      "janma darta praman patra",
+      "विवाह दर्ता",
+      "बिहे दर्ता",
+      "बिवाह दर्ता",
+      "मृत्यु दर्ता",
+      "जन्मदर्ता",
+      "विवाहदर्ता",
+      "मृत्युदर्ता",
+      "bibaha darta",
+      "bihe darta",
+      "mrityu darta",
+      "basai sarai"
     ]
   },
   {
@@ -145,7 +164,15 @@
     ],
     "evidence": "कुन- कुन घटना नेपाली नियोग मार्फत दर्ता हुन्छन् ?",
     "reviewDays": 14,
-    "checked": "2026-12-31"
+    "checked": "2026-12-31",
+    "queries": [
+      "birth abroad",
+      "birth registration abroad",
+      "death abroad",
+      "death registration abroad",
+      "विदेशमा जन्म दर्ता",
+      "विदेशमा जन्मदर्ता"
+    ]
   },
   {
     "id": "licence-printing",
@@ -1065,7 +1092,16 @@
       "see exam",
       "grade 10 results",
       "एसईई",
-      "एसइइ"
+      "एसइइ",
+      "एसईई नतिजा",
+      "एसइइ नतिजा",
+      "एसईई रिजल्ट",
+      "एसइई नतिजा",
+      "see natija",
+      "see exam results",
+      "see exam result",
+      "grade 10 result",
+      "class 10 result"
     ]
   },
   {
@@ -1097,7 +1133,12 @@
       "grade 12 result",
       "class 12 result",
       "class 12 results",
-      "grade 12 results"
+      "grade 12 results",
+      "कक्षा १२ नतिजा",
+      "कक्षा १२ रिजल्ट",
+      "कक्षा १२ को नतिजा",
+      "१२ को रिजल्ट",
+      "neb natija"
     ]
   },
   {
@@ -1416,8 +1457,7 @@
       "विनिमय दर",
       "today exchange rate",
       "exchange rate today"
-    ],
-    "accessNote": "Access varied during review. The central bank blocked a later check from our network."
+    ]
   },
   {
     "id": "nrb-financial-institutions",
@@ -1439,8 +1479,7 @@
     ],
     "evidence": "Institution selector and branch table with CSV and PDF options.",
     "reviewDays": 30,
-    "checked": "2026-12-31",
-    "accessNote": "Access varied during review. The central bank blocked a later check from our network."
+    "checked": "2026-12-31"
   },
   {
     "id": "nrb-economic-reports",
@@ -1463,8 +1502,7 @@
     ],
     "evidence": "Current Macro-Economic and Financial Situation archive starts at 2002/03 (2059/60).",
     "reviewDays": 30,
-    "checked": "2026-12-31",
-    "accessNote": "Access varied during review. The central bank blocked a later check from our network."
+    "checked": "2026-12-31"
   },
   {
     "id": "nrb-payment-statistics",
@@ -1474,7 +1512,7 @@
     "source": "Nepal Rastra Bank",
     "url": "https://www.nrb.org.np/category/indicators/?department=psd",
     "kind": "public",
-    "summary": "Download a monthly return in spreadsheet or PDF format to research digital payments. The issue name uses a Nepali month and the release date uses the Gregorian calendar.",
+    "summary": "Open the report title for the monthly PDF or choose XLSX for the historical spreadsheet. The issue name uses a Nepali month and the release date uses the Gregorian calendar.",
     "keywords": [
       "digital wallet",
       "mobile banking",
@@ -1484,10 +1522,9 @@
       "कारोबार",
       "डिजिटल भुक्तानी"
     ],
-    "evidence": "Payment Systems Indicators of 2083 Katik, PDF and XLSX.",
+    "evidence": "Payment Systems Indicators of 2083 Katik · linked issue title and XLSX workbook with DataPSD sheet",
     "reviewDays": 30,
-    "checked": "2026-12-31",
-    "accessNote": "Access varied during review. The central bank blocked a later check from our network."
+    "checked": "2026-12-31"
   },
   {
     "id": "company-registration-nepal",
@@ -2217,12 +2254,12 @@
   {
     "id": "dhm-rainfall-watch",
     "topic": "safety",
-    "title": "Check rainfall by station and district",
-    "ne": "जिल्ला र केन्द्रअनुसार वर्षाको विवरण",
+    "title": "Check 24-hour rainfall and temperature by station",
+    "ne": "केन्द्रअनुसार २४ घण्टाको वर्षा र तापक्रम",
     "source": "Nepal Meteorological Department",
-    "url": "https://dhm.gov.np/hydrology/rainfall-watch-map",
+    "url": "https://dhm.gov.np/mfd/#/weather/manual-observation/table",
     "kind": "government",
-    "summary": "Use the map or table to compare rainfall totals over one, three, six, twelve and twenty-four hours. Check the time and station, then follow official local warnings about landslides and high flows.",
+    "summary": "Check the observation date above the table. Each station lists 24-hour rainfall in millimetres and maximum and minimum temperatures in degrees Celsius. Missing readings do not mean zero rain. For weather and flood information, the department lists 1155.",
     "keywords": [
       "rain",
       "monsoon",
@@ -2232,11 +2269,26 @@
       "barkha",
       "वर्षा",
       "पहिरो",
-      "मनसुन"
+      "मनसुन",
+      "station data",
+      "temperature",
+      "rain gauge",
+      "वर्षाको मात्रा",
+      "तापक्रम"
     ],
-    "evidence": "Rainfall Watch Map shows station, basin, district, accumulation in millimetres and status.",
+    "evidence": "Manual Observation · Station, Maximum Temp. (°C), Minimum Temp. (°C), 24 hours Rainfall (mm) and 1155 hotline",
     "reviewDays": 7,
-    "checked": "2026-12-31"
+    "checked": "2026-12-31",
+    "queries": [
+      "rainfall",
+      "rainfall today",
+      "rainfall by station",
+      "24 hour rainfall",
+      "rainfall data",
+      "वर्षा",
+      "वर्षाको विवरण",
+      "वर्षा मापन"
+    ]
   },
   {
     "id": "dhm-climate-services",
@@ -2294,7 +2346,11 @@
       "भुकम्प",
       "earthquake",
       "earthquakes",
-      "earthquake records"
+      "earthquake records",
+      "भूकम्प आज",
+      "आजको भूकम्प",
+      "आज भूकम्प",
+      "aaja bhukampa"
     ]
   },
   {
@@ -3864,7 +3920,13 @@
     ],
     "evidence": "Name of the Trek",
     "reviewDays": 14,
-    "checked": "2026-12-31"
+    "checked": "2026-12-31",
+    "queries": [
+      "everest base camp trekking permit",
+      "ebc permit",
+      "everest base camp permit",
+      "tims card"
+    ]
   },
   {
     "id": "restricted-trekking-permits",
@@ -4079,7 +4141,12 @@
     ],
     "evidence": "Goddess Durga",
     "reviewDays": 90,
-    "checked": "2026-12-31"
+    "checked": "2026-12-31",
+    "queries": [
+      "dashain festival",
+      "dasain festival",
+      "दशैं पर्व"
+    ]
   },
   {
     "id": "tihar-rituals",
@@ -4103,7 +4170,11 @@
     ],
     "evidence": "Bhai Tika",
     "reviewDays": 90,
-    "checked": "2026-12-31"
+    "checked": "2026-12-31",
+    "queries": [
+      "tihar festival",
+      "तिहार पर्व"
+    ]
   },
   {
     "id": "indra-jatra",
@@ -4358,7 +4429,13 @@
       "tourist visa",
       "visa on arrival",
       "kathmandu visa",
-      "visa requirements"
+      "visa requirements",
+      "नेपालको भिसा",
+      "पर्यटक भिसा",
+      "भिसा",
+      "visa for indians",
+      "do indians need a visa to visit nepal",
+      "do indian citizens need a visa for nepal"
     ]
   },
   {
@@ -4422,7 +4499,10 @@
       "embassy",
       "embassies",
       "दूतावास",
-      "nepali embassy"
+      "nepali embassy",
+      "नेपाली दूतावास",
+      "विदेशमा नेपाली दूतावास",
+      "nepal embassy"
     ]
   },
   {
@@ -4637,7 +4717,13 @@
       "police number",
       "प्रहरी",
       "आपतकालीन",
-      "100"
+      "100",
+      "emergency phone number",
+      "police phone number",
+      "प्रहरीको नम्बर",
+      "प्रहरी नम्बर",
+      "पुलिसको नम्बर",
+      "police ko number"
     ]
   },
   {
@@ -4674,12 +4760,11 @@
       "fire brigade",
       "fire emergency",
       "fire number",
-      "ambulance",
-      "ambulance number",
-      "एम्बुलेन्स",
       "दमकल",
       "101",
-      "102"
+      "kirtipur ambulance",
+      "कीर्तिपुर एम्बुलेन्स",
+      "kirtipur emergency"
     ]
   },
   {
@@ -4767,6 +4852,447 @@
       "child helpline",
       "child abuse",
       "1098"
+    ]
+  },
+  {
+    "id": "merokitta-survey",
+    "topic": "services",
+    "title": "Apply for a land survey service through Mero Kitta",
+    "ne": "मेरो कित्ताबाट नापी सेवा र निवेदनको अवस्था",
+    "source": "Department of Survey",
+    "url": "https://merokitta.dos.gov.np/",
+    "kind": "government",
+    "summary": "For an individual application, prepare readable scans of the land ownership certificate and the owner’s citizenship certificate. Use the portal’s separate status page to check a submitted request.",
+    "keywords": [
+      "NeLIS",
+      "napi",
+      "jagga dhani",
+      "lalpurja",
+      "lal purja",
+      "kitta number",
+      "parcel",
+      "land certificate",
+      "जग्गाधनी प्रमाणपुर्जा",
+      "लालपुर्जा",
+      "नापी विभाग"
+    ],
+    "evidence": "साधारण प्रयोगकर्तासंग हुनुपर्ने कागजातहरु · जग्गाधनी प्रमाणपुर्जा / जग्गाधनीको नागरिकता",
+    "reviewDays": 30,
+    "checked": "2026-12-31",
+    "queries": [
+      "mero kitta",
+      "merokitta",
+      "मेरो कित्ता",
+      "मेरोकित्ता",
+      "land survey application",
+      "mero kitta status",
+      "नापी सेवा"
+    ]
+  },
+  {
+    "id": "municipal-land-offices",
+    "topic": "services",
+    "title": "Find municipalities offering land administration services",
+    "ne": "पालिका तहमा भूमि प्रशासन सेवा",
+    "source": "Department of Land Management and Archive",
+    "url": "https://dolma.gov.np/pages/municipalities-with-land-administration-services-from-the-13/",
+    "kind": "government",
+    "summary": "Search the department’s list by municipality and district to see when local land services began. Ask the municipality whether it handles your specific registration or transfer before visiting.",
+    "keywords": [
+      "land registry",
+      "land transfer",
+      "malpot",
+      "jagga pass",
+      "jagga darta",
+      "naamsari",
+      "municipality",
+      "मालपोत",
+      "जग्गा दर्ता",
+      "नामसारी",
+      "जग्गा पास"
+    ],
+    "evidence": "स्थानीय तहबाट भूमि प्रशासन सेवा सुचारू भएका पालिकाहरू · स्थानीय तह / सेवा सुचारू मिति",
+    "reviewDays": 14,
+    "checked": "2026-12-31",
+    "queries": [
+      "land registration office",
+      "land registration",
+      "land office",
+      "malpot office",
+      "malpot",
+      "मालपोत कार्यालय",
+      "जग्गा दर्ता"
+    ]
+  },
+  {
+    "id": "land-minimum-values-2083",
+    "topic": "services",
+    "title": "Find minimum land valuations by office for 2083/84 BS",
+    "ne": "जग्गाको न्यूनतम मूल्याङ्कन २०८३/८४",
+    "source": "Department of Land Management and Archive",
+    "url": "https://dolma.gov.np/pages/minimum-valuation-of-land-across-the-country2083-84-9/",
+    "kind": "government",
+    "summary": "Choose the land administration office serving the parcel to open its valuation schedule. A district can have several offices, so check both the office and fiscal year before using a figure.",
+    "keywords": [
+      "land value",
+      "jagga mulya",
+      "jagga mulyankan",
+      "land revenue",
+      "malpot",
+      "minimum valuation",
+      "parcel",
+      "जग्गाको मूल्य",
+      "मालपोत",
+      "न्यूनतम मूल्यांकन"
+    ],
+    "evidence": "देशभरिको जग्गाको न्यूनतम मूल्यांकन /आ.व. २०८३/८४ · separate office links in Jhapa and Morang",
+    "reviewDays": 30,
+    "checked": "2026-12-31",
+    "queries": [
+      "land valuation",
+      "minimum land value",
+      "jagga ko mulya",
+      "जग्गाको न्यूनतम मूल्यांकन",
+      "जग्गाको मूल्याङ्कन"
+    ]
+  },
+  {
+    "id": "kaski-citizenship-documents",
+    "topic": "services",
+    "title": "Check citizenship documents in Kaski",
+    "ne": "कास्कीमा वंशजको नागरिकताका कागजात",
+    "source": "District Administration Office, Kaski",
+    "url": "https://daokaski.moha.gov.np/page/na-pa-l-na-gara-kata-3",
+    "kind": "government",
+    "summary": "In Kaski, check the Schedule 1 application and evidence of family citizenship, birthplace and relationship for citizenship by descent. Confirm requirements with the office handling your application.",
+    "keywords": [
+      "citizenship certificate",
+      "Kaski",
+      "Pokhara",
+      "banshaj",
+      "nagarikata",
+      "nagarikta banaune",
+      "DAO",
+      "CDO",
+      "जिल्ला प्रशासन कार्यालय",
+      "पोखरा",
+      "वंशज",
+      "जन्मदर्ता",
+      "सिफारिस"
+    ],
+    "evidence": "वंशजको नाताले नेपाली नागरिकताको प्रमाणपत्र · अनुसूची-१ and proof of relationship",
+    "reviewDays": 14,
+    "checked": "2026-12-31",
+    "queries": [
+      "Kaski citizenship",
+      "citizenship by descent",
+      "nagarikta kaski",
+      "banshaj nagarikta",
+      "वंशजको नागरिकता",
+      "कास्की नागरिकता"
+    ]
+  },
+  {
+    "id": "social-allowance-application",
+    "topic": "services",
+    "title": "Apply for a social security allowance at your ward",
+    "ne": "सामाजिक सुरक्षा भत्ता दर्ता र नवीकरण",
+    "source": "Ministry of Women, Children, Gender and Sexual Minorities, and Social Security",
+    "url": "https://mowcsc.gov.np/pages/social-security-frequently-asked-questions-35/",
+    "kind": "government",
+    "summary": "Eligible applicants can apply at the ward office of their permanent residence. The ministry also explains card renewal, moving to a different ward and where to raise a complaint.",
+    "keywords": [
+      "ward office",
+      "social protection",
+      "old age allowance",
+      "senior citizens",
+      "samajik suraksha",
+      "briddha bhatta",
+      "wada",
+      "वृद्ध भत्ता",
+      "ज्येष्ठ नागरिक",
+      "वडा कार्यालय",
+      "भत्ता नवीकरण"
+    ],
+    "evidence": "सामाजिक सुरक्षा भत्ता प्राप्त गर्न कहिले, कहाँ र कसरी निवेदन दिनुपर्छ ?",
+    "reviewDays": 14,
+    "checked": "2026-12-31",
+    "queries": [
+      "social security allowance",
+      "social allowance application",
+      "samajik suraksha bhatta",
+      "samajik surakshya bhatta",
+      "सामाजिक सुरक्षा भत्ता",
+      "भत्ता दर्ता",
+      "वृद्ध भत्ता"
+    ]
+  },
+  {
+    "id": "social-allowance-rates",
+    "topic": "services",
+    "title": "Check disability and social security allowance rates",
+    "ne": "अपाङ्गता र सामाजिक सुरक्षा भत्ताका दर",
+    "source": "Ministry of Women, Children, Gender and Sexual Minorities, and Social Security",
+    "url": "https://mowcsc.gov.np/pages/social-security-allowance-rate-34/",
+    "kind": "government",
+    "summary": "Compare eligibility and allowance rates for older people, widows and people with disabilities. The table distinguishes red and blue disability cards, so check the category on your card.",
+    "keywords": [
+      "disability allowance",
+      "social protection",
+      "apanga bhatta",
+      "apangata parichaya patra",
+      "widow allowance",
+      "senior citizen allowance",
+      "red card",
+      "blue card",
+      "अपाङ्गता परिचयपत्र",
+      "रातो कार्ड",
+      "निलो कार्ड",
+      "विधवा भत्ता"
+    ],
+    "evidence": "सामाजिक सुरक्षा भत्ता वितरण कार्यविधि-२०८२ को अनुसूची-९ · क वर्ग (रातो) / ख वर्ग (नीलो)",
+    "reviewDays": 14,
+    "checked": "2026-12-31",
+    "queries": [
+      "disability allowance",
+      "disability benefits",
+      "social security allowance rates",
+      "apangata bhatta",
+      "apanga bhatta",
+      "अपाङ्गता भत्ता",
+      "सामाजिक सुरक्षा भत्ता दर"
+    ]
+  },
+  {
+    "id": "taxpayer-portal",
+    "topic": "economy",
+    "title": "Find online tax services and returns",
+    "ne": "करदाता पोर्टल र अनलाइन कर सेवा",
+    "source": "Inland Revenue Department",
+    "url": "https://taxpayerportal.ird.gov.np/taxpayer/app.html",
+    "kind": "government",
+    "summary": "Open Registration for PAN, VAT and excise services. The portal has separate menus for income tax, estimated returns, electronic billing and E-TDS. Enable JavaScript to see the service menu.",
+    "keywords": [
+      "IRD",
+      "taxpayer login",
+      "tax return",
+      "e-TDS",
+      "electronic billing",
+      "excise",
+      "income tax",
+      "आयकर",
+      "कर विवरण",
+      "अन्तःशुल्क",
+      "करदाता"
+    ],
+    "evidence": "Online E-Services · Integrated Tax System · Registration(PAN,VAT,EXCISE), Estimated Return, Income Tax and E-TDS",
+    "reviewDays": 14,
+    "checked": "2026-12-31",
+    "queries": [
+      "online tax",
+      "tax",
+      "taxpayer portal",
+      "tax portal",
+      "tax return",
+      "income tax",
+      "ird portal",
+      "etds",
+      "e tds",
+      "करदाता पोर्टल",
+      "अनलाइन कर"
+    ]
+  },
+  {
+    "id": "ambulance-nepal",
+    "topic": "safety",
+    "title": "Call 102 for an ambulance in Nepal",
+    "ne": "एम्बुलेन्सका लागि १०२ मा फोन गर्नुहोस्",
+    "source": "Health Emergency Operation Center",
+    "url": "https://heoc.mohp.gov.np/",
+    "kind": "government",
+    "summary": "Call 102 for Ambulance Nepal. Local availability varies. If you cannot reach an ambulance, call the nearest hospital directly.",
+    "keywords": [
+      "ambulance hotline",
+      "ambulance contact number",
+      "medical emergency",
+      "emergency ambulance",
+      "ambulance phone",
+      "health emergency",
+      "HEOC",
+      "ambulance ko number",
+      "ambulance sewa",
+      "एम्बुलेन्स सेवा",
+      "आपतकालीन स्वास्थ्य सेवा",
+      "एम्बुलेन्सको नम्बर",
+      "१०२"
+    ],
+    "queries": [
+      "ambulance",
+      "ambulance number",
+      "ambulance service",
+      "ambulance nepal",
+      "nepal ambulance",
+      "ambulance phone number",
+      "emergency ambulance",
+      "ambulance hotline",
+      "medical emergency",
+      "ambulance ko number",
+      "एम्बुलेन्स",
+      "एम्बुलेन्स नम्बर",
+      "एम्बुलेन्सको नम्बर",
+      "एंबुलेन्स",
+      "एम्बुलेन्स सेवा",
+      "102",
+      "ambulance pokhara",
+      "pokhara ambulance",
+      "ambulance number in pokhara",
+      "पोखरा एम्बुलेन्स",
+      "पोखरामा एम्बुलेन्स"
+    ],
+    "evidence": "Hotline: 102 (Ambulance Nepal)",
+    "reviewDays": 7,
+    "checked": "2026-12-31"
+  },
+  {
+    "id": "kathmandu-emergency-contacts",
+    "topic": "safety",
+    "title": "Call an ambulance or fire brigade in Kathmandu",
+    "ne": "काठमाडौँमा एम्बुलेन्स र दमकल सहायता",
+    "source": "Kathmandu Metropolitan City",
+    "url": "https://kathmandu.gov.np/np/contact",
+    "kind": "government",
+    "summary": "In Kathmandu Metropolitan City, call 102 for ambulance assistance or 101 for the fire brigade. The city lists the ambulance service as free.",
+    "keywords": [
+      "Kathmandu emergency services",
+      "free ambulance",
+      "municipal police",
+      "fire department",
+      "fire engine",
+      "kathmandu ma ambulance",
+      "काठमाडौं",
+      "काठमाण्डौ",
+      "महानगर प्रहरी",
+      "निःशुल्क एम्बुलेन्स",
+      "आगलागी",
+      "दमकल सेवा",
+      "101",
+      "102"
+    ],
+    "queries": [
+      "ambulance kathmandu",
+      "ambulance in kathmandu",
+      "kathmandu ambulance",
+      "kathmandu ambulance number",
+      "ambulance number in kathmandu",
+      "fire brigade kathmandu",
+      "kathmandu fire brigade",
+      "kathmandu fire department",
+      "emergency contacts kathmandu",
+      "काठमाडौँ एम्बुलेन्स",
+      "काठमाडौं एम्बुलेन्स",
+      "काठमाडौँमा एम्बुलेन्स",
+      "काठमाडौंमा एम्बुलेन्स",
+      "काठमाडौं दमकल"
+    ],
+    "evidence": "निःशुल्क एम्बुलेन्स सेवा",
+    "reviewDays": 7,
+    "checked": "2026-12-31"
+  },
+  {
+    "id": "pokhara-hospital-contacts",
+    "topic": "health",
+    "title": "Contact Western Regional Hospital in Pokhara",
+    "ne": "पोखराको पश्चिमाञ्चल क्षेत्रीय अस्पतालमा सम्पर्क",
+    "source": "Pokhara Academy of Health Sciences",
+    "url": "https://poahs.edu.np/contact-us/",
+    "kind": "public",
+    "summary": "Reach Western Regional Hospital in Pokhara through its listed hotline, 061-570067. Use this number for hospital enquiries.",
+    "keywords": [
+      "west regional hospital",
+      "Pokhara hospital hotline",
+      "Kaski",
+      "Pokhara Academy of Health Sciences",
+      "POAHS",
+      "पोखरा स्वास्थ्य विज्ञान प्रतिष्ठान",
+      "कास्की",
+      "पश्चिमाञ्चल अस्पताल",
+      "pokhara aspatal"
+    ],
+    "queries": [
+      "pokhara hospital",
+      "western regional hospital",
+      "pokhara hospital number",
+      "pokhara emergency hospital",
+      "पोखरा अस्पताल",
+      "पोखराको अस्पताल",
+      "पश्चिमाञ्चल क्षेत्रीय अस्पताल"
+    ],
+    "evidence": "०६१-५७००६७ (हटलाइन)",
+    "reviewDays": 7,
+    "checked": "2026-12-31"
+  },
+  {
+    "id": "gandaki-ambulance-list",
+    "topic": "health",
+    "title": "Browse Gandaki’s ambulance directory",
+    "ne": "गण्डकी प्रदेशका एम्बुलेन्सको विवरण",
+    "source": "Ministry of Health, Gandaki Province",
+    "url": "https://moh.gandaki.gov.np/list/bills_forms/ambulance-details",
+    "kind": "government",
+    "summary": "Open the provincial PDF for ambulance providers by district and municipality, including Pokhara in Kaski. The file dates from 2024 and contacts may have changed. Check availability directly with the provider.",
+    "keywords": [
+      "Pokhara ambulance directory",
+      "Kaski ambulance list",
+      "पोखरा",
+      "कास्की",
+      "गण्डकी",
+      "एम्बुलेन्स सूची",
+      "PHEOC",
+      "Gandaki Pradesh",
+      "ambulance provider"
+    ],
+    "queries": [
+      "gandaki ambulance directory",
+      "pokhara ambulance directory",
+      "gandaki ambulance list",
+      "कास्की एम्बुलेन्स सूची"
+    ],
+    "evidence": "Ambulance सम्बन्धी विवरण",
+    "reviewDays": 30,
+    "checked": "2026-12-31"
+  },
+  {
+    "id": "dhm-stream-flow",
+    "topic": "safety",
+    "title": "Check river levels by basin, station and district",
+    "ne": "जलाधार, केन्द्र र जिल्लाअनुसार नदीको जलसतह",
+    "source": "Nepal Meteorological Department",
+    "url": "https://dhm.gov.np/hydrology/realtime-stream",
+    "kind": "government",
+    "summary": "Check the update time and station name before reading the water level in metres. The discharge column uses cubic metres per second and can be blank. Follow the official flood warnings for your area.",
+    "keywords": [
+      "river gauge",
+      "water level",
+      "flood monitoring",
+      "river discharge",
+      "जलप्रवाह",
+      "नदी",
+      "जलसतह",
+      "बाढी",
+      "मापन केन्द्र"
+    ],
+    "evidence": "Real Time Stream Flow · Basin Name, Station Index, Station Name, District Name, Water Level (m), Discharge(m3/s)",
+    "reviewDays": 7,
+    "checked": "2026-12-31",
+    "queries": [
+      "river level",
+      "river levels",
+      "stream flow",
+      "river water level",
+      "river discharge",
+      "नदीको जलसतह",
+      "जलसतह",
+      "nadiko jalasatah"
     ]
   }
 ]

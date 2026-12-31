@@ -12,6 +12,12 @@ See the [source audit, research findings and update instructions](RESEARCH.md) a
 
 ## [Discover Nepal](https://thenepalarchive.org/)
 
+Scroll through one continuous page of photos, data, historic books, research, government guides and recordings. Open the **Cultural map** tile to explore the map in place. **Shuffle** changes the opening and the order below it. In **Browse**, turn off **Load more tiles as I scroll** to advance manually.
+
+Choose **All trails** on a reading tile or search for **Reading trails** or **पठन यात्रा**. Thirty trails connect 146 records across all 17 collections. Each has English and Nepali titles, an English introduction and numbered stops. Open a stop and use the suggestions underneath to keep exploring. Back returns to the previous record. See [how the next tiles are chosen](DESIGN.md#choosing-the-next-tile).
+
+Try **Old books** or **पुराना पुस्तक** for dated editions published before 1951, **इतिहास** for the historical overview, **government services** for citizen services and **sources** for the directory of publishers. Try **पोखराको जनसंख्या** to see the ward chart and follow the district link. Related records and general suggestions are separate from the search totals and the citations supporting the answer.
+
 On phones, pause while typing to see up to three suggestions. Tap a suggestion, the magnifying glass in the field or **Search** on the keyboard to see full results. On larger screens, photos, readings and figures appear as you type. Press **Enter** to focus the main result.
 
 Scroll past the field to move it into the navigation bar. On a phone, tap the floating magnifying glass to resume searching. Clear the query to return to the starting layout.
@@ -139,6 +145,8 @@ After changing book records or the page template, run `node tools/share-pages.mj
 Run `node tools/check-security.mjs` with Node 22 or newer to validate the catalogue, local files, preview pages, reader policy and dependency checksums. Test at phone and desktop widths. Open both a local and a remote PDF, change pages and reload, find a passage in a reading edition, check a shared title link, enlarge an artifact, search for मादल, save an entry, play audio and open a map marker.
 
 ### Interface checks
+
+Run `python tools/check-flow.py --chromium /usr/bin/chromium` with Playwright, adjusting the executable path if needed. It exercises the tile stream, reading trails, inline map, nested Back navigation, safety queries and Saved at four viewport widths. The offline ranking and coverage checks run inside `node tools/check-security.mjs`.
 
 Run `python tools/check-ui.py` with Playwright and Chromium installed. See [the test instructions](tools/check-ui.py) for setup or for using an existing Chromium. The test runs locally under the Pages path. It checks the search field and surrounding tiles, quick query changes, agreement between historical counts and charts, mobile controls, and a citation that opens at scan 16.
 

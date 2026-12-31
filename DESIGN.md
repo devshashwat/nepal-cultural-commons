@@ -48,6 +48,38 @@ Use DM Sans and Newsreader with the local Noto Devanagari faces. Choose the toke
 - When results reorder, measure the visible cards before updating the grid. [Tile motion](tile-motion.js) starts from the current position, including an interrupted slide. Fade cards that would cross another row. Wait for the next homepage photo to decode before starting its crossfade.
 - Keep icon buttons named even when their labels are hidden. Check [target size and spacing](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html) for every small control, including numbered points on objects.
 
+## Choosing the next tile
+
+Recommend a useful next record while preserving the route to its evidence. A reader can open a scan, compare two census figures, inspect an object and return to the original place with Back. The same search field and record template work throughout the visit. Saved and existing collection addresses still work as shortcuts.
+
+| Reader action | Candidate records | What the reader sees |
+| --- | --- | --- |
+| Opens Explore | All distinct archive addresses, interleaved across collections using a random seed for this visit | A familiar opening mosaic, then a reading trail, census graphic, service, image, story, book and dataset. Comparative readings, museum details and an interactive timeline appear among the ordinary records. |
+| Asks a question | The existing question engine, local full text and scan index | A lead answer with the available citations, the actual matches, then a labelled continuation. Applying a result filter limits the stream to matches. |
+| Opens a record | Numbered stops from a [reading trail](data/trails.json), catalogue links, shared names and subjects | Four links beneath the open record, with a button for the next group when available. A trail title appears only if the entire group belongs to it. Sparse results can fall back to a clearly labelled general selection. |
+| Reads on | Up to twelve most recently opened destinations in this tab | Up to six recommendations can move into the next 24 unseen tiles. Already mounted rows keep their positions. Shuffle clears these interest signals and starts another order. |
+
+### Why use this model?
+
+The site runs as static files. A popularity model would need click logs and would struggle with new additions. A title-only model misses links such as a gilded Bhairava mask and the festival of Indra Jatra. The [local ranker](recommendations.js) uses [content-based filtering](https://developers.google.com/machine-learning/recommendation/content-based/basics) with explicit links and a separate [diversity pass](https://developers.google.com/machine-learning/recommendation/dnn/re-ranking). It can use new records as soon as they join the catalogue. No user account, external inference service or training history is required.
+
+1. Give direct links, administrative parents, documented service relationships and exact task phrases strong weight. Normalise Devanagari and Latin search terms. Give rarer shared terms more weight with a capped inverse document frequency, inspired by [Lucene’s term scoring](https://lucene.apache.org/core/9_9_1/core/org/apache/lucene/search/similarities/BM25Similarity.html). Weight older interest signals by their reciprocal position.
+2. Exclude the open destination, duplicate illustrations, repeated titles and known aliases. Reduce the score of a collection as its representation grows. This adapts the relevance and novelty principle of [Carbonell and Goldstein](https://aclanthology.org/X98-1025/) to catalogue groups. The diversity rule applies to suggestions. A distinct historical edition remains reachable in the full feed.
+3. Limit a service answer’s supporting material to service records. For example, an accession containing 102 cannot support an ambulance answer. Prefer the parent district and editorial connections for local census questions. Place suggestions outside the cited text. General navigation tiles carry an Explore label.
+4. Keep one ordered set for the visit, as in [stable pagination](https://www.elastic.co/docs/reference/elasticsearch/rest-apis/paginate-search-results). A playable item and its recording notes share an address. The home stream visits each distinct address, with additional links from editorial tiles. The last batch offers another shuffle.
+
+### Reader controls and evidence
+
+The last twelve destinations are held in memory. Browser history keeps the current seed, position and displayed suggestions for Back. The ranking code never sends these signals to a server or saves them in a user profile. The existing Saved list and reading positions remain separate. Archive requests still fetch public files, including index shards, in the normal way.
+
+Automatic loading can make the footer hard to reach, as the [GOV.UK pagination guidance](https://design-system.service.gov.uk/components/pagination/) explains. Browse includes a switch to use the explicit Load more button. Native articles stay mounted during scrolling. The button moves focus to the first new tile, Back restores the originating link and scroll margins allow room for the dock. See the [ARIA feed pattern](https://www.w3.org/WAI/ARIA/apg/patterns/feed/) and [WCAG guidance on unobscured focus](https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html).
+
+### How to evaluate changes
+
+The [offline comparison](tools/check-recommendations.mjs) checks whether each expected link appears in the first five recommendations. On the December 2026 snapshot, the ranker returned five of five pairs and the bilingual title-overlap baseline returned zero. The pairs connect Everest with the first summit and the Sherpa community, the madal with a book, Bhairava with Indra Jatra and Kathmandu city with its district. These examples helped design the ranker. They measure regressions on known relationships. A larger independent evaluation with Nepali speakers is needed to estimate usefulness across topics.
+
+Check success by how often readers can find the right official source, reach a relevant next record and get back to where they started. Include ambiguous words, sparse subjects, new records, sensitive service questions and coverage across provinces. Record false associations and missing evidence separately. Use synthetic or consented tasks and keep private queries out of analytics.
+
 ## Review a change
 
 Run [the browser checks](tools/check-ui.py) and `node tools/check-security.mjs`. Run `python tools/check-ui.py --matrix` for Chromium, WebKit and Firefox at four widths. Inspect a narrow phone, a tablet, and a wide screen in both colour schemes. Try **थारूको जनसंख्या कति छ?**, **Gurung vs Magar population 2011**, a long book title and a query without matches. Open a source, follow a citation and return with Back. Check keyboard focus and repeat with reduced motion enabled.

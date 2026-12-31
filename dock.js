@@ -282,7 +282,7 @@ export function createDock() {
       close()
     }
     if (e.key !== 'Tab') return
-    const targets = [...menu.querySelectorAll('button:enabled,a')].filter(
+    const targets = [...menu.querySelectorAll('button:enabled,a,input:enabled')].filter(
       (n) => n.getClientRects().length,
     )
     const first = targets[0],

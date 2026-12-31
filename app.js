@@ -1,6 +1,6 @@
 import { sections } from './guide.js'
-import { createDock } from './dock.js?v=phone1'
-import { createDashboard } from './dashboard.js?v=guide1'
+import { createDock } from './dock.js?v=flow2'
+import { createDashboard } from './dashboard.js?v=flow2'
 import { citation, ris } from './citations.js'
 import { handleToolNavigation } from './dialogs.js?v=notes1'
 import { inspectImage } from './viewer.js?v=flow1'
@@ -67,7 +67,12 @@ function loadSaved() {
   try {
     const ids = JSON.parse(localStorage.getItem('nepal.archive.saved'))
     if (Array.isArray(ids)) {
-      for (const id of ids) if (recordsById.has(id)) saved.add(id)
+      // Legacy record IDs resolve immediately. Other routes need the full catalogue.
+      for (const id of ids) {
+        if (recordsById.has(id) ||
+            (typeof id === 'string' && /^#(?:communities|stories|study|record)\/[a-z0-9_/-]+$/i.test(id)))
+          saved.add(id)
+      }
     }
   } catch {
     // Bookmarks remain available in memory when storage is blocked.
@@ -79,6 +84,9 @@ function bookmark(r) {
 }
 
 function syncSaved() {
+  for (const id of saved) {
+    if (!record(id) && dashboard?.hasSavedRoute(id) === false) saved.delete(id)
+  }
   const sc = $('#savedCount')
   if (sc) sc.textContent = saved.size || ''
   const dot = $('.savedDot')
@@ -91,7 +99,7 @@ function syncSaved() {
 }
 
 function toggleSave(id) {
-  if (!record(id)) return
+  if (!record(id) && !dashboard?.hasSavedRoute(id)) return
   if (saved.has(id)) saved.delete(id)
   else saved.add(id)
   try {
@@ -254,16 +262,17 @@ function download(text, ext, type) {
 
 async function handleSavedExport(mode, rows) {
   if (!rows.length) return
+  const savedURL = (row) => row.href ? routeURL(row.href) : shareURL(row)
   if (mode === 'ris') {
     download(
-      rows.map((r) => ris(r, shareURL)).join('\r\n'),
+      rows.map((r) => ris(r, savedURL)).join('\r\n'),
       'ris',
       'application/x-research-info-systems',
     )
     toast(`Exported ${rows.length} RIS citations`)
     return
   }
-  const text = rows.map((r) => citation(r, shareURL)).join('\n\n')
+  const text = rows.map((r) => citation(r, savedURL)).join('\n\n')
   try {
     await navigator.clipboard.writeText(text)
     toast(`Copied ${rows.length} ${rows.length === 1 ? 'citation' : 'citations'}`)
@@ -490,7 +499,7 @@ function routeFromLocation({ instant = false } = {}) {
   const state = dashboard.getState()
   if (parsed.kind === 'expand') {
     const next = restored?.lens || history.state?.lens || parsed.lens || state.lens
-    if (state.lens !== next || (restored && state.q !== restored.q)) {
+    if (state.lens !== next || (restored && (state.q !== restored.q || state.mixSeed !== restored.mixSeed))) {
       restoreSearch(restored?.q || '', restored?.draft)
       dashboard.update({
         ...restored,
@@ -505,6 +514,8 @@ function routeFromLocation({ instant = false } = {}) {
       instant,
       push: false,
       restoreY: history.state?.y,
+      slot: restored?.slot,
+      suggestions: restored?.suggestions,
     })
     updateActiveNav(next)
     updateTitle(next, parsed.href)
@@ -747,7 +758,7 @@ erase.onclick = clearSearch
 
 $('.quick').onclick = (ev) => {
   const b = ev.target.closest('button')
-  if (b) searchFor(b.textContent)
+  if (b) searchFor(b.dataset.query || b.textContent)
 }
 
 document.addEventListener('click', (e) => {

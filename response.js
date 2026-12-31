@@ -11,7 +11,7 @@ const spring = 'cubic-bezier(.22,1.18,.36,1)'
 // page-checked reading or its own study, never an inference from OCR matches.
 function related(lookup, picks) {
   const { people, answer } = lookup
-  if (answer.coverage || answer.x.href === '#communities') return []
+  if (lookup.overview || answer.coverage || answer.x.href === '#communities') return []
   if (people.length) {
     const rows = people.map(({ g }) => {
       const notes = g.record?.readings?.filter((note) => note?.finding) || []
@@ -66,6 +66,7 @@ function excerpt(text) {
 // question index, including Nepali names when the visitor used Devanagari.
 function prompts(lookup, q, counts, ne) {
   const { people, intent, filtered, terms, answer } = lookup
+  if (answer.x.guide || answer.x.area || lookup.paths) return []
   if (answer.coverage) {
     const name = answer.profiles.map((x) => (ne && x.ne) || x.title).join(ne ? ' र ' : ' vs ')
     if (answer.profiles.some((x) => !x.g.c)) return []
@@ -207,7 +208,7 @@ export function createResponse(host, ui, canAnimate, selectType, starters) {
     trigger.setAttribute('aria-expanded', 'true')
     if (key === 'sources') {
       panel.innerHTML = `<div class="sourcePanel"><h3 class="tileTop">${icon('book-open', 16)} Read across sources</h3><div class="aiControls"></div><div class="sourcePicks"></div></div>`
-      closeList = readingList(panel, q, lookup, ui)
+      closeList = readingList(panel, q, contextFor(lookup), ui)
     } else {
       panel.innerHTML = '<div class="explorerTileBody"></div>'
       explorer(
@@ -412,27 +413,65 @@ export function createResponse(host, ui, canAnimate, selectType, starters) {
 
   // Use distinct illustrations from this search. Sparse queries can still
   // offer a way back into the collection, explicitly labelled as exploration.
+  const contextFor = lookup => lookup.context ? {...lookup, found:lookup.context} : lookup
+
   function surround(found, leads, chart, notes) {
     const used = new Set()
     const images = []
-    const slots = 2 + Math.max(0, 2 - notes)
-    for (const x of [...leads, ...found]) {
+    const slots = (chart ? 2 : 3) + Math.max(0, 2 - notes)
+    for (const x of [...leads, ...(active.lookup?.context || found)]) {
       if (!x.picture || used.has(x.picture) || (!leads.includes(x) && featured.has(x.href))) continue
       used.add(x.picture)
       images.push(x)
       if (images.length === slots) break
     }
+    // Use actual locality, publication and service links in the answer frame.
+    // Never count a suggestion as a match or attach it as evidence.
+    const alternatives = []
+    const reserved = new Set([...featured, ...images.map(x => x.href)])
+    for (const x of active.lookup?.related || []) {
+      if (reserved.has(x.href) || (x.picture && used.has(x.picture))) continue
+      if (x.picture) used.add(x.picture)
+      reserved.add(x.href)
+      alternatives.push(x)
+      if (alternatives.length === slots) break
+    }
+    // If a specific task has few neighbours, offer clearly labelled tools
+    // instead of filling the same slots with arbitrary photos or claims.
+    const tools = [
+      ['#guide','Nepal guide','globe'], ['#sources','Source directory','archive'],
+      ['#areas','Local census','map-pin'], ['#datasets','Open datasets','layers'],
+      ['#atlas','Cultural map','map'], ['#books','Books','book-open'],
+    ].filter(([href]) => !reserved.has(href))
     const choices = starters
-      .filter(([, image, , , href]) => !used.has(image) && !featured.has(href))
+      .filter(([, image, , , href]) => !used.has(image) && !reserved.has(href))
       .map(([, picture, title, , href]) => ({ picture, title, href, label: 'Explore the archive' }))
     function picture(slot) {
       const match = images.shift()
-      const x = match || choices.shift()
+      const suggestion = !match && alternatives.shift()
+      if (!match && !suggestion && active.lookup?.overview && tools.length) {
+        const [href, title, symbol] = tools.shift()
+        return `<a class="tile resultArt resultLink ${slot}" href="${href}">
+          <span class="tileTop">Explore ${icon('arrow-up-right',16)}</span>
+          <span class="suggestedValue">${icon(symbol,34)}</span><strong>${e(title)}</strong></a>`
+      }
+      const x = match || suggestion || choices.shift()
       if (!x) return ''
+      if (!match) featured.add(x.href)
+      if (suggestion && !x.picture) {
+        const value = x.area ? format(x.area.counts[1]) : x.r?.year > 0 && String(x.date).includes(String(x.r.year)) ? x.r.year : ''
+        const note = x.area ? '2021 census' : x.guide?.source || x.ne || x.date
+        return `<a class="tile resultArt resultLink ${slot}" href="${e(x.href)}">
+          <span class="tileTop">Related · ${e(labels[x.type] || x.label)} ${icon('arrow-up-right',16)}</span>
+          ${value ? `<span class="suggestedValue">${e(String(value))}</span>` : ''}
+          <strong>${e(x.title)}</strong>
+          ${note ? `<small>${e(String(note))}</small>` : ''}
+        </a>`
+      }
       const { picture: src, title, href } = x
       if (match) featured.add(href)
       const book = x.r?.cover
-      const kind = book ? 'Book' : x.label || labels[x.type] || 'Archive'
+      const kind = suggestion ? 'Related · ' + labels[x.type] : book ? 'Book' : x.label || labels[x.type] || 'Archive'
       const style = book ? ' jacket' : x.type === 'heritage' ? ' object' : ''
       return `<a class="tile resultArt ${slot}${style}" href="${e(href)}">
         <img src="${e(src)}" alt="" decoding="async">
@@ -486,7 +525,7 @@ export function createResponse(host, ui, canAnimate, selectType, starters) {
     const { x, source, parts, isExcerpt } = answer || {}
     const n = lookup?.found.length || 0
     const waiting = (!ready && !failed) || (!n && searching)
-    const picks = ready && n > 1 && !answer?.coverage ? sourcePicks(lookup) : []
+    const picks = ready && n > 1 && !answer?.coverage ? sourcePicks(contextFor(lookup)) : []
     const changed = active?.q !== q
     if (changed) closePanel()
     active = { q, lookup, data }
@@ -563,7 +602,7 @@ export function createResponse(host, ui, canAnimate, selectType, starters) {
       ${byline ? `<div class="byline">${e(byline)}</div>` : ''}
       ${split ? `<div class="comparison">${lead}</div>` : lead}</div>
       <div class="answerTools">
-        ${records.map((r) => `<a href="${e(r.href)}">${icon('arrow-up-right', 16)}${e(records.length > 1 ? r.title : r.g ? 'Profile' : r.area ? 'Census table' : r.guide ? 'Guide' : r.dataset ? 'Dataset' : r.r?.cover ? 'Book' : 'Entry')}</a>`).join('')}
+        ${records.map((r) => `<a href="${e(r.href)}">${icon('arrow-up-right', 16)}${e(records.length > 1 ? r.title : r.g ? 'Profile' : r.area ? 'Census table' : r.guide ? 'Guide' : r.dataset ? 'Dataset' : r.r?.cover ? 'Book' : ({'#atlas':'Map','#explore':'Explore','#guide':'Guide','#sources':'Directory','#history':'History'})[r.href] || 'Entry')}</a>`).join('')}
         ${ready ? tool('data', 'Data', 'layers') : ''}
         ${picks.length > 1 ? tool('sources', 'Sources', 'book-open') : ''}
       </div>

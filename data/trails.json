@@ -1,0 +1,388 @@
+[
+  {
+    "id": "measuring-everest",
+    "title": "How high is Everest?",
+    "ne": "सगरमाथा कति अग्लो छ?",
+    "intro": "Find out how Nepal and China agreed on 8,848.86 metres. Then follow three climbers to the summit and look up ascents by season.",
+    "hrefs": [
+      "#stories/everest",
+      "#entry/history-summit",
+      "#entry/chron-junko-tabei",
+      "#record/guide-himalayan-climbing-seasons"
+    ]
+  },
+  {
+    "id": "thak-harvest",
+    "title": "After the rice is cut",
+    "ne": "धान काटिसकेपछि",
+    "intro": "A camera follows Dil Maya Gurung through the harvest in Thak. The film notes trace drying, winnowing and threshing, right down to carrying away the straw.",
+    "hrefs": [
+      "#communities/gurung",
+      "#stories/field-thak-rice",
+      "#record/himalaya-17oob9b",
+      "#record/himalaya-i9pkka",
+      "#record/guide-thak-rice-cultivation"
+    ]
+  },
+  {
+    "id": "salyan-drums",
+    "title": "Why wet a drum?",
+    "ne": "दमाहाको छाला किन भिजाउने?",
+    "intro": "Water brought out the low notes of a copper damaha. Compare the smaller wooden tyamko and discover how makers sealed a reed pipe with sugarcane juice.",
+    "hrefs": [
+      "#entry/Q7130187",
+      "#stories/art-salyan-ensemble",
+      "#entry/object-met-503276",
+      "#entry/object-met-503277",
+      "#entry/object-met-503275"
+    ]
+  },
+  {
+    "id": "assembly-signatures",
+    "title": "Who was in the Assembly?",
+    "ne": "संविधानसभामा को उपस्थित थियो?",
+    "intro": "What could a signature prove? Follow Nepal’s constitution writers from the vote ending the monarchy to the attendance register, interviews and the published Constitution.",
+    "hrefs": [
+      "#entry/history-republic",
+      "#entry/book-new-constitution",
+      "#stories/field-assembly",
+      "#record/archive-naxc1u",
+      "#record/archive-1e6wiln",
+      "#record/guide-constitution-text"
+    ]
+  },
+  {
+    "id": "mithila-surfaces",
+    "title": "Mithila on walls and paper",
+    "ne": "भित्ता र कागजमा मिथिला",
+    "intro": "Start under the arches of Janaki Mandir. Follow Mithila painters from walls to paper, then look for Tirhuta letters in family genealogies.",
+    "hrefs": [
+      "#entry/Q3161830",
+      "#entry/history-janaki",
+      "#study/maithil/0",
+      "#entry/Q36109",
+      "#entry/language-tirhuta-script"
+    ]
+  },
+  {
+    "id": "landslide-accounts",
+    "title": "Remembering a landslide",
+    "ne": "पहिरोको सम्झना",
+    "intro": "Read two landslide stories in Gurung and Thulung. Then ask how researchers explained the debris that swept through Kagbeni without a record rainstorm.",
+    "hrefs": [
+      "#entry/book-pipal-on-the-way-of-the-landslide",
+      "#entry/book-pipal-recall-of-landslide",
+      "#study/barha-gaunle/0",
+      "#record/guide-dhm-rainfall-watch",
+      "#record/guide-bipad-incident-register"
+    ]
+  },
+  {
+    "id": "palm-leaf-book",
+    "title": "A book on the road in 1119",
+    "ne": "सन् १११९ को ताडपत्र ग्रन्थको यात्रा",
+    "intro": "A monk brought a manuscript from Bihar to Nepal. Inspect the painted leaves, the holes for a binding cord and the traces of offerings on its cover.",
+    "hrefs": [
+      "#stories/art-palm-leaf-journey",
+      "#record/heritage-1ae6a3w",
+      "#record/heritage-1qhjaph",
+      "#record/heritage-tb90rg",
+      "#entry/chron-manuscript-boards"
+    ]
+  },
+  {
+    "id": "khumbu-trails",
+    "title": "Who lives along the Everest trail?",
+    "ne": "सगरमाथा पदमार्गमा को बस्छन्?",
+    "intro": "Compare life in Namche Bazaar and Thulo Gumela. Explore how Sherpa households manage pasture and fuelwood, then check the rules for a trek.",
+    "hrefs": [
+      "#entry/book-claiming",
+      "#study/sherpa/0",
+      "#record/area-solukhumbu-1",
+      "#entry/book-pipal-my-first-trekking",
+      "#record/guide-trekking-tims-routes",
+      "#record/guide-altitude-safety"
+    ]
+  },
+  {
+    "id": "tharu-print",
+    "title": "A magazine called Friend",
+    "ne": "गोचाली अर्थात् साथी",
+    "intro": "Start with an illustrated Dangaura Tharu reader. Then turn back to 1972, when editors in Dang chose the Tharu word for friend to name their magazine.",
+    "hrefs": [
+      "#entry/book-pipal-lets-not-be-careless-tharu",
+      "#entry/chron-gochali",
+      "#stories/field-gochali",
+      "#record/himalaya-byexqj",
+      "#record/archive-116c2sy",
+      "#record/guide-gochali-tharu-magazine"
+    ]
+  },
+  {
+    "id": "pokhara-ward",
+    "title": "At the ward office",
+    "ne": "वडा कार्यालयमा",
+    "intro": "Find the population of a Pokhara ward in the 2021 census. Then check where to register a move and how to apply for social security allowances.",
+    "hrefs": [
+      "#entry/Q6640",
+      "#record/area-kaski-4",
+      "#record/guide-ward-registration",
+      "#record/guide-social-allowance-rates",
+      "#record/guide-social-allowance-application"
+    ]
+  },
+  {
+    "id": "tihar-oil",
+    "title": "A mandala in oil",
+    "ne": "तेलले कोरिएको मण्डल",
+    "intro": "Look beneath two flowered handles for a date. A bowl from Bhaktapur helps explain how families traced a mandala in oil to wish a child prosperity.",
+    "hrefs": [
+      "#entry/Q15128500",
+      "#record/heritage-16le3c4",
+      "#stories/art-bhaktapur-vessels",
+      "#record/heritage-zsedjx"
+    ]
+  },
+  {
+    "id": "karnali-waters",
+    "title": "When the Karnali rises",
+    "ne": "कर्णालीमा पानी बढ्दा",
+    "intro": "How do families in Bardiya feed young children during floods? Read household interviews alongside river measurements, then compare the recorded dates of past monsoons.",
+    "hrefs": [
+      "#entry/book-tharu-floods",
+      "#study/tharu/1",
+      "#record/guide-dhm-stream-flow",
+      "#record/dataset-monsoon-onset-and-withdrawal-date",
+      "#record/guide-dhm-weather-and-floods"
+    ]
+  },
+  {
+    "id": "sarangi-stories",
+    "title": "Four strings and a story",
+    "ne": "सारङ्गीका चार तार र एउटा कथा",
+    "intro": "Listen to Balaram Gandarbha play the sarangi. Learn how fingernails touch the strings and how singers carried stories of soldiers and their families.",
+    "hrefs": [
+      "#entry/Q7423131",
+      "#entry/music-gandharba-ballads",
+      "#communities/gandharba",
+      "#study/gandharba/0"
+    ]
+  },
+  {
+    "id": "routes-on-paper",
+    "title": "How a road becomes a map",
+    "ne": "बाटो कसरी नक्सामा उतारिन्छ?",
+    "intro": "Follow a surgeon’s route from Hetauda to the Kathmandu Valley. Compare his distance tables with district maps, highway statistics and downloadable OpenStreetMap layers.",
+    "hrefs": [
+      "#entry/book-wright-sketch",
+      "#record/himalaya-iac9tc",
+      "#record/guide-dor-highway-statistics",
+      "#record/guide-nepal-osm-downloads"
+    ]
+  },
+  {
+    "id": "thami-words",
+    "title": "A snowy day in Thami",
+    "ne": "थामी भाषामा हिउँ परेको दिन",
+    "intro": "Start with a Thami story about snow. Open a three-language dictionary and discover why researchers compared the words for ‘who’ and ‘two’ with Baram.",
+    "hrefs": [
+      "#entry/book-pipal-the-day-it-snowed",
+      "#entry/book-thami",
+      "#study/thami/0",
+      "#stories/field-thangmi",
+      "#record/himalaya-rpzyo0"
+    ]
+  },
+  {
+    "id": "patan-repairs",
+    "title": "The stone clips of Patan",
+    "ne": "पाटनको कृष्ण मन्दिर कसरी मर्मत भयो?",
+    "intro": "A sculptor helped engineers secure the corners of Krishna Mandir. Trace the damage from the 2015 earthquake and see where Patan fits within UNESCO’s seven monument zones.",
+    "hrefs": [
+      "#entry/history-restoration",
+      "#entry/Q19830062",
+      "#entry/Q7144236",
+      "#entry/history-unesco",
+      "#record/guide-unesco-kathmandu-valley"
+    ]
+  },
+  {
+    "id": "shuklaphanta",
+    "title": "Next door to Shuklaphanta",
+    "ne": "शुक्लाफाँटाको छेउमा",
+    "intro": "Meet Rana Tharu residents of the far western plains. A homestay study asks who earns money from visitors near the park. A field survey counts fish.",
+    "hrefs": [
+      "#communities/rana-tharu",
+      "#entry/community-rana-tharu",
+      "#study/rana-tharu/0",
+      "#record/guide-nepal-field-biodiversity",
+      "#record/guide-visit-sudurpaschim"
+    ]
+  },
+  {
+    "id": "school-fees",
+    "title": "A refrigerator for school fees",
+    "ne": "स्कुलको शुल्क तिर्न फ्रिज बोकेर",
+    "intro": "Begin with a student’s wish to study in Dhimal. Then meet Hari Rai, who carries a refrigerator down a mountain to help pay for school.",
+    "hrefs": [
+      "#entry/book-pipal-my-desire-to-study",
+      "#stories/field-school-costs",
+      "#record/himalaya-19gyukc",
+      "#record/himalaya-1aovnr8",
+      "#entry/book-education"
+    ]
+  },
+  {
+    "id": "timilsina",
+    "title": "Five spellings of Timilsina",
+    "ne": "तिमिल्सिना लेख्ने पाँच तरिका",
+    "intro": "Follow the vowels from Timilsina to Timsina. Compare five spellings in two scripts and see why Upreti and Uprety share a single Devanagari form.",
+    "hrefs": [
+      "#entry/book-turnbull",
+      "#entry/Q38592",
+      "#stories/culture-spellings",
+      "#record/lineages-1v517cx",
+      "#record/lineages-1ne2ptn",
+      "#record/lineages-wgxv1c"
+    ]
+  },
+  {
+    "id": "mustang-harvest",
+    "title": "Buckwheat and the wind",
+    "ne": "कागबेनीको हावा र फापर",
+    "intro": "Girls from Kagbeni teased their neighbours in song at harvest time. Discover why researchers once classified almost every household in their sample there as wealthy.",
+    "hrefs": [
+      "#entry/book-baragaon",
+      "#stories/field-buckwheat",
+      "#stories/field-kagbeni",
+      "#entry/book-rural",
+      "#record/area-mustang"
+    ]
+  },
+  {
+    "id": "chitwan-forest",
+    "title": "Whose forest is Chitwan?",
+    "ne": "चितवनको वन कसको हो?",
+    "intro": "Read about Tharu communities living in Chitwan before the park opened. Compare personal memories of changing land with accounts of rhinos, gharials and tigers.",
+    "hrefs": [
+      "#communities/tharu",
+      "#entry/history-chitwan",
+      "#record/guide-chitwan-indigenous-history",
+      "#record/guide-chitwan-park-profile",
+      "#record/guide-unesco-chitwan"
+    ]
+  },
+  {
+    "id": "tamaphok",
+    "title": "Two views of Tamaphok",
+    "ne": "तामाफोकलाई हेर्ने दुई दृष्टि",
+    "intro": "Return to one village in the eastern hills with two research teams. Compare how they recorded local knowledge of plants, animals and the wider environment.",
+    "hrefs": [
+      "#entry/book-yakha",
+      "#stories/field-tamaphok",
+      "#entry/book-kirat",
+      "#communities/yakkha",
+      "#record/area-sankhuwasabha"
+    ]
+  },
+  {
+    "id": "women-in-public",
+    "title": "Women in the public record",
+    "ne": "सार्वजनिक अभिलेखमा महिला",
+    "intro": "A girl at a spinning wheel appeared in Gorkhapatra. Look for women’s lives in a village survey, a travelling exhibition and the photographs families choose to preserve.",
+    "hrefs": [
+      "#entry/history-photo",
+      "#entry/book-bakundol",
+      "#stories/field-women-public-life",
+      "#record/guide-feminist-memory",
+      "#record/source-nepal-picture",
+      "#record/guide-contribute-family-photos"
+    ]
+  },
+  {
+    "id": "tilaurakot-lumbini",
+    "title": "A fence beneath a wall",
+    "ne": "तिलौराकोटको पर्खालमुनि काठको बार",
+    "intro": "Look for wooden posts beneath Tilaurakot’s brick defences. Compare an 1899 survey of the Tarai with the pillar and pilgrimage landscape at Lumbini.",
+    "hrefs": [
+      "#entry/history-tilaurakot",
+      "#entry/book-mukherji",
+      "#record/guide-unesco-lumbini",
+      "#entry/chron-lumbini-plan",
+      "#entry/Q9213"
+    ]
+  },
+  {
+    "id": "painted-rain",
+    "title": "Find the stupa three times",
+    "ne": "एउटै स्तूप तीन ठाउँमा खोज्नुहोस्",
+    "intro": "Read a cotton banner like a map. Nepal Bhasa labels mark pilgrimage places above a painted story of a king, serpent deities and drought.",
+    "hrefs": [
+      "#stories/art-rain-banner",
+      "#record/heritage-121gf6",
+      "#entry/chron-pilgrimage-banner",
+      "#entry/Q33979"
+    ]
+  },
+  {
+    "id": "dance-circle",
+    "title": "Inside the Sakela circle",
+    "ne": "साकेलाको घेराभित्र",
+    "intro": "Follow the leader’s steps in a Sakela dance. Learn how one Chamling community chooses a sacred site and how dancers carry history through movement.",
+    "hrefs": [
+      "#entry/music-sakela",
+      "#stories/culture-nachhung",
+      "#study/rai/0",
+      "#communities/rai"
+    ]
+  },
+  {
+    "id": "winter-rice",
+    "title": "Two ways to steam rice",
+    "ne": "योमरी र ढिक्री कसरी बन्छन्?",
+    "intro": "Watch for the pinch that seals sweet chaku inside a yomari. In Patalganga, families pound soaked rice to make dhikri for Maghi.",
+    "hrefs": [
+      "#entry/art-yomari",
+      "#stories/culture-maghi",
+      "#record/area-surkhet-6",
+      "#entry/Q16257775",
+      "#record/guide-maghi-sankranti"
+    ]
+  },
+  {
+    "id": "kathmandu-buses",
+    "title": "A seat on the bus",
+    "ne": "काठमाडौँका बसमा यात्रुको अनुभव",
+    "intro": "Kathmandu passengers described crowds, fares and harassment in 2013. Compare their journeys with a guide to local buses and a national survey of transport workers.",
+    "hrefs": [
+      "#entry/book-gender-transport",
+      "#record/guide-nepal-local-transport",
+      "#record/guide-nso-land-transport-survey",
+      "#record/guide-valley-traffic-police"
+    ]
+  },
+  {
+    "id": "sign-language",
+    "title": "How to sign a mountain",
+    "ne": "साङ्केतिक भाषामा हिमाल",
+    "intro": "How do schools shape a language? Trace the growth of Nepali Sign Language in Deaf communities, explore video lessons about mountains and find an interpreter.",
+    "hrefs": [
+      "#entry/book-language-diversity",
+      "#entry/language-nepali-sign-language",
+      "#record/guide-sign-language-lessons",
+      "#record/guide-nepali-sign-interpreters"
+    ]
+  },
+  {
+    "id": "mustang-potatoes",
+    "title": "What does a potato cost?",
+    "ne": "मुस्ताङमा आलु फलाउन कति खर्च लाग्छ?",
+    "intro": "Start with planting decisions in Mustang. Compare a survey of ninety potato growers with Kalimati’s wholesale prices, keeping track of dates, varieties and units.",
+    "hrefs": [
+      "#communities/tin-gaunle-thakali",
+      "#study/tin-gaunle-thakali/1",
+      "#record/guide-kalimati-wholesale-prices",
+      "#record/guide-kalimati-price-history"
+    ]
+  }
+]
